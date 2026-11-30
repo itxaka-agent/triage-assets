@@ -1,0 +1,6 @@
+usr/lib/libglib-2.0.so
+usr/lib/libglib-2.0.so.0
+usr/lib/libffi.so
+usr/lib/libffi.so.8.5.1
+usr/lib/libffi.so.8
+usr/lib/libglib-2.0.so.0.9000.1
