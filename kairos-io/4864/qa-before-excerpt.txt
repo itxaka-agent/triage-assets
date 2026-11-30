@@ -1,0 +1,18 @@
+678-Mon Nov 30 10:44:03 UTC 2026
+679-sh: line 1: uptime: command not found
+680-  File: /usr/local/cloud-config
+681-  Size: 4096      	Blocks: 8          IO Block: 4096   directory
+682-Device: 252,1	Inode: 391681      Links: 2
+683-Access: (0755/drwxr-xr-x)  Uid: (    0/    root)   Gid: (    0/    root)
+684-Access: 2026-11-30 10:43:23.129834475 +0000
+685-Modify: 2026-11-30 10:43:23.127834475 +0000
+686-Change: 2026-11-30 10:43:23.127834475 +0000
+687- Birth: 2026-11-30 10:43:23.127834475 +0000
+688-total 48
+689-drwxr-xr-x 10 root root  4096 2026-11-30 10:43:24.157834475 +0000 .
+690-drwxr-xr-x 11 root root   220 2026-11-30 10:43:10.684000000 +0000 ..
+691-drwxr-xr-x  2 root root  4096 2026-11-30 10:43:24.215834475 +0000 .kairos
+--
+700-Nov 30 10:43:23 kairos-0ec7 kairos-agent[934]: 2026-11-30T10:43:23Z WRN (conditional) Skip 'Skipping stage (if statement error: failed to run [ ! -d /usr/local/cloud-config ]: exit status 1)' stage name: Rootfs Layout Settings.Ensure /u
+701:Nov 30 10:44:03 kairos-0ec7 sudo[1202]:   kairos : TTY=ttyS0 ; PWD=/home/kairos ; USER=root ; COMMAND=/usr/bin/sh -c 'echo MANUAL_BEGIN; date; uptime -s; stat /usr/local/cloud-config; ls -la --time-style=full-iso /usr/local; journalctl 
+702-MANUAL_END
