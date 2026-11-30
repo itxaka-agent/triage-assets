@@ -1,0 +1,72 @@
+##### before-A-normal
+2026-11-30T14:51:55Z INF Kairos Agent version=v4.8.1-dev.6+gb4f4a3282
+2026-11-30T14:51:57Z INF Hashing /run/initramfs/cos-state/cOS/active.img on 10.0.2.2
+2026-11-30T14:51:57Z INF Fetching /run/initramfs/cos-state/cOS/active.img from 10.0.2.2 (485 MiB, sha256 1efdda1955adabcc3a6c3e858b5daa6af50ee8c1ea92b598501c6ba61bba456d)
+2026-11-30T14:51:59Z INF Image from 10.0.2.2 received and verified (sha256 1efdda1955adabcc3a6c3e858b5daa6af50ee8c1ea92b598501c6ba61bba456d)
+14:51:55.775266231 stat -c '%s %Y %i' '/run/initramfs/cos-state/cOS/active.img'
+14:51:57.651477948 stat -c '%s %Y %i' '/run/initramfs/cos-state/cOS/active.img'
+14:51:57.718461118 sha256sum '/run/initramfs/cos-state/cOS/active.img'
+14:51:58.030260877 cat '/run/initramfs/cos-state/cOS/active.img'
+
+##### after-A-normal
+2026-11-30T14:50:46Z INF Using the checksum recorded next to /run/initramfs/cos-state/cOS/active.img on 10.0.2.2
+2026-11-30T14:50:47Z INF Image from 10.0.2.2 received and verified (sha256 1efdda1955adabcc3a6c3e858b5daa6af50ee8c1ea92b598501c6ba61bba456d)
+14:50:44.475313315 stat -c '%s %Y %i' '/run/initramfs/cos-state/cOS/active.img'
+14:50:46.119420378 stat -c '%s %Y %i' '/run/initramfs/cos-state/cOS/active.img'
+14:50:46.174507607 cat '/run/initramfs/cos-state/cOS/active.img.sha256'
+14:50:46.245220282 stat -c '%s %y' '/run/initramfs/cos-state/cOS/active.img'
+14:50:46.304215653 cat '/run/initramfs/cos-state/cOS/active.img'
+1efdda1955adabcc3a6c3e858b5daa6af50ee8c1ea92b598501c6ba61bba456d  active.img
+# size=508559360 mtime_ns=1796050150009267581
+
+##### after-F-malformed
+2026-11-30T14:50:05Z INF Hashing /run/initramfs/cos-state/cOS/active.img on 10.0.2.2, no usable checksum file: malformed checksum file /run/initramfs/cos-state/cOS/active.img.sha256: "garbage" is not a sha256 digest
+2026-11-30T14:50:06Z INF Image from 10.0.2.2 received and verified (sha256 1efdda1955adabcc3a6c3e858b5daa6af50ee8c1ea92b598501c6ba61bba456d)
+14:50:02.446779416 stat -c '%s %Y %i' '/run/initramfs/cos-state/cOS/active.img'
+14:50:05.200308241 stat -c '%s %Y %i' '/run/initramfs/cos-state/cOS/active.img'
+14:50:05.265407539 cat '/run/initramfs/cos-state/cOS/active.img.sha256'
+14:50:05.322359275 sha256sum '/run/initramfs/cos-state/cOS/active.img'
+14:50:05.647427069 cat '/run/initramfs/cos-state/cOS/active.img'
+
+##### scenarios
+==== after wrong sidecar
+exit=1
+2026-11-30T14:49:08Z INF Using the checksum recorded next to /run/initramfs/cos-state/cOS/active.img on 10.0.2.2
+2026-11-30T14:49:08Z INF Fetching /run/initramfs/cos-state/cOS/active.img from 10.0.2.2 (485 MiB, sha256 0000000055adabcc3a6c3e858b5daa6af50ee8c1ea92b598501c6ba61bba456d)
+2026-11-30T14:49:09Z ERR Could not fetch ssh://root@10.0.2.2:2201/active: image verification failed: received 1efdda1955adabcc3a6c3e858b5daa6af50ee8c1ea92b598501c6ba61bba456d, 10.0.2.2 reports 0000000055adabcc3a6c3e858b5daa6af50ee8c1ea92b598501c6ba61bba456d
+	* image verification failed: received 1efdda1955adabcc3a6c3e858b5daa6af50ee8c1ea92b598501c6ba61bba456d, 10.0.2.2 reports 0000000055adabcc3a6c3e858b5daa6af50ee8c1ea92b598501c6ba61bba456d
+--- server command log
+14:49:05.407274072 stat -c '%s %Y %i' '/run/initramfs/cos-state/cOS/active.img'
+14:49:08.085662100 stat -c '%s %Y %i' '/run/initramfs/cos-state/cOS/active.img'
+14:49:08.145406368 cat '/run/initramfs/cos-state/cOS/active.img.sha256'
+14:49:08.202093308 stat -c '%s %y' '/run/initramfs/cos-state/cOS/active.img'
+14:49:08.255901808 cat '/run/initramfs/cos-state/cOS/active.img'
+==== after stale (image touched)
+2026-11-30 14:49:10.009267581 +0000
+exit=0
+2026-11-30T14:49:14Z INF Hashing /run/initramfs/cos-state/cOS/active.img on 10.0.2.2, no usable checksum file: /run/initramfs/cos-state/cOS/active.img.sha256 is stale, the image changed after it was written
+2026-11-30T14:49:14Z INF Fetching /run/initramfs/cos-state/cOS/active.img from 10.0.2.2 (485 MiB, sha256 1efdda1955adabcc3a6c3e858b5daa6af50ee8c1ea92b598501c6ba61bba456d)
+2026-11-30T14:49:15Z INF Image from 10.0.2.2 received and verified (sha256 1efdda1955adabcc3a6c3e858b5daa6af50ee8c1ea92b598501c6ba61bba456d)
+--- server command log
+14:49:11.360724487 stat -c '%s %Y %i' '/run/initramfs/cos-state/cOS/active.img'
+14:49:14.058894078 stat -c '%s %Y %i' '/run/initramfs/cos-state/cOS/active.img'
+14:49:14.127625735 cat '/run/initramfs/cos-state/cOS/active.img.sha256'
+14:49:14.190369819 stat -c '%s %y' '/run/initramfs/cos-state/cOS/active.img'
+14:49:14.253924168 sha256sum '/run/initramfs/cos-state/cOS/active.img'
+14:49:14.575588869 cat '/run/initramfs/cos-state/cOS/active.img'
+==== after missing sidecar
+exit=0
+2026-11-30T14:49:50Z INF Hashing /run/initramfs/cos-state/cOS/active.img on 10.0.2.2, no usable checksum file: /run/initramfs/cos-state/cOS/active.img.sha256 is not readable: cat: #############################################################################
+2026-11-30T14:49:50Z INF Fetching /run/initramfs/cos-state/cOS/active.img from 10.0.2.2 (485 MiB, sha256 1efdda1955adabcc3a6c3e858b5daa6af50ee8c1ea92b598501c6ba61bba456d)
+2026-11-30T14:49:52Z INF Image from 10.0.2.2 received and verified (sha256 1efdda1955adabcc3a6c3e858b5daa6af50ee8c1ea92b598501c6ba61bba456d)
+--- server command log
+14:49:47.854721439 stat -c '%s %Y %i' '/run/initramfs/cos-state/cOS/active.img'
+14:49:50.585425048 stat -c '%s %Y %i' '/run/initramfs/cos-state/cOS/active.img'
+14:49:50.645634030 cat '/run/initramfs/cos-state/cOS/active.img.sha256'
+14:49:50.715456100 sha256sum '/run/initramfs/cos-state/cOS/active.img'
+14:49:51.041068402 cat '/run/initramfs/cos-state/cOS/active.img'
+cd <worktree at ref>; KUBERNETES_DISTRO= IMAGE_TAG=<before|after> OUTPUT_DIR=<scratch>/iso-<tag> make iso   (scripts/build-iso.sh)
+before = b4f4a3282 -> kairos-hadron-v0.6.3-core-amd64-generic-v4.8.0-6-gb4f4a3282.iso
+after  = a4711d3ba -> kairos-hadron-v0.6.3-core-amd64-generic-v4.8.0-8-ga4711d3ba.iso
+Server: after ISO installed to disk via cloud-config (image-checksum.create: true) + kairos-agent manual-install; root ssh; fetch key forced through command="/usr/local/wrap.sh" which logs SSH_ORIGINAL_COMMAND to /usr/local/cmdlog.
+Fetchers: live ISO of each ref + cidata (ssh-source identity-file + host-key-fingerprints); kairos-agent manual-install --device /dev/vda --source ssh://root@10.0.2.2:2201/active /root/ud.yaml (10.0.2.2 = host slirp, hostfwd 2201 -> server sshd).
