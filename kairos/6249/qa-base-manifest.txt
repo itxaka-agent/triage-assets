@@ -1,0 +1,2 @@
+64:        image: ghcr.io/kube-vip/kube-vip:v1.3.1
+Nov 30 11:12:39 kairos-qa6249 kairos-provider[1415]: Configuring KubeVIP
