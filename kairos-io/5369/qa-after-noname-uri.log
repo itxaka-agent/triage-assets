@@ -1,0 +1,15 @@
+2026-11-30T13:00:38Z INF Kairos Agent version=v4.8.0
+2026-11-30T13:00:38Z INF Kairos System version=v4.8.0
+2026-11-30T13:00:38Z INF Boot Mode boot_mode=active_boot
+2026-11-30T13:00:38Z INF Boot in uki mode result=false
+2026-11-30T13:00:38Z INF Downloading https://kairos-io.github.io/hadron-layers/releases.json...
+2026-11-30T13:00:48Z ERR Download failed: Get "https://kairos-io.github.io/hadron-layers/releases.json": dial tcp: lookup kairos-io.github.io on 127.0.0.53:53: read udp 127.0.0.1:46767->127.0.0.53:53: i/o timeout
+
+2026-11-30T13:00:48Z WRN Skipping unreadable extension catalog error="Get \"https://kairos-io.github.io/hadron-layers/releases.json\": dial tcp: lookup kairos-io.github.io on 127.0.0.53:53: read udp 127.0.0.1:46767->127.0.0.53:53: i/o timeout" catalog=https://kairos-io.github.io/hadron-layers/releases.json
+2026-11-30T13:00:48Z ERR failed installing system extension error="the URI http://192.168.77.1:8090/_/file?name=other-2 names the extension \"file\", and only a name ending in .raw is ever merged, so the download would be installed and then ignored"
+the URI http://192.168.77.1:8090/_/file?name=other-2 names the extension "file", and only a name ending in .raw is ever merged, so the download would be installed and then ignored
+EXIT=1
+active
+passive
+qa-alpha.raw
+qa-beta.raw

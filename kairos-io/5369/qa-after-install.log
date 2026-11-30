@@ -1,0 +1,188 @@
+Welcome to Kairos!
+
+Refer to https://kairos.io for documentation.
+91fac0e4739979952a513e2c72e6b506e97dcf362a4172ba5f8bf5ca73221ee1  /usr/bin/kairos-agent
+warning: ignoring config_url http://192.168.77.1:8090/_/file/config.yaml?<redacted> because it has no valid header. Booting without it
+[90m2026-11-30T12:43:55Z[0m [32mINF[0m [1mKairos Agent[0m [36mversion=[0mv4.8.0
+[90m2026-11-30T12:43:55Z[0m [32mINF[0m [1mKairos System[0m [36mversion=[0mv4.8.0
+[90m2026-11-30T12:43:55Z[0m [32mINF[0m [1mBoot Mode[0m [36mboot_mode=[0mlivecd_boot
+[90m2026-11-30T12:43:55Z[0m [32mINF[0m [1mBoot in uki mode[0m [36mresult=[0mfalse
+[90m2026-11-30T12:43:56Z[0m [32mINF[0m [1mSetting image size to 481MiB[0m
+[90m2026-11-30T12:43:56Z[0m [32mINF[0m [1mSetting OEM partition size to 64MiB[0m
+[90m2026-11-30T12:43:56Z[0m [32mINF[0m [1mSetting recovery partition size to 1162MiB[0m
+[90m2026-11-30T12:43:56Z[0m [32mINF[0m [1mSetting state partition size to 2443MiB[0m
+[90m2026-11-30T12:43:56Z[0m [32mINF[0m [1mSetting persistent partition size to 0MiB[0m
+[90m2026-11-30T12:43:56Z[0m [32mINF[0m [1mRunning stage: kairos-install.pre.before
+[0m
+[90m2026-11-30T12:43:56Z[0m [32mINF[0m [1mDone executing stage 'kairos-install.pre.before'
+[0m
+[90m2026-11-30T12:43:56Z[0m [32mINF[0m [1mRunning stage: kairos-install.pre
+[0m
+[90m2026-11-30T12:43:56Z[0m [32mINF[0m [1mDone executing stage 'kairos-install.pre'
+[0m
+[90m2026-11-30T12:43:56Z[0m [32mINF[0m [1mRunning stage: kairos-install.pre.after
+[0m
+[90m2026-11-30T12:43:56Z[0m [32mINF[0m [1mDone executing stage 'kairos-install.pre.after'
+[0m
+[90m2026-11-30T12:43:56Z[0m [32mINF[0m [1mRunning stage: kairos-install.pre.before
+[0m
+[90m2026-11-30T12:43:56Z[0m [32mINF[0m [1mDone executing stage 'kairos-install.pre.before'
+[0m
+[90m2026-11-30T12:43:56Z[0m [32mINF[0m [1mRunning stage: kairos-install.pre
+[0m
+[90m2026-11-30T12:43:56Z[0m [32mINF[0m [1mDone executing stage 'kairos-install.pre'
+[0m
+[90m2026-11-30T12:43:56Z[0m [32mINF[0m [1mRunning stage: kairos-install.pre.after
+[0m
+[90m2026-11-30T12:43:56Z[0m [32mINF[0m [1mDone executing stage 'kairos-install.pre.after'
+[0m
+[90m2026-11-30T12:43:56Z[0m [32mINF[0m [1mPartitioning device...[0m
+[90m2026-11-30T12:43:56Z[0m [32mINF[0m [1mCreating partition table for partition type gpt[0m
+[90m2026-11-30T12:43:56Z[0m [32mINF[0m [1mCreated partition table for partition type gpt[0m
+[90m2026-11-30T12:43:56Z[0m [32mINF[0m [1mMounting disk partitions[0m
+[90m2026-11-30T12:43:57Z[0m [32mINF[0m [1mRunning before-install hook[0m
+[90m2026-11-30T12:43:57Z[0m [32mINF[0m [1mRunning stage: before-install.before
+[0m
+[90m2026-11-30T12:43:57Z[0m [32mINF[0m [1mDone executing stage 'before-install.before'
+[0m
+[90m2026-11-30T12:43:57Z[0m [32mINF[0m [1mRunning stage: before-install
+[0m
+[90m2026-11-30T12:43:57Z[0m [32mINF[0m [1mDone executing stage 'before-install'
+[0m
+[90m2026-11-30T12:43:57Z[0m [32mINF[0m [1mRunning stage: before-install.after
+[0m
+[90m2026-11-30T12:43:57Z[0m [32mINF[0m [1mDone executing stage 'before-install.after'
+[0m
+[90m2026-11-30T12:43:57Z[0m [32mINF[0m [1mRunning stage: before-install.before
+[0m
+[90m2026-11-30T12:43:57Z[0m [32mINF[0m [1mDone executing stage 'before-install.before'
+[0m
+[90m2026-11-30T12:43:57Z[0m [32mINF[0m [1mRunning stage: before-install
+[0m
+[90m2026-11-30T12:43:57Z[0m [32mINF[0m [1mDone executing stage 'before-install'
+[0m
+[90m2026-11-30T12:43:57Z[0m [32mINF[0m [1mRunning stage: before-install.after
+[0m
+[90m2026-11-30T12:43:57Z[0m [32mINF[0m [1mDone executing stage 'before-install.after'
+[0m
+[90m2026-11-30T12:43:57Z[0m [32mINF[0m [1mCreating file system image /run/cos/state/cOS/active.img with size 481MiB[0m
+[90m2026-11-30T12:43:57Z[0m [32mINF[0m [1mCopying /run/rootfsbase source to /run/cos/active[0m
+[90m2026-11-30T12:43:57Z[0m [32mINF[0m [1mStarting rsync...[0m
+[90m2026-11-30T12:43:59Z[0m [32mINF[0m [1mFinished syncing[0m
+[90m2026-11-30T12:43:59Z[0m [32mINF[0m [1mFinished copying /run/rootfsbase into /run/cos/active[0m
+[90m2026-11-30T12:43:59Z[0m [32mINF[0m [1mList of cloud inits to copy: [/tmp/kairos-install-config-xxx.yaml049761498]
+[0m
+[90m2026-11-30T12:43:59Z[0m [32mINF[0m [1mStarting copying cloud config file /tmp/kairos-install-config-xxx.yaml049761498 to /run/cos/oem/90_custom.yaml[0m
+[90m2026-11-30T12:43:59Z[0m [32mINF[0m [1mFinished copying cloud config file /tmp/kairos-install-config-xxx.yaml049761498 to /run/cos/oem/90_custom.yaml[0m
+[90m2026-11-30T12:43:59Z[0m [32mINF[0m [1mInstalling GRUB..[0m
+[90m2026-11-30T12:44:01Z[0m [32mINF[0m [1mGrub install to device /dev/vda complete[0m
+[90m2026-11-30T12:44:01Z[0m [32mINF[0m [1mUsing grub config dir /run/cos/active/etc/cos/grub.cfg[0m
+[90m2026-11-30T12:44:01Z[0m [32mINF[0m [1mCopying grub contents from /run/cos/active/etc/cos/grub.cfg to /run/cos/state/grub/grub.cfg[0m
+[90m2026-11-30T12:44:01Z[0m [32mINF[0m [1mRunning after-install-chroot hook[0m
+[90m2026-11-30T12:44:01Z[0m [32mINF[0m [1mRunning stage: after-install-chroot.before
+[0m
+[90m2026-11-30T12:44:01Z[0m [32mINF[0m [1mDone executing stage 'after-install-chroot.before'
+[0m
+[90m2026-11-30T12:44:01Z[0m [32mINF[0m [1mRunning stage: after-install-chroot
+[0m
+[90m2026-11-30T12:44:01Z[0m [33mWRN[0m [1m(conditional) Skip 'Skipping stage (if statement error: failed to run [ -x "/usr/sbin/kairos-jetson-qspi-update" ]
+: exit status 1)' stage name: Nvidia Jetson QSPI firmware check.Check and stage QSPI firmware update[0m
+[90m2026-11-30T12:44:01Z[0m [32mINF[0m [1mDone executing stage 'after-install-chroot'
+[0m
+[90m2026-11-30T12:44:01Z[0m [32mINF[0m [1mRunning stage: after-install-chroot.after
+[0m
+[90m2026-11-30T12:44:01Z[0m [32mINF[0m [1mDone executing stage 'after-install-chroot.after'
+[0m
+[90m2026-11-30T12:44:01Z[0m [32mINF[0m [1mRunning stage: after-install-chroot.before
+[0m
+[90m2026-11-30T12:44:01Z[0m [32mINF[0m [1mDone executing stage 'after-install-chroot.before'
+[0m
+[90m2026-11-30T12:44:01Z[0m [32mINF[0m [1mRunning stage: after-install-chroot
+[0m
+[90m2026-11-30T12:44:01Z[0m [32mINF[0m [1mDone executing stage 'after-install-chroot'
+[0m
+[90m2026-11-30T12:44:01Z[0m [32mINF[0m [1mRunning stage: after-install-chroot.after
+[0m
+[90m2026-11-30T12:44:01Z[0m [32mINF[0m [1mDone executing stage 'after-install-chroot.after'
+[0m
+[90m2026-11-30T12:44:01Z[0m [32mINF[0m [1mCopying /run/cos/state/cOS/active.img source to /run/cos/recovery/cOS/recovery.img[0m
+[90m2026-11-30T12:44:01Z[0m [32mINF[0m [1mFinished copying /run/cos/state/cOS/active.img into /run/cos/recovery/cOS/recovery.img[0m
+[90m2026-11-30T12:44:01Z[0m [32mINF[0m [1mCopying /run/cos/state/cOS/active.img source to /run/cos/state/cOS/passive.img[0m
+[90m2026-11-30T12:44:01Z[0m [32mINF[0m [1mFinished copying /run/cos/state/cOS/active.img into /run/cos/state/cOS/passive.img[0m
+[90m2026-11-30T12:44:01Z[0m [32mINF[0m [1mStarting unified encryption flow[0m
+[90m2026-11-30T12:44:01Z[0m [32mINF[0m [1mNo partitions to encrypt[0m
+[90m2026-11-30T12:44:01Z[0m [32mINF[0m [1mNo bundles to run in BundlePostInstall hook[0m
+[90m2026-11-30T12:44:01Z[0m [32mINF[0m [1mExtensions declared on the kernel command line[0m [36mextensions=[0m2 [36mkey=[0mkairos.extensions
+[90m2026-11-30T12:44:01Z[0m [32mINF[0m [1mRunning ExtensionsPostInstall hook[0m [36mdeclared=[0m2 [36mon_media=[0m0
+[90m2026-11-30T12:44:01Z[0m [32mINF[0m [1mInstalled extension[0m [36mextension=[0mhttp://192.168.77.1:8090/_/file/qa-alpha.raw?name=other-2 [36mtarget=[0m/usr/local/.state/var-lib-kairos.bind/extensions
+[90m2026-11-30T12:44:01Z[0m [32mINF[0m [1mInstalled extension[0m [36mextension=[0mhttp://192.168.77.1:8090/_/file/qa-beta.raw?name=other-3 [36mtarget=[0m/usr/local/.state/var-lib-kairos.bind/extensions
+[90m2026-11-30T12:44:01Z[0m [32mINF[0m [1mEnabled extension[0m [36mboot_state=[0mactive [36mextension=[0mqa-alpha.raw
+[90m2026-11-30T12:44:01Z[0m [32mINF[0m [1mEnabled extension[0m [36mboot_state=[0mactive [36mextension=[0mqa-beta.raw
+[90m2026-11-30T12:44:01Z[0m [32mINF[0m [1mEnabled extension[0m [36mboot_state=[0mpassive [36mextension=[0mqa-alpha.raw
+[90m2026-11-30T12:44:01Z[0m [32mINF[0m [1mEnabled extension[0m [36mboot_state=[0mpassive [36mextension=[0mqa-beta.raw
+[90m2026-11-30T12:44:01Z[0m [32mINF[0m [1mFinish ExtensionsPostInstall hook[0m
+[90m2026-11-30T12:44:02Z[0m [32mINF[0m [1mRunning CopyLogs hook[0m
+[90m2026-11-30T12:44:02Z[0m [32mINF[0m [1mStarting rsync...[0m
+[90m2026-11-30T12:44:02Z[0m [32mINF[0m [1mFinished syncing[0m
+[90m2026-11-30T12:44:02Z[0m [32mINF[0m [1mFinish CopyLogs hook[0m
+[90m2026-11-30T12:44:02Z[0m [32mINF[0m [1mRunning after-install hook[0m
+[90m2026-11-30T12:44:02Z[0m [32mINF[0m [1mRunning stage: after-install.before
+[0m
+[90m2026-11-30T12:44:02Z[0m [32mINF[0m [1mDone executing stage 'after-install.before'
+[0m
+[90m2026-11-30T12:44:02Z[0m [32mINF[0m [1mRunning stage: after-install
+[0m
+[90m2026-11-30T12:44:02Z[0m [32mINF[0m [1mProcessing stage step 'Boot assessment and branding.Mount state'. ( commands: 1, files: 0, ... )[0m
+[90m2026-11-30T12:44:02Z[0m [32mINF[0m [1mRunning layout plugin[0m
+[90m2026-11-30T12:44:02Z[0m [32mINF[0m [1mProcessing stage step 'Boot assessment and branding.Hook boot assessment grub configuration'. ( commands: 1, files: 0, ... )[0m
+[90m2026-11-30T12:44:02Z[0m [32mINF[0m [1mRunning layout plugin[0m
+[90m2026-11-30T12:44:02Z[0m [32mINF[0m [1mProcessing stage step 'Boot assessment and branding.Add boot assessment grub configuration'. ( commands: 0, files: 1, ... )[0m
+[90m2026-11-30T12:44:02Z[0m [32mINF[0m [1mRunning layout plugin[0m
+[90m2026-11-30T12:44:02Z[0m [32mINF[0m [1mProcessing stage step 'Boot assessment and branding.Grub branding'. ( commands: 1, files: 0, ... )[0m
+[90m2026-11-30T12:44:02Z[0m [32mINF[0m [1mRunning layout plugin[0m
+[90m2026-11-30T12:44:02Z[0m [32mINF[0m [1mProcessing stage step 'Boot assessment and branding.umount state'. ( commands: 1, files: 0, ... )[0m
+[90m2026-11-30T12:44:02Z[0m [32mINF[0m [1mRunning layout plugin[0m
+[90m2026-11-30T12:44:02Z[0m [32mINF[0m [1mDone executing stage 'after-install'
+[0m
+[90m2026-11-30T12:44:02Z[0m [32mINF[0m [1mRunning stage: after-install.after
+[0m
+[90m2026-11-30T12:44:02Z[0m [32mINF[0m [1mDone executing stage 'after-install.after'
+[0m
+[90m2026-11-30T12:44:02Z[0m [32mINF[0m [1mRunning stage: after-install.before
+[0m
+[90m2026-11-30T12:44:02Z[0m [32mINF[0m [1mDone executing stage 'after-install.before'
+[0m
+[90m2026-11-30T12:44:02Z[0m [32mINF[0m [1mRunning stage: after-install
+[0m
+[90m2026-11-30T12:44:02Z[0m [32mINF[0m [1mDone executing stage 'after-install'
+[0m
+[90m2026-11-30T12:44:02Z[0m [32mINF[0m [1mRunning stage: after-install.after
+[0m
+[90m2026-11-30T12:44:02Z[0m [32mINF[0m [1mDone executing stage 'after-install.after'
+[0m
+[90m2026-11-30T12:44:02Z[0m [32mINF[0m [1mUnmounting disk partitions[0m
+[90m2026-11-30T12:44:02Z[0m [32mINF[0m [1mRunning stage: kairos-install.after.before
+[0m
+[90m2026-11-30T12:44:02Z[0m [32mINF[0m [1mDone executing stage 'kairos-install.after.before'
+[0m
+[90m2026-11-30T12:44:02Z[0m [32mINF[0m [1mRunning stage: kairos-install.after
+[0m
+[90m2026-11-30T12:44:02Z[0m [32mINF[0m [1mDone executing stage 'kairos-install.after'
+[0m
+[90m2026-11-30T12:44:02Z[0m [32mINF[0m [1mRunning stage: kairos-install.after.after
+[0m
+[90m2026-11-30T12:44:02Z[0m [32mINF[0m [1mDone executing stage 'kairos-install.after.after'
+[0m
+[90m2026-11-30T12:44:02Z[0m [32mINF[0m [1mRunning stage: kairos-install.after.before
+[0m
+[90m2026-11-30T12:44:02Z[0m [32mINF[0m [1mDone executing stage 'kairos-install.after.before'
+[0m
+[90m2026-11-30T12:44:02Z[0m [32mINF[0m [1mRunning stage: kairos-install.after
+[0m
+[90m2026-11-30T12:44:02Z[0m [32mINF[0m [1mDone executing stage 'kairos-install.after'
+[0m
+[90m2026-11-30T12:44:02Z[0m [32mINF[0m [1mRunning stage: kairos-install.after.after
+[0m
+[90m2026-11-30T12:44:02Z[0m [32mINF[0m [1mDone executing stage 'kairos-install.after.after'
+[0m
+INSTALL_EXIT=0
