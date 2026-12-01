@@ -1,0 +1,54 @@
+== base
+gpg (GnuPG) 2.5.24
+libgcrypt 1.12.4
+Copyright (C) 2026 g10 Code GmbH
+libgpg-error.so
+libgpg-error.so.0
+libgpg-error.so.0.42.1
+gpg
+gpg-agent
+gpg-authcode-sign.sh
+gpg-card
+gpg-connect-agent
+gpg-error
+gpg-mail-tube
+gpg-wks-client
+gpgconf
+gpgparsemail
+gpgrt-config
+gpgsplit
+gpgv
+/usr/bin/gpgrt-config: line 472: gcc: command not found
+Can't find gpg-error.pc
+gpg-error (libgpg-error) 1.61
+Copyright (C) 2025 g10 Code GmbH
+License GNU LGPL-2.1-or-later <https://gnu.org/licenses/>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+== head
+gpg (GnuPG) 2.5.24
+libgcrypt 1.12.4
+Copyright (C) 2026 g10 Code GmbH
+libgpg-error.so
+libgpg-error.so.0
+libgpg-error.so.0.43.0
+gpg
+gpg-agent
+gpg-authcode-sign.sh
+gpg-card
+gpg-connect-agent
+gpg-error
+gpg-mail-tube
+gpg-wks-client
+gpgconf
+gpgparsemail
+gpgrt-config
+gpgsplit
+gpgv
+/usr/bin/gpgrt-config: line 472: gcc: command not found
+Can't find gpg-error.pc
+gpg-error (libgpg-error) 1.62
+Copyright (C) 2025 g10 Code GmbH
+License GNU LGPL-2.1-or-later <https://gnu.org/licenses/>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
