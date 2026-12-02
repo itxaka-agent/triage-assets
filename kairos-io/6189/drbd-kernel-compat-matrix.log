@@ -1,0 +1,155 @@
+# DRBD 9 module vs Hadron kernel patch versions: insmod matrix (QEMU/KVM, real Hadron kernels)
+# kernels: v0.6.4=7.3.1, v0.6.6=7.3.4, v0.7.0=7.3.5, v0.7.1=7.3.6 (hadron image kernel + userland as initramfs)
+# modules: 7.3.1=published drbd:9.3.4, 7.3.6=published drbd:9.3.5, 7.3.4/7.3.5=drbd 9.3.5 built here with the layer Dockerfile
+
+################ BOOT kernel 7.3.1
+Booting from ROM..c[?7l[2J=== RESULT-BEGIN
+running kernel: 7.3.1-hadron
+modprobe lru_cache rc=0
+--- module drbd-for-7.3.1.ko
+vermagic: 7.3.1-hadron SMP preempt mod_unload 
+insmod rc=0
+[    1.158592] drbd: module verification failed: signature and/or required key missing - tainting kernel
+[    1.174138] drbd: initialized. Version: 9.3.4 (api:2/proto:118-125)
+[    1.174140] drbd: GIT-hash: e59b287b199f7224468af85b68a10e83c68213f5 build by buildkitsandbox, 2026-11-20 15:34:47
+[    1.174140] drbd: registered as block device major 147
+LOADED: drbd 1191936 0 version=9.3.4
+rmmod rc=0
+insmod: ERROR: could not insert module /test/drbd-for-7.3.1.ko: Invalid module format
+insmod --force rc=1
+--- module drbd-for-7.3.4.ko
+vermagic: 7.3.4-hadron SMP preempt mod_unload 
+insmod: ERROR: could not insert module /test/drbd-for-7.3.4.ko: Invalid module format
+insmod rc=1
+[    1.266284] drbd: version magic '7.3.4-hadron SMP preempt mod_unload ' should be '7.3.1-hadron SMP preempt mod_unload '
+insmod: ERROR: could not insert module /test/drbd-for-7.3.4.ko: Invalid module format
+insmod --force rc=1
+--- module drbd-for-7.3.5.ko
+vermagic: 7.3.5-hadron SMP preempt mod_unload 
+insmod: ERROR: could not insert module /test/drbd-for-7.3.5.ko: Invalid module format
+insmod rc=1
+[    1.278235] drbd: version magic '7.3.5-hadron SMP preempt mod_unload ' should be '7.3.1-hadron SMP preempt mod_unload '
+insmod: ERROR: could not insert module /test/drbd-for-7.3.5.ko: Invalid module format
+insmod --force rc=1
+--- module drbd-for-7.3.6.ko
+vermagic: 7.3.6-hadron SMP preempt mod_unload 
+insmod: ERROR: could not insert module /test/drbd-for-7.3.6.ko: Invalid module format
+insmod rc=1
+[    1.290018] drbd: version magic '7.3.6-hadron SMP preempt mod_unload ' should be '7.3.1-hadron SMP preempt mod_unload '
+insmod: ERROR: could not insert module /test/drbd-for-7.3.6.ko: Invalid module format
+insmod --force rc=1
+=== RESULT-END
+
+################ BOOT kernel 7.3.4
+Booting from ROM..c[?7l[2J[0m.=== RESULT-BEGIN
+running kernel: 7.3.4-hadron
+modprobe lru_cache rc=0
+--- module drbd-for-7.3.1.ko
+vermagic: 7.3.1-hadron SMP preempt mod_unload 
+insmod: ERROR: could not insert module /test/drbd-for-7.3.1.ko: Invalid module format
+insmod rc=1
+[    1.207113] drbd: version magic '7.3.1-hadron SMP preempt mod_unload ' should be '7.3.4-hadron SMP preempt mod_unload '
+insmod: ERROR: could not insert module /test/drbd-for-7.3.1.ko: Invalid module format
+insmod --force rc=1
+--- module drbd-for-7.3.4.ko
+vermagic: 7.3.4-hadron SMP preempt mod_unload 
+insmod rc=0
+[    1.241048] drbd: module verification failed: signature and/or required key missing - tainting kernel
+[    1.255555] drbd: initialized. Version: 9.3.5 (api:2/proto:118-125)
+[    1.255557] drbd: GIT-hash: b85d6fd444480f63070f8003b288151af0a9eb11 build by buildkitsandbox, 2026-11-27 09:50:17
+[    1.255557] drbd: registered as block device major 147
+LOADED: drbd 1355776 0 version=9.3.5
+rmmod rc=0
+insmod: ERROR: could not insert module /test/drbd-for-7.3.4.ko: Invalid module format
+insmod --force rc=1
+--- module drbd-for-7.3.5.ko
+vermagic: 7.3.5-hadron SMP preempt mod_unload 
+insmod: ERROR: could not insert module /test/drbd-for-7.3.5.ko: Invalid module format
+insmod rc=1
+[    1.337227] drbd: version magic '7.3.5-hadron SMP preempt mod_unload ' should be '7.3.4-hadron SMP preempt mod_unload '
+insmod: ERROR: could not insert module /test/drbd-for-7.3.5.ko: Invalid module format
+insmod --force rc=1
+--- module drbd-for-7.3.6.ko
+vermagic: 7.3.6-hadron SMP preempt mod_unload 
+insmod: ERROR: could not insert module /test/drbd-for-7.3.6.ko: Invalid module format
+insmod rc=1
+[    1.349192] drbd: version magic '7.3.6-hadron SMP preempt mod_unload ' should be '7.3.4-hadron SMP preempt mod_unload '
+insmod: ERROR: could not insert module /test/drbd-for-7.3.6.ko: Invalid module format
+insmod --force rc=1
+=== RESULT-END
+
+################ BOOT kernel 7.3.5
+Booting from ROM..c[?7l[2J=== RESULT-BEGIN
+running kernel: 7.3.5-hadron
+modprobe lru_cache rc=0
+--- module drbd-for-7.3.1.ko
+vermagic: 7.3.1-hadron SMP preempt mod_unload 
+insmod: ERROR: could not insert module /test/drbd-for-7.3.1.ko: Invalid module format
+insmod rc=1
+[    1.198513] drbd: version magic '7.3.1-hadron SMP preempt mod_unload ' should be '7.3.5-hadron SMP preempt mod_unload '
+insmod: ERROR: could not insert module /test/drbd-for-7.3.1.ko: Invalid module format
+insmod --force rc=1
+--- module drbd-for-7.3.4.ko
+vermagic: 7.3.4-hadron SMP preempt mod_unload 
+insmod: ERROR: could not insert module /test/drbd-for-7.3.4.ko: Invalid module format
+insmod rc=1
+[    1.212407] drbd: version magic '7.3.4-hadron SMP preempt mod_unload ' should be '7.3.5-hadron SMP preempt mod_unload '
+insmod: ERROR: could not insert module /test/drbd-for-7.3.4.ko: Invalid module format
+insmod --force rc=1
+--- module drbd-for-7.3.5.ko
+vermagic: 7.3.5-hadron SMP preempt mod_unload 
+insmod rc=0
+[    1.230741] drbd: module verification failed: signature and/or required key missing - tainting kernel
+[    1.249264] drbd: initialized. Version: 9.3.5 (api:2/proto:118-125)
+[    1.249267] drbd: GIT-hash: b85d6fd444480f63070f8003b288151af0a9eb11 build by buildkitsandbox, 2026-12-02 11:55:07
+[    1.249267] drbd: registered as block device major 147
+LOADED: drbd 1355776 0 version=9.3.5
+rmmod rc=0
+insmod: ERROR: could not insert module /test/drbd-for-7.3.5.ko: Invalid module format
+insmod --force rc=1
+--- module drbd-for-7.3.6.ko
+vermagic: 7.3.6-hadron SMP preempt mod_unload 
+insmod: ERROR: could not insert module /test/drbd-for-7.3.6.ko: Invalid module format
+insmod rc=1
+[    1.324737] drbd: version magic '7.3.6-hadron SMP preempt mod_unload ' should be '7.3.5-hadron SMP preempt mod_unload '
+insmod: ERROR: could not insert module /test/drbd-for-7.3.6.ko: Invalid module format
+insmod --force rc=1
+=== RESULT-END
+
+################ BOOT kernel 7.3.6
+Booting from ROM..c[?7l[2J=== RESULT-BEGIN
+running kernel: 7.3.6-hadron
+modprobe lru_cache rc=0
+--- module drbd-for-7.3.1.ko
+vermagic: 7.3.1-hadron SMP preempt mod_unload 
+insmod: ERROR: could not insert module /test/drbd-for-7.3.1.ko: Invalid module format
+insmod rc=1
+[    1.221656] drbd: version magic '7.3.1-hadron SMP preempt mod_unload ' should be '7.3.6-hadron SMP preempt mod_unload '
+insmod: ERROR: could not insert module /test/drbd-for-7.3.1.ko: Invalid module format
+insmod --force rc=1
+--- module drbd-for-7.3.4.ko
+vermagic: 7.3.4-hadron SMP preempt mod_unload 
+insmod: ERROR: could not insert module /test/drbd-for-7.3.4.ko: Invalid module format
+insmod rc=1
+[    1.238115] drbd: version magic '7.3.4-hadron SMP preempt mod_unload ' should be '7.3.6-hadron SMP preempt mod_unload '
+insmod: ERROR: could not insert module /test/drbd-for-7.3.4.ko: Invalid module format
+insmod --force rc=1
+--- module drbd-for-7.3.5.ko
+vermagic: 7.3.5-hadron SMP preempt mod_unload 
+insmod: ERROR: could not insert module /test/drbd-for-7.3.5.ko: Invalid module format
+insmod rc=1
+[    1.261013] drbd: version magic '7.3.5-hadron SMP preempt mod_unload ' should be '7.3.6-hadron SMP preempt mod_unload '
+insmod: ERROR: could not insert module /test/drbd-for-7.3.5.ko: Invalid module format
+insmod --force rc=1
+--- module drbd-for-7.3.6.ko
+vermagic: 7.3.6-hadron SMP preempt mod_unload 
+insmod rc=0
+[    1.273476] drbd: module verification failed: signature and/or required key missing - tainting kernel
+[    1.287841] drbd: initialized. Version: 9.3.5 (api:2/proto:118-125)
+[    1.287843] drbd: GIT-hash: b85d6fd444480f63070f8003b288151af0a9eb11 build by buildkitsandbox, 2026-11-30 09:09:12
+[    1.287844] drbd: registered as block device major 147
+LOADED: drbd 1355776 0 version=9.3.5
+rmmod rc=0
+insmod: ERROR: could not insert module /test/drbd-for-7.3.6.ko: Invalid module format
+insmod --force rc=1
+=== RESULT-END
