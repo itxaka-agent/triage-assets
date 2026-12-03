@@ -1,0 +1,762 @@
+# MODVERSIONS test for kairos-io/kairos#6189 (2026-12-03)
+# kernels: 7.3.1 7.3.4 7.3.5 7.3.6 built with CONFIG_MODVERSIONS=y (GENKSYMS), plus 7.3.5-hadron-b = same tree, only CONFIG_LOCALVERSION changed
+# module: drbd 9.3.5 built per kernel; guest: Hadron v0.7.0 userland + drbd-utils from hadron-layers/drbd:9.3.5, QEMU/KVM, no network
+
+################ boot of kernel 1
+=== RESULT-BEGIN running kernel: 7.3.1-hadron
+loop rc=0 loaded=1
+insmod lru_cache rc=0
+losetup rc=0
+---------- CASE running=7.3.1-hadron module=drbd-for-7.3.1.ko
+vermagic: 7.3.1-hadron SMP preempt mod_unload modversions 
+insmod rc=0
+[    1.064544] drbd: loading out-of-tree module taints kernel.
+[    1.087921] drbd: initialized. Version: 9.3.5 (api:2/proto:118-125)
+[    1.087925] drbd: GIT-hash: b85d6fd444480f63070f8003b288151af0a9eb11 build by @9a53c674b00f, 2026-12-03 10:30:50
+[    1.087926] drbd: registered as block device major 147
+LOADED: drbd 1359872 0 version=9.3.5 taint=12288
+insmod transport_tcp rc=0
+--- functional test
+drbdadm dump rc=0
+initializing bitmap (4 KB) to all zero
+Writing meta data...
+New drbd meta data block successfully created.
+up rc=0
+r0 node-id:0 role:Secondary suspended:no force-io-failures:no
+  volume:0 minor:0 disk:Inconsistent backing_dev:/dev/loop0
+      quorum:yes open:no blocked:no
+
+primary rc=0
+r0 role:Primary
+  disk:UpToDate open:no
+
+8388608 bytes (8.4 MB, 8.0 MiB) copied, 0.00192072 s, 4.4 GB/s
+sum written:  92cd9d88cb396fc0754fb338fc139ed8e7dae8db0395a9c2c25b2639e9aa6484  -
+sum readback: 92cd9d88cb396fc0754fb338fc139ed8e7dae8db0395a9c2c25b2639e9aa6484  -
+exists resource name:r0 role:Primary suspended:no force-io-failures:no may_promote:no promotion_score:10101
+exists device name:r0 volume:0 minor:0 backing_dev:/dev/loop0 disk:UpToDate client:no open:no quorum:yes
+exists -
+secondary rc=0
+down rc=0
+re-up rc=0
+--- dmesg after functional test
+[    7.133350] drbd r0/0 drbd0: gen-obligation: MINTING(promoted) -> DISCHARGED(promoted)
+[    7.173061] drbd r0: Preparing cluster-wide state change 3865016097: 0->all role( Secondary )
+[    7.173064] drbd r0: Committing cluster-wide state change 3865016097 (0ms)
+[    7.173066] drbd r0: role( Primary -> Secondary ) [secondary]
+[    7.173891] drbd r0/0 drbd0: disk( UpToDate -> Detaching ) [down]
+[    7.173904] drbd r0/0 drbd0: disk( Detaching -> Diskless ) [go-diskless]
+[    7.173915] drbd r0/0 drbd0: Freeing bitmap of size 4 KiB
+[    7.187373] drbd r0: Starting worker thread (node-id 0)
+[    7.189027] drbd r0/0 drbd0: meta-data IO uses: blk-bio
+[    7.189050] drbd r0/0 drbd0: disk( Diskless -> Attaching ) [attach]
+[    7.189053] drbd r0/0 drbd0: Maximum number of peer devices = 1
+[    7.189079] drbd r0: Method to ensure write ordering: flush
+[    7.189081] drbd r0/0 drbd0: Allocating 4 KiB for new bitmap
+[    7.189083] drbd r0/0 drbd0: resync bitmap: bits=16374 bits_4k=16374 words=256 pages=1
+[    7.189092] drbd r0/0 drbd0: was UpToDate, new region assumed zeroed
+[    7.189093] drbd0: detected capacity change from 0 to 130992
+[    7.189094] drbd r0/0 drbd0: size = 64 MB (65496 KB)
+[    7.189096] drbd r0/0 drbd0: Suspended AL updates
+[    7.189098] drbd r0/0 drbd0: disk( Attaching -> UpToDate ) [attach]
+[    7.189099] drbd r0/0 drbd0: attached to current UUID: 5D746574B3A6D33D
+[    7.189100] drbd r0/0 drbd0: Setting exposed data uuid: 5D746574B3A6D33C
+[    7.189592] drbd /unregistered/r0: Terminating worker thread
+[    7.189909] drbd r0/0 drbd0: disk( UpToDate -> Detaching ) [down]
+[    7.189921] drbd r0/0 drbd0: disk( Detaching -> Diskless ) [go-diskless]
+[    7.189928] drbd r0/0 drbd0: Freeing bitmap of size 4 KiB
+rmmod rc=0
+---------- CASE running=7.3.1-hadron module=drbd-for-7.3.4.ko
+vermagic: 7.3.4-hadron SMP preempt mod_unload modversions 
+insmod: ERROR: could not insert module /test/drbd-for-7.3.4.ko: Invalid parameters
+insmod rc=1
+[    7.282704] drbd: disagrees about version of symbol kmem_cache_destroy
+[    7.282705] drbd: Unknown symbol kmem_cache_destroy (err -22)
+[    7.282705] drbd: disagrees about version of symbol mutex_init_generic
+[    7.282706] drbd: Unknown symbol mutex_init_generic (err -22)
+[    7.282707] drbd: disagrees about version of symbol blkdev_issue_discard
+[    7.282707] drbd: Unknown symbol blkdev_issue_discard (err -22)
+---------- CASE running=7.3.1-hadron module=drbd-for-7.3.5.ko
+vermagic: 7.3.5-hadron SMP preempt mod_unload modversions 
+insmod: ERROR: could not insert module /test/drbd-for-7.3.5.ko: Invalid parameters
+insmod rc=1
+[    7.299515] drbd: disagrees about version of symbol kmem_cache_destroy
+[    7.299515] drbd: Unknown symbol kmem_cache_destroy (err -22)
+[    7.299516] drbd: disagrees about version of symbol mutex_init_generic
+[    7.299516] drbd: Unknown symbol mutex_init_generic (err -22)
+[    7.299517] drbd: disagrees about version of symbol blkdev_issue_discard
+[    7.299517] drbd: Unknown symbol blkdev_issue_discard (err -22)
+---------- CASE running=7.3.1-hadron module=drbd-for-7.3.6.ko
+vermagic: 7.3.6-hadron SMP preempt mod_unload modversions 
+insmod: ERROR: could not insert module /test/drbd-for-7.3.6.ko: Invalid module format
+insmod rc=1
+[    7.313661] drbd: disagrees about version of symbol module_layout
+########## modprobe path tests (running 7.3.1-hadron)
+--- modprobe case: module built for 7.3.1-hadron installed under /usr/lib/modules/7.3.1-hadron/updates (running 7.3.1-hadron)
+depmod: WARNING: could not open modules.order at /lib/modules/7.3.1-hadron: No such file or directory
+depmod: WARNING: could not open modules.builtin at /lib/modules/7.3.1-hadron: No such file or directory
+depmod: WARNING: could not open modules.builtin.modinfo at /lib/modules/7.3.1-hadron: No such file or directory
+modprobe drbd rc=0 loaded=1 ver=9.3.5
+--- modprobe case: module built for 7.3.4-hadron installed under /usr/lib/modules/7.3.4-hadron/updates (running 7.3.1-hadron)
+modprobe drbd rc=0 loaded=1 ver=9.3.5
+--- modprobe case: module built for 7.3.5-hadron installed under /usr/lib/modules/7.3.5-hadron/updates (running 7.3.1-hadron)
+modprobe drbd rc=0 loaded=1 ver=9.3.5
+--- modprobe case: module built for 7.3.6-hadron installed under /usr/lib/modules/7.3.6-hadron/updates (running 7.3.1-hadron)
+modprobe drbd rc=0 loaded=1 ver=9.3.5
+--- modprobe from the RUNNING release's own updates/ dir (what a per-release symlink or copy gives)
+depmod: WARNING: could not open modules.order at /lib/modules/7.3.1-hadron: No such file or directory
+depmod: WARNING: could not open modules.builtin at /lib/modules/7.3.1-hadron: No such file or directory
+depmod: WARNING: could not open modules.builtin.modinfo at /lib/modules/7.3.1-hadron: No such file or directory
+modprobe drbd (drbd-for-7.3.1.ko in 7.3.1-hadron/updates) rc=0 loaded=1 ver=9.3.5
+depmod: WARNING: could not open modules.order at /lib/modules/7.3.1-hadron: No such file or directory
+depmod: WARNING: could not open modules.builtin at /lib/modules/7.3.1-hadron: No such file or directory
+depmod: WARNING: could not open modules.builtin.modinfo at /lib/modules/7.3.1-hadron: No such file or directory
+modprobe: ERROR: could not insert 'drbd': Invalid argument
+modprobe drbd (drbd-for-7.3.4.ko in 7.3.1-hadron/updates) rc=1 loaded=0 ver=
+depmod: WARNING: could not open modules.order at /lib/modules/7.3.1-hadron: No such file or directory
+depmod: WARNING: could not open modules.builtin at /lib/modules/7.3.1-hadron: No such file or directory
+depmod: WARNING: could not open modules.builtin.modinfo at /lib/modules/7.3.1-hadron: No such file or directory
+modprobe: ERROR: could not insert 'drbd': Invalid argument
+modprobe drbd (drbd-for-7.3.5.ko in 7.3.1-hadron/updates) rc=1 loaded=0 ver=
+depmod: WARNING: could not open modules.order at /lib/modules/7.3.1-hadron: No such file or directory
+depmod: WARNING: could not open modules.builtin at /lib/modules/7.3.1-hadron: No such file or directory
+depmod: WARNING: could not open modules.builtin.modinfo at /lib/modules/7.3.1-hadron: No such file or directory
+modprobe: ERROR: could not insert 'drbd': Exec format error
+modprobe drbd (drbd-for-7.3.6.ko in 7.3.1-hadron/updates) rc=1 loaded=0 ver=
+--- modprobe.d install-line approach: one release-agnostic location, no depmod entry
+modprobe drbd (install-line, drbd-for-7.3.1.ko) rc=0 loaded=1
+[    7.888261] drbd: initialized. Version: 9.3.5 (api:2/proto:118-125)
+[    7.888264] drbd: GIT-hash: b85d6fd444480f63070f8003b288151af0a9eb11 build by @9a53c674b00f, 2026-12-03 10:30:50
+[    7.888264] drbd: registered as block device major 147
+insmod: ERROR: could not insert module /usr/lib/drbd-kmod/drbd.ko: Invalid parameters
+modprobe: ERROR: Error running install command '/sbin/insmod /usr/lib/drbd-kmod/drbd.ko' for module drbd: retcode 1
+modprobe: ERROR: could not insert 'drbd': Invalid argument
+modprobe drbd (install-line, drbd-for-7.3.4.ko) rc=1 loaded=0
+[    7.953301] drbd: disagrees about version of symbol set_capacity_and_notify
+[    7.953304] drbd: Unknown symbol set_capacity_and_notify (err -22)
+[    7.953308] drbd: disagrees about version of symbol bio_associate_blkg
+insmod: ERROR: could not insert module /usr/lib/drbd-kmod/drbd.ko: Invalid parameters
+modprobe: ERROR: Error running install command '/sbin/insmod /usr/lib/drbd-kmod/drbd.ko' for module drbd: retcode 1
+modprobe: ERROR: could not insert 'drbd': Invalid argument
+modprobe drbd (install-line, drbd-for-7.3.5.ko) rc=1 loaded=0
+[    7.974900] drbd: disagrees about version of symbol set_capacity_and_notify
+[    7.974903] drbd: Unknown symbol set_capacity_and_notify (err -22)
+[    7.974907] drbd: disagrees about version of symbol bio_associate_blkg
+insmod: ERROR: could not insert module /usr/lib/drbd-kmod/drbd.ko: Invalid module format
+modprobe: ERROR: Error running install command '/sbin/insmod /usr/lib/drbd-kmod/drbd.ko' for module drbd: retcode 1
+modprobe: ERROR: could not insert 'drbd': Invalid argument
+modprobe drbd (install-line, drbd-for-7.3.6.ko) rc=1 loaded=0
+[    7.994500] drbd: disagrees about version of symbol module_layout
+--- negative control: module built for THIS release, one symbol CRC flipped by hand
+insmod: ERROR: could not insert module /test/neg/drbd-7.3.5-genl_register_family-crc-flipped.ko: Invalid parameters
+insmod drbd-7.3.5-genl_register_family-crc-flipped.ko rc=0
+[    8.001587] drbd: disagrees about version of symbol set_capacity_and_notify
+[    8.001590] drbd: Unknown symbol set_capacity_and_notify (err -22)
+[    8.001595] drbd: disagrees about version of symbol bio_associate_blkg
+=== RESULT-END
+
+################ boot of kernel 4
+=== RESULT-BEGIN running kernel: 7.3.4-hadron
+loop rc=0 loaded=1
+insmod lru_cache rc=0
+losetup rc=0
+---------- CASE running=7.3.4-hadron module=drbd-for-7.3.1.ko
+vermagic: 7.3.1-hadron SMP preempt mod_unload modversions 
+insmod: ERROR: could not insert module /test/drbd-for-7.3.1.ko: Invalid parameters
+insmod rc=1
+[    1.050150] drbd: disagrees about version of symbol kmem_cache_destroy
+[    1.050151] drbd: Unknown symbol kmem_cache_destroy (err -22)
+[    1.050151] drbd: disagrees about version of symbol mutex_init_generic
+[    1.050151] drbd: Unknown symbol mutex_init_generic (err -22)
+[    1.050153] drbd: disagrees about version of symbol blkdev_issue_discard
+[    1.050153] drbd: Unknown symbol blkdev_issue_discard (err -22)
+---------- CASE running=7.3.4-hadron module=drbd-for-7.3.4.ko
+vermagic: 7.3.4-hadron SMP preempt mod_unload modversions 
+insmod rc=0
+[    1.090855] drbd: initialized. Version: 9.3.5 (api:2/proto:118-125)
+[    1.090860] drbd: GIT-hash: b85d6fd444480f63070f8003b288151af0a9eb11 build by @9bddba7cbab5, 2026-12-03 09:37:25
+[    1.090861] drbd: registered as block device major 147
+LOADED: drbd 1359872 0 version=9.3.5 taint=12288
+insmod transport_tcp rc=0
+--- functional test
+drbdadm dump rc=0
+initializing bitmap (4 KB) to all zero
+Writing meta data...
+New drbd meta data block successfully created.
+up rc=0
+r0 node-id:0 role:Secondary suspended:no force-io-failures:no
+  volume:0 minor:0 disk:Inconsistent backing_dev:/dev/loop0
+      quorum:yes open:no blocked:no
+
+primary rc=0
+r0 role:Primary
+  disk:UpToDate open:no
+
+8388608 bytes (8.4 MB, 8.0 MiB) copied, 0.0019253 s, 4.4 GB/s
+sum written:  c21de7996207ddd704ebf11627fd0482860521ca9e7ec3b22ae23e09f51855d7  -
+sum readback: c21de7996207ddd704ebf11627fd0482860521ca9e7ec3b22ae23e09f51855d7  -
+exists resource name:r0 role:Primary suspended:no force-io-failures:no may_promote:no promotion_score:10101
+exists device name:r0 volume:0 minor:0 backing_dev:/dev/loop0 disk:UpToDate client:no open:no quorum:yes
+exists -
+secondary rc=0
+down rc=0
+re-up rc=0
+--- dmesg after functional test
+[    7.132454] drbd r0/0 drbd0: gen-obligation: MINTING(promoted) -> DISCHARGED(promoted)
+[    7.167436] drbd r0: Preparing cluster-wide state change 1925892076: 0->all role( Secondary )
+[    7.167439] drbd r0: Committing cluster-wide state change 1925892076 (0ms)
+[    7.167441] drbd r0: role( Primary -> Secondary ) [secondary]
+[    7.168269] drbd r0/0 drbd0: disk( UpToDate -> Detaching ) [down]
+[    7.168282] drbd r0/0 drbd0: disk( Detaching -> Diskless ) [go-diskless]
+[    7.168292] drbd r0/0 drbd0: Freeing bitmap of size 4 KiB
+[    7.185375] drbd r0: Starting worker thread (node-id 0)
+[    7.185547] drbd /unregistered/r0: Terminating worker thread
+[    7.187221] drbd r0/0 drbd0: meta-data IO uses: blk-bio
+[    7.187247] drbd r0/0 drbd0: disk( Diskless -> Attaching ) [attach]
+[    7.187252] drbd r0/0 drbd0: Maximum number of peer devices = 1
+[    7.187282] drbd r0: Method to ensure write ordering: flush
+[    7.187285] drbd r0/0 drbd0: Allocating 4 KiB for new bitmap
+[    7.187286] drbd r0/0 drbd0: resync bitmap: bits=16374 bits_4k=16374 words=256 pages=1
+[    7.187297] drbd r0/0 drbd0: was UpToDate, new region assumed zeroed
+[    7.187298] drbd0: detected capacity change from 0 to 130992
+[    7.187299] drbd r0/0 drbd0: size = 64 MB (65496 KB)
+[    7.187301] drbd r0/0 drbd0: Suspended AL updates
+[    7.187303] drbd r0/0 drbd0: disk( Attaching -> UpToDate ) [attach]
+[    7.187304] drbd r0/0 drbd0: attached to current UUID: BD92763D5475CB6B
+[    7.187305] drbd r0/0 drbd0: Setting exposed data uuid: BD92763D5475CB6A
+[    7.188139] drbd r0/0 drbd0: disk( UpToDate -> Detaching ) [down]
+[    7.188149] drbd r0/0 drbd0: disk( Detaching -> Diskless ) [go-diskless]
+[    7.188158] drbd r0/0 drbd0: Freeing bitmap of size 4 KiB
+rmmod rc=0
+---------- CASE running=7.3.4-hadron module=drbd-for-7.3.5.ko
+vermagic: 7.3.5-hadron SMP preempt mod_unload modversions 
+insmod: ERROR: could not insert module /test/drbd-for-7.3.5.ko: Invalid parameters
+insmod rc=1
+[    7.276053] drbd: disagrees about version of symbol genl_unregister_family
+[    7.276053] drbd: Unknown symbol genl_unregister_family (err -22)
+[    7.276060] drbd: disagrees about version of symbol genl_register_family
+[    7.276060] drbd: Unknown symbol genl_register_family (err -22)
+[    7.276063] drbd: disagrees about version of symbol register_pernet_device
+[    7.276063] drbd: Unknown symbol register_pernet_device (err -22)
+---------- CASE running=7.3.4-hadron module=drbd-for-7.3.6.ko
+vermagic: 7.3.6-hadron SMP preempt mod_unload modversions 
+insmod: ERROR: could not insert module /test/drbd-for-7.3.6.ko: Invalid module format
+insmod rc=1
+[    7.291287] drbd: disagrees about version of symbol module_layout
+########## modprobe path tests (running 7.3.4-hadron)
+--- modprobe case: module built for 7.3.1-hadron installed under /usr/lib/modules/7.3.1-hadron/updates (running 7.3.4-hadron)
+modprobe: FATAL: Module drbd not found in directory /lib/modules/7.3.4-hadron
+modprobe drbd rc=1 loaded=0 ver=
+--- modprobe case: module built for 7.3.4-hadron installed under /usr/lib/modules/7.3.4-hadron/updates (running 7.3.4-hadron)
+depmod: WARNING: could not open modules.order at /lib/modules/7.3.4-hadron: No such file or directory
+depmod: WARNING: could not open modules.builtin at /lib/modules/7.3.4-hadron: No such file or directory
+depmod: WARNING: could not open modules.builtin.modinfo at /lib/modules/7.3.4-hadron: No such file or directory
+modprobe drbd rc=0 loaded=1 ver=9.3.5
+--- modprobe case: module built for 7.3.5-hadron installed under /usr/lib/modules/7.3.5-hadron/updates (running 7.3.4-hadron)
+modprobe drbd rc=0 loaded=1 ver=9.3.5
+--- modprobe case: module built for 7.3.6-hadron installed under /usr/lib/modules/7.3.6-hadron/updates (running 7.3.4-hadron)
+modprobe drbd rc=0 loaded=1 ver=9.3.5
+--- modprobe from the RUNNING release's own updates/ dir (what a per-release symlink or copy gives)
+depmod: WARNING: could not open modules.order at /lib/modules/7.3.4-hadron: No such file or directory
+depmod: WARNING: could not open modules.builtin at /lib/modules/7.3.4-hadron: No such file or directory
+depmod: WARNING: could not open modules.builtin.modinfo at /lib/modules/7.3.4-hadron: No such file or directory
+modprobe: ERROR: could not insert 'drbd': Invalid argument
+modprobe drbd (drbd-for-7.3.1.ko in 7.3.4-hadron/updates) rc=1 loaded=0 ver=
+depmod: WARNING: could not open modules.order at /lib/modules/7.3.4-hadron: No such file or directory
+depmod: WARNING: could not open modules.builtin at /lib/modules/7.3.4-hadron: No such file or directory
+depmod: WARNING: could not open modules.builtin.modinfo at /lib/modules/7.3.4-hadron: No such file or directory
+modprobe drbd (drbd-for-7.3.4.ko in 7.3.4-hadron/updates) rc=0 loaded=1 ver=9.3.5
+depmod: WARNING: could not open modules.order at /lib/modules/7.3.4-hadron: No such file or directory
+depmod: WARNING: could not open modules.builtin at /lib/modules/7.3.4-hadron: No such file or directory
+depmod: WARNING: could not open modules.builtin.modinfo at /lib/modules/7.3.4-hadron: No such file or directory
+modprobe: ERROR: could not insert 'drbd': Invalid argument
+modprobe drbd (drbd-for-7.3.5.ko in 7.3.4-hadron/updates) rc=1 loaded=0 ver=
+depmod: WARNING: could not open modules.order at /lib/modules/7.3.4-hadron: No such file or directory
+depmod: WARNING: could not open modules.builtin at /lib/modules/7.3.4-hadron: No such file or directory
+depmod: WARNING: could not open modules.builtin.modinfo at /lib/modules/7.3.4-hadron: No such file or directory
+modprobe: ERROR: could not insert 'drbd': Exec format error
+modprobe drbd (drbd-for-7.3.6.ko in 7.3.4-hadron/updates) rc=1 loaded=0 ver=
+--- modprobe.d install-line approach: one release-agnostic location, no depmod entry
+insmod: ERROR: could not insert module /usr/lib/drbd-kmod/drbd.ko: Invalid parameters
+modprobe: ERROR: Error running install command '/sbin/insmod /usr/lib/drbd-kmod/drbd.ko' for module drbd: retcode 1
+modprobe: ERROR: could not insert 'drbd': Invalid argument
+modprobe drbd (install-line, drbd-for-7.3.1.ko) rc=1 loaded=0
+[    7.791181] drbd: disagrees about version of symbol set_capacity_and_notify
+[    7.791184] drbd: Unknown symbol set_capacity_and_notify (err -22)
+[    7.791189] drbd: disagrees about version of symbol bio_associate_blkg
+modprobe drbd (install-line, drbd-for-7.3.4.ko) rc=0 loaded=1
+[    7.823979] drbd: initialized. Version: 9.3.5 (api:2/proto:118-125)
+[    7.823983] drbd: GIT-hash: b85d6fd444480f63070f8003b288151af0a9eb11 build by @9bddba7cbab5, 2026-12-03 09:37:25
+[    7.823984] drbd: registered as block device major 147
+insmod: ERROR: could not insert module /usr/lib/drbd-kmod/drbd.ko: Invalid parameters
+modprobe: ERROR: Error running install command '/sbin/insmod /usr/lib/drbd-kmod/drbd.ko' for module drbd: retcode 1
+modprobe: ERROR: could not insert 'drbd': Invalid argument
+modprobe drbd (install-line, drbd-for-7.3.5.ko) rc=1 loaded=0
+[    7.893018] drbd: disagrees about version of symbol genlmsg_put
+[    7.893021] drbd: Unknown symbol genlmsg_put (err -22)
+[    7.893029] drbd: disagrees about version of symbol genlmsg_multicast_allns
+insmod: ERROR: could not insert module /usr/lib/drbd-kmod/drbd.ko: Invalid module format
+modprobe: ERROR: Error running install command '/sbin/insmod /usr/lib/drbd-kmod/drbd.ko' for module drbd: retcode 1
+modprobe: ERROR: could not insert 'drbd': Invalid argument
+modprobe drbd (install-line, drbd-for-7.3.6.ko) rc=1 loaded=0
+[    7.913733] drbd: disagrees about version of symbol module_layout
+--- negative control: module built for THIS release, one symbol CRC flipped by hand
+insmod: ERROR: could not insert module /test/neg/drbd-7.3.5-genl_register_family-crc-flipped.ko: Invalid parameters
+insmod drbd-7.3.5-genl_register_family-crc-flipped.ko rc=0
+[    7.922056] drbd: disagrees about version of symbol genlmsg_put
+[    7.922059] drbd: Unknown symbol genlmsg_put (err -22)
+[    7.922067] drbd: disagrees about version of symbol genlmsg_multicast_allns
+=== RESULT-END
+
+################ boot of kernel 5
+=== RESULT-BEGIN running kernel: 7.3.5-hadron
+loop rc=0 loaded=1
+insmod lru_cache rc=0
+losetup rc=0
+---------- CASE running=7.3.5-hadron module=drbd-for-7.3.1.ko
+vermagic: 7.3.1-hadron SMP preempt mod_unload modversions 
+insmod: ERROR: could not insert module /test/drbd-for-7.3.1.ko: Invalid parameters
+insmod rc=1
+[    1.128734] drbd: disagrees about version of symbol kmem_cache_destroy
+[    1.128735] drbd: Unknown symbol kmem_cache_destroy (err -22)
+[    1.128735] drbd: disagrees about version of symbol mutex_init_generic
+[    1.128735] drbd: Unknown symbol mutex_init_generic (err -22)
+[    1.128737] drbd: disagrees about version of symbol blkdev_issue_discard
+[    1.128737] drbd: Unknown symbol blkdev_issue_discard (err -22)
+---------- CASE running=7.3.5-hadron module=drbd-for-7.3.4.ko
+vermagic: 7.3.4-hadron SMP preempt mod_unload modversions 
+insmod: ERROR: could not insert module /test/drbd-for-7.3.4.ko: Invalid parameters
+insmod rc=1
+[    1.144839] drbd: disagrees about version of symbol genl_unregister_family
+[    1.144839] drbd: Unknown symbol genl_unregister_family (err -22)
+[    1.144846] drbd: disagrees about version of symbol genl_register_family
+[    1.144846] drbd: Unknown symbol genl_register_family (err -22)
+[    1.144849] drbd: disagrees about version of symbol register_pernet_device
+[    1.144849] drbd: Unknown symbol register_pernet_device (err -22)
+---------- CASE running=7.3.5-hadron module=drbd-for-7.3.5.ko
+vermagic: 7.3.5-hadron SMP preempt mod_unload modversions 
+insmod rc=0
+[    1.183484] drbd: initialized. Version: 9.3.5 (api:2/proto:118-125)
+[    1.183486] drbd: GIT-hash: b85d6fd444480f63070f8003b288151af0a9eb11 build by @f1f16c8654c2, 2026-12-03 09:37:25
+[    1.183487] drbd: registered as block device major 147
+LOADED: drbd 1359872 0 version=9.3.5 taint=12288
+insmod transport_tcp rc=0
+--- functional test
+drbdadm dump rc=0
+initializing bitmap (4 KB) to all zero
+Writing meta data...
+New drbd meta data block successfully created.
+up rc=0
+r0 node-id:0 role:Secondary suspended:no force-io-failures:no
+  volume:0 minor:0 disk:Inconsistent backing_dev:/dev/loop0
+      quorum:yes open:no blocked:no
+
+primary rc=0
+r0 role:Primary
+  disk:UpToDate open:no
+
+8388608 bytes (8.4 MB, 8.0 MiB) copied, 0.00173528 s, 4.8 GB/s
+sum written:  adb31f96cb3c14f35f9fba3f9911c4456943442f399601d4e737df464bd2f462  -
+sum readback: adb31f96cb3c14f35f9fba3f9911c4456943442f399601d4e737df464bd2f462  -
+exists resource name:r0 role:Primary suspended:no force-io-failures:no may_promote:no promotion_score:10101
+exists device name:r0 volume:0 minor:0 backing_dev:/dev/loop0 disk:UpToDate client:no open:no quorum:yes
+exists -
+secondary rc=0
+down rc=0
+re-up rc=0
+--- dmesg after functional test
+[    7.208630] drbd r0/0 drbd0: gen-obligation: MINTING(promoted) -> DISCHARGED(promoted)
+[    7.241191] drbd r0: Preparing cluster-wide state change 4272553576: 0->all role( Secondary )
+[    7.241194] drbd r0: Committing cluster-wide state change 4272553576 (0ms)
+[    7.241196] drbd r0: role( Primary -> Secondary ) [secondary]
+[    7.242068] drbd r0/0 drbd0: disk( UpToDate -> Detaching ) [down]
+[    7.242080] drbd r0/0 drbd0: disk( Detaching -> Diskless ) [go-diskless]
+[    7.242090] drbd r0/0 drbd0: Freeing bitmap of size 4 KiB
+[    7.254812] drbd r0: Starting worker thread (node-id 0)
+[    7.256538] drbd /unregistered/r0: Terminating worker thread
+[    7.257253] drbd r0/0 drbd0: meta-data IO uses: blk-bio
+[    7.257287] drbd r0/0 drbd0: disk( Diskless -> Attaching ) [attach]
+[    7.257292] drbd r0/0 drbd0: Maximum number of peer devices = 1
+[    7.257320] drbd r0: Method to ensure write ordering: flush
+[    7.257324] drbd r0/0 drbd0: Allocating 4 KiB for new bitmap
+[    7.257326] drbd r0/0 drbd0: resync bitmap: bits=16374 bits_4k=16374 words=256 pages=1
+[    7.257339] drbd r0/0 drbd0: was UpToDate, new region assumed zeroed
+[    7.257341] drbd0: detected capacity change from 0 to 130992
+[    7.257342] drbd r0/0 drbd0: size = 64 MB (65496 KB)
+[    7.257345] drbd r0/0 drbd0: Suspended AL updates
+[    7.257346] drbd r0/0 drbd0: disk( Attaching -> UpToDate ) [attach]
+[    7.257347] drbd r0/0 drbd0: attached to current UUID: FA96C7104AFE63CF
+[    7.257349] drbd r0/0 drbd0: Setting exposed data uuid: FA96C7104AFE63CE
+[    7.258639] drbd r0/0 drbd0: disk( UpToDate -> Detaching ) [down]
+[    7.258656] drbd r0/0 drbd0: disk( Detaching -> Diskless ) [go-diskless]
+[    7.258664] drbd r0/0 drbd0: Freeing bitmap of size 4 KiB
+rmmod rc=0
+---------- CASE running=7.3.5-hadron module=drbd-for-7.3.6.ko
+vermagic: 7.3.6-hadron SMP preempt mod_unload modversions 
+insmod: ERROR: could not insert module /test/drbd-for-7.3.6.ko: Invalid module format
+insmod rc=1
+[    7.359748] drbd: disagrees about version of symbol module_layout
+########## modprobe path tests (running 7.3.5-hadron)
+--- modprobe case: module built for 7.3.1-hadron installed under /usr/lib/modules/7.3.1-hadron/updates (running 7.3.5-hadron)
+modprobe: FATAL: Module drbd not found in directory /lib/modules/7.3.5-hadron
+modprobe drbd rc=1 loaded=0 ver=
+--- modprobe case: module built for 7.3.4-hadron installed under /usr/lib/modules/7.3.4-hadron/updates (running 7.3.5-hadron)
+modprobe: FATAL: Module drbd not found in directory /lib/modules/7.3.5-hadron
+modprobe drbd rc=1 loaded=0 ver=
+--- modprobe case: module built for 7.3.5-hadron installed under /usr/lib/modules/7.3.5-hadron/updates (running 7.3.5-hadron)
+depmod: WARNING: could not open modules.order at /lib/modules/7.3.5-hadron: No such file or directory
+depmod: WARNING: could not open modules.builtin at /lib/modules/7.3.5-hadron: No such file or directory
+depmod: WARNING: could not open modules.builtin.modinfo at /lib/modules/7.3.5-hadron: No such file or directory
+modprobe drbd rc=0 loaded=1 ver=9.3.5
+--- modprobe case: module built for 7.3.6-hadron installed under /usr/lib/modules/7.3.6-hadron/updates (running 7.3.5-hadron)
+modprobe drbd rc=0 loaded=1 ver=9.3.5
+--- modprobe from the RUNNING release's own updates/ dir (what a per-release symlink or copy gives)
+depmod: WARNING: could not open modules.order at /lib/modules/7.3.5-hadron: No such file or directory
+depmod: WARNING: could not open modules.builtin at /lib/modules/7.3.5-hadron: No such file or directory
+depmod: WARNING: could not open modules.builtin.modinfo at /lib/modules/7.3.5-hadron: No such file or directory
+modprobe: ERROR: could not insert 'drbd': Invalid argument
+modprobe drbd (drbd-for-7.3.1.ko in 7.3.5-hadron/updates) rc=1 loaded=0 ver=
+depmod: WARNING: could not open modules.order at /lib/modules/7.3.5-hadron: No such file or directory
+depmod: WARNING: could not open modules.builtin at /lib/modules/7.3.5-hadron: No such file or directory
+depmod: WARNING: could not open modules.builtin.modinfo at /lib/modules/7.3.5-hadron: No such file or directory
+modprobe: ERROR: could not insert 'drbd': Invalid argument
+modprobe drbd (drbd-for-7.3.4.ko in 7.3.5-hadron/updates) rc=1 loaded=0 ver=
+depmod: WARNING: could not open modules.order at /lib/modules/7.3.5-hadron: No such file or directory
+depmod: WARNING: could not open modules.builtin at /lib/modules/7.3.5-hadron: No such file or directory
+depmod: WARNING: could not open modules.builtin.modinfo at /lib/modules/7.3.5-hadron: No such file or directory
+modprobe drbd (drbd-for-7.3.5.ko in 7.3.5-hadron/updates) rc=0 loaded=1 ver=9.3.5
+depmod: WARNING: could not open modules.order at /lib/modules/7.3.5-hadron: No such file or directory
+depmod: WARNING: could not open modules.builtin at /lib/modules/7.3.5-hadron: No such file or directory
+depmod: WARNING: could not open modules.builtin.modinfo at /lib/modules/7.3.5-hadron: No such file or directory
+modprobe: ERROR: could not insert 'drbd': Exec format error
+modprobe drbd (drbd-for-7.3.6.ko in 7.3.5-hadron/updates) rc=1 loaded=0 ver=
+--- modprobe.d install-line approach: one release-agnostic location, no depmod entry
+insmod: ERROR: could not insert module /usr/lib/drbd-kmod/drbd.ko: Invalid parameters
+modprobe: ERROR: Error running install command '/sbin/insmod /usr/lib/drbd-kmod/drbd.ko' for module drbd: retcode 1
+modprobe: ERROR: could not insert 'drbd': Invalid argument
+modprobe drbd (install-line, drbd-for-7.3.1.ko) rc=1 loaded=0
+[    7.773752] drbd: disagrees about version of symbol set_capacity_and_notify
+[    7.773755] drbd: Unknown symbol set_capacity_and_notify (err -22)
+[    7.773760] drbd: disagrees about version of symbol bio_associate_blkg
+insmod: ERROR: could not insert module /usr/lib/drbd-kmod/drbd.ko: Invalid parameters
+modprobe: ERROR: Error running install command '/sbin/insmod /usr/lib/drbd-kmod/drbd.ko' for module drbd: retcode 1
+modprobe: ERROR: could not insert 'drbd': Invalid argument
+modprobe drbd (install-line, drbd-for-7.3.4.ko) rc=1 loaded=0
+[    7.796177] drbd: disagrees about version of symbol genlmsg_put
+[    7.796179] drbd: Unknown symbol genlmsg_put (err -22)
+[    7.796187] drbd: disagrees about version of symbol genlmsg_multicast_allns
+modprobe drbd (install-line, drbd-for-7.3.5.ko) rc=0 loaded=1
+[    7.836772] drbd: initialized. Version: 9.3.5 (api:2/proto:118-125)
+[    7.836775] drbd: GIT-hash: b85d6fd444480f63070f8003b288151af0a9eb11 build by @f1f16c8654c2, 2026-12-03 09:37:25
+[    7.836775] drbd: registered as block device major 147
+insmod: ERROR: could not insert module /usr/lib/drbd-kmod/drbd.ko: Invalid module format
+modprobe: ERROR: Error running install command '/sbin/insmod /usr/lib/drbd-kmod/drbd.ko' for module drbd: retcode 1
+modprobe: ERROR: could not insert 'drbd': Invalid argument
+modprobe drbd (install-line, drbd-for-7.3.6.ko) rc=1 loaded=0
+[    7.908557] drbd: disagrees about version of symbol module_layout
+--- negative control: module built for THIS release, one symbol CRC flipped by hand
+insmod: ERROR: could not insert module /test/neg/drbd-7.3.5-genl_register_family-crc-flipped.ko: Invalid parameters
+insmod drbd-7.3.5-genl_register_family-crc-flipped.ko rc=0
+[    7.917462] drbd: disagrees about version of symbol genl_register_family
+[    7.917464] drbd: Unknown symbol genl_register_family (err -22)
+=== RESULT-END
+
+################ boot of kernel 6
+=== RESULT-BEGIN running kernel: 7.3.6-hadron
+loop rc=0 loaded=1
+insmod lru_cache rc=0
+losetup rc=0
+---------- CASE running=7.3.6-hadron module=drbd-for-7.3.1.ko
+vermagic: 7.3.1-hadron SMP preempt mod_unload modversions 
+insmod: ERROR: could not insert module /test/drbd-for-7.3.1.ko: Invalid module format
+insmod rc=1
+[    1.020602] drbd: disagrees about version of symbol module_layout
+---------- CASE running=7.3.6-hadron module=drbd-for-7.3.4.ko
+vermagic: 7.3.4-hadron SMP preempt mod_unload modversions 
+insmod: ERROR: could not insert module /test/drbd-for-7.3.4.ko: Invalid module format
+insmod rc=1
+[    1.043677] drbd: disagrees about version of symbol module_layout
+---------- CASE running=7.3.6-hadron module=drbd-for-7.3.5.ko
+vermagic: 7.3.5-hadron SMP preempt mod_unload modversions 
+insmod: ERROR: could not insert module /test/drbd-for-7.3.5.ko: Invalid module format
+insmod rc=1
+[    1.053178] drbd: disagrees about version of symbol module_layout
+---------- CASE running=7.3.6-hadron module=drbd-for-7.3.6.ko
+vermagic: 7.3.6-hadron SMP preempt mod_unload modversions 
+insmod rc=0
+[    1.063541] drbd: loading out-of-tree module taints kernel.
+[    1.088313] drbd: initialized. Version: 9.3.5 (api:2/proto:118-125)
+[    1.088319] drbd: GIT-hash: b85d6fd444480f63070f8003b288151af0a9eb11 build by @44c98b3c91dc, 2026-12-03 10:30:50
+[    1.088320] drbd: registered as block device major 147
+LOADED: drbd 1359872 0 version=9.3.5 taint=12288
+insmod transport_tcp rc=0
+--- functional test
+drbdadm dump rc=0
+initializing bitmap (4 KB) to all zero
+Writing meta data...
+New drbd meta data block successfully created.
+up rc=0
+r0 node-id:0 role:Secondary suspended:no force-io-failures:no
+  volume:0 minor:0 disk:Inconsistent backing_dev:/dev/loop0
+      quorum:yes open:no blocked:no
+
+primary rc=0
+r0 role:Primary
+  disk:UpToDate open:no
+
+8388608 bytes (8.4 MB, 8.0 MiB) copied, 0.0018223 s, 4.6 GB/s
+sum written:  15c97ebaebe279d89901eb2c371b7143c7a1bab0933d5de996919b5fd1dc5646  -
+sum readback: 15c97ebaebe279d89901eb2c371b7143c7a1bab0933d5de996919b5fd1dc5646  -
+exists resource name:r0 role:Primary suspended:no force-io-failures:no may_promote:no promotion_score:10101
+exists device name:r0 volume:0 minor:0 backing_dev:/dev/loop0 disk:UpToDate client:no open:no quorum:yes
+exists -
+secondary rc=0
+down rc=0
+re-up rc=0
+--- dmesg after functional test
+[    7.129498] drbd r0/0 drbd0: gen-obligation: MINTING(promoted) -> DISCHARGED(promoted)
+[    7.166753] drbd r0: Preparing cluster-wide state change 480154623: 0->all role( Secondary )
+[    7.166755] drbd r0: Committing cluster-wide state change 480154623 (0ms)
+[    7.166757] drbd r0: role( Primary -> Secondary ) [secondary]
+[    7.167588] drbd r0/0 drbd0: disk( UpToDate -> Detaching ) [down]
+[    7.167601] drbd r0/0 drbd0: disk( Detaching -> Diskless ) [go-diskless]
+[    7.167612] drbd r0/0 drbd0: Freeing bitmap of size 4 KiB
+[    7.178421] drbd r0: Starting worker thread (node-id 0)
+[    7.178729] drbd /unregistered/r0: Terminating worker thread
+[    7.180098] drbd r0/0 drbd0: meta-data IO uses: blk-bio
+[    7.180124] drbd r0/0 drbd0: disk( Diskless -> Attaching ) [attach]
+[    7.180128] drbd r0/0 drbd0: Maximum number of peer devices = 1
+[    7.180156] drbd r0: Method to ensure write ordering: flush
+[    7.180158] drbd r0/0 drbd0: Allocating 4 KiB for new bitmap
+[    7.180159] drbd r0/0 drbd0: resync bitmap: bits=16374 bits_4k=16374 words=256 pages=1
+[    7.180169] drbd r0/0 drbd0: was UpToDate, new region assumed zeroed
+[    7.180171] drbd0: detected capacity change from 0 to 130992
+[    7.180172] drbd r0/0 drbd0: size = 64 MB (65496 KB)
+[    7.180174] drbd r0/0 drbd0: Suspended AL updates
+[    7.180176] drbd r0/0 drbd0: disk( Attaching -> UpToDate ) [attach]
+[    7.180176] drbd r0/0 drbd0: attached to current UUID: 4AF4C9AC867FCCCB
+[    7.180177] drbd r0/0 drbd0: Setting exposed data uuid: 4AF4C9AC867FCCCA
+[    7.180963] drbd r0/0 drbd0: disk( UpToDate -> Detaching ) [down]
+[    7.180974] drbd r0/0 drbd0: disk( Detaching -> Diskless ) [go-diskless]
+[    7.180982] drbd r0/0 drbd0: Freeing bitmap of size 4 KiB
+rmmod rc=0
+########## modprobe path tests (running 7.3.6-hadron)
+--- modprobe case: module built for 7.3.1-hadron installed under /usr/lib/modules/7.3.1-hadron/updates (running 7.3.6-hadron)
+modprobe: FATAL: Module drbd not found in directory /lib/modules/7.3.6-hadron
+modprobe drbd rc=1 loaded=0 ver=
+--- modprobe case: module built for 7.3.4-hadron installed under /usr/lib/modules/7.3.4-hadron/updates (running 7.3.6-hadron)
+modprobe: FATAL: Module drbd not found in directory /lib/modules/7.3.6-hadron
+modprobe drbd rc=1 loaded=0 ver=
+--- modprobe case: module built for 7.3.5-hadron installed under /usr/lib/modules/7.3.5-hadron/updates (running 7.3.6-hadron)
+modprobe: FATAL: Module drbd not found in directory /lib/modules/7.3.6-hadron
+modprobe drbd rc=1 loaded=0 ver=
+--- modprobe case: module built for 7.3.6-hadron installed under /usr/lib/modules/7.3.6-hadron/updates (running 7.3.6-hadron)
+depmod: WARNING: could not open modules.order at /lib/modules/7.3.6-hadron: No such file or directory
+depmod: WARNING: could not open modules.builtin at /lib/modules/7.3.6-hadron: No such file or directory
+depmod: WARNING: could not open modules.builtin.modinfo at /lib/modules/7.3.6-hadron: No such file or directory
+modprobe drbd rc=0 loaded=1 ver=9.3.5
+--- modprobe from the RUNNING release's own updates/ dir (what a per-release symlink or copy gives)
+depmod: WARNING: could not open modules.order at /lib/modules/7.3.6-hadron: No such file or directory
+depmod: WARNING: could not open modules.builtin at /lib/modules/7.3.6-hadron: No such file or directory
+depmod: WARNING: could not open modules.builtin.modinfo at /lib/modules/7.3.6-hadron: No such file or directory
+modprobe: ERROR: could not insert 'drbd': Exec format error
+modprobe drbd (drbd-for-7.3.1.ko in 7.3.6-hadron/updates) rc=1 loaded=0 ver=
+depmod: WARNING: could not open modules.order at /lib/modules/7.3.6-hadron: No such file or directory
+depmod: WARNING: could not open modules.builtin at /lib/modules/7.3.6-hadron: No such file or directory
+depmod: WARNING: could not open modules.builtin.modinfo at /lib/modules/7.3.6-hadron: No such file or directory
+modprobe: ERROR: could not insert 'drbd': Exec format error
+modprobe drbd (drbd-for-7.3.4.ko in 7.3.6-hadron/updates) rc=1 loaded=0 ver=
+depmod: WARNING: could not open modules.order at /lib/modules/7.3.6-hadron: No such file or directory
+depmod: WARNING: could not open modules.builtin at /lib/modules/7.3.6-hadron: No such file or directory
+depmod: WARNING: could not open modules.builtin.modinfo at /lib/modules/7.3.6-hadron: No such file or directory
+modprobe: ERROR: could not insert 'drbd': Exec format error
+modprobe drbd (drbd-for-7.3.5.ko in 7.3.6-hadron/updates) rc=1 loaded=0 ver=
+depmod: WARNING: could not open modules.order at /lib/modules/7.3.6-hadron: No such file or directory
+depmod: WARNING: could not open modules.builtin at /lib/modules/7.3.6-hadron: No such file or directory
+depmod: WARNING: could not open modules.builtin.modinfo at /lib/modules/7.3.6-hadron: No such file or directory
+modprobe drbd (drbd-for-7.3.6.ko in 7.3.6-hadron/updates) rc=0 loaded=1 ver=9.3.5
+--- modprobe.d install-line approach: one release-agnostic location, no depmod entry
+insmod: ERROR: could not insert module /usr/lib/drbd-kmod/drbd.ko: Invalid module format
+modprobe: ERROR: Error running install command '/sbin/insmod /usr/lib/drbd-kmod/drbd.ko' for module drbd: retcode 1
+modprobe: ERROR: could not insert 'drbd': Invalid argument
+modprobe drbd (install-line, drbd-for-7.3.1.ko) rc=1 loaded=0
+[    7.619647] drbd: disagrees about version of symbol module_layout
+insmod: ERROR: could not insert module /usr/lib/drbd-kmod/drbd.ko: Invalid module format
+modprobe: ERROR: Error running install command '/sbin/insmod /usr/lib/drbd-kmod/drbd.ko' for module drbd: retcode 1
+modprobe: ERROR: could not insert 'drbd': Invalid argument
+modprobe drbd (install-line, drbd-for-7.3.4.ko) rc=1 loaded=0
+[    7.636204] drbd: disagrees about version of symbol module_layout
+insmod: ERROR: could not insert module /usr/lib/drbd-kmod/drbd.ko: Invalid module format
+modprobe: ERROR: Error running install command '/sbin/insmod /usr/lib/drbd-kmod/drbd.ko' for module drbd: retcode 1
+modprobe: ERROR: could not insert 'drbd': Invalid argument
+modprobe drbd (install-line, drbd-for-7.3.5.ko) rc=1 loaded=0
+[    7.654107] drbd: disagrees about version of symbol module_layout
+modprobe drbd (install-line, drbd-for-7.3.6.ko) rc=0 loaded=1
+[    7.686668] drbd: initialized. Version: 9.3.5 (api:2/proto:118-125)
+[    7.686673] drbd: GIT-hash: b85d6fd444480f63070f8003b288151af0a9eb11 build by @44c98b3c91dc, 2026-12-03 10:30:50
+[    7.686674] drbd: registered as block device major 147
+--- negative control: module built for THIS release, one symbol CRC flipped by hand
+insmod: ERROR: could not insert module /test/neg/drbd-7.3.5-genl_register_family-crc-flipped.ko: Invalid module format
+insmod drbd-7.3.5-genl_register_family-crc-flipped.ko rc=0
+[    7.768869] drbd: disagrees about version of symbol module_layout
+=== RESULT-END
+
+################ boot of kernel 5d
+=== RESULT-BEGIN running kernel: 7.3.5-hadron-b
+loop rc=0 loaded=1
+insmod lru_cache rc=0
+losetup rc=0
+---------- CASE running=7.3.5-hadron-b module=drbd-for-7.3.1.ko
+vermagic: 7.3.1-hadron SMP preempt mod_unload modversions 
+insmod: ERROR: could not insert module /test/drbd-for-7.3.1.ko: Invalid parameters
+insmod rc=1
+[    1.110061] drbd: disagrees about version of symbol kmem_cache_destroy
+[    1.110061] drbd: Unknown symbol kmem_cache_destroy (err -22)
+[    1.110062] drbd: disagrees about version of symbol mutex_init_generic
+[    1.110062] drbd: Unknown symbol mutex_init_generic (err -22)
+[    1.110063] drbd: disagrees about version of symbol blkdev_issue_discard
+[    1.110063] drbd: Unknown symbol blkdev_issue_discard (err -22)
+---------- CASE running=7.3.5-hadron-b module=drbd-for-7.3.4.ko
+vermagic: 7.3.4-hadron SMP preempt mod_unload modversions 
+insmod: ERROR: could not insert module /test/drbd-for-7.3.4.ko: Invalid parameters
+insmod rc=1
+[    1.123668] drbd: disagrees about version of symbol genl_unregister_family
+[    1.123668] drbd: Unknown symbol genl_unregister_family (err -22)
+[    1.123674] drbd: disagrees about version of symbol genl_register_family
+[    1.123675] drbd: Unknown symbol genl_register_family (err -22)
+[    1.123677] drbd: disagrees about version of symbol register_pernet_device
+[    1.123678] drbd: Unknown symbol register_pernet_device (err -22)
+---------- CASE running=7.3.5-hadron-b module=drbd-for-7.3.5.ko
+vermagic: 7.3.5-hadron SMP preempt mod_unload modversions 
+insmod rc=0
+[    1.164318] drbd: initialized. Version: 9.3.5 (api:2/proto:118-125)
+[    1.164321] drbd: GIT-hash: b85d6fd444480f63070f8003b288151af0a9eb11 build by @f1f16c8654c2, 2026-12-03 09:37:25
+[    1.164322] drbd: registered as block device major 147
+LOADED: drbd 1359872 0 version=9.3.5 taint=12288
+insmod transport_tcp rc=0
+--- functional test
+drbdadm dump rc=0
+initializing bitmap (4 KB) to all zero
+Writing meta data...
+New drbd meta data block successfully created.
+up rc=0
+r0 node-id:0 role:Secondary suspended:no force-io-failures:no
+  volume:0 minor:0 disk:Inconsistent backing_dev:/dev/loop0
+      quorum:yes open:no blocked:no
+
+primary rc=0
+r0 role:Primary
+  disk:UpToDate open:no
+
+8388608 bytes (8.4 MB, 8.0 MiB) copied, 0.00171865 s, 4.9 GB/s
+sum written:  05a0fc1ec7f8226e62535d799619f17c42f65296d110a902e219eee69275c5ed  -
+sum readback: 05a0fc1ec7f8226e62535d799619f17c42f65296d110a902e219eee69275c5ed  -
+exists resource name:r0 role:Primary suspended:no force-io-failures:no may_promote:no promotion_score:10101
+exists device name:r0 volume:0 minor:0 backing_dev:/dev/loop0 disk:UpToDate client:no open:no quorum:yes
+exists -
+secondary rc=0
+down rc=0
+re-up rc=0
+--- dmesg after functional test
+[    7.189683] drbd r0/0 drbd0: gen-obligation: MINTING(promoted) -> DISCHARGED(promoted)
+[    7.227539] drbd r0: Preparing cluster-wide state change 1939075557: 0->all role( Secondary )
+[    7.227541] drbd r0: Committing cluster-wide state change 1939075557 (0ms)
+[    7.227543] drbd r0: role( Primary -> Secondary ) [secondary]
+[    7.228360] drbd r0/0 drbd0: disk( UpToDate -> Detaching ) [down]
+[    7.228373] drbd r0/0 drbd0: disk( Detaching -> Diskless ) [go-diskless]
+[    7.228383] drbd r0/0 drbd0: Freeing bitmap of size 4 KiB
+[    7.246396] drbd r0: Starting worker thread (node-id 0)
+[    7.246556] drbd /unregistered/r0: Terminating worker thread
+[    7.248095] drbd r0/0 drbd0: meta-data IO uses: blk-bio
+[    7.248122] drbd r0/0 drbd0: disk( Diskless -> Attaching ) [attach]
+[    7.248126] drbd r0/0 drbd0: Maximum number of peer devices = 1
+[    7.248157] drbd r0: Method to ensure write ordering: flush
+[    7.248160] drbd r0/0 drbd0: Allocating 4 KiB for new bitmap
+[    7.248161] drbd r0/0 drbd0: resync bitmap: bits=16374 bits_4k=16374 words=256 pages=1
+[    7.248172] drbd r0/0 drbd0: was UpToDate, new region assumed zeroed
+[    7.248173] drbd0: detected capacity change from 0 to 130992
+[    7.248174] drbd r0/0 drbd0: size = 64 MB (65496 KB)
+[    7.248176] drbd r0/0 drbd0: Suspended AL updates
+[    7.248178] drbd r0/0 drbd0: disk( Attaching -> UpToDate ) [attach]
+[    7.248179] drbd r0/0 drbd0: attached to current UUID: B0EFDB4D3B2B53A1
+[    7.248180] drbd r0/0 drbd0: Setting exposed data uuid: B0EFDB4D3B2B53A0
+[    7.248991] drbd r0/0 drbd0: disk( UpToDate -> Detaching ) [down]
+[    7.249002] drbd r0/0 drbd0: disk( Detaching -> Diskless ) [go-diskless]
+[    7.249010] drbd r0/0 drbd0: Freeing bitmap of size 4 KiB
+rmmod rc=0
+---------- CASE running=7.3.5-hadron-b module=drbd-for-7.3.6.ko
+vermagic: 7.3.6-hadron SMP preempt mod_unload modversions 
+insmod: ERROR: could not insert module /test/drbd-for-7.3.6.ko: Invalid module format
+insmod rc=1
+[    7.324538] drbd: disagrees about version of symbol module_layout
+########## modprobe path tests (running 7.3.5-hadron-b)
+--- modprobe case: module built for 7.3.1-hadron installed under /usr/lib/modules/7.3.1-hadron/updates (running 7.3.5-hadron-b)
+modprobe: FATAL: Module drbd not found in directory /lib/modules/7.3.5-hadron-b
+modprobe drbd rc=1 loaded=0 ver=
+--- modprobe case: module built for 7.3.4-hadron installed under /usr/lib/modules/7.3.4-hadron/updates (running 7.3.5-hadron-b)
+modprobe: FATAL: Module drbd not found in directory /lib/modules/7.3.5-hadron-b
+modprobe drbd rc=1 loaded=0 ver=
+--- modprobe case: module built for 7.3.5-hadron installed under /usr/lib/modules/7.3.5-hadron/updates (running 7.3.5-hadron-b)
+modprobe: FATAL: Module drbd not found in directory /lib/modules/7.3.5-hadron-b
+modprobe drbd rc=1 loaded=0 ver=
+--- modprobe case: module built for 7.3.6-hadron installed under /usr/lib/modules/7.3.6-hadron/updates (running 7.3.5-hadron-b)
+modprobe: FATAL: Module drbd not found in directory /lib/modules/7.3.5-hadron-b
+modprobe drbd rc=1 loaded=0 ver=
+--- modprobe from the RUNNING release's own updates/ dir (what a per-release symlink or copy gives)
+depmod: WARNING: could not open modules.order at /lib/modules/7.3.5-hadron-b: No such file or directory
+depmod: WARNING: could not open modules.builtin at /lib/modules/7.3.5-hadron-b: No such file or directory
+depmod: WARNING: could not open modules.builtin.modinfo at /lib/modules/7.3.5-hadron-b: No such file or directory
+modprobe: ERROR: could not insert 'drbd': Invalid argument
+modprobe drbd (drbd-for-7.3.1.ko in 7.3.5-hadron-b/updates) rc=1 loaded=0 ver=
+depmod: WARNING: could not open modules.order at /lib/modules/7.3.5-hadron-b: No such file or directory
+depmod: WARNING: could not open modules.builtin at /lib/modules/7.3.5-hadron-b: No such file or directory
+depmod: WARNING: could not open modules.builtin.modinfo at /lib/modules/7.3.5-hadron-b: No such file or directory
+modprobe: ERROR: could not insert 'drbd': Invalid argument
+modprobe drbd (drbd-for-7.3.4.ko in 7.3.5-hadron-b/updates) rc=1 loaded=0 ver=
+depmod: WARNING: could not open modules.order at /lib/modules/7.3.5-hadron-b: No such file or directory
+depmod: WARNING: could not open modules.builtin at /lib/modules/7.3.5-hadron-b: No such file or directory
+depmod: WARNING: could not open modules.builtin.modinfo at /lib/modules/7.3.5-hadron-b: No such file or directory
+modprobe drbd (drbd-for-7.3.5.ko in 7.3.5-hadron-b/updates) rc=0 loaded=1 ver=9.3.5
+depmod: WARNING: could not open modules.order at /lib/modules/7.3.5-hadron-b: No such file or directory
+depmod: WARNING: could not open modules.builtin at /lib/modules/7.3.5-hadron-b: No such file or directory
+depmod: WARNING: could not open modules.builtin.modinfo at /lib/modules/7.3.5-hadron-b: No such file or directory
+modprobe: ERROR: could not insert 'drbd': Exec format error
+modprobe drbd (drbd-for-7.3.6.ko in 7.3.5-hadron-b/updates) rc=1 loaded=0 ver=
+--- modprobe.d install-line approach: one release-agnostic location, no depmod entry
+insmod: ERROR: could not insert module /usr/lib/drbd-kmod/drbd.ko: Invalid parameters
+modprobe: ERROR: Error running install command '/sbin/insmod /usr/lib/drbd-kmod/drbd.ko' for module drbd: retcode 1
+modprobe: ERROR: could not insert 'drbd': Invalid argument
+modprobe drbd (install-line, drbd-for-7.3.1.ko) rc=1 loaded=0
+[    7.596180] drbd: disagrees about version of symbol set_capacity_and_notify
+[    7.596183] drbd: Unknown symbol set_capacity_and_notify (err -22)
+[    7.596187] drbd: disagrees about version of symbol bio_associate_blkg
+insmod: ERROR: could not insert module /usr/lib/drbd-kmod/drbd.ko: Invalid parameters
+modprobe: ERROR: Error running install command '/sbin/insmod /usr/lib/drbd-kmod/drbd.ko' for module drbd: retcode 1
+modprobe: ERROR: could not insert 'drbd': Invalid argument
+modprobe drbd (install-line, drbd-for-7.3.4.ko) rc=1 loaded=0
+[    7.619692] drbd: disagrees about version of symbol genlmsg_put
+[    7.619695] drbd: Unknown symbol genlmsg_put (err -22)
+[    7.619705] drbd: disagrees about version of symbol genlmsg_multicast_allns
+modprobe drbd (install-line, drbd-for-7.3.5.ko) rc=0 loaded=1
+[    7.666654] drbd: initialized. Version: 9.3.5 (api:2/proto:118-125)
+[    7.666658] drbd: GIT-hash: b85d6fd444480f63070f8003b288151af0a9eb11 build by @f1f16c8654c2, 2026-12-03 09:37:25
+[    7.666658] drbd: registered as block device major 147
+insmod: ERROR: could not insert module /usr/lib/drbd-kmod/drbd.ko: Invalid module format
+modprobe: ERROR: Error running install command '/sbin/insmod /usr/lib/drbd-kmod/drbd.ko' for module drbd: retcode 1
+modprobe: ERROR: could not insert 'drbd': Invalid argument
+modprobe drbd (install-line, drbd-for-7.3.6.ko) rc=1 loaded=0
+[    7.740230] drbd: disagrees about version of symbol module_layout
+--- negative control: module built for THIS release, one symbol CRC flipped by hand
+insmod: ERROR: could not insert module /test/neg/drbd-7.3.5-genl_register_family-crc-flipped.ko: Invalid parameters
+insmod drbd-7.3.5-genl_register_family-crc-flipped.ko rc=0
+[    7.748844] drbd: disagrees about version of symbol genl_register_family
+[    7.748847] drbd: Unknown symbol genl_register_family (err -22)
+=== RESULT-END
+
+# drbd-imported symbol CRCs that differ (302 imported):
+7.3.1 vs 7.3.4: 88
+7.3.1 vs 7.3.5: 88
+7.3.1 vs 7.3.6: 106
+7.3.4 vs 7.3.5: 14
+7.3.4 vs 7.3.6: 106
+7.3.5 vs 7.3.6: 106
