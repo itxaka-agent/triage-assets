@@ -1,0 +1,8 @@
+== base
+bd1d805ce20ec3b43d85d4ed81c885dd8ee64a1e06bac14209f933d4ec49ea5c  /home/itxaka/projects/kairos-triage-agent/workspace/.scratch/hl-182-20261203T095411Z-B/layer-base/usr/bin/containerd-shim-spin-v2
+      1 0.27.10
+      1 0.27.21
+== head
+5ef765d349dd3bd8665d9e2b5d8ad4bee46494062c344ace1e5d644d1f902ff3  /home/itxaka/projects/kairos-triage-agent/workspace/.scratch/hl-182-20261203T095411Z-B/layer-head/usr/bin/containerd-shim-spin-v2
+      1 0.27.10
+      1 0.28.08
