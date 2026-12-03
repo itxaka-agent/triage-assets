@@ -1,0 +1,16 @@
+== base
+rc=1
+vmware-toolbox-cmd must be run inside a virtual machine.
+/usr/lib/libvmtools.so
+/usr/lib/libvmtools.so.0
+/usr/lib/libvmtools.so.0.0.0
+sh: line 1: strings: command not found
+sh: line 1: strings: command not found
+== head
+vmware-toolbox-cmd must be run inside a virtual machine.
+rc=1
+/usr/lib/libvmtools.so
+/usr/lib/libvmtools.so.0
+/usr/lib/libvmtools.so.0.0.0
+sh: line 1: strings: command not found
+sh: line 1: strings: command not found
