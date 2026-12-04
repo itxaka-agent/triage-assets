@@ -1,0 +1,733 @@
+[    0.000000] Linux version 7.3.0-hadron (root@buildkitsandbox) (gcc (GCC) 15.3.0, GNU ld (GNU Binutils) 2.47.20260726) #1 SMP PREEMPT_DYNAMIC Thu Oct 22 12:33:37 UTC 2026
+[    0.000000] Command line: BOOT_IMAGE=(cd)/boot/kernel cdroot root=live:CDLABEL=COS_LIVE rd.live.dir=/ rd.live.squashimg=rootfs.squashfs net.ifnames=1 console=ttyS0 console=tty1 rd.cos.disable vga=795 nomodeset install-mode selinux=0 pd_ignore_unused clk_ignore_unused console=ttyUTC0,115200 earlycon=tegra_utc,mmio32,0xc5a0000 rd.live.overlay.overlayfs
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009fbff]  System RAM
+[    0.000000] BIOS-e820: [mem 0x000000000009fc00-0x000000000009ffff]  device reserved
+[    0.000000] BIOS-e820: [gap 0x00000000000a0000-0x00000000000effff]
+[    0.000000] BIOS-e820: [mem 0x00000000000f0000-0x00000000000fffff]  device reserved
+[    0.000000] BIOS-e820: [mem 0x0000000000100000-0x00000000bb7dffff]  System RAM
+[    0.000000] BIOS-e820: [mem 0x00000000bb7e0000-0x00000000bb7fffff]  device reserved
+[    0.000000] BIOS-e820: [gap 0x00000000bb800000-0x00000000feffbfff]
+[    0.000000] BIOS-e820: [mem 0x00000000feffc000-0x00000000feffffff]  device reserved
+[    0.000000] BIOS-e820: [gap 0x00000000ff000000-0x00000000fffbffff]
+[    0.000000] BIOS-e820: [mem 0x00000000fffc0000-0x00000000ffffffff]  device reserved
+[    0.000000] NX (Execute Disable) protection: active
+[    0.000000] APIC: Static calls initialized
+[    0.000000] DMI: SMBIOS 2.8 present.
+[    0.000000] DMI: QEMU Standard PC (i440FX + PIIX, 1996), BIOS Arch Linux 1.17.0-2-2 04/01/2014
+[    0.000000] DMI: Memory slots populated: 1/1
+[    0.000000] Hypervisor detected: KVM
+[    0.000000] last_pfn = 0xbb7e0 max_arch_pfn = 0x400000000
+[    0.000000] kvm-clock: Using msrs 4b564d01 and 4b564d00
+[    0.000000] kvm-clock: using sched offset of 12551329392 cycles
+[    0.000002] clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    0.000004] tsc: Detected 3187.200 MHz processor
+[    0.000430] last_pfn = 0xbb7e0 max_arch_pfn = 0x400000000
+[    0.000444] MTRR map: 4 entries (3 fixed + 1 variable; max 19), built from 8 variable MTRRs
+[    0.000446] x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+[    0.003032] found SMP MP-table at [mem 0x000f66c0-0x000f66cf]
+[    0.003040] Using GB pages for direct mapping
+[    0.003097] RAMDISK: [mem 0x312e5000-0x34969fff]
+[    0.003099] ACPI: Early table checksum verification disabled
+[    0.003101] ACPI: RSDP 0x00000000000F64F0 000014 (v00 BOCHS )
+[    0.003104] ACPI: RSDT 0x00000000BB7E2384 000034 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.003108] ACPI: FACP 0x00000000BB7E2230 000074 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.003112] ACPI: DSDT 0x00000000BB7E0040 0021F0 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.003114] ACPI: FACS 0x00000000BB7E0000 000040
+[    0.003115] ACPI: APIC 0x00000000BB7E22A4 000080 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.003117] ACPI: HPET 0x00000000BB7E2324 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.003118] ACPI: WAET 0x00000000BB7E235C 000028 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.003120] ACPI: Reserving FACP table memory at [mem 0xbb7e2230-0xbb7e22a3]
+[    0.003121] ACPI: Reserving DSDT table memory at [mem 0xbb7e0040-0xbb7e222f]
+[    0.003121] ACPI: Reserving FACS table memory at [mem 0xbb7e0000-0xbb7e003f]
+[    0.003122] ACPI: Reserving APIC table memory at [mem 0xbb7e22a4-0xbb7e2323]
+[    0.003122] ACPI: Reserving HPET table memory at [mem 0xbb7e2324-0xbb7e235b]
+[    0.003123] ACPI: Reserving WAET table memory at [mem 0xbb7e235c-0xbb7e2383]
+[    0.003312] No NUMA configuration found
+[    0.003312] Faking a node at [mem 0x0000000000000000-0x00000000bb7dffff]
+[    0.003317] NODE_DATA(0) allocated [mem 0xbb7b4f80-0xbb7dffff]
+[    0.003583] ACPI: PM-Timer IO Port: 0x608
+[    0.003588] ACPI: LAPIC_NMI (acpi_id[0xff] dfl dfl lint[0x1])
+[    0.003608] IOAPIC[0]: apic_id 0, version 17, address 0xfec00000, GSI 0-23
+[    0.003610] ACPI: INT_SRC_OVR (bus 0 bus_irq 0 global_irq 2 dfl dfl)
+[    0.003611] ACPI: INT_SRC_OVR (bus 0 bus_irq 5 global_irq 5 high level)
+[    0.003612] ACPI: INT_SRC_OVR (bus 0 bus_irq 9 global_irq 9 high level)
+[    0.003612] ACPI: INT_SRC_OVR (bus 0 bus_irq 10 global_irq 10 high level)
+[    0.003613] ACPI: INT_SRC_OVR (bus 0 bus_irq 11 global_irq 11 high level)
+[    0.003615] ACPI: Using ACPI (MADT) for SMP configuration information
+[    0.003615] ACPI: HPET id: 0x8086a201 base: 0xfed00000
+[    0.003617] TSC deadline timer available
+[    0.003618] CPU topo: Max. logical packages:   1
+[    0.003619] CPU topo: Max. logical nodes:      1
+[    0.003619] CPU topo: Num. nodes per package:  1
+[    0.003620] CPU topo: Max. logical dies:       1
+[    0.003621] CPU topo: Max. dies per package:   1
+[    0.003623] CPU topo: Max. threads per core:   1
+[    0.003623] CPU topo: Num. cores per package:     2
+[    0.003623] CPU topo: Num. threads per package:   2
+[    0.003624] CPU topo: Allowing 2 present CPUs plus 0 hotplug CPUs
+[    0.003632] kvm-guest: APIC: eoi() replaced with kvm_guest_apic_eoi_write()
+[    0.003640] kvm-guest: KVM setup pv remote TLB flush
+[    0.003642] kvm-guest: setup PV sched yield
+[    0.003645] PM: hibernation: Registered nosave memory: [mem 0x00000000-0x00000fff]
+[    0.003646] PM: hibernation: Registered nosave memory: [mem 0x0009f000-0x000fffff]
+[    0.003647] [gap 0xbb800000-0xfeffbfff] available for PCI devices
+[    0.003647] Booting paravirtualized kernel on KVM
+[    0.003648] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1910969940391419 ns
+[    0.008518] Zone ranges:
+[    0.008518]   DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+[    0.008520]   DMA32    [mem 0x0000000001000000-0x00000000bb7dffff]
+[    0.008520]   Normal   empty
+[    0.008521]   Device   empty
+[    0.008521] Movable zone start for each node
+[    0.008522] Early memory node ranges
+[    0.008523]   node   0: [mem 0x0000000000001000-0x000000000009efff]
+[    0.008523]   node   0: [mem 0x0000000000100000-0x00000000bb7dffff]
+[    0.008524] Initmem setup node 0 [mem 0x0000000000001000-0x00000000bb7dffff]
+[    0.008542] On node 0, zone DMA: 1 pages in unavailable ranges
+[    0.008557] On node 0, zone DMA: 97 pages in unavailable ranges
+[    0.011767] On node 0, zone DMA32: 18464 pages in unavailable ranges
+[    0.011776] setup_percpu: NR_CPUS:8192 nr_cpumask_bits:2 nr_cpu_ids:2 nr_node_ids:1
+[    0.011981] percpu: Embedded 85 pages/cpu s225280 r8192 d114688 u1048576
+[    0.012004] kvm-guest: PV spinlocks enabled
+[    0.012005] PV qspinlock hash table entries: 256 (order: 0, 4096 bytes, linear)
+[    0.012022] Kernel command line: BOOT_IMAGE=(cd)/boot/kernel cdroot root=live:CDLABEL=COS_LIVE rd.live.dir=/ rd.live.squashimg=rootfs.squashfs net.ifnames=1 console=ttyS0 console=tty1 rd.cos.disable vga=795 nomodeset install-mode selinux=0 pd_ignore_unused clk_ignore_unused console=ttyUTC0,115200 earlycon=tegra_utc,mmio32,0xc5a0000 rd.live.overlay.overlayfs
+[    0.012107] Booted with the nomodeset parameter. Only the system framebuffer will be available
+[    0.012158] Unknown kernel command line parameters "cdroot install-mode vga=795", will be passed to user space.
+[    0.012168] random: crng init done
+[    0.012168] printk: log buffer data + meta data: 262144 + 1114112 = 1376256 bytes
+[    0.012521] Dentry cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+[    0.012700] Inode-cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.012732] Fallback order for Node 0: 0 
+[    0.012734] Built 1 zonelists, mobility grouping on.  Total pages: 767870
+[    0.012735] Policy zone: DMA32
+[    0.012935] mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+[    0.017335] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+[    0.023678] ftrace: allocating 64711 entries in 256 pages
+[    0.023679] ftrace: allocated 256 pages with 1 groups
+[    0.024084] Dynamic Preempt: lazy
+[    0.024113] rcu: Preemptible hierarchical RCU implementation.
+[    0.024113] rcu: 	RCU event tracing is enabled.
+[    0.024114] rcu: 	RCU restricting CPUs from NR_CPUS=8192 to nr_cpu_ids=2.
+[    0.024115] 	Trampoline variant of Tasks RCU enabled.
+[    0.024115] 	Rude variant of Tasks RCU enabled.
+[    0.024116] 	Tracing variant of Tasks RCU enabled.
+[    0.024116] rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+[    0.024117] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[    0.024122] RCU Tasks: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.024123] RCU Tasks Rude: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.029238] NR_IRQS: 524544, nr_irqs: 440, preallocated irqs: 16
+[    0.029412] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.029418] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+[    0.029492] kfence: initialized - using 2097152 bytes for 255 objects at 0x(____ptrval____)-0x(____ptrval____)
+[    0.029528] Console: colour dummy device 80x25
+[    0.029532] printk: legacy console [tty1] enabled
+[    0.029643] printk: console [ttyS0] enabled
+[    0.068491] ACPI: Core revision 20260408
+[    0.068766] clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns
+[    0.069271] APIC: Switch to symmetric I/O mode setup
+[    0.069622] x2apic enabled
+[    0.069873] APIC: Switched APIC routing to: physical x2apic
+[    0.070141] kvm-guest: APIC: send_IPI_mask() replaced with kvm_send_ipi_mask()
+[    0.070575] kvm-guest: APIC: send_IPI_mask_allbutself() replaced with kvm_send_ipi_mask_allbutself()
+[    0.071006] kvm-guest: setup PV IPIs
+[    0.071677] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+[    0.071980] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2df10e7656b, max_idle_ns: 440795364873 ns
+[    0.072504] Calibrating delay loop (skipped) preset value.. 6374.40 BogoMIPS (lpj=3187200)
+[    0.072964] x86/cpu: User Mode Instruction Prevention (UMIP) activated
+[    0.073541] CET detected: Indirect Branch Tracking enabled
+[    0.073808] Last level iTLB entries: 4KB 0, 2MB 0, 4MB 0
+[    0.074064] Last level dTLB entries: 4KB 0, 2MB 0, 4MB 0, 1GB 0
+[    0.074357] mitigations: Enabled attack vectors: user_kernel, user_user, guest_host, guest_guest, SMT mitigations: auto
+[    0.074505] Speculative Store Bypass: Mitigation: Speculative Store Bypass disabled via prctl
+[    0.074914] Spectre V2 : Mitigation: Enhanced / Automatic IBRS
+[    0.075504] Register File Data Sampling: Mitigation: Clear Register File
+[    0.075825] Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+[    0.076235] Spectre V2 : Spectre v2 / PBRSB-eIBRS: Retire a single CALL on VMEXIT
+[    0.076506] Spectre V2 : Enabling IBPB for BPF
+[    0.076743] Spectre V2 : mitigation: Enabling conditional Indirect Branch Prediction Barrier
+[    0.077202] x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+[    0.077504] x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+[    0.077849] x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+[    0.078505] x86/fpu: Supporting XSAVE feature 0x200: 'Protection Keys User registers'
+[    0.078931] x86/fpu: Supporting XSAVE feature 0x800: 'Control-flow User registers'
+[    0.079346] x86/fpu: Supporting XSAVE feature 0x1000: 'Control-flow Kernel registers (KVM only)'
+[    0.079505] x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+[    0.079830] x86/fpu: xstate_offset[9]:  832, xstate_sizes[9]:    8
+[    0.080505] x86/fpu: xstate_offset[11]:  840, xstate_sizes[11]:   16
+[    0.080839] x86/fpu: xstate_offset[12]:  856, xstate_sizes[12]:   24
+[    0.081173] x86/fpu: Enabled xstate features 0x1a07, context size is 880 bytes, using 'compacted' format.
+[    0.095182] pid_max: default: 32768 minimum: 301
+[    0.095522] Yama: becoming mindful.
+[    0.095798] LSM support for eBPF active
+[    0.096011] landlock: Up and running.
+[    0.096235] Mount-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.096508] Mountpoint-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.096967] VFS: Finished mounting rootfs on nullfs
+[    0.097391] smpboot: CPU0: 12th Gen Intel(R) Core(TM) i9-12900K (family: 0x6, model: 0x97, stepping: 0x2)
+[    0.097503] Performance Events: unsupported CPU family 6 model 151 no PMU driver, software events only.
+[    0.097516] signal: max sigframe size: 3632
+[    0.097753] rcu: Hierarchical SRCU implementation.
+[    0.098008] rcu: 	Max phase no-delay instances is 400.
+[    0.098308] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.098647] NMI watchdog: Perf NMI watchdog permanently disabled
+[    0.098986] smp: Bringing up secondary CPUs ...
+[    0.099302] smpboot: x86: Booting SMP configuration:
+[    0.099508] .... node  #0, CPUs:      #1
+[    0.099571] smp: Brought up 1 node, 2 CPUs
+[    0.099962] smpboot: Total of 2 processors activated (12748.80 BogoMIPS)
+[    0.100594] Memory: 2881228K/3071480K available (23040K kernel code, 4799K rwdata, 18488K rodata, 5300K init, 5384K bss, 182684K reserved, 0K cma-reserved)
+[    0.101422] devtmpfs: initialized
+[    0.101542] x86/mm: Memory block size: 128MB
+[    0.102002] posixtimers hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[    0.102512] futex hash table entries: 512 (32768 bytes on 1 NUMA nodes, total 32 KiB, linear).
+[    0.103066] xor: automatically using best checksumming function   avx       
+[    0.103587] PM: RTC time: 10:39:01, date: 2026-12-04
+[    0.104127] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.104621] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.105103] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.105512] audit: initializing netlink subsys (disabled)
+[    0.105837] audit: type=2000 audit(1796380742.488:1): state=initialized audit_enabled=0 res=1
+[    0.113701] thermal_sys: Registered thermal governor 'fair_share'
+[    0.113703] thermal_sys: Registered thermal governor 'bang_bang'
+[    0.114075] thermal_sys: Registered thermal governor 'step_wise'
+[    0.114392] thermal_sys: Registered thermal governor 'user_space'
+[    0.114511] cpuidle: using governor menu
+[    0.115119] acpiphp: ACPI Hot Plug PCI Controller Driver version: 0.5
+[    0.115578] PCI: Using configuration type 1 for base access
+[    0.115918] virt/tdx: TDX not supported by the host platform
+[    0.116234] kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+[    0.121511] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    0.121513] HugeTLB: 16380 KiB vmemmap can be freed for a 1.00 GiB page
+[    0.121514] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.121515] HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page
+[    0.133250] raid6: using avx2x2 recovery algorithm
+[    0.133323] fbcon: Taking over console
+[    0.133336] ACPI: Added _OSI(Module Device)
+[    0.133337] ACPI: Added _OSI(Processor Device)
+[    0.133338] ACPI: Added _OSI(Processor Aggregator Device)
+[    0.134800] ACPI: 1 ACPI AML tables successfully acquired and loaded
+[    0.138509] ACPI: \_SB_: platform _OSC: OS support mask [006e7eff]
+[    0.138587] ACPI: Interpreter enabled
+[    0.138594] ACPI: PM: (supports S0 S3 S4 S5)
+[    0.138596] ACPI: Using IOAPIC for interrupt routing
+[    0.138650] PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+[    0.138652] PCI: Using E820 reservations for host bridge windows
+[    0.138694] ACPI: Enabled 2 GPEs in block 00 to 0F
+[    0.139505] ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00-ff])
+[    0.139505] acpi PNP0A03:00: fail to add MMCONFIG information, can't access extended configuration space under this bridge
+[    0.139505] acpiphp: Slot [3] registered
+[    0.139505] acpiphp: Slot [4] registered
+[    0.139505] acpiphp: Slot [5] registered
+[    0.139505] acpiphp: Slot [6] registered
+[    0.139505] acpiphp: Slot [7] registered
+[    0.139505] acpiphp: Slot [8] registered
+[    0.139505] acpiphp: Slot [9] registered
+[    0.139505] acpiphp: Slot [10] registered
+[    0.139505] acpiphp: Slot [11] registered
+[    0.139505] acpiphp: Slot [12] registered
+[    0.139505] acpiphp: Slot [13] registered
+[    0.139505] acpiphp: Slot [14] registered
+[    0.139505] acpiphp: Slot [15] registered
+[    0.139505] acpiphp: Slot [16] registered
+[    0.139505] acpiphp: Slot [17] registered
+[    0.139505] acpiphp: Slot [18] registered
+[    0.139505] acpiphp: Slot [19] registered
+[    0.139505] acpiphp: Slot [20] registered
+[    0.139505] acpiphp: Slot [21] registered
+[    0.139505] acpiphp: Slot [22] registered
+[    0.139505] acpiphp: Slot [23] registered
+[    0.139505] acpiphp: Slot [24] registered
+[    0.139505] acpiphp: Slot [25] registered
+[    0.139505] acpiphp: Slot [26] registered
+[    0.139507] acpiphp: Slot [27] registered
+[    0.139514] acpiphp: Slot [28] registered
+[    0.139523] acpiphp: Slot [29] registered
+[    0.139533] acpiphp: Slot [30] registered
+[    0.139542] acpiphp: Slot [31] registered
+[    0.139551] PCI host bridge to bus 0000:00
+[    0.139553] pci_bus 0000:00: root bus resource [io  0x0000-0x0cf7 window]
+[    0.139555] pci_bus 0000:00: root bus resource [io  0x0d00-0xffff window]
+[    0.139556] pci_bus 0000:00: root bus resource [mem 0x000a0000-0x000bffff window]
+[    0.139557] pci_bus 0000:00: root bus resource [mem 0xbb800000-0xfebfffff window]
+[    0.139558] pci_bus 0000:00: root bus resource [mem 0x100000000-0x17fffffff window]
+[    0.139560] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    0.139585] pci 0000:00:00.0: [8086:1237] type 00 class 0x060000 conventional PCI endpoint
+[    0.139891] pci 0000:00:01.0: [8086:7000] type 00 class 0x060100 conventional PCI endpoint
+[    0.140202] pci 0000:00:01.1: [8086:7010] type 00 class 0x010180 conventional PCI endpoint
+[    0.140530] pci 0000:00:01.1: BAR 4 [io  0xc040-0xc04f]
+[    0.140559] pci 0000:00:01.1: BAR 0 [io  0x01f0-0x01f7]: legacy IDE quirk
+[    0.140560] pci 0000:00:01.1: BAR 1 [io  0x03f6]: legacy IDE quirk
+[    0.140562] pci 0000:00:01.1: BAR 2 [io  0x0170-0x0177]: legacy IDE quirk
+[    0.140563] pci 0000:00:01.1: BAR 3 [io  0x0376]: legacy IDE quirk
+[    0.140665] pci 0000:00:01.3: [8086:7113] type 00 class 0x068000 conventional PCI endpoint
+[    0.140898] pci 0000:00:01.3: quirk: [io  0x0600-0x063f] claimed by PIIX4 ACPI
+[    0.140903] pci 0000:00:01.3: quirk: [io  0x0700-0x070f] claimed by PIIX4 SMB
+[    0.141024] pci 0000:00:02.0: [1234:1111] type 00 class 0x030000 conventional PCI endpoint
+[    0.141707] pci 0000:00:02.0: BAR 0 [mem 0xfd000000-0xfdffffff pref]
+[    0.141720] pci 0000:00:02.0: BAR 2 [mem 0xfebf0000-0xfebf0fff]
+[    0.141741] pci 0000:00:02.0: ROM [mem 0xfebe0000-0xfebeffff pref]
+[    0.141768] pci 0000:00:02.0: Video device with shadowed ROM at [mem 0x000c0000-0x000dffff]
+[    0.141871] pci 0000:00:03.0: [8086:100e] type 00 class 0x020000 conventional PCI endpoint
+[    0.142473] pci 0000:00:03.0: BAR 0 [mem 0xfebc0000-0xfebdffff]
+[    0.142481] pci 0000:00:03.0: BAR 1 [io  0xc000-0xc03f]
+[    0.142503] pci 0000:00:03.0: ROM [mem 0xfeb80000-0xfebbffff pref]
+[    0.142503] ACPI: PCI: Interrupt link LNKA configured for IRQ 10
+[    0.142503] ACPI: PCI: Interrupt link LNKB configured for IRQ 10
+[    0.142503] ACPI: PCI: Interrupt link LNKC configured for IRQ 11
+[    0.142503] ACPI: PCI: Interrupt link LNKD configured for IRQ 11
+[    0.142503] ACPI: PCI: Interrupt link LNKS configured for IRQ 9
+[    0.143510] iommu: Default domain type: Translated
+[    0.143512] iommu: DMA domain TLB invalidation policy: lazy mode
+[    0.144544] SCSI subsystem initialized
+[    0.145521] ACPI: bus type USB registered
+[    0.145530] usbcore: registered new interface driver usbfs
+[    0.145534] usbcore: registered new interface driver hub
+[    0.145537] usbcore: registered new device driver usb
+[    0.145548] pps_core: LinuxPPS API ver. 1 registered
+[    0.145549] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.145551] PTP clock support registered
+[    0.145576] EDAC MC: Ver: 3.0.0
+[    0.146635] NetLabel: Initializing
+[    0.146636] NetLabel:  domain hash size = 128
+[    0.146637] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+[    0.146652] NetLabel:  unlabeled traffic allowed by default
+[    0.146655] mctp: management component transport protocol core
+[    0.146656] NET: Registered PF_MCTP protocol family
+[    0.146662] PCI: Using ACPI for IRQ routing
+[    0.146723] e820: register RAM buffer resource [mem 0x0009fc00-0x0009ffff]
+[    0.146725] e820: register RAM buffer resource [mem 0xbb7e0000-0xbbffffff]
+[    0.146760] pci 0000:00:02.0: vgaarb: setting as boot VGA device
+[    0.146762] pci 0000:00:02.0: vgaarb: bridge control possible
+[    0.146763] pci 0000:00:02.0: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none
+[    0.146765] vgaarb: loaded
+[    0.147545] hpet0: at MMIO 0xfed00000, IRQs 2, 8, 0
+[    0.147548] hpet0: 3 comparators, 64-bit 100.000000 MHz counter
+[    0.151879] clocksource: Switched to clocksource kvm-clock
+[    0.152381] VFS: Disk quotas dquot_6.6.0
+[    0.152381] VFS: Dquot-cache hash table entries: 512 (4096 bytes)
+[    0.152503] pnp: PnP ACPI init
+[    0.152503] ACPI: IRQ 4 override to edge(!), high(!)
+[    0.152503] pnp: PnP ACPI: found 5 devices
+[    0.157068] clocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns
+[    0.157096] NET: Registered PF_INET protocol family
+[    0.157137] IP idents hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.157545] tcp_listen_portaddr_hash hash table entries: 2048 (order: 3, 32768 bytes, linear)
+[    0.157561] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.157577] TCP established hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.157646] TCP bind hash table entries: 32768 (order: 8, 1048576 bytes, linear)
+[    0.157679] TCP: Hash tables configured (established 32768 bind 32768)
+[    0.157707] MPTCP token hash table entries: 4096 (order: 5, 98304 bytes, linear)
+[    0.157723] UDP hash table entries: 2048 (order: 5, 131072 bytes, linear)
+[    0.157744] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.157748] NET: Registered PF_XDP protocol family
+[    0.157756] pci_bus 0000:00: resource 4 [io  0x0000-0x0cf7 window]
+[    0.157758] pci_bus 0000:00: resource 5 [io  0x0d00-0xffff window]
+[    0.157760] pci_bus 0000:00: resource 6 [mem 0x000a0000-0x000bffff window]
+[    0.157761] pci_bus 0000:00: resource 7 [mem 0xbb800000-0xfebfffff window]
+[    0.157762] pci_bus 0000:00: resource 8 [mem 0x100000000-0x17fffffff window]
+[    0.157780] pci 0000:00:01.0: PIIX3: Enabling Passive Release
+[    0.157786] pci 0000:00:00.0: Limiting direct PCI/PCI transfers
+[    0.157819] PCI: CLS 0 bytes, default 64
+[    0.157889] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2df10e7656b, max_idle_ns: 440795364873 ns
+[    0.157916] Trying to unpack rootfs image as initramfs...
+[    0.163250] Initialise system trusted keyrings
+[    0.163259] Key type blacklist registered
+[    0.165092] workingset: timestamp_bits=36 (anon: 31) max_order=20 bucket_order=0 (anon: 0)
+[    0.165247] integrity: Platform Keyring initialized
+[    0.165250] integrity: Machine keyring initialized
+[    0.166281] cryptd: max_cpu_qlen set to 1000
+[    0.182928] NET: Registered PF_ALG protocol family
+[    0.182933] Key type asymmetric registered
+[    0.182934] Asymmetric key parser 'x509' registered
+[    0.182959] alg: full crypto tests enabled.  This is intended for developer use only.
+[    0.185459] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 244)
+[    0.185773] io scheduler mq-deadline registered
+[    0.185775] io scheduler kyber registered
+[    0.185780] io scheduler bfq registered
+[    0.185819] raid6: skipped pq benchmark and selected avx2x4
+[    0.187476] atomic64_test: passed for x86-64 platform with CX8 and with SSE
+[    0.187557] input: Power Button as /devices/platform/LNXPWRBN:00/input/input0
+[    0.187580] ACPI: button: Power Button [PWRF]
+[    0.189165] Serial: 8250/16550 driver, 32 ports, IRQ sharing enabled
+[    0.189248] 00:04: ttyS0 I/O:0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+[    0.190686] Non-volatile memory driver v1.3
+[    0.190737] ACPI: bus type drm_connector registered
+[    0.191820] scsi host0: ata_piix
+[    0.191865] scsi host1: ata_piix
+[    0.191876] ata1: PATA max MWDMA2 cmd 0x1f0 ctl 0x3f6 bmdma 0xc040 irq 14 lpm-pol 0
+[    0.191877] ata2: PATA max MWDMA2 cmd 0x170 ctl 0x376 bmdma 0xc048 irq 15 lpm-pol 0
+[    0.191995] usbcore: registered new interface driver usbserial_generic
+[    0.191998] usbserial: USB Serial support registered for generic
+[    0.192011] i8042: PNP: PS/2 Controller [PNP0303:KBD,PNP0f13:MOU] at 0x60,0x64 irq 1,12
+[    0.192404] serio: i8042 KBD port at 0x60,0x64 irq 1
+[    0.192407] serio: i8042 AUX port at 0x60,0x64 irq 12
+[    0.195285] mousedev: PS/2 mouse device common for all mice
+[    0.195316] rtc_cmos PNP0B00:00: RTC can wake from S4
+[    0.195528] rtc_cmos PNP0B00:00: registered as rtc0
+[    0.195557] rtc_cmos PNP0B00:00: setting system clock to 2026-12-04T10:39:01 UTC (1796380741)
+[    0.195586] rtc_cmos PNP0B00:00: alarms up to one day, y3k, 242 bytes nvram, hpet irqs
+[    0.195598] device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
+[    0.195602] device-mapper: uevent: version 1.0.3
+[    0.195631] device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+[    0.195705] input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input1
+[    0.195738] intel_pstate: HWP-disabled hybrid CPU is not supported
+[    0.195840] simple-framebuffer simple-framebuffer.0: [drm] Registered 1 planes with drm panic
+[    0.200535] [drm] Initialized simpledrm 1.0.0 for simple-framebuffer.0 on minor 0
+[    0.202783] Console: switching to colour frame buffer device 160x64
+[    0.203703] input: VirtualPS/2 VMware VMMouse as /devices/platform/i8042/serio1/input/input4
+[    0.203792] input: VirtualPS/2 VMware VMMouse as /devices/platform/i8042/serio1/input/input3
+[    0.206541] simple-framebuffer simple-framebuffer.0: [drm] fb0: simpledrmdrmfb frame buffer device
+[    0.206581] hid: raw HID events driver (C) Jiri Kosina
+[    0.206606] usbcore: registered new interface driver usbhid
+[    0.206618] usbhid: USB HID core driver
+[    0.206666] drop_monitor: Initializing network drop monitor service
+[    0.206724] Initializing XFRM netlink socket
+[    0.206742] NET: Registered PF_INET6 protocol family
+[    0.209300] Segment Routing with IPv6
+[    0.209309] RPL Segment Routing with IPv6
+[    0.209321] In-situ OAM (IOAM) with IPv6
+[    0.209339] mip6: Mobile IPv6
+[    0.209347] NET: Registered PF_PACKET protocol family
+[    0.211317] IPI shorthand broadcast: enabled
+[    0.212356] sched_clock: Marking stable (172002739, 40085356)->(216393499, -4305404)
+[    0.213126] registered taskstats version 1
+[    0.215156] Loading compiled-in X.509 certificates
+[    0.222469] Loaded X.509 cert 'Build time autogenerated kernel key: 9d52b667f38f6924d98e21b606ded7b18a6ab866'
+[    0.226092] Demotion targets for Node 0: null
+[    0.226109] page_owner is disabled
+[    0.226126] Key type .fscrypt registered
+[    0.226135] Key type fscrypt-provisioning registered
+[    0.226320] Btrfs loaded, zoned=yes, fsverity=yes
+[    0.226344] Key type big_key registered
+[    0.350161] ata2: found unknown device (class 0)
+[    0.350500] ata2.00: ATAPI: QEMU DVD-ROM, 2.5+, max UDMA/100
+[    0.350938] ata1: found unknown device (class 0)
+[    0.352077] ata1.00: ATAPI: QEMU DVD-ROM, 2.5+, max UDMA/100
+[    0.352946] scsi 0:0:0:0: CD-ROM            QEMU     QEMU DVD-ROM     2.5+ PQ: 0 ANSI: 5
+[    0.358466] sr 0:0:0:0: [sr0] scsi3-mmc drive: 4x/4x cd/rw xa/form2 tray
+[    0.366218] cdrom: Uniform CD-ROM driver Revision: 3.20
+[    0.371568] sr 0:0:0:0: Attached scsi generic sg0 type 5
+[    0.371775] scsi 1:0:0:0: CD-ROM            QEMU     QEMU DVD-ROM     2.5+ PQ: 0 ANSI: 5
+[    0.384339] sr 1:0:0:0: [sr1] scsi3-mmc drive: 4x/4x cd/rw xa/form2 tray
+[    0.399440] sr 1:0:0:0: Attached scsi generic sg1 type 5
+[    1.838490] Freeing initrd memory: 55828K
+[    1.847511] Key type encrypted registered
+[    1.847530] ima: No TPM chip found, activating TPM-bypass!
+[    1.848164] Loading compiled-in module X.509 certificates
+[    1.849732] Loaded X.509 cert 'Build time autogenerated kernel key: 9d52b667f38f6924d98e21b606ded7b18a6ab866'
+[    1.851561] ima: Allocated hash algorithm: sha256
+[    1.853183] ima: No architecture policies found
+[    1.853806] evm: Initialising EVM extended attributes:
+[    1.854846] evm: security.selinux
+[    1.856041] evm: security.SMACK64 (disabled)
+[    1.857205] evm: security.SMACK64EXEC (disabled)
+[    1.857808] evm: security.SMACK64TRANSMUTE (disabled)
+[    1.858671] evm: security.SMACK64MMAP (disabled)
+[    1.859798] evm: security.apparmor (disabled)
+[    1.860978] evm: security.ima
+[    1.861912] evm: security.capability
+[    1.862824] evm: HMAC attrs: 0x1
+[    1.866094] alg: No test for 842 (842-scomp)
+[    1.944316] PM:   Magic number: 6:529:678
+[    1.945099] RAS: Correctable Errors collector initialized.
+[    1.951933] clk: Not disabling unused clocks
+[    1.953602] PM: genpd: Not disabling unused power domains
+[    1.976592] Freeing unused decrypted memory: 2028K
+[    1.979202] Freeing unused kernel image (initmem) memory: 5300K
+[    1.979992] Write protecting the kernel read-only data: 45056k
+[    1.985933] Freeing unused kernel image (text/rodata gap) memory: 1532K
+[    1.991261] Freeing unused kernel image (rodata/data gap) memory: 1992K
+[    2.001718] x86/mm: Checked W+X mappings: passed, no W+X pages found.
+[    2.004080] Run /init as init process
+[    2.013821] systemd[1]: Successfully made /usr/ read-only.
+[    2.014871] systemd[1]: systemd 262.1 running in system mode (+PAM -AUDIT -SELINUX -APPARMOR +IMA +IPE +SMACK +SECCOMP -GNUTLS +OPENSSL +ACL +BLKID -CURL -ELFUTILS -FIDO2 -IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK -PCRE2 -PWQUALITY -P11KIT -QRENCODE +TPM2 -BZIP2 +LZ4 +XZ +ZLIB +ZSTD -BPF_FRAMEWORK -BTF -XKBCOMMON -UTMP -LIBARCHIVE)
+[    2.017241] systemd[1]: Detected virtualization kvm.
+[    2.017969] systemd[1]: Detected architecture x86-64.
+[    2.018841] systemd[1]: Running in initrd.
+[    2.020489] systemd[1]: Initializing machine ID from random generator.
+[    2.021282] systemd[1]: No hostname configured, using default hostname.
+[    2.022028] systemd[1]: Hostname set to <localhost>.
+[    2.054394] dracut Warning: Kernel command line option 'rd.live.overlay.overlayfs' is deprecated, use 'rd.overlay' instead.
+[    2.075161] systemd[1]: Queued start job for default target Initrd Default Target.
+[    2.080881] systemd[1]: Created slice Slice /system/modprobe.
+[    2.082601] systemd[1]: Started Dispatch Password Requests to Console Directory Watch.
+[    2.084161] systemd[1]: Reached target Initrd /usr File System.
+[    2.085692] systemd[1]: Reached target Path Units.
+[    2.087258] systemd[1]: Reached target Slice Units.
+[    2.088827] systemd[1]: Reached target Swaps.
+[    2.090556] systemd[1]: Reached target Timer Units.
+[    2.092080] systemd[1]: Reached target Local Verity Protected Volumes.
+[    2.093927] systemd[1]: Listening on Open-iSCSI iscsid Socket.
+[    2.095665] systemd[1]: Listening on Open-iSCSI iscsiuio Socket.
+[    2.097490] systemd[1]: Listening on Journal Socket (/dev/log).
+[    2.099062] systemd[1]: Listening on Journal Sockets.
+[    2.100972] systemd[1]: Listening on Network Management Netlink Socket.
+[    2.102779] systemd[1]: Listening on udev Kernel Socket.
+[    2.104535] systemd[1]: Listening on udev Varlink Socket.
+[    2.106105] systemd[1]: Reached target Socket Units.
+[    2.110138] systemd[1]: Starting Create List of Static Device Nodes...
+[    2.112128] systemd[1]: Load Kernel Module dm_mod skipped, unmet condition check ConditionKernelModuleLoaded=!dm_mod
+[    2.113760] systemd[1]: Starting Load Kernel Module dm_multipath...
+[    2.117168] systemd[1]: Starting Load Kernel Module loop...
+[    2.119022] systemd[1]: Early Battery Level Check skipped, unmet condition check ConditionDirectoryNotEmpty=/sys/class/power_supply
+[    2.120156] systemd[1]: Reached target Initrd Root Device.
+[    2.121466] loop: module loaded
+[    2.128136] systemd[1]: Starting Journal Service...
+[    2.130216] systemd[1]: Load Kernel Modules skipped, no trigger condition checks were met.
+[    2.132148] systemd[1]: Starting Generate Network Units from Kernel Command Line...
+[    2.134689] systemd[1]: TPM PCR NvPCR Initialization Separator skipped, unmet condition check ConditionSecurity=measured-os
+[    2.136555] systemd[1]: TPM PCR OS Separator skipped, unmet condition check ConditionSecurity=measured-os
+[    2.137661] systemd[1]: TPM PCR Barrier (initrd) skipped, unmet condition check ConditionSecurity=measured-os
+[    2.138345] systemd-journald[338]: Collecting audit messages is disabled.
+[    2.141121] systemd[1]: Starting Apply Kernel Variables...
+[    2.146845] systemd[1]: Starting Virtual Console Setup...
+[    2.150094] systemd[1]: Started Journal Service.
+[    2.234133] Loading iSCSI transport class v2.0-870.
+[    2.237580] iscsi: registered transport (tcp)
+[    2.244230] iscsi: registered transport (qla4xxx)
+[    2.245387] QLogic iSCSI HBA Driver
+[    2.248545] libcxgbi:libcxgbi_init_module: Chelsio iSCSI driver library libcxgbi v0.9.1-ko (Apr. 2015)
+[    2.253262] Chelsio T3 iSCSI Driver cxgb3i v2.0.1-ko (Apr. 2015)
+[    2.253892] iscsi: registered transport (cxgb3i)
+[    2.266784] Chelsio T4-T6 iSCSI Driver cxgb4i v0.9.5-ko (Apr. 2015)
+[    2.267830] iscsi: registered transport (cxgb4i)
+[    2.268791] cxgb4i:cxgb4i_init_module: cxgb4i dcb enabled.
+[    2.272017] cnic: QLogic cnicDriver v2.5.22 (July 20, 2015)
+[    2.274399] QLogic NetXtreme II iSCSI Driver bnx2i v2.7.10.1 (Jul 16, 2014)
+[    2.275291] iscsi: registered transport (bnx2i)
+[    2.278824] iscsi: registered transport (be2iscsi)
+[    2.280008] In beiscsi_module_init, tt=00000000a41b2763
+[    2.382416] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    2.387539] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    2.388454] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[    2.500596] e1000: Intel(R) PRO/1000 Network Driver
+[    2.501621] e1000: Copyright (c) 1999-2006 Intel Corporation.
+[    2.502757] ACPI: \_SB_.LNKC: Enabled at IRQ 11
+[    2.507764] Floppy drive(s): fd0 is 2.88M AMI BIOS
+[    2.526409] FDC 0 is a S82078B
+[    2.790241] e1000 0000:00:03.0 eth0: (PCI:33MHz:32-bit) xx:xx:xx:xx:xx:xx
+[    2.790799] e1000 0000:00:03.0 eth0: Intel(R) PRO/1000 Network Connection
+[    2.793424] e1000 0000:00:03.0 ens3: renamed from eth0
+[    3.115204] loop0: detected capacity change from 0 to 518120
+[    3.131525] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    3.296368] I/O error, dev fd0, sector 0 op 0x0:(READ) flags 0x0 phys_seg 1 prio class 2
+[    3.302430] floppy: error 10 while reading block 0
+[    3.390704] /dev/sr1: Can't open blockdev
+[    3.452029] /dev/sr1: Can't open blockdev
+[    3.480240] I/O error, dev fd0, sector 0 op 0x0:(READ) flags 0x0 phys_seg 1 prio class 2
+[    3.485558] floppy: error 10 while reading block 0
+[    3.563627] /dev/sr1: Can't open blockdev
+[    3.602652] /dev/sr1: Can't open blockdev
+[    3.759129] I/O error, dev fd0, sector 0 op 0x0:(READ) flags 0x0 phys_seg 1 prio class 2
+[    3.760162] floppy: error 10 while reading block 0
+[    3.828607] /dev/sr1: Can't open blockdev
+[    3.874669] /dev/sr1: Can't open blockdev
+[    3.906404] I/O error, dev fd0, sector 0 op 0x0:(READ) flags 0x0 phys_seg 1 prio class 2
+[    3.911924] floppy: error 10 while reading block 0
+[    3.991733] /dev/sr1: Can't open blockdev
+[    4.035693] /dev/sr1: Can't open blockdev
+[    4.057993] evm: overlay not supported
+[    4.839495] e1000: ens3 NIC Link is Up 1000 Mbps Full Duplex, Flow Control: RX
+[    4.970984] systemd-journald[338]: Received SIGTERM from PID 1 (systemd).
+[    4.995396] systemd[1]: systemd 262.1 running in system mode (+PAM -AUDIT -SELINUX -APPARMOR +IMA +IPE +SMACK +SECCOMP -GNUTLS +OPENSSL +ACL +BLKID -CURL -ELFUTILS -FIDO2 -IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK -PCRE2 -PWQUALITY -P11KIT -QRENCODE +TPM2 -BZIP2 +LZ4 +XZ +ZLIB +ZSTD -BPF_FRAMEWORK -BTF -XKBCOMMON -UTMP -LIBARCHIVE)
+[    4.997369] systemd[1]: Detected virtualization kvm.
+[    4.998091] systemd[1]: Detected architecture x86-64.
+[    5.079673] Guest personality initialized and is inactive
+[    5.080504] VMCI host device registered (name=vmci, major=10, minor=260)
+[    5.080962] Initialized host personality
+[    5.084984] NET: Registered PF_VSOCK protocol family
+[    5.211500] systemd[1]: initrd-switch-root.service: Deactivated successfully.
+[    5.212448] systemd[1]: Stopped Switch Root.
+[    5.214377] systemd[1]: systemd-journald.service: Scheduled restart job, restart counter is at 1.
+[    5.215300] systemd[1]: Created slice Slice /system/serial-getty.
+[    5.216840] systemd[1]: Created slice User and Session Slice.
+[    5.218335] systemd[1]: Started Dispatch Password Requests to Console Directory Watch.
+[    5.219842] systemd[1]: Started Forward Password Requests to Wall Directory Watch.
+[    5.221497] systemd[1]: Set up automount Arbitrary Executable File Formats File System Automount Point.
+[    5.222956] systemd[1]: Expecting device /dev/ttyS0...
+[    5.224595] systemd[1]: Reached target Local dm-clone Devices.
+[    5.226147] systemd[1]: Stopped target Switch Root.
+[    5.227696] systemd[1]: Stopped target Initrd File Systems.
+[    5.229390] systemd[1]: Stopped target Initrd Root File System.
+[    5.230996] systemd[1]: Reached target Local Integrity Protected Volumes.
+[    5.232831] systemd[1]: Reached target Slice Units.
+[    5.234634] systemd[1]: Reached target Swaps.
+[    5.236185] systemd[1]: Reached target Local Verity Protected Volumes.
+[    5.238348] systemd[1]: Listening on Query the User Interactively for a Password.
+[    5.240501] systemd[1]: Listening on Credential Encryption/Decryption.
+[    5.242613] systemd[1]: Listening on Disk Encryption Enrollment Service Socket.
+[    5.244910] systemd[1]: Listening on Factory Reset Management.
+[    5.247043] systemd[1]: Listening on Hostname Service Socket.
+[    5.249136] systemd[1]: Journal Audit Socket skipped, unmet condition check ConditionSecurity=audit
+[    5.250056] systemd[1]: Listening on DDI File System Mounter Socket.
+[    5.252840] systemd[1]: Listening on Console Output Muting Service Socket.
+[    5.255099] systemd[1]: Listening on Network Management Metrics Varlink Socket.
+[    5.257143] systemd[1]: Listening on Network Management Varlink Socket.
+[    5.259139] systemd[1]: Listening on Network Management Netlink Socket.
+[    5.261128] systemd[1]: Listening on Userspace Out-Of-Memory (OOM) Killer Socket.
+[    5.262986] systemd[1]: TPM PCR Measurements skipped, unmet condition check ConditionSecurity=measured-os
+[    5.264143] systemd[1]: Make TPM PCR Policy skipped, unmet condition check ConditionSecurity=measured-uki
+[    5.265868] systemd[1]: Listening on Report System Basic Metrics Socket.
+[    5.268793] systemd[1]: Listening on CGroup Report Varlink Socket.
+[    5.271467] systemd[1]: Listening on Report Files Metrics Socket.
+[    5.274328] systemd[1]: Listening on Report Signing Socket (Local Software Key).
+[    5.276230] systemd[1]: Report Signing Socket (TPM2) skipped, unmet condition check ConditionSecurity=measured-uki
+[    5.277170] systemd[1]: Report Signing Socket (configfs-tsm) skipped, unmet condition check ConditionSecurity=cvm
+[    5.278580] systemd[1]: Listening on System Report Socket.
+[    5.280726] systemd[1]: Listening on Resolve Monitor Varlink Socket.
+[    5.283112] systemd[1]: Listening on Resolve Service Varlink Socket.
+[    5.285665] systemd[1]: Listening on Simple Block Device Backed Storage Provider.
+[    5.288356] systemd[1]: Listening on Simple File System Backed Storage Provider.
+[    5.290725] systemd[1]: Listening on System Install Tool.
+[    5.292778] systemd[1]: Recompute TPM PCR Policy on Completed System Update skipped, unmet condition check ConditionSecurity=measured-uki
+[    5.293973] systemd[1]: Listening on udev Varlink Socket.
+[    5.304134] systemd[1]: Mounting Huge Pages File System...
+[    5.307858] systemd[1]: Mounting POSIX Message Queue File System...
+[    5.313661] systemd[1]: Mounting Kernel Debug File System...
+[    5.317039] systemd[1]: Mounting Kernel Trace File System...
+[    5.323441] systemd[1]: Mounting Temporary Directory /tmp...
+[    5.326579] systemd[1]: Starting Create List of Static Device Nodes...
+[    5.329023] systemd[1]: Load Kernel Module configfs skipped, unmet condition check ConditionKernelModuleLoaded=!configfs
+[    5.330744] systemd[1]: Load Kernel Module dm_multipath skipped, unmet condition check ConditionKernelModuleLoaded=!dm_multipath
+[    5.331958] systemd[1]: Load Kernel Module drm skipped, unmet condition check ConditionKernelModuleLoaded=!drm
+[    5.333707] systemd[1]: Starting Load Kernel Module fuse...
+[    5.336089] systemd[1]: Clear SysFail Entry If The Boot Is Successful skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/LoaderEntrySysFail-4a67b082-0a4c-41cf-b6c7-440b29bb8c4f
+[    5.338852] systemd[1]: Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+[    5.346860] fuse: init (API version 7.46)
+[    5.348483] systemd[1]: Starting Journal Service...
+[    5.351736] systemd[1]: Starting Load Kernel Modules...
+[    5.357643] systemd[1]: Starting Generate Network Units from Kernel Command Line...
+[    5.360591] systemd[1]: TPM PCR Machine ID Measurement skipped, unmet condition check ConditionSecurity=measured-os
+[    5.361885] systemd[1]: TPM PCR OS Separator skipped, unmet condition check ConditionSecurity=measured-os
+[    5.364270] systemd[1]: Starting Remount Root and Kernel File Systems...
+[    5.366738] systemd[1]: Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-os
+[    5.368810] systemd[1]: TPM PCR NvPCR Initialization Separator skipped, unmet condition check ConditionPathExists=/etc/initrd-release
+[    5.370067] systemd[1]: Reached target Local Encrypted Volumes.
+[    5.370917] systemd-journald[1076]: Collecting audit messages is disabled.
+[    5.374057] systemd[1]: TPM NvPCR Product ID Measurement skipped, unmet condition check ConditionSecurity=measured-os
+[    5.375900] systemd[1]: Starting Load udev Rules from Credentials...
+[    5.386162] systemd[1]: Starting Coldplug All udev Devices...
+[    5.391285] systemd[1]: Started Journal Service.
+[    5.500963] systemd-journald[1076]: Received client request to flush runtime journal.
+[    6.105920] Error: Driver 'pcspkr' is already registered, aborting...
+[    7.479111] I/O error, dev fd0, sector 0 op 0x0:(READ) flags 0x0 phys_seg 1 prio class 2
+[    7.553780] /dev/sr1: Can't open blockdev
+[    7.600675] /dev/sr1: Can't open blockdev
+[    7.626175] I/O error, dev fd0, sector 0 op 0x0:(READ) flags 0x0 phys_seg 1 prio class 2
+[    7.694684] /dev/sr1: Can't open blockdev
+[    7.735915] /dev/sr1: Can't open blockdev
+[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;start=51270cad69b24643afe02b1e92600e8b;user=root;hostname=kairos-250b;machineid=250ba5066c824090b2b0aba3edaa81dc;bootid=573fb907bf754433aece8d5f12ad1324;pid=1346;pidfdid=4802;comm=(agetty);servicename=serial-getty@ttyS0.service;invocationid=49bd8a1b825340c09ebbb33b392ecca2;type=service\P+q6E616D65\
+kairos-250b login: root (automatic login)
+
+]3008;start=3e3476cff3a44e1c81b7dceb3dccfaac;user=root;hostname=kairos-250b;machineid=250ba5066c824090b2b0aba3edaa81dc;bootid=573fb907bf754433aece8d5f12ad1324;pid=1346;pidfdid=4802;comm=login;targetuser=root;sessionid=1;type=session\Welcome to Kairos!
+
+Refer to https://kairos.io for documentation.
+]3008;start=53c8565b0c904413872169e0642c2080;user=root;hostname=kairos-250b;machineid=250ba5066c824090b2b0aba3edaa81dc;bootid=573fb907bf754433aece8d5f12ad1324;pid=1346;pidfdid=4802;comm=login;targetuser=root;sessionid=1;type=session\]3008;start=bd9babaf-6b9d-4e43-8172-377adb24c069;type=shell;machineid=250ba5066c824090b2b0aba3edaa81dc;user=root;hostname=kairos-250b;bootid=573fb907-bf75-4433-aece-8d5f12ad1324;pid=1405;cwd=/root\[root@kairos-250b ~]# 
+]3008;end=6fca5e57-521c-437d-a330-53a98071f710;exit=success\]3008;start=bd9babaf-6b9d-4e43-8172-377adb24c069;type=shell;machineid=250ba5066c824090b2b0aba3edaa81dc;user=root;hostname=kairos-250b;bootid=573fb907-bf75-4433-aece-8d5f12ad1324;pid=1405;cwd=/root\[root@kairos-250b ~]# uname -r; cat /etc/os-release | head -3
+]3008;start=b9b8d070-4e99-4300-b93b-6821d698cb14;type=command;machineid=250ba5066c824090b2b0aba3edaa81dc;user=root;hostname=kairos-250b;bootid=573fb907-bf75-4433-aece-8d5f12ad1324;pid=1405;cwd=/root\7.3.0-hadron
+NAME="Hadron Linux"
+PRETTY_NAME="Hadron Linux"
+ID=hadron
+]3008;end=b9b8d070-4e99-4300-b93b-6821d698cb14;exit=success\]3008;start=bd9babaf-6b9d-4e43-8172-377adb24c069;type=shell;machineid=250ba5066c824090b2b0aba3edaa81dc;user=root;hostname=kairos-250b;bootid=573fb907-bf75-4433-aece-8d5f12ad1324;pid=1405;cwd=/root\[root@kairos-250b ~]# <.so.* /usr/lib/libnvpair.so.*; ls /usr/lib/modules/
+]3008;start=7f18012a-52eb-47fa-8d2e-78e7d8602f29;type=command;machineid=250ba5066c824090b2b0aba3edaa81dc;user=root;hostname=kairos-250b;bootid=573fb907-bf75-4433-aece-8d5f12ad1324;pid=1405;cwd=/root\lrwxrwxrwx 1 root root      18 Dec  4 10:28 /usr/lib/libnvpair.so.3 -> libnvpair.so.3.1.0
+-rwxr-xr-x 1 root root   95112 Dec  4 10:28 /usr/lib/libnvpair.so.3.1.0
+lrwxrwxrwx 1 root root      15 Dec  4 10:28 /usr/lib/libzfs.so.7 -> libzfs.so.7.0.0
+-rwxr-xr-x 1 root root  452968 Dec  4 10:28 /usr/lib/libzfs.so.7.0.0
+lrwxrwxrwx 1 root root      17 Dec  4 10:28 /usr/lib/libzpool.so.7 -> libzpool.so.7.0.0
+-rwxr-xr-x 1 root root 3765200 Dec  4 10:28 /usr/lib/libzpool.so.7.0.0
+7.2.11-hadron  7.3.0-hadron
+]3008;end=7f18012a-52eb-47fa-8d2e-78e7d8602f29;exit=success\]3008;start=bd9babaf-6b9d-4e43-8172-377adb24c069;type=shell;machineid=250ba5066c824090b2b0aba3edaa81dc;user=root;hostname=kairos-250b;bootid=573fb907-bf75-4433-aece-8d5f12ad1324;pid=1405;cwd=/root\[root@kairos-250b ~]# zfs version; echo rc=$?
+]3008;start=10c5df47-8e58-4420-832b-39cced920312;type=command;machineid=250ba5066c824090b2b0aba3edaa81dc;user=root;hostname=kairos-250b;bootid=573fb907-bf75-4433-aece-8d5f12ad1324;pid=1405;cwd=/root\The ZFS modules cannot be auto-loaded.
+Try running 'modprobe zfs' as root to manually load them.
+rc=1
+]3008;end=10c5df47-8e58-4420-832b-39cced920312;exit=success\]3008;start=bd9babaf-6b9d-4e43-8172-377adb24c069;type=shell;machineid=250ba5066c824090b2b0aba3edaa81dc;user=root;hostname=kairos-250b;bootid=573fb907-bf75-4433-aece-8d5f12ad1324;pid=1405;cwd=/root\[root@kairos-250b ~]# zpool version; echo rc=$?
+]3008;start=53cd96dc-c76f-47d6-a575-f916d0bf95c6;type=command;machineid=250ba5066c824090b2b0aba3edaa81dc;user=root;hostname=kairos-250b;bootid=573fb907-bf75-4433-aece-8d5f12ad1324;pid=1405;cwd=/root\The ZFS modules cannot be auto-loaded.
+Try running 'modprobe zfs' as root to manually load them.
+rc=1
+]3008;end=53cd96dc-c76f-47d6-a575-f916d0bf95c6;exit=success\]3008;start=bd9babaf-6b9d-4e43-8172-377adb24c069;type=shell;machineid=250ba5066c824090b2b0aba3edaa81dc;user=root;hostname=kairos-250b;bootid=573fb907-bf75-4433-aece-8d5f12ad1324;pid=1405;cwd=/root\[root@kairos-250b ~]# zpool --version; echo rc=$?
+]3008;start=42591683-1abd-4b72-bf76-ed294a80d2a3;type=command;machineid=250ba5066c824090b2b0aba3edaa81dc;user=root;hostname=kairos-250b;bootid=573fb907-bf75-4433-aece-8d5f12ad1324;pid=1405;cwd=/root\zfs-2.4.5-1
+zfs_version_kernel() failed: No such file or directory
+rc=1
+]3008;end=42591683-1abd-4b72-bf76-ed294a80d2a3;exit=success\]3008;start=bd9babaf-6b9d-4e43-8172-377adb24c069;type=shell;machineid=250ba5066c824090b2b0aba3edaa81dc;user=root;hostname=kairos-250b;bootid=573fb907-bf75-4433-aece-8d5f12ad1324;pid=1405;cwd=/root\[root@kairos-250b ~]# </usr/lib/libzfs.so.7.0.0 | sort -u; echo grep-rc=$?
+]3008;start=e027c20c-ab75-45b4-ba76-3adc1a3af33d;type=command;machineid=250ba5066c824090b2b0aba3edaa81dc;user=root;hostname=kairos-250b;bootid=573fb907-bf75-4433-aece-8d5f12ad1324;pid=1405;cwd=/root\/usr/lib/libzfs.so.7.0.0:zfs-2.4.5
+grep-rc=0
+]3008;end=e027c20c-ab75-45b4-ba76-3adc1a3af33d;exit=success\]3008;start=bd9babaf-6b9d-4e43-8172-377adb24c069;type=shell;machineid=250ba5066c824090b2b0aba3edaa81dc;user=root;hostname=kairos-250b;bootid=573fb907-bf75-4433-aece-8d5f12ad1324;pid=1405;cwd=/root\[root@kairos-250b ~]# <\.4\.[0-9]+-1' /usr/lib/libzpool.so.7.0.0 | sort -u
+]3008;start=5ad24b25-5840-44e9-ab57-bfda6cec078b;type=command;machineid=250ba5066c824090b2b0aba3edaa81dc;user=root;hostname=kairos-250b;bootid=573fb907-bf75-4433-aece-8d5f12ad1324;pid=1405;cwd=/root\]3008;end=5ad24b25-5840-44e9-ab57-bfda6cec078b;exit=success\]3008;start=bd9babaf-6b9d-4e43-8172-377adb24c069;type=shell;machineid=250ba5066c824090b2b0aba3edaa81dc;user=root;hostname=kairos-250b;bootid=573fb907-bf75-4433-aece-8d5f12ad1324;pid=1405;cwd=/root\[root@kairos-250b ~]# ldd /usr/sbin/zpool; echo rc=$?
+]3008;start=06ec7e0b-ab5f-4821-b2ed-2239d3ee8dc5;type=command;machineid=250ba5066c824090b2b0aba3edaa81dc;user=root;hostname=kairos-250b;bootid=573fb907-bf75-4433-aece-8d5f12ad1324;pid=1405;cwd=/root\	/lib/ld-musl-x86_64.so.1 (0x7f7f65159000)
+	libzfs.so.7 => /lib/libzfs.so.7 (0x7f7f650eb000)
+	libuutil.so.3 => /lib/libuutil.so.3 (0x7f7f650de000)
+	libnvpair.so.3 => /lib/libnvpair.so.3 (0x7f7f650cb000)
+	libudev.so.1 => /lib/libudev.so.1 (0x7f7f65090000)
+	libblkid.so.1 => /lib/libblkid.so.1 (0x7f7f65061000)
+	libuuid.so.1 => /lib/libuuid.so.1 (0x7f7f65058000)
+	libc.so => /lib/ld-musl-x86_64.so.1 (0x7f7f65159000)
+	libzfs_core.so.3 => /lib/libzfs_core.so.3 (0x7f7f6504b000)
+	libtirpc.so.3 => /lib/libtirpc.so.3 (0x7f7f6502c000)
+	libcrypto.so.3 => /lib/libcrypto.so.3 (0x7f7f64b96000)
+	libz.so.1 => /lib/libz.so.1 (0x7f7f64b82000)
+	libucontext.so.1 => /lib/libucontext.so.1 (0x7f7f64b7d000)
+rc=0
+]3008;end=06ec7e0b-ab5f-4821-b2ed-2239d3ee8dc5;exit=success\]3008;start=bd9babaf-6b9d-4e43-8172-377adb24c069;type=shell;machineid=250ba5066c824090b2b0aba3edaa81dc;user=root;hostname=kairos-250b;bootid=573fb907-bf75-4433-aece-8d5f12ad1324;pid=1405;cwd=/root\[root@kairos-250b ~]# ldd /usr/sbin/zfs | head -20
+]3008;start=716c4776-f7ab-4240-90c6-61f9670c6d39;type=command;machineid=250ba5066c824090b2b0aba3edaa81dc;user=root;hostname=kairos-250b;bootid=573fb907-bf75-4433-aece-8d5f12ad1324;pid=1405;cwd=/root\	/lib/ld-musl-x86_64.so.1 (0x7fd1326b4000)
+	libzfs.so.7 => /lib/libzfs.so.7 (0x7fd132646000)
+	libzfs_core.so.3 => /lib/libzfs_core.so.3 (0x7fd132639000)
+	libuutil.so.3 => /lib/libuutil.so.3 (0x7fd13262c000)
+	libnvpair.so.3 => /lib/libnvpair.so.3 (0x7fd132619000)
+	libc.so => /lib/ld-musl-x86_64.so.1 (0x7fd1326b4000)
+	libtirpc.so.3 => /lib/libtirpc.so.3 (0x7fd1325fa000)
+	libuuid.so.1 => /lib/libuuid.so.1 (0x7fd1325f1000)
+	libblkid.so.1 => /lib/libblkid.so.1 (0x7fd1325c2000)
+	libudev.so.1 => /lib/libudev.so.1 (0x7fd132587000)
+	libcrypto.so.3 => /lib/libcrypto.so.3 (0x7fd1320f1000)
+	libz.so.1 => /lib/libz.so.1 (0x7fd1320dd000)
+	libucontext.so.1 => /lib/libucontext.so.1 (0x7fd1320d8000)
+]3008;end=716c4776-f7ab-4240-90c6-61f9670c6d39;exit=success\]3008;start=bd9babaf-6b9d-4e43-8172-377adb24c069;type=shell;machineid=250ba5066c824090b2b0aba3edaa81dc;user=root;hostname=kairos-250b;bootid=573fb907-bf75-4433-aece-8d5f12ad1324;pid=1405;cwd=/root\[root@kairos-250b ~]# <s; ls /usr/lib/systemd/system | grep zfs | head -20
+]3008;start=afcb92d4-6f5a-4d26-8a01-401d34432733;type=command;machineid=250ba5066c824090b2b0aba3edaa81dc;user=root;hostname=kairos-250b;bootid=573fb907-bf75-4433-aece-8d5f12ad1324;pid=1405;cwd=/root\/sbin/zed
+/sbin/zdb
+/sbin/mount.zfs
+zfs-import-cache.service
+zfs-import-scan.service
+zfs-import.service
+zfs-import.target
+zfs-load-key.service
+zfs-mount.service
+zfs-mount@.service
+zfs-scrub-monthly@.timer
+zfs-scrub-weekly@.timer
+zfs-scrub@.service
+zfs-share.service
+zfs-trim-monthly@.timer
+zfs-trim-weekly@.timer
+zfs-trim@.service
+zfs-volume-wait.service
+zfs-volumes.target
+zfs-zed.service
+zfs.target
+]3008;end=afcb92d4-6f5a-4d26-8a01-401d34432733;exit=success\]3008;start=bd9babaf-6b9d-4e43-8172-377adb24c069;type=shell;machineid=250ba5066c824090b2b0aba3edaa81dc;user=root;hostname=kairos-250b;bootid=573fb907-bf75-4433-aece-8d5f12ad1324;pid=1405;cwd=/root\[root@kairos-250b ~]# modprobe zfs; echo modprobe-rc=$?
+]3008;start=49134a04-7d63-498a-be4b-d0100dc1c8f5;type=command;machineid=250ba5066c824090b2b0aba3edaa81dc;user=root;hostname=kairos-250b;bootid=573fb907-bf75-4433-aece-8d5f12ad1324;pid=1405;cwd=/root\modprobe: FATAL: Module zfs not found in directory /lib/modules/7.3.0-hadron
+modprobe-rc=1
+]3008;end=49134a04-7d63-498a-be4b-d0100dc1c8f5;exit=success\]3008;start=bd9babaf-6b9d-4e43-8172-377adb24c069;type=shell;machineid=250ba5066c824090b2b0aba3edaa81dc;user=root;hostname=kairos-250b;bootid=573fb907-bf75-4433-aece-8d5f12ad1324;pid=1405;cwd=/root\[root@kairos-250b ~]# </updates 2>&1 | head; ls /usr/lib/modules/*/updates
+]3008;start=6ced69ce-3057-43f3-aa2f-ff7551d119a9;type=command;machineid=250ba5066c824090b2b0aba3edaa81dc;user=root;hostname=kairos-250b;bootid=573fb907-bf75-4433-aece-8d5f12ad1324;pid=1405;cwd=/root\ls: cannot access '/lib/modules/7.3.0-hadron/updates': No such file or directory
+spl.ko.zst  zfs.ko.zst
+]3008;end=6ced69ce-3057-43f3-aa2f-ff7551d119a9;exit=success\]3008;start=bd9babaf-6b9d-4e43-8172-377adb24c069;type=shell;machineid=250ba5066c824090b2b0aba3edaa81dc;user=root;hostname=kairos-250b;bootid=573fb907-bf75-4433-aece-8d5f12ad1324;pid=1405;cwd=/root\[root@kairos-250b ~]# <ates/zfs.ko.zst > /run/zfs.ko 2>&1; ls -l /run/*.ko
+]3008;start=ca7cc729-97e1-401b-a8e3-643eeb3d2722;type=command;machineid=250ba5066c824090b2b0aba3edaa81dc;user=root;hostname=kairos-250b;bootid=573fb907-bf75-4433-aece-8d5f12ad1324;pid=1405;cwd=/root\-rw-r----- 1 root root   5268400 Dec  4 10:41 /run/spl.ko
+-rw-r----- 1 root root 118561552 Dec  4 10:41 /run/zfs.ko
+]3008;end=ca7cc729-97e1-401b-a8e3-643eeb3d2722;exit=success\]3008;start=bd9babaf-6b9d-4e43-8172-377adb24c069;type=shell;machineid=250ba5066c824090b2b0aba3edaa81dc;user=root;hostname=kairos-250b;bootid=573fb907-bf75-4433-aece-8d5f12ad1324;pid=1405;cwd=/root\[root@kairos-250b ~]# insmod /run/spl.ko; echo insmod-spl-rc=$?
+]3008;start=cfc1c3f8-7a30-456d-a6c1-7f278ab3b5a5;type=command;machineid=250ba5066c824090b2b0aba3edaa81dc;user=root;hostname=kairos-250b;bootid=573fb907-bf75-4433-aece-8d5f12ad1324;pid=1405;cwd=/root\insmod: ERROR: could not insert module /run/spl.ko: Invalid module format
+insmod-spl-rc=1
+]3008;end=cfc1c3f8-7a30-456d-a6c1-7f278ab3b5a5;exit=success\]3008;start=bd9babaf-6b9d-4e43-8172-377adb24c069;type=shell;machineid=250ba5066c824090b2b0aba3edaa81dc;user=root;hostname=kairos-250b;bootid=573fb907-bf75-4433-aece-8d5f12ad1324;pid=1405;cwd=/root\[root@kairos-250b ~]# insmod /run/zfs.ko; echo insmod-zfs-rc=$?
+]3008;start=4f2ee266-a7f5-4b26-a25a-e160d86d131c;type=command;machineid=250ba5066c824090b2b0aba3edaa81dc;user=root;hostname=kairos-250b;bootid=573fb907-bf75-4433-aece-8d5f12ad1324;pid=1405;cwd=/root\insmod: ERROR: could not insert module /run/zfs.ko: Invalid module format
+insmod-zfs-rc=1
+]3008;end=4f2ee266-a7f5-4b26-a25a-e160d86d131c;exit=success\]3008;start=bd9babaf-6b9d-4e43-8172-377adb24c069;type=shell;machineid=250ba5066c824090b2b0aba3edaa81dc;user=root;hostname=kairos-250b;bootid=573fb907-bf75-4433-aece-8d5f12ad1324;pid=1405;cwd=/root\[root@kairos-250b ~]# dmesg | grep -iE 'zfs|spl' | tail -8
+]3008;start=9e248e0a-8840-49a8-8d9e-57a3906b5720;type=command;machineid=250ba5066c824090b2b0aba3edaa81dc;user=root;hostname=kairos-250b;bootid=573fb907-bf75-4433-aece-8d5f12ad1324;pid=1405;cwd=/root\[  133.678556] spl: version magic '7.2.11-hadron SMP preempt mod_unload ' should be '7.3.0-hadron SMP preempt mod_unload '
+[  137.746357] zfs: version magic '7.2.11-hadron SMP preempt mod_unload ' should be '7.3.0-hadron SMP preempt mod_unload '
+]3008;end=9e248e0a-8840-49a8-8d9e-57a3906b5720;exit=success\]3008;start=bd9babaf-6b9d-4e43-8172-377adb24c069;type=shell;machineid=250ba5066c824090b2b0aba3edaa81dc;user=root;hostname=kairos-250b;bootid=573fb907-bf75-4433-aece-8d5f12ad1324;pid=1405;cwd=/root\[root@kairos-250b ~]# lsmod | grep -E 'zfs|spl'; echo lsmod-done
+]3008;start=e6242200-2a6a-480e-9737-467aecbfe483;type=command;machineid=250ba5066c824090b2b0aba3edaa81dc;user=root;hostname=kairos-250b;bootid=573fb907-bf75-4433-aece-8d5f12ad1324;pid=1405;cwd=/root\lsmod-done
+]3008;end=e6242200-2a6a-480e-9737-467aecbfe483;exit=success\]3008;start=bd9babaf-6b9d-4e43-8172-377adb24c069;type=shell;machineid=250ba5066c824090b2b0aba3edaa81dc;user=root;hostname=kairos-250b;bootid=573fb907-bf75-4433-aece-8d5f12ad1324;pid=1405;cwd=/root\[root@kairos-250b ~]# zpool status; echo rc=$?
+]3008;start=fdafb36c-5909-4042-9f15-0b3deb064b57;type=command;machineid=250ba5066c824090b2b0aba3edaa81dc;user=root;hostname=kairos-250b;bootid=573fb907-bf75-4433-aece-8d5f12ad1324;pid=1405;cwd=/root\The ZFS modules cannot be auto-loaded.
+Try running 'modprobe zfs' as root to manually load them.
+rc=1
+]3008;end=fdafb36c-5909-4042-9f15-0b3deb064b57;exit=success\]3008;start=bd9babaf-6b9d-4e43-8172-377adb24c069;type=shell;machineid=250ba5066c824090b2b0aba3edaa81dc;user=root;hostname=kairos-250b;bootid=573fb907-bf75-4433-aece-8d5f12ad1324;pid=1405;cwd=/root\[root@kairos-250b ~]# echo ALLDONE
+]3008;start=95402df7-273f-4714-a56b-cbebc77de333;type=command;machineid=250ba5066c824090b2b0aba3edaa81dc;user=root;hostname=kairos-250b;bootid=573fb907-bf75-4433-aece-8d5f12ad1324;pid=1405;cwd=/root\ALLDONE
+]3008;end=95402df7-273f-4714-a56b-cbebc77de333;exit=success\]3008;start=bd9babaf-6b9d-4e43-8172-377adb24c069;type=shell;machineid=250ba5066c824090b2b0aba3edaa81dc;user=root;hostname=kairos-250b;bootid=573fb907-bf75-4433-aece-8d5f12ad1324;pid=1405;cwd=/root\[root@kairos-250b ~]# 
