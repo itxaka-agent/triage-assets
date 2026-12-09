@@ -1,0 +1,25 @@
+[0mhadron container image structure [38;5;9m[1m[It] offers only AES-256 ciphers in a FIPS image's effective sshd config[0m [38;5;204m[image-structure, full-image][0m
+[38;5;243m/w/tests/image_structure_test.go:415[0m
+
+  [38;5;9m[FAILED] a FIPS image must offer only AES-256 ciphers
+  Expected
+      <string>: ciphers aes256-gcm@openssh.com,aes256-ctr,aes128-gcm@openssh.com,aes128-ctr
+  to equal
+      <string>: ciphers aes256-gcm@openssh.com,aes256-ctr[0m
+  [38;5;9mIn [1m[It][0m[38;5;9m at: [1m/w/tests/image_structure_test.go:426[0m [38;5;243m@ 12/09/26 08:53:51.465[0m
+[38;5;243m------------------------------[0m
+[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m[38;5;14mS[0m
+
+[38;5;9m[1mSummarizing 1 Failure:[0m
+  [38;5;9m[FAIL][0m [0mhadron container image structure [38;5;9m[1m[It] offers only AES-256 ciphers in a FIPS image's effective sshd config[0m [38;5;204m[image-structure, full-image][0m
+  [38;5;243m/w/tests/image_structure_test.go:426[0m
+
+[38;5;9m[1mRan 1 of 83 Specs in 1.570 seconds[0m
+[38;5;9m[1mFAIL![0m -- [38;5;10m[1m0 Passed[0m | [38;5;9m[1m1 Failed[0m | [38;5;11m[1m0 Pending[0m | [38;5;14m[1m82 Skipped[0m
+--- FAIL: TestSuite (1.57s)
+FAIL
+
+Ginkgo ran 1 suite in 15.047714696s
+
+Test Suite Failed
+exit status 1
