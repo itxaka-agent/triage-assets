@@ -1,0 +1,44 @@
+Scanning dir kairos-init/pkg/bundled/binaries
+Starting filesystem walk for root: /
+Scanned /src/kairos-init/pkg/bundled/binaries/kairos-installer file and found 152 packages
+Scanned /src/kairos-init/pkg/bundled/binaries/kairos-installer file and found 0 packages
+Scanned /src/kairos-init/pkg/bundled/binaries/kairos file and found 190 packages
+Scanned /src/kairos-init/pkg/bundled/binaries/kairos file and found 0 packages
+Scanned /src/kairos-init/pkg/bundled/binaries/fips/kairos-installer file and found 152 packages
+Scanned /src/kairos-init/pkg/bundled/binaries/fips/kairos-installer file and found 0 packages
+Scanned /src/kairos-init/pkg/bundled/binaries/fips/kairos file and found 190 packages
+Scanned /src/kairos-init/pkg/bundled/binaries/fips/kairos file and found 0 packages
+Scanned /src/kairos-init/pkg/bundled/binaries/fips/provider-kairos file and found 310 packages
+Scanned /src/kairos-init/pkg/bundled/binaries/fips/provider-kairos file and found 0 packages
+Scanned /src/kairos-init/pkg/bundled/binaries/edgevpn file and found 134 packages
+Scanned /src/kairos-init/pkg/bundled/binaries/edgevpn file and found 0 packages
+Scanned /src/kairos-init/pkg/bundled/binaries/provider-kairos file and found 310 packages
+Scanned /src/kairos-init/pkg/bundled/binaries/provider-kairos file and found 0 packages
+End status: 2 dirs visited, 10 inodes visited, 14 Extract calls, 847.947µs elapsed, 848.01µs wall time
+
+Total 12 packages affected by 15 known vulnerabilities (1 Critical, 1 High, 4 Medium, 0 Low, 9 Unknown) from 1 ecosystem.
+8 vulnerabilities can be fixed.
+
++-------------------------------------+------+-----------+-------------------------------------+---------+--------------------------------------+-------------------------------------------------------+
+| OSV URL                             | CVSS | ECOSYSTEM | PACKAGE                             | VERSION | FIXED VERSION                        | SOURCE                                                |
++-------------------------------------+------+-----------+-------------------------------------+---------+--------------------------------------+-------------------------------------------------------+
+| https://osv.dev/GO-2026-6278        |      | Go        | github.com/gorilla/websocket        | 1.5.3   | 1.5.4-0.20240701034025-d67f41855da4  | kairos-init/pkg/bundled/binaries/edgevpn              |
+| https://osv.dev/GO-2024-3218        |      | Go        | github.com/libp2p/go-libp2p-kad-dht | 0.41.0  | --                                   | kairos-init/pkg/bundled/binaries/edgevpn              |
+| https://osv.dev/GHSA-cqhp-ggp7-58qj | 7.4  | Go        | github.com/pion/dtls/v3             | 3.1.13  | 3.1.14                               | kairos-init/pkg/bundled/binaries/edgevpn              |
+| https://osv.dev/GHSA-hhpj-h56m-9f2p | 9.1  | Go        | github.com/pion/dtls/v3             | 3.1.13  | 3.1.14                               | kairos-init/pkg/bundled/binaries/edgevpn              |
+| https://osv.dev/GO-2026-5932        |      | Go        | golang.org/x/crypto                 | 0.58.0  | 0.58.1-0.20261009181718-2f1f834330b2 | kairos-init/pkg/bundled/binaries/edgevpn              |
+| https://osv.dev/GHSA-q7pp-wcgr-pffx |      | Go        | github.com/disintegration/imaging   | 1.6.2   | --                                   | kairos-init/pkg/bundled/binaries/fips/kairos          |
+| https://osv.dev/GHSA-q7pp-wcgr-pffx |      | Go        | github.com/disintegration/imaging   | 1.6.2   | --                                   | kairos-init/pkg/bundled/binaries/fips/provider-kairos |
+| https://osv.dev/GO-2026-6872        | 5.3  | Go        | github.com/labstack/echo/v4         | 4.16.1  | 4.16.3                               | kairos-init/pkg/bundled/binaries/fips/provider-kairos |
+| https://osv.dev/GHSA-246p-cpwv-v3jq |      |           |                                     |         |                                      |                                                       |
+| https://osv.dev/GO-2026-6875        | 5.3  | Go        | github.com/labstack/echo/v4         | 4.16.1  | 4.16.3                               | kairos-init/pkg/bundled/binaries/fips/provider-kairos |
+| https://osv.dev/GHSA-99jh-6h7p-pp36 |      |           |                                     |         |                                      |                                                       |
+| https://osv.dev/GO-2024-3218        |      | Go        | github.com/libp2p/go-libp2p-kad-dht | 0.41.0  | --                                   | kairos-init/pkg/bundled/binaries/fips/provider-kairos |
+| https://osv.dev/GHSA-q7pp-wcgr-pffx |      | Go        | github.com/disintegration/imaging   | 1.6.2   | --                                   | kairos-init/pkg/bundled/binaries/kairos               |
+| https://osv.dev/GHSA-q7pp-wcgr-pffx |      | Go        | github.com/disintegration/imaging   | 1.6.2   | --                                   | kairos-init/pkg/bundled/binaries/provider-kairos      |
+| https://osv.dev/GO-2026-6872        | 5.3  | Go        | github.com/labstack/echo/v4         | 4.16.1  | 4.16.3                               | kairos-init/pkg/bundled/binaries/provider-kairos      |
+| https://osv.dev/GHSA-246p-cpwv-v3jq |      |           |                                     |         |                                      |                                                       |
+| https://osv.dev/GO-2026-6875        | 5.3  | Go        | github.com/labstack/echo/v4         | 4.16.1  | 4.16.3                               | kairos-init/pkg/bundled/binaries/provider-kairos      |
+| https://osv.dev/GHSA-99jh-6h7p-pp36 |      |           |                                     |         |                                      |                                                       |
+| https://osv.dev/GO-2024-3218        |      | Go        | github.com/libp2p/go-libp2p-kad-dht | 0.41.0  | --                                   | kairos-init/pkg/bundled/binaries/provider-kairos      |
++-------------------------------------+------+-----------+-------------------------------------+---------+--------------------------------------+-------------------------------------------------------+
