@@ -1,0 +1,23 @@
+$ cat /etc/kairos-release | head -5; cat /etc/os-release | head -3
+KAIROS_ARCH="amd64"
+KAIROS_BUG_REPORT_URL="https://github.com/kairos-io/kairos/issues"
+KAIROS_FAMILY="hadron"
+KAIROS_FIPS="false"
+KAIROS_FLAVOR="hadron"
+NAME="Hadron Linux"
+PRETTY_NAME="Hadron Linux"
+ID=hadron
+[rc=0]
+$ ls -l /usr/bin/edgevpn; sha256sum /usr/bin/edgevpn
+-rwxr-xr-x 1 root root 36548770 Dec  9 11:35 /usr/bin/edgevpn
+629cecc8984ed4f8734889c4caf97b321e10c05f53a8c90d5f8e537a0ececcc2  /usr/bin/edgevpn
+[rc=0]
+$ /usr/bin/edgevpn --version 2>&1 | head -3
+edgevpn version v0.37.3
+[rc=0]
+$ go version -m /usr/bin/edgevpn 2>&1 | head -3 || true
+-bash: go: command not found
+[rc=0]
+$ strings -a /usr/bin/edgevpn | grep -E 'golang.org/x/crypto@|gorilla/websocket@|pion/dtls[^ ]*@|mudler/edgevpn@' | sort -u | head -20
+-bash: strings: command not found
+[rc=0]
