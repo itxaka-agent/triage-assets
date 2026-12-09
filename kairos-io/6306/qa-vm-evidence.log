@@ -1,0 +1,72 @@
+# QEMU, FIPS installed system booted with fips=1 (cat /proc/sys/crypto/fips_enabled = 1 on both)
+# pr = base image 6865ddd + PR conf; base = published hadron-fips:main @ 6865ddd
+######## pr (port 2231)
+fips_enabled=1
+02-hadron-fips.conf
+05-kairos-hardening.conf
+Ciphers aes256-gcm@openssh.com,aes256-ctr
+Macs hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha2-256,hmac-sha2-512
+KexAlgorithms ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521
+aes128 lines in sshd -T: 0
+######## base (port 2232)
+fips_enabled=1
+02-hadron-fips.conf
+05-kairos-hardening.conf
+Ciphers aes256-gcm@openssh.com,aes256-ctr,aes128-gcm@openssh.com,aes128-ctr
+Macs hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha2-256,hmac-sha2-512
+KexAlgorithms ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521
+aes128 lines in sshd -T: 1
+
+# host ssh client forced to one cipher
+pr aes256-gcm@openssh.com -> LOGIN_OK
+pr aes256-ctr -> LOGIN_OK
+pr aes128-gcm@openssh.com -> 
+pr aes128-ctr -> 
+pr aes128-cbc -> 
+pr aes256-cbc -> 
+pr chacha20-poly1305@openssh.com -> 
+base aes256-gcm@openssh.com -> LOGIN_OK
+base aes256-ctr -> LOGIN_OK
+base aes128-gcm@openssh.com -> LOGIN_OK
+base aes128-ctr -> LOGIN_OK
+base aes128-cbc -> 
+base aes256-cbc -> 
+base chacha20-poly1305@openssh.com -> 
+
+--- pr, client forced aes128-gcm@openssh.com
+debug2: ciphers ctos: aes128-gcm@openssh.com
+debug2: ciphers ctos: aes256-gcm@openssh.com,aes256-ctr
+Unable to negotiate with 127.0.0.1 port 2231: no matching cipher found. Their offer: aes256-gcm@openssh.com,aes256-ctr
+--- pr, client forced aes128-ctr
+debug2: ciphers ctos: aes128-ctr
+debug2: ciphers ctos: aes256-gcm@openssh.com,aes256-ctr
+Unable to negotiate with 127.0.0.1 port 2231: no matching cipher found. Their offer: aes256-gcm@openssh.com,aes256-ctr
+--- pr, client forced aes128-cbc
+debug2: ciphers ctos: aes128-cbc
+debug2: ciphers ctos: aes256-gcm@openssh.com,aes256-ctr
+Unable to negotiate with 127.0.0.1 port 2231: no matching cipher found. Their offer: aes256-gcm@openssh.com,aes256-ctr
+debug2: ciphers ctos: chacha20-poly1305@openssh.com,aes128-gcm@openssh.com,aes256-gcm@openssh.com,aes128-ctr,aes192-ctr,aes256-ctr
+debug2: ciphers ctos: aes256-gcm@openssh.com,aes256-ctr
+debug1: kex: server->client cipher: aes256-gcm@openssh.com MAC: <implicit> compression: none
+debug1: kex: client->server cipher: aes256-gcm@openssh.com MAC: <implicit> compression: none
+debug2: ciphers ctos: chacha20-poly1305@openssh.com,aes128-gcm@openssh.com,aes256-gcm@openssh.com,aes128-ctr,aes192-ctr,aes256-ctr
+
+== pr: assertSSHCrypto FIPS-branch conditions
+aes128: 0
+chacha20-poly1305: 0
+curve25519: 0
+mlkem768x25519: 0
+sntrup761: 0
+aes256-gcm present: 1
+KexAlgorithms ecdh-sha2-nistp256,ecdh-sh
+== base: assertSSHCrypto FIPS-branch conditions
+aes128: 1
+chacha20-poly1305: 0
+curve25519: 0
+mlkem768x25519: 0
+sntrup761: 0
+aes256-gcm present: 1
+KexAlgorithms ecdh-sha2-nistp256,ecdh-sh
+
+# non-FIPS published image: sshd_config.d empty, sshd -G ciphers:
+Ciphers chacha20-poly1305@openssh.com,aes128-gcm@openssh.com,aes256-gcm@openssh.com,aes128-ctr,aes192-ctr,aes256-ctr
