@@ -1,0 +1,40 @@
+Scanning dir kairos-init/pkg/bundled/binaries
+Starting filesystem walk for root: /
+Scanned /src/kairos-init/pkg/bundled/binaries/kairos-installer file and found 0 packages
+Scanned /src/kairos-init/pkg/bundled/binaries/kairos-installer file and found 152 packages
+Scanned /src/kairos-init/pkg/bundled/binaries/kairos file and found 0 packages
+Scanned /src/kairos-init/pkg/bundled/binaries/kairos file and found 190 packages
+Scanned /src/kairos-init/pkg/bundled/binaries/fips/kairos-installer file and found 0 packages
+Scanned /src/kairos-init/pkg/bundled/binaries/fips/kairos-installer file and found 152 packages
+Scanned /src/kairos-init/pkg/bundled/binaries/fips/kairos file and found 0 packages
+Scanned /src/kairos-init/pkg/bundled/binaries/fips/kairos file and found 190 packages
+Scanned /src/kairos-init/pkg/bundled/binaries/fips/provider-kairos file and found 0 packages
+Scanned /src/kairos-init/pkg/bundled/binaries/fips/provider-kairos file and found 310 packages
+Scanned /src/kairos-init/pkg/bundled/binaries/edgevpn file and found 0 packages
+Scanned /src/kairos-init/pkg/bundled/binaries/edgevpn file and found 130 packages
+Scanned /src/kairos-init/pkg/bundled/binaries/provider-kairos file and found 0 packages
+Scanned /src/kairos-init/pkg/bundled/binaries/provider-kairos file and found 310 packages
+End status: 2 dirs visited, 10 inodes visited, 14 Extract calls, 1.210269ms elapsed, 1.210326ms wall time
+
+Total 9 packages affected by 11 known vulnerabilities (0 Critical, 0 High, 4 Medium, 0 Low, 7 Unknown) from 1 ecosystem.
+4 vulnerabilities can be fixed.
+
++-------------------------------------+------+-----------+-------------------------------------+---------+---------------+-------------------------------------------------------+
+| OSV URL                             | CVSS | ECOSYSTEM | PACKAGE                             | VERSION | FIXED VERSION | SOURCE                                                |
++-------------------------------------+------+-----------+-------------------------------------+---------+---------------+-------------------------------------------------------+
+| https://osv.dev/GO-2024-3218        |      | Go        | github.com/libp2p/go-libp2p-kad-dht | 0.41.0  | --            | kairos-init/pkg/bundled/binaries/edgevpn              |
+| https://osv.dev/GHSA-q7pp-wcgr-pffx |      | Go        | github.com/disintegration/imaging   | 1.6.2   | --            | kairos-init/pkg/bundled/binaries/fips/kairos          |
+| https://osv.dev/GHSA-q7pp-wcgr-pffx |      | Go        | github.com/disintegration/imaging   | 1.6.2   | --            | kairos-init/pkg/bundled/binaries/fips/provider-kairos |
+| https://osv.dev/GO-2026-6872        | 5.3  | Go        | github.com/labstack/echo/v4         | 4.16.1  | 4.16.3        | kairos-init/pkg/bundled/binaries/fips/provider-kairos |
+| https://osv.dev/GHSA-246p-cpwv-v3jq |      |           |                                     |         |               |                                                       |
+| https://osv.dev/GO-2026-6875        | 5.3  | Go        | github.com/labstack/echo/v4         | 4.16.1  | 4.16.3        | kairos-init/pkg/bundled/binaries/fips/provider-kairos |
+| https://osv.dev/GHSA-99jh-6h7p-pp36 |      |           |                                     |         |               |                                                       |
+| https://osv.dev/GO-2024-3218        |      | Go        | github.com/libp2p/go-libp2p-kad-dht | 0.41.0  | --            | kairos-init/pkg/bundled/binaries/fips/provider-kairos |
+| https://osv.dev/GHSA-q7pp-wcgr-pffx |      | Go        | github.com/disintegration/imaging   | 1.6.2   | --            | kairos-init/pkg/bundled/binaries/kairos               |
+| https://osv.dev/GHSA-q7pp-wcgr-pffx |      | Go        | github.com/disintegration/imaging   | 1.6.2   | --            | kairos-init/pkg/bundled/binaries/provider-kairos      |
+| https://osv.dev/GO-2026-6872        | 5.3  | Go        | github.com/labstack/echo/v4         | 4.16.1  | 4.16.3        | kairos-init/pkg/bundled/binaries/provider-kairos      |
+| https://osv.dev/GHSA-246p-cpwv-v3jq |      |           |                                     |         |               |                                                       |
+| https://osv.dev/GO-2026-6875        | 5.3  | Go        | github.com/labstack/echo/v4         | 4.16.1  | 4.16.3        | kairos-init/pkg/bundled/binaries/provider-kairos      |
+| https://osv.dev/GHSA-99jh-6h7p-pp36 |      |           |                                     |         |               |                                                       |
+| https://osv.dev/GO-2024-3218        |      | Go        | github.com/libp2p/go-libp2p-kad-dht | 0.41.0  | --            | kairos-init/pkg/bundled/binaries/provider-kairos      |
++-------------------------------------+------+-----------+-------------------------------------+---------+---------------+-------------------------------------------------------+
