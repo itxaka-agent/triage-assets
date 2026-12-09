@@ -1,0 +1,33 @@
+Scanning dir kairos-init/pkg/bundled/binaries
+Starting filesystem walk for root: /
+Scanned /src/kairos-init/pkg/bundled/binaries/kairos-installer file and found 152 packages
+Scanned /src/kairos-init/pkg/bundled/binaries/kairos-installer file and found 0 packages
+Scanned /src/kairos-init/pkg/bundled/binaries/kairos file and found 190 packages
+Scanned /src/kairos-init/pkg/bundled/binaries/kairos file and found 0 packages
+Scanned /src/kairos-init/pkg/bundled/binaries/fips/kairos-installer file and found 152 packages
+Scanned /src/kairos-init/pkg/bundled/binaries/fips/kairos-installer file and found 0 packages
+Scanned /src/kairos-init/pkg/bundled/binaries/fips/kairos file and found 190 packages
+Scanned /src/kairos-init/pkg/bundled/binaries/fips/kairos file and found 0 packages
+Scanned /src/kairos-init/pkg/bundled/binaries/fips/provider-kairos file and found 310 packages
+Scanned /src/kairos-init/pkg/bundled/binaries/fips/provider-kairos file and found 0 packages
+Scanned /src/kairos-init/pkg/bundled/binaries/edgevpn file and found 130 packages
+Scanned /src/kairos-init/pkg/bundled/binaries/edgevpn file and found 0 packages
+Scanned /src/kairos-init/pkg/bundled/binaries/provider-kairos file and found 310 packages
+Scanned /src/kairos-init/pkg/bundled/binaries/provider-kairos file and found 0 packages
+End status: 2 dirs visited, 10 inodes visited, 14 Extract calls, 888.79µs elapsed, 888.832µs wall time
+GO-2024-3218 and 2 aliases have been filtered out because: no-fix-available: CVE-2023-26248, github.com/libp2p/go-libp2p-kad-dht. No fixed version published. Transitive via provider-kairos.
+GHSA-q7pp-wcgr-pffx and 1 alias have been filtered out because: no-fix-available: CVE-2023-36308, github.com/disintegration/imaging. No fixed version published; upstream is effectively unmaintained.
+GHSA-q7pp-wcgr-pffx and 1 alias have been filtered out because: no-fix-available: CVE-2023-36308, github.com/disintegration/imaging. No fixed version published; upstream is effectively unmaintained.
+GHSA-246p-cpwv-v3jq and 2 aliases have been filtered out because: major-upgrade-required: labstack/echo/v4 RealIP() trusts client X-Forwarded-For/X-Real-IP when no IPExtractor is set; fixed only in echo v5.1.0. In the bundle via provider-kairos (echo/v4 v4.16.1). Formerly tracked in kairos-io/kairos#5763 (closed). AuroraBoot (auroraboot/) is not affected: pkg/server sets Echo#IPExtractor to the TCP peer, or to X-Forwarded-For from --trusted-proxy ranges only.
+GHSA-99jh-6h7p-pp36 and 2 aliases have been filtered out because: major-upgrade-required: labstack/echo/v4 middleware.Proxy issue, fixed only in echo v5.4.0. In the bundle via provider-kairos (echo/v4 v4.16.1). Formerly tracked in kairos-io/kairos#5763 (closed). AuroraBoot (auroraboot/) does not use middleware.Proxy or ProxyWithConfig, so it does not reach the vulnerable code.
+GO-2024-3218 and 2 aliases have been filtered out because: no-fix-available: CVE-2023-26248, github.com/libp2p/go-libp2p-kad-dht. No fixed version published. Transitive via provider-kairos.
+GHSA-q7pp-wcgr-pffx and 1 alias have been filtered out because: no-fix-available: CVE-2023-36308, github.com/disintegration/imaging. No fixed version published; upstream is effectively unmaintained.
+GHSA-q7pp-wcgr-pffx and 1 alias have been filtered out because: no-fix-available: CVE-2023-36308, github.com/disintegration/imaging. No fixed version published; upstream is effectively unmaintained.
+GHSA-246p-cpwv-v3jq and 2 aliases have been filtered out because: major-upgrade-required: labstack/echo/v4 RealIP() trusts client X-Forwarded-For/X-Real-IP when no IPExtractor is set; fixed only in echo v5.1.0. In the bundle via provider-kairos (echo/v4 v4.16.1). Formerly tracked in kairos-io/kairos#5763 (closed). AuroraBoot (auroraboot/) is not affected: pkg/server sets Echo#IPExtractor to the TCP peer, or to X-Forwarded-For from --trusted-proxy ranges only.
+GHSA-99jh-6h7p-pp36 and 2 aliases have been filtered out because: major-upgrade-required: labstack/echo/v4 middleware.Proxy issue, fixed only in echo v5.4.0. In the bundle via provider-kairos (echo/v4 v4.16.1). Formerly tracked in kairos-io/kairos#5763 (closed). AuroraBoot (auroraboot/) does not use middleware.Proxy or ProxyWithConfig, so it does not reach the vulnerable code.
+GO-2024-3218 and 2 aliases have been filtered out because: no-fix-available: CVE-2023-26248, github.com/libp2p/go-libp2p-kad-dht. No fixed version published. Transitive via provider-kairos.
+Filtered 15 vulnerabilities from output
+
+Total 0 packages affected by 0 known vulnerabilities (0 Critical, 0 High, 0 Medium, 0 Low, 0 Unknown) from 1 ecosystem.
+0 vulnerabilities can be fixed.
+
