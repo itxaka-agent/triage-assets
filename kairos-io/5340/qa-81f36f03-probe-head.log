@@ -1,0 +1,47 @@
+kairos
+kairos: no sub-tool given
+Usage:
+  kairos [flags]
+  kairos [command]
+
+Available Commands:
+  agent       kairos agent start
+  edit-config Edit and validate the persistent cloud-init configuration
+  help        Help about any command
+  immucore    Mount the Kairos root filesystems from the initramfs
+  kcrypt      kcrypt-challenger discovery client
+  provider    Run a command of the installed provider plugin
+  splash      Show the boot splash animation
+
+Flags:
+  -h, --help[=true|false]   help for kairos
+
+Use "kairos [command] --help" for more information about a command.
+[root@kairos-d649 ~]# sudo -i
+[root@kairos-d649 ~]# echo "### version"; kairos --version 2>&1 | head -2
+### version
+kairos v0.0.0-81f36f031
+[root@kairos-d649 ~]# <A1 lease; kairos bridge --help 2>&1 | grep -i lease
+### help
+   --address value                                                          Specify an address for the bridge (default: "10.1.0.254/24") [$ADDRESS]
+   --lease-dir value                                                        DHCP Lease directory (default: "/tmp/kairos") [$DHCPLEASEDIR]
+   --interface value                                                        Interface name (default: "kairos0") [$IFACE]
+[root@kairos-d649 ~]# mkdir -p /tmp/kairos; rmdir /tmp/kairos
+[root@kairos-d649 ~]# TOKEN=$(echo 'otp: {}' | base64 -w0)
+[root@kairos-d649 ~]# echo "### run with DHCPLEASEDIR=/tmp/qa-lease"
+### run with DHCPLEASEDIR=/tmp/qa-lease
+[root@kairos-d649 ~]# <s 10.1.0.254/24 >/tmp/bridge.out 2>&1; echo "rc=$?"
+rc=2
+[root@kairos-d649 ~]# tail -n 5 /tmp/bridge.out
+	/go/pkg/mod/github.com/mudler/edgevpn@v0.35.3/pkg/node/connection.go:234 +0x2c
+github.com/mudler/edgevpn/pkg/node.(*Node).handleEvents(0x3d640b18a6c8, {0x4c2aec0, 0x53937e0}, 0x3d640b04c7e0, 0x3d640b0f8f50, 0x3d640b8721b0, {0x3d640ad9dbe8, 0x1, 0x1}, 0x1)
+	/go/pkg/mod/github.com/mudler/edgevpn@v0.35.3/pkg/node/connection.go:245 +0x345
+created by github.com/mudler/edgevpn/pkg/node.(*Node).startNetwork in goroutine 1
+	/go/pkg/mod/github.com/mudler/edgevpn@v0.35.3/pkg/node/node.go:221 +0x1027
+[root@kairos-d649 ~]# <# lease dirs"; ls -d /tmp/qa-lease /tmp/kairos 2>&1
+### lease dirs
+ls: cannot access '/tmp/kairos': No such file or directory
+/tmp/qa-lease
+[root@kairos-d649 ~]# echo DONE_""MARK
+DONE_MARK
+[root@kairos-d649 ~]# 
