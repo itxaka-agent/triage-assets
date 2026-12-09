@@ -1,0 +1,36 @@
+== base
+lrwxrwxrwx 1 user user      15 nov 26 13:51 libffi.so -> libffi.so.8.5.2
+lrwxrwxrwx 1 user user      15 nov 26 13:51 libffi.so.8 -> libffi.so.8.5.2
+-rwxr-xr-x 1 user user   68424 nov 26 13:46 libffi.so.8.5.2
+lrwxrwxrwx 1 user user      20 nov 26 13:51 libsqlite3.so -> libsqlite3.so.3.54.1
+lrwxrwxrwx 1 user user      20 nov 26 13:51 libsqlite3.so.0 -> libsqlite3.so.3.54.1
+-rwxr-xr-x 1 user user 1609096 nov 26 13:46 libsqlite3.so.3.54.1
+      1 ~/projects/kairos-triage-agent/workspace/.scratch/hadron-layers-185-20261209T082409Z-B/layer-base/usr/lib/libsqlite3.so.0:3.54.1
+      1 ~/projects/kairos-triage-agent/workspace/.scratch/hadron-layers-185-20261209T082409Z-B/layer-base/usr/lib/libsqlite3.so.3.54.1:3.54.1
+libffi.so.8
+3.8.2
+libffi
+libffi.so.8
+3.8.2
+libffi
+libffi.so.8
+3.8.2
+libffi
+== head
+lrwxrwxrwx 1 user user      15 dic  9 09:31 libffi.so -> libffi.so.8.5.3
+lrwxrwxrwx 1 user user      15 dic  9 09:31 libffi.so.8 -> libffi.so.8.5.3
+-rwxr-xr-x 1 user user   73408 dic  9 09:27 libffi.so.8.5.3
+lrwxrwxrwx 1 user user      20 dic  9 09:31 libsqlite3.so -> libsqlite3.so.3.55.0
+lrwxrwxrwx 1 user user      20 dic  9 09:31 libsqlite3.so.0 -> libsqlite3.so.3.55.0
+-rwxr-xr-x 1 user user 1640136 dic  9 09:28 libsqlite3.so.3.55.0
+      1 ~/projects/kairos-triage-agent/workspace/.scratch/hadron-layers-185-20261209T082409Z-B/layer-head/usr/lib/libsqlite3.so.0:3.55.0
+      1 ~/projects/kairos-triage-agent/workspace/.scratch/hadron-layers-185-20261209T082409Z-B/layer-head/usr/lib/libsqlite3.so.3.55.0:3.55.0
+libffi.so.8
+3.8.3
+libffi
+libffi.so.8
+3.8.3
+libffi
+libffi.so.8
+3.8.3
+libffi
