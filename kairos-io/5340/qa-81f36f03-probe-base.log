@@ -1,0 +1,47 @@
+kairos
+kairos: no sub-tool given
+Usage:
+  kairos [flags]
+  kairos [command]
+
+Available Commands:
+  agent       kairos agent start
+  edit-config Edit and validate the persistent cloud-init configuration
+  help        Help about any command
+  immucore    Mount the Kairos root filesystems from the initramfs
+  kcrypt      kcrypt-challenger discovery client
+  provider    Run a command of the installed provider plugin
+  splash      Show the boot splash animation
+
+Flags:
+  -h, --help[=true|false]   help for kairos
+
+Use "kairos [command] --help" for more information about a command.
+[root@kairos-4089 ~]# sudo -i
+[root@kairos-4089 ~]# echo "### version"; kairos --version 2>&1 | head -2
+### version
+kairos v0.0.0-c0993f083
+[root@kairos-4089 ~]# <A1 lease; kairos bridge --help 2>&1 | grep -i lease
+### help
+   --address value                                                          Specify an address for the bridge (default: "10.1.0.254/24") [$ADDRESS]
+   --lease-dir value                                                        DHCP Lease directory (default: "/tmp/kairos") [$lease-dir]
+   --interface value                                                        Interface name (default: "kairos0") [$IFACE]
+[root@kairos-4089 ~]# mkdir -p /tmp/kairos; rmdir /tmp/kairos
+[root@kairos-4089 ~]# TOKEN=$(echo 'otp: {}' | base64 -w0)
+[root@kairos-4089 ~]# echo "### run with DHCPLEASEDIR=/tmp/qa-lease"
+### run with DHCPLEASEDIR=/tmp/qa-lease
+[root@kairos-4089 ~]# <s 10.1.0.254/24 >/tmp/bridge.out 2>&1; echo "rc=$?"
+rc=2
+[root@kairos-4089 ~]# tail -n 5 /tmp/bridge.out
+	/go/pkg/mod/github.com/mudler/edgevpn@v0.35.3/pkg/hub/hub.go:73 +0x45
+github.com/mudler/edgevpn/pkg/hub.(*MessageHub).Start.func1({0x20e7ba0?, 0x358c277be7e0?}, 0x358c279cebd0)
+	/go/pkg/mod/github.com/mudler/edgevpn@v0.35.3/pkg/hub/hub.go:145 +0x8e
+created by github.com/mudler/edgevpn/pkg/hub.(*MessageHub).Start in goroutine 124
+	/go/pkg/mod/github.com/mudler/edgevpn@v0.35.3/pkg/hub/hub.go:140 +0x112
+[root@kairos-4089 ~]# <# lease dirs"; ls -d /tmp/qa-lease /tmp/kairos 2>&1
+### lease dirs
+ls: cannot access '/tmp/qa-lease': No such file or directory
+/tmp/kairos
+[root@kairos-4089 ~]# echo DONE_""MARK
+DONE_MARK
+[root@kairos-4089 ~]# 
