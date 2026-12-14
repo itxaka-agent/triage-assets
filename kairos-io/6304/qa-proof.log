@@ -1,0 +1,80 @@
+PR kairos-io/kairos#6304 @ e8b1f8f  docs-only QA (no VM). docs/security/self-assessment.md (445 lines)
+
+== 1. Relative links (all resolve in tree) ==
+../../go.mod OK | ../../SECURITY.md OK | ../../security-insights.yml OK | ../../adopters.md OK | osps-baseline-level1.md OK (docs/security/)
+
+== 2. External URLs (curl -L from curlimages/curl container) ==
+200 https://baseline.openssf.org/
+403 https://cloud-native.slack.com/archives/C0707M8UEU8
+200 https://github.com/kairos-io/cluster-api-provider-kairos
+200 https://github.com/kairos-io/community/blob/main/SECURITY.md
+200 https://github.com/kairos-io/community/pull/54
+200 https://github.com/kairos-io/hadron
+200 https://github.com/kairos-io/kairos
+200 https://github.com/kairos-io/kairos/issues
+200 https://github.com/kairos-io/kairos-operator
+200 https://github.com/kairos-io/kairos/security/advisories/GHSA-fg9p-3w6c-652f
+200 https://github.com/kairos-io/kairos/security/advisories/new
+200 https://github.com/kairos-io/kairos/tree/master/auroraboot
+200 https://github.com/mudler/edgevpn
+200 https://kairos.io/blog/
+200 https://kairos.io/docs/advanced/partition_encryption/
+200 https://kairos.io/docs/advanced/revoking-secureboot-access/
+200 https://kairos.io/docs/architecture/immutable/
+200 https://kairos.io/docs/architecture/secureboot/
+200 https://kairos.io/docs/architecture/trustedboot/
+200 https://kairos.io/docs/installation/check-the-signatures/
+200 https://kairos.io/docs/reference/configuration/
+200 https://kairos.io/docs/security/cis/
+200 https://kairos.io/docs/security/selinux/
+200 https://matrix.to/#/#kairos-io:matrix.org
+200 https://security-assessments.openssf.org/self-assessment/getting-started-self-assessment/
+200 https://www.bestpractices.dev/projects/9100
+200 https://www.first.org/cvss/
+Note: cloud-native.slack.com 403 = Slack bot/login block, not a dead link (needs human check). 26/27 return 200.
+
+== 3. Claim table (claim -> evidence in head tree) ==
+fleet manager `auroraboot web`, port 8080 default  -> auroraboot/internal/cmd/web.go:93 (listen ":8080")
+--tls-cert / --tls-key enable HTTPS               -> auroraboot/internal/cmd/web.go:100-101
+admin password, registration token                -> web.go:97-98
+WebSocket command/UI channel                      -> web.go:13,15,252
+Redfish deploy, netboot (PXE)                     -> auroraboot/internal/cmd/redfish.go; auroraboot/deployer/steps.go:418 ; netbootmgr
+install.encrypted_partitions                      -> agent/pkg/config/spec.go:903, tests/encryption_*_test.go
+UKI install encrypts OEM+persistent by default    -> agent/pkg/config/spec.go:903
+cosign / cosign-key settings, pin to digest       -> sdk/types/config/config.go:53; agent/pkg/elemental/elemental.go:504-541
+UKI upgrade: signed by DB key AND same cert as running -> agent/pkg/uki/upgrade.go:134-144,227-257
+persistent paths /usr/local /home /etc/ssh etc.   -> immucore/internal/constants/constants.go:15 (/etc,/root,/home,/opt,/srv,/usr/local,/var)
+                                                     NOTE: /etc/ssh itself not named there; /etc is an ephemeral overlay in code. Doc example "/etc/ssh" persistent: NOT BACKED here (minor, flagged)
+SELinux off by default, permissive/enforcing      -> kairos-init/pkg/bundled/bundled.go:803 (selinux_mode)
+`ci/full` label for UKI/full tests on PR          -> .github/workflows/pr-full.yaml:8,60
+UKI tests on master                               -> .github/workflows/master.yaml:222
+CodeQL, OSV-Scanner (+AuroraBoot OSV), zizmor, Scorecard (weekly cron Sat + push), golangci-lint
+                                                  -> .github/workflows/codeql.yaml, osv-scanner.yml, auroraboot-osv-scanner.yaml, zizmor.yaml, scorecards.yaml:9, reusable-linting.yaml
+Grype/Trivy scan OS images, Grype skips Jetson    -> _build-iso.yaml:51,310; pr-full.yaml:392
+SBOM skipped on Jetson                            -> pr-full.yaml:393
+OSV at release time                               -> .github/workflows/release-scan.yml
+`release` protected environment                   -> release.yaml:761; RELEASING.md:195
+keyless cosign of checksums.txt + build provenance attestation -> _upload-release.yaml:32,53-63
+tool images attested (kairos-init, auroraboot, kcrypt-challenger) -> _attest-image.yaml, _build-image-{kairos-init,auroraboot,kcrypt-challenger}.yaml
+release/* require signed commits                  -> .github/rulesets/releases.json
+v* tags immutable                                 -> .github/rulesets/release-tags-immutable.json
+weekly release (Monday)                           -> weekly-release.yaml:52 (0 6 * * 1); SECURITY.md
+GitHub Actions pinned by SHA, Renovate            -> workflows (uses @sha), renovate.json:31 pinDigests
+DCO sign-off                                      -> CONTRIBUTING.md:112 (check itself is a GitHub App, not in repo)
+merge queue                                       -> merge_group in codeql.yaml:19 etc.
+security contact members@kairos.io, advisory URL  -> SECURITY.md:31
+Admins/security team names                        -> security-insights.yml:15-27
+OpenSSF badge 9100                                -> README.md:12
+Baseline L1 as of 2026-10-09                      -> docs/security/osps-baseline-level1.md:9
+kcrypt TPM/PCR/EK, K8s Secrets challenger         -> kcrypt/pkg/challenger/challenger.go, kcrypt/api/v1alpha1/sealedvolume_types.go
+EdgeVPN P2P network token                         -> provider/internal/cli/start.go:114,137; kairos-init/EDGEVPN_VERSION
+k3s/k0s                                           -> kairos-init/pkg/stages/steps_init.go
+
+== 4. Not verifiable from repo head (repo/GitHub settings or external) ==
+- Default-branch (master) ruleset: 1 approval, required checks, merge queue, admins no bypass: only releases.json and release-tags-immutable.json are in .github/rulesets; master ruleset lives in GitHub settings.
+- Secret scanning/push protection on, private vulnerability reporting on, DCO app, GHSA-fg9p-3w6c-652f content (URL answers 200).
+- Kyverno policy mention (doc line 199): no Kyverno reference anywhere in code/docs of the repo.
+- Signing of OS images/ISO checksums (doc 319-322): _build-iso.yaml:318 passes cosign: release; reusable workflow not in tree, plausible.
+- /etc/ssh as persistent path example (line 195-196).
+
+RESULT: links resolve (Slack 403 = bot block). Every named flag/key/workflow/file exists. Only minor unbacked examples flagged above; doc is marked draft with Maintainer-input markers.
