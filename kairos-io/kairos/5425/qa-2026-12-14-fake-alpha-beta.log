@@ -1,0 +1,35 @@
+agent-provider-alpha
+agent-provider-beta
+=== base: kairos-init --stage init -v v1.0.0 --provider alpha --provider beta
+KAIROS_SOFTWARE_VERSION="v1.0.0"
+KAIROS_SOFTWARE_VERSION_PREFIX="beta"
+=== base: kairos-init --stage init -v v1.0.0 --provider beta --provider alpha
+KAIROS_SOFTWARE_VERSION="v1.0.0"
+KAIROS_SOFTWARE_VERSION_PREFIX="alpha"
+=== base: kairos-init --stage init -v v1.0.0 --provider beta
+KAIROS_SOFTWARE_VERSION="v1.0.0"
+KAIROS_SOFTWARE_VERSION_PREFIX="alpha"
+=== base: kairos-init --stage init -v v1.0.0 --provider alpha
+KAIROS_SOFTWARE_VERSION="v1.0.0"
+KAIROS_SOFTWARE_VERSION_PREFIX="alpha"
+=== base: kairos-init --stage init -v v1.0.0 
+KAIROS_SOFTWARE_VERSION="v1.0.0"
+KAIROS_SOFTWARE_VERSION_PREFIX="alpha"
+=== base: 8 runs, no --provider (stability)
+      3 KAIROS_SOFTWARE_VERSION="v1.0.0" KAIROS_SOFTWARE_VERSION_PREFIX="alpha" 
+      5 KAIROS_SOFTWARE_VERSION="v1.0.0" KAIROS_SOFTWARE_VERSION_PREFIX="beta" 
+=== head: kairos-init --stage init -v v1.0.0 --provider alpha --provider beta
+KAIROS_SOFTWARE_VERSION="v1.0.0"
+KAIROS_SOFTWARE_VERSION_PREFIX="alpha"
+=== head: kairos-init --stage init -v v1.0.0 --provider beta --provider alpha
+(no KAIROS_SOFTWARE_* lines in /etc/kairos-release)
+=== head: kairos-init --stage init -v v1.0.0 --provider beta
+(no KAIROS_SOFTWARE_* lines in /etc/kairos-release)
+=== head: kairos-init --stage init -v v1.0.0 --provider alpha
+KAIROS_SOFTWARE_VERSION="v1.0.0"
+KAIROS_SOFTWARE_VERSION_PREFIX="alpha"
+=== head: kairos-init --stage init -v v1.0.0 
+KAIROS_SOFTWARE_VERSION="v1.0.0"
+KAIROS_SOFTWARE_VERSION_PREFIX="alpha"
+=== head: 8 runs, no --provider (stability)
+      8 KAIROS_SOFTWARE_VERSION="v1.0.0" KAIROS_SOFTWARE_VERSION_PREFIX="alpha" 
