@@ -1,0 +1,24 @@
+== base
+lrwxrwxrwx 1 itxaka itxaka     20 dic  9 09:31 layer-base/usr/lib/libpcre2-8.so -> libpcre2-8.so.0.16.1
+lrwxrwxrwx 1 itxaka itxaka     20 dic  9 09:31 layer-base/usr/lib/libpcre2-8.so.0 -> libpcre2-8.so.0.16.1
+-rwxr-xr-x 1 itxaka itxaka 531352 dic  9 09:27 layer-base/usr/lib/libpcre2-8.so.0.16.1
+lrwxrwxrwx 1 itxaka itxaka     23 dic  9 09:31 layer-base/usr/lib/libpcre2-posix.so -> libpcre2-posix.so.3.0.9
+lrwxrwxrwx 1 itxaka itxaka     23 dic  9 09:31 layer-base/usr/lib/libpcre2-posix.so.3 -> libpcre2-posix.so.3.0.9
+-rwxr-xr-x 1 itxaka itxaka  16392 dic  9 09:27 layer-base/usr/lib/libpcre2-posix.so.3.0.9
+      2 10.47
+      2 10.48
+      3 10.49
+== head
+lrwxrwxrwx 1 itxaka itxaka     20 dic 16 10:34 layer-head/usr/lib/libpcre2-8.so -> libpcre2-8.so.0.17.0
+lrwxrwxrwx 1 itxaka itxaka     20 dic 16 10:34 layer-head/usr/lib/libpcre2-8.so.0 -> libpcre2-8.so.0.17.0
+-rwxr-xr-x 1 itxaka itxaka 515952 dic 16 10:30 layer-head/usr/lib/libpcre2-8.so.0.17.0
+lrwxrwxrwx 1 itxaka itxaka     24 dic 16 10:34 layer-head/usr/lib/libpcre2-posix.so -> libpcre2-posix.so.3.0.10
+lrwxrwxrwx 1 itxaka itxaka     24 dic 16 10:34 layer-head/usr/lib/libpcre2-posix.so.3 -> libpcre2-posix.so.3.0.10
+-rwxr-xr-x 1 itxaka itxaka  16456 dic 16 10:30 layer-head/usr/lib/libpcre2-posix.so.3.0.10
+      2 10.47
+      2 10.48
+      2 10.49
+      3 10.50
+Idle…: 0.0%
+runtime   org.freedesktop.fwupd         2.1.10
+runtime   com.hughsie.libxmlb           0.3.30
