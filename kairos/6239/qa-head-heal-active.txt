@@ -1,0 +1,90 @@
+<on not found|Repart|reset' | cut -c1-260 | tail -60
+]3008;start=85757219-d296-4d72-a7dd-a2fa0e96ca6a;type=command;machineid=e693432777364c5abeb9788f4f6509bd;user=kairos;hostname=kairos-e693;bootid=f868f1d0-5512-4526-b431-155cf24fe31c;pid=1418;cwd=/home/kairos\MARK_START_2
+persistent:
+oem:
+state:
+boot: active_boot
+---RUNCOS
+active_mode  cos-layout.env
+---LSBLK
+NAME          SIZE LABEL FSTYPE
+loop0    664797184       
+sr0     1073741312       
+vda    25165824000       
+├─vda1    67108864       
+├─vda2    67108864       
+├─vda3  1486880768       
+├─vda4  4565499904       
+└─vda5 18977128448       
+---DF
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/vda5        18G   42M   17G   1% /usr/local
+/dev/vda2        55M   48K   51M   1% /oem
+---BOOTS
+echo MARK_END_$((2+2))
+[4mIDX[0m[4m [0m[4mBOOT ID                         [0m[4m [0m[4mFIRST ENTRY                [0m[4m [0m[4mLAST ENTRY                 [0m
+ -2 a1164f2f27e0473cac87fbe3a673c9ae Wed 2026-12-16 08:57:52 UTC Wed 2026-12-16 09:02:14 UTC
+ -1 c1722c90967b460ea46f1bc70a63fb98 Wed 2026-12-16 09:02:45 UTC Wed 2026-12-16 09:05:36 UTC
+  0 f868f1d055124526b431155cf24fe31c Wed 2026-12-16 09:07:26 UTC Wed 2026-12-16 09:07:43 UTC
+---JOURNAL
+Dec 16 09:07:34 localhost immucore[598]: 2026-12-16T09:07:34Z WRN (conditional) Skip 'Skipping stage (if statement error: failed to run grep -q "kairos.reset" /proc/cmdline: exit status 1)' stage name: Start reset on tty1.Starts kairos-reset for openRC-based s
+Dec 16 09:07:34 localhost kairos-immucore[598]: (conditional) Skip 'Skipping stage (if statement error: failed to run [ -e "/run/cos/uki_boot_mode" ] && [ ! -e "/run/cos/recovery_mode" ] && [ ! -e "/run/cos/autoreset_mode" ]: exit status 1)' stage name: sysext
+Dec 16 09:07:34 localhost immucore[598]: 2026-12-16T09:07:34Z WRN (conditional) Skip 'Skipping stage (if statement error: failed to run [ -e "/run/cos/uki_boot_mode" ] && [ ! -e "/run/cos/recovery_mode" ] && [ ! -e "/run/cos/autoreset_mode" ]: exit status 1)' 
+Dec 16 09:07:34 localhost kairos-immucore[598]: Running layout plugin
+Dec 16 09:07:34 localhost immucore[598]: 2026-12-16T09:07:34Z INF Running layout plugin
+Dec 16 09:07:34 localhost kairos-immucore[598]: Running layout plugin
+Dec 16 09:07:34 localhost immucore[598]: 2026-12-16T09:07:34Z INF Running layout plugin
+Dec 16 09:07:34 localhost kairos-immucore[598]: Running layout plugin
+Dec 16 09:07:34 localhost immucore[598]: 2026-12-16T09:07:34Z INF Running layout plugin
+Dec 16 09:07:34 localhost kairos-immucore[598]: Running layout plugin
+Dec 16 09:07:34 localhost immucore[598]: 2026-12-16T09:07:34Z INF Running layout plugin
+Dec 16 09:07:34 localhost kairos-immucore[598]: Running layout plugin
+Dec 16 09:07:34 localhost immucore[598]: 2026-12-16T09:07:34Z INF Running layout plugin
+Dec 16 09:07:34 localhost kairos-immucore[598]: Running layout plugin
+Dec 16 09:07:34 localhost immucore[598]: 2026-12-16T09:07:34Z INF Running layout plugin
+Dec 16 09:07:34 kairos-e693 systemd[1]: Listening on Factory Reset Management.
+Dec 16 09:07:35 kairos-e693 kairos-agent[1230]: (conditional) Skip 'Skipping stage (if statement error: failed to run [ ! -f "/run/cos/recovery_mode" ] && [ ! -s /usr/local/etc/machine-id ]: exit status 1)' stage name: Rootfs Layout Settings.Save /etc/machine-
+Dec 16 09:07:35 kairos-e693 kairos-agent[1230]: 2026-12-16T09:07:35Z WRN (conditional) Skip 'Skipping stage (if statement error: failed to run [ ! -f "/run/cos/recovery_mode" ] && [ ! -s /usr/local/etc/machine-id ]: exit status 1)' stage name: Rootfs Layout Se
+Dec 16 09:07:35 kairos-e693 kairos-agent[1230]: (conditional) Skip 'Skipping stage (if statement error: failed to run [ ! -f "/run/cos/recovery_mode" ] && [ ! -s /var/lib/dbus/machine-id ]: exit status 1)' stage name: Rootfs Layout Settings.Save /etc/machine-i
+Dec 16 09:07:35 kairos-e693 kairos-agent[1230]: 2026-12-16T09:07:35Z WRN (conditional) Skip 'Skipping stage (if statement error: failed to run [ ! -f "/run/cos/recovery_mode" ] && [ ! -s /var/lib/dbus/machine-id ]: exit status 1)' stage name: Rootfs Layout Set
+Dec 16 09:07:35 kairos-e693 kairos-agent[1230]: (conditional) Skip 'Skipping stage (if statement error: failed to run [ ! -d /usr/local/cloud-config ]: exit status 1)' stage name: Rootfs Layout Settings.Ensure /usr/local/cloud-config exists
+Dec 16 09:07:35 kairos-e693 kairos-agent[1230]: 2026-12-16T09:07:35Z WRN (conditional) Skip 'Skipping stage (if statement error: failed to run [ ! -d /usr/local/cloud-config ]: exit status 1)' stage name: Rootfs Layout Settings.Ensure /usr/local/cloud-config e
+Dec 16 09:07:35 kairos-e693 kairos-agent[1230]: Running layout plugin
+Dec 16 09:07:35 kairos-e693 kairos-agent[1230]: 2026-12-16T09:07:35Z INF Running layout plugin
+Dec 16 09:07:35 kairos-e693 kairos-agent[1283]: (conditional) Skip 'OnlyIfOs regex (Alpine.*) doesn't match os name Hadron Linux' stage name: Rootfs Layout Settings.Mount tmp on alpine
+Dec 16 09:07:35 kairos-e693 kairos-agent[1283]: 2026-12-16T09:07:35Z WRN (conditional) Skip 'OnlyIfOs regex (Alpine.*) doesn't match os name Hadron Linux' stage name: Rootfs Layout Settings.Mount tmp on alpine
+Dec 16 09:07:35 kairos-e693 kairos-agent[1283]: (conditional) Skip 'OnlyIfOs regex (Alpine.*) doesn't match os name Hadron Linux' stage name: Rootfs Layout Settings.Mount BPF on Alpine systems
+Dec 16 09:07:35 kairos-e693 kairos-agent[1283]: 2026-12-16T09:07:35Z WRN (conditional) Skip 'OnlyIfOs regex (Alpine.*) doesn't match os name Hadron Linux' stage name: Rootfs Layout Settings.Mount BPF on Alpine systems
+Dec 16 09:07:35 kairos-e693 kairos-agent[1283]: Running layout plugin
+Dec 16 09:07:35 kairos-e693 kairos-agent[1283]: 2026-12-16T09:07:35Z INF Running layout plugin
+Dec 16 09:07:35 kairos-e693 kairos-agent[1283]: Running layout plugin
+Dec 16 09:07:35 kairos-e693 kairos-agent[1283]: 2026-12-16T09:07:35Z INF Running layout plugin
+Dec 16 09:07:35 kairos-e693 kairos-agent[1283]: Running layout plugin
+Dec 16 09:07:35 kairos-e693 kairos-agent[1283]: 2026-12-16T09:07:35Z INF Running layout plugin
+Dec 16 09:07:35 kairos-e693 kairos-agent[1283]: 2026-12-16T09:07:35Z INF Processing stage step '/system/oem/34_cis_faillock_reset.yaml.0'. ( commands: 0, files: 0, ... )
+Dec 16 09:07:35 kairos-e693 kairos-agent[1283]: Processing stage step '/system/oem/34_cis_faillock_reset.yaml.0'. ( commands: 0, files: 0, ... )
+Dec 16 09:07:35 kairos-e693 kairos-agent[1283]: Running layout plugin
+Dec 16 09:07:35 kairos-e693 kairos-agent[1283]: 2026-12-16T09:07:35Z INF Running layout plugin
+Dec 16 09:07:35 kairos-e693 kairos-agent[1283]: Running layout plugin
+Dec 16 09:07:35 kairos-e693 kairos-agent[1283]: 2026-12-16T09:07:35Z INF Running layout plugin
+Dec 16 09:07:35 kairos-e693 kairos-agent[1283]: Running layout plugin
+Dec 16 09:07:35 kairos-e693 kairos-agent[1283]: 2026-12-16T09:07:35Z INF Running layout plugin
+Dec 16 09:07:35 kairos-e693 kairos-agent[1283]: (conditional) Skip 'Skipping stage (if statement error: failed to run [ -d /run/faillock ]: exit status 1)' stage name: /system/oem/34_cis_faillock_reset.yaml.Drop faillock tally collected before users were provi
+Dec 16 09:07:35 kairos-e693 kairos-agent[1283]: 2026-12-16T09:07:35Z WRN (conditional) Skip 'Skipping stage (if statement error: failed to run [ -d /run/faillock ]: exit status 1)' stage name: /system/oem/34_cis_faillock_reset.yaml.Drop faillock tally collecte
+Dec 16 09:07:35 kairos-e693 kairos-agent[1283]: Running layout plugin
+Dec 16 09:07:35 kairos-e693 kairos-agent[1283]: 2026-12-16T09:07:35Z INF Running layout plugin
+Dec 16 09:07:38 kairos-e693 kairos-agent[1377]: 2026-12-16T09:07:38Z INF Running layout plugin
+Dec 16 09:07:38 kairos-e693 kairos-agent[1377]: Running layout plugin
+Dec 16 09:07:38 kairos-e693 kairos-agent[1377]: Running layout plugin
+Dec 16 09:07:38 kairos-e693 kairos-agent[1377]: 2026-12-16T09:07:38Z INF Running layout plugin
+Dec 16 09:07:38 kairos-e693 kairos-agent[1377]: Running layout plugin
+Dec 16 09:07:38 kairos-e693 kairos-agent[1377]: Processing stage step '/system/oem/34_cis_faillock_reset.yaml.0'. ( commands: 0, files: 0, ... )
+Dec 16 09:07:38 kairos-e693 kairos-agent[1377]: 2026-12-16T09:07:38Z INF Running layout plugin
+Dec 16 09:07:38 kairos-e693 kairos-agent[1377]: 2026-12-16T09:07:38Z INF Processing stage step '/system/oem/34_cis_faillock_reset.yaml.0'. ( commands: 0, files: 0, ... )
+Dec 16 09:07:38 kairos-e693 kairos-agent[1377]: 2026-12-16T09:07:38Z INF Running layout plugin
+Dec 16 09:07:38 kairos-e693 kairos-agent[1377]: Running layout plugin
+Dec 16 09:07:38 kairos-e693 kairos-agent[1377]: 2026-12-16T09:07:38Z INF Running layout plugin
+Dec 16 09:07:38 kairos-e693 kairos-agent[1377]: Running layout plugin
+Dec 16 09:07:38 kairos-e693 kairos-agent[1377]: Running layout plugin
+Dec 16 09:07:38 kairos-e693 kairos-agent[1377]: 2026-12-16T09:07:38Z INF Running layout plugin
+]3008;end=85757219-d296-4d72-a7dd-a2fa0e96ca6a;exit=success\]3008;start=66ef1fb8-0c4f-4de9-9373-8ccc092c441c;type=shell;machineid=e693432777364c5abeb9788f4f6509bd;user=kairos;hostname=kairos-e693;bootid=f868f1d0-5512-4526-b431-155cf24fe31c;pid=1418;cwd=/home/kairos\[kairos@kairos-e693 ~]$ 
