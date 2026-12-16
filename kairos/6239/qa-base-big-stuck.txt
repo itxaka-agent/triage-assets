@@ -1,0 +1,87 @@
+<on not found|Repart|reset' | cut -c1-260 | tail -60
+]3008;start=2ca66e5d-e204-4e2b-a9f2-17b32b3405fc;type=command;machineid=2085bb4aa93046ab935a56ee5829e511;user=kairos;hostname=cos-recovery;bootid=2b6010aa-93e2-43b7-af4d-76e48a283e6a;pid=1266;cwd=/home/kairos\MARK_START_2
+persistent:
+oem:
+state:
+boot: recovery_boot
+---RUNCOS
+cos-layout.env	recovery_mode
+---LSBLK
+NAME          SIZE LABEL FSTYPE
+loop0    664797184       
+sr0     1073741312       
+vda    33554432000       
+├─vda1    67108864       
+├─vda2    67108864       
+├─vda3  1486880768       
+└─vda5 27365736448       
+---DF
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         722M   30M  693M   5% /usr/local
+/dev/vda2        55M   49K   51M   1% /oem
+---BOOTS
+echo MARK_END_$((2+2))
+[4mIDX[0m[4m [0m[4mBOOT ID                         [0m[4m [0m[4mFIRST ENTRY                [0m[4m [0m[4mLAST ENTRY                 [0m
+  0 2b6010aa93e243b7af4d76e48a283e6a Wed 2026-12-16 09:06:52 UTC Wed 2026-12-16 09:12:10 UTC
+---JOURNAL
+Dec 16 09:06:59 localhost kairos-agent[1153]: 2026-12-16T09:06:59Z WRN (conditional) Skip 'OnlyIfOs regex (Alpine.*) doesn't match os name Hadron Linux' stage name: Rootfs Layout Settings.Mount BPF on Alpine systems
+Dec 16 09:06:59 localhost kairos-agent[1153]: Running layout plugin
+Dec 16 09:06:59 localhost kairos-agent[1153]: 2026-12-16T09:06:59Z INF Running layout plugin
+Dec 16 09:07:00 localhost kairos-agent[1153]: 2026-12-16T09:07:00Z INF Processing stage step '/system/oem/34_cis_faillock_reset.yaml.0'. ( commands: 0, files: 0, ... )
+Dec 16 09:07:00 localhost kairos-agent[1153]: 2026-12-16T09:07:00Z INF Running layout plugin
+Dec 16 09:07:00 localhost kairos-agent[1153]: Processing stage step '/system/oem/34_cis_faillock_reset.yaml.0'. ( commands: 0, files: 0, ... )
+Dec 16 09:07:00 localhost kairos-agent[1153]: 2026-12-16T09:07:00Z INF Running layout plugin
+Dec 16 09:07:00 localhost kairos-agent[1153]: Running layout plugin
+Dec 16 09:07:00 localhost kairos-agent[1153]: Running layout plugin
+Dec 16 09:07:00 cos-recovery kairos-agent[1153]: Running layout plugin
+Dec 16 09:07:00 cos-recovery kairos-agent[1153]: 2026-12-16T09:07:00Z INF Running layout plugin
+Dec 16 09:07:00 cos-recovery kairos-agent[1153]: Running layout plugin
+Dec 16 09:07:00 cos-recovery kairos-agent[1153]: 2026-12-16T09:07:00Z INF Running layout plugin
+Dec 16 09:07:00 cos-recovery kairos-agent[1153]: (conditional) Skip 'Skipping stage (if statement error: failed to run [ -d /run/faillock ]: exit status 1)' stage name: /system/oem/34_cis_faillock_reset.yaml.Drop faillock tally collected before users were prov
+Dec 16 09:07:00 cos-recovery kairos-agent[1153]: 2026-12-16T09:07:00Z WRN (conditional) Skip 'Skipping stage (if statement error: failed to run [ -d /run/faillock ]: exit status 1)' stage name: /system/oem/34_cis_faillock_reset.yaml.Drop faillock tally collect
+Dec 16 09:07:00 cos-recovery kairos-agent[1153]: Running layout plugin
+Dec 16 09:07:00 cos-recovery kairos-agent[1153]: 2026-12-16T09:07:00Z INF Running layout plugin
+Dec 16 09:07:00 cos-recovery kairos-agent[1153]: Running layout plugin
+Dec 16 09:07:00 cos-recovery kairos-agent[1153]: 2026-12-16T09:07:00Z INF Running layout plugin
+Dec 16 09:07:02 cos-recovery kairos-agent[1209]: 2026-12-16T09:07:02Z INF Running layout plugin
+Dec 16 09:07:02 cos-recovery kairos-agent[1209]: Running layout plugin
+Dec 16 09:07:02 cos-recovery kairos-agent[1209]: Running layout plugin
+Dec 16 09:07:02 cos-recovery kairos-agent[1209]: 2026-12-16T09:07:02Z INF Running layout plugin
+Dec 16 09:07:02 cos-recovery kairos-agent[1209]: Running layout plugin
+Dec 16 09:07:02 cos-recovery kairos-agent[1209]: Processing stage step '/system/oem/34_cis_faillock_reset.yaml.0'. ( commands: 0, files: 0, ... )
+Dec 16 09:07:02 cos-recovery kairos-agent[1209]: 2026-12-16T09:07:02Z INF Running layout plugin
+Dec 16 09:07:02 cos-recovery kairos-agent[1209]: 2026-12-16T09:07:02Z INF Processing stage step '/system/oem/34_cis_faillock_reset.yaml.0'. ( commands: 0, files: 0, ... )
+Dec 16 09:07:02 cos-recovery kairos-agent[1209]: 2026-12-16T09:07:02Z INF Running layout plugin
+Dec 16 09:07:02 cos-recovery kairos-agent[1209]: Running layout plugin
+Dec 16 09:07:02 cos-recovery kairos-agent[1209]: 2026-12-16T09:07:02Z INF Running layout plugin
+Dec 16 09:07:02 cos-recovery kairos-agent[1209]: Running layout plugin
+Dec 16 09:07:02 cos-recovery kairos-agent[1209]: Processing stage step 'Expand disk layout and autoreset.Trigger udevadm'. ( commands: 1, files: 0, ... )
+Dec 16 09:07:02 cos-recovery kairos-agent[1209]: 2026-12-16T09:07:02Z INF Processing stage step 'Expand disk layout and autoreset.Trigger udevadm'. ( commands: 1, files: 0, ... )
+Dec 16 09:07:02 cos-recovery kairos-agent[1209]: Running layout plugin
+Dec 16 09:07:02 cos-recovery kairos-agent[1209]: 2026-12-16T09:07:02Z INF Running layout plugin
+Dec 16 09:07:02 cos-recovery kairos-agent[1209]: Processing stage step 'Expand disk layout and autoreset.Run auto reset'. ( commands: 1, files: 0, ... )
+Dec 16 09:07:02 cos-recovery kairos-agent[1209]: 2026-12-16T09:07:02Z INF Processing stage step 'Expand disk layout and autoreset.Run auto reset'. ( commands: 1, files: 0, ... )
+                                                     "reset": map[string]interface {}{
+Dec 16 09:07:02 cos-recovery kairos-agent[1209]: Error on file /oem/01_reset.yaml on stage Run auto reset: 1 error occurred:
+                                                         * failed to run kairos-agent --debug reset --unattended --reboot: exit status 1
+                                                 warning: skipping /oem/01_reset.yaml because it has no valid header
+                                                     "reset": map[string]interface {}{
+                                                 failed initializing spec: state partition not found
+Dec 16 09:07:02 cos-recovery kairos-agent[1209]: Running layout plugin
+Dec 16 09:07:02 cos-recovery kairos-agent[1209]: 2026-12-16T09:07:02Z ERR Error on file /oem/01_reset.yaml on stage Run auto reset: 1 error occurred:
+Dec 16 09:07:02 cos-recovery kairos-agent[1209]:         * failed to run kairos-agent --debug reset --unattended --reboot: exit status 1
+Dec 16 09:07:02 cos-recovery kairos-agent[1209]: warning: skipping /oem/01_reset.yaml because it has no valid header
+Dec 16 09:07:02 cos-recovery kairos-agent[1209]:     "reset": map[string]interface {}{
+Dec 16 09:07:02 cos-recovery kairos-agent[1209]: failed initializing spec: state partition not found
+Dec 16 09:07:02 cos-recovery kairos-agent[1209]: 2026-12-16T09:07:02Z INF Running layout plugin
+Dec 16 09:07:02 cos-recovery kairos-agent[1209]: 2026-12-16T09:07:02Z INF Running layout plugin
+Dec 16 09:07:02 cos-recovery kairos-agent[1209]: Running layout plugin
+Dec 16 09:07:02 cos-recovery kairos-agent[1209]:         * failed to run kairos-agent --debug reset --unattended --reboot: exit status 1
+Dec 16 09:07:02 cos-recovery kairos-agent[1209]: warning: skipping /oem/01_reset.yaml because it has no valid header
+Dec 16 09:07:02 cos-recovery kairos-agent[1209]:     "reset": map[string]interface {}{
+Dec 16 09:07:02 cos-recovery kairos-agent[1209]: failed initializing spec: state partition not found
+                                                         * failed to run kairos-agent --debug reset --unattended --reboot: exit status 1
+                                                 warning: skipping /oem/01_reset.yaml because it has no valid header
+                                                     "reset": map[string]interface {}{
+                                                 failed initializing spec: state partition not found
+]3008;end=2ca66e5d-e204-4e2b-a9f2-17b32b3405fc;exit=success\]3008;start=207ecc25-a7ad-4966-85f3-ad4fee84f594;type=shell;machineid=2085bb4aa93046ab935a56ee5829e511;user=kairos;hostname=cos-recovery;bootid=2b6010aa-93e2-43b7-af4d-76e48a283e6a;pid=1266;cwd=/home/kairos\[kairos@cos-recovery ~]$ 
