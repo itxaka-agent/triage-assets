@@ -1,0 +1,49 @@
++ apk add --no-cache qemu-system-aarch64 zstd cpio
+  * 
+  * If you want to run VM as unprivileged user and let Qemu create tunX devices,
+  * then you must add that user to the group "qemu".
+  * If you use KVM for hardware-assisted virtualization, then you may also need
+  * to add that user to the group "kvm".
+  * 
++ apk add --no-cache --arch aarch64 --root /a64 --initdb --allow-untrusted --no-scripts -X https://dl-cdn.alpinelinux.org/alpine/v3.25/main busybox-static
++ cp /a64/bin/busybox.static /work/root/bin/busybox
++ cat /work/img/boot/kernel-release
++ kver=7.3.8-hadron
++ ls -la /work/img/boot/
+total 57432
+drwxr-xr-x    2 1000     1000          4096 Dec  9 12:08 .
+drwxr-xr-x    3 1000     1000          4096 Dec 16 15:50 ..
+-rw-r--r--    1 1000     1000            13 Dec  9 12:08 kernel-release
+-rw-r--r--    1 1000     1000             6 Dec  9 12:08 kernel-version
+lrwxrwxrwx    1 1000     1000            28 Dec  9 12:08 vmlinuz -> /kernel/vmlinuz-7.3.8-hadron
+-rw-r--r--    1 1000     1000      58792448 Dec  9 12:08 vmlinuz-7.3.8-hadron
++ cp /work/img/boot/vmlinuz-7.3.8-hadron /work/out/vmlinuz
++ head -c 64 /work/out/vmlinuz
++ hexdump -C
++ head -4
+00000000  4d 5a 40 fa 3b 58 b4 14  00 00 00 00 00 00 00 00  |MZ@.;X..........|
+00000010  00 00 26 04 00 00 00 00  0a 00 00 00 00 00 00 00  |..&.............|
+00000020  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  |................|
+00000030  00 00 00 00 00 00 00 00  41 52 4d 64 40 00 00 00  |........ARMd@...|
++ zstd -dq /work/img/lru_cache.ko.zst -o /work/root/modules/01-lru_cache.ko
++ echo lru_cache
++ cp /scripts/init /work/root/init
++ chmod 755 /work/root/init
++ cd /work/root
++ find .
++ cpio -o -H newc
++ gzip -1
+2226 blocks
++ echo trusted
++ cp /scripts/boot.sh /work/out/boot.sh
++ cd /work/out
++ sh boot.sh arm64 'lru_cache='
+LOAD-TEST kernel=7.3.8-hadron
+LOAD-TEST cmdline=console=ttyAMA0 loglevel=6 panic=-1 rdinit=/init module.sig_enforce=1
+LOAD-TEST insmod ok 01-lru_cache.ko
+LOAD-TEST loaded lru_cache version=
+LOAD-TEST tainted=0
+LOAD-TEST result=pass
+pass: lru_cache= on kernel 7.3.8-hadron
+signature: trusted, signatures enforced: yes
+rc=0

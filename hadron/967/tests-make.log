@@ -1,0 +1,16 @@
+$ git rev-parse HEAD
+ce3ffd5b29046bc257d74c9e2eda6db9c2f2ab1f
+$ date -Iseconds
+2026-12-16T17:18:52+01:00
+$ docker run --rm -v ~/projects/kairos-triage-agent/workspace/.scratch/hadron-layers-in-tree:/src -v ~/projects/kairos-triage-agent/workspace/.scratch/h967/shots/make-targets.sh:/make-targets.sh:ro -v /var/run/docker.sock:/var/run/docker.sock -w /src h967-maketests sh /make-targets.sh
+== make test-render: rc=0: make-flags: 306 stages checked in Dockerfile; MAX_LOAD in scope wherever it is u
+== make test-image-tags: rc=0: All image tag checks passed
+== make test-workflow-gates: rc=0: All workflow secret gate script cases passed
+== make test-source-checksums: rc=0: PASS: hack/refresh-source-checksums.sh
+== make test-patch-headers: rc=0: All patch header checker tests passed
+== make test-image-inputs: rc=0: ok: .github/scripts/image-inputs.sh agrees with the Dockerfile and .github/workf
+== make test-copy-context: rc=0: ok: 39 Dockerfile COPY, ADD and bind-mount sources are in the build context
+== make test-updatecli-sources: rc=0: PASS: all 23 updatecli shell sources fail on empty output
+== make test-autobumper-changelog: rc=0: 10 runs, 13 assertions, 0 failures, 0 errors, 0 skips
+== make test-module-signing: rc=0: 47 passed, 0 failed
+exit=0

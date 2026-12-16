@@ -1,0 +1,284 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load local bake definitions
+#1 reading docker-bake.hcl 14.55kB / 14.55kB done
+#1 reading docker-bake.override.json 393B / 393B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 16.20kB done
+#2 DONE 0.0s
+
+#3 [context kernel-load-test] load .dockerignore
+#3 transferring kernel-load-test: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load metadata for ghcr.io/kairos-io/hadron-toolchain:v0.8.1
+#4 DONE 0.0s
+
+#5 [internal] load metadata for docker.io/library/alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+#5 DONE 0.0s
+
+#6 [internal] load metadata for ghcr.io/kairos-io/hadron:v0.8.1
+#6 DONE 0.0s
+
+#7 [internal] load metadata for ghcr.io/kairos-io/hadron-sources/linux:7.3.8
+#7 DONE 0.0s
+
+#8 [internal] load .dockerignore
+#8 transferring context: 2B done
+#8 DONE 0.0s
+
+#9 [tirpc-builder 1/6] FROM ghcr.io/kairos-io/hadron-toolchain:v0.8.1@sha256:b0b282e2693d0dbb211783784219bbe589d39388b4a1e35b20e56695ceebd10d
+#9 resolve ghcr.io/kairos-io/hadron-toolchain:v0.8.1@sha256:b0b282e2693d0dbb211783784219bbe589d39388b4a1e35b20e56695ceebd10d 0.0s done
+#9 DONE 0.0s
+
+#10 [load-test-busybox 1/2] FROM docker.io/library/alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+#10 resolve docker.io/library/alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc 0.0s done
+#10 CACHED
+
+#11 [load-test-image 1/6] FROM ghcr.io/kairos-io/hadron:v0.8.1@sha256:f3fc6710d03fb74547e380cdeedfd7199085e78e12c744561d2ffe21f0acfd53
+#11 resolve ghcr.io/kairos-io/hadron:v0.8.1@sha256:f3fc6710d03fb74547e380cdeedfd7199085e78e12c744561d2ffe21f0acfd53 0.0s done
+#11 CACHED
+
+#12 [linux-download 1/1] FROM ghcr.io/kairos-io/hadron-sources/linux:7.3.8@sha256:afe1e7cf547d30ec8b1177780b3928a7a844ef09471e3391a2d8d11167aa8e4e
+#12 resolve ghcr.io/kairos-io/hadron-sources/linux:7.3.8@sha256:afe1e7cf547d30ec8b1177780b3928a7a844ef09471e3391a2d8d11167aa8e4e 0.0s done
+#12 DONE 0.0s
+
+#13 [load-test-busybox 2/2] RUN apk add --no-cache busybox-static
+#13 CACHED
+
+#14 [context kernel-load-test] load from client
+#14 transferring kernel-load-test: 2.66kB done
+#14 DONE 0.0s
+
+#15 [context kernel-load-test] load from client
+#15 transferring kernel-load-test: 3.92kB done
+#15 DONE 0.0s
+
+#16 [context kernel-load-test] load from client
+#16 transferring kernel-load-test: 1.02kB done
+#16 DONE 0.0s
+
+#17 [tirpc-builder 4/6] WORKDIR /build/libtirpc
+#17 CACHED
+
+#18 [tirpc-builder 2/6] WORKDIR /build
+#18 CACHED
+
+#19 [utils-builder 1/3] COPY --from=zfs-source /build/zfs /build/zfs
+#19 CACHED
+
+#20 [module-builder 10/12] WORKDIR /build/zfs
+#20 CACHED
+
+#21 [module-builder  4/12] RUN kver=$(cat /usr/share/kernel-misc/kernel-version) &&     if [ "${kver}" != "7.3.8" ]; then       echo "this hadron-toolchain image builds kernel ${kver}, but KERNEL_VERSION is 7.3.8: pass --build-arg KERNEL_VERSION=${kver}" >&2;       exit 1;     fi
+#21 CACHED
+
+#22 [module-builder  8/12] RUN cp /usr/share/kernel-misc/kernel-config .config &&     ARCH="$(cat /karch)" make -s olddefconfig &&     ARCH="$(cat /karch)" make -s -j"$(nproc)" modules_prepare &&     cp /usr/share/kernel-misc/Module.symvers .
+#22 CACHED
+
+#23 [merge 2/3] COPY --from=utils-builder /dest/ /dest/
+#23 CACHED
+
+#24 [module-builder 11/12] RUN ARCH="$(cat /karch)" ./configure --with-config=kernel       --with-linux=/build/linux --with-linux-obj=/build/linux &&     ARCH="$(cat /karch)" make -s -j"$(nproc)" -C module
+#24 CACHED
+
+#25 [module-builder  7/12] WORKDIR /build/linux
+#25 CACHED
+
+#26 [module-builder 12/12] RUN --mount=type=secret,id=module-signing-key     kver=$(cat /usr/share/kernel-misc/kernel-release) &&     key=/run/secrets/module-signing-key &&     if [ -s "${key}" ]; then       fpr=$(openssl x509 -in "${key}" -noout -fingerprint -sha256 | cut -d= -f2 | tr -d ':' | tr 'A-F' 'a-f') &&       if [ "${fpr}" != "50b67f2a3d359189249e6cabb20aa8832b3c5dcbd0fc2ad7c221c4cf5c5de973" ]; then         echo "the module signing key has certificate sha256 ${fpr}, but MODULE_SIGNING_CERT_FPR is '50b67f2a3d359189249e6cabb20aa8832b3c5dcbd0fc2ad7c221c4cf5c5de973'" >&2;         exit 1;       fi &&       serial=$(openssl x509 -in "${key}" -noout -serial | cut -d= -f2) &&       openssl x509 -in "${key}" -outform DER -out /build/linux/certs/signing_key.x509 &&       ARCH="$(cat /karch)" make -C module install DESTDIR=/dest INSTALL_MOD_DIR=updates KERNELRELEASE="${kver}" CONFIG_MODULE_SIG_KEY="${key}" &&       find "/dest/lib/modules/${kver}/updates" -name '*.ko*' > /tmp/installed-modules &&       test -s /tmp/installed-modules &&       while read -r ko; do         signer=$(modinfo -F sig_key "${ko}" | tr -d ':') &&         if [ "${signer}" != "${serial}" ]; then           echo "${ko} is signed by '${signer}', expected the certificate with serial ${serial}" >&2;           exit 1;         fi;       done < /tmp/installed-modules;     elif [ -n "50b67f2a3d359189249e6cabb20aa8832b3c5dcbd0fc2ad7c221c4cf5c5de973" ]; then       echo "MODULE_SIGNING_CERT_FPR is set but no module-signing-key secret was passed" >&2;       exit 1;     else       ARCH="$(cat /karch)" make -C module install DESTDIR=/dest INSTALL_MOD_DIR=updates KERNELRELEASE="${kver}" CONFIG_MODULE_SIG_ALL=;     fi
+#26 CACHED
+
+#27 [module-builder  5/12] COPY --from=linux-download /sources/downloads/linux.tar.xz linux.tar.xz
+#27 CACHED
+
+#28 [module-builder  3/12] RUN case "amd64" in       amd64)   echo x86_64 > /karch ;;       arm64)   echo arm64  > /karch ;;       riscv64) echo riscv  > /karch ;;       *) echo "unsupported TARGETARCH=amd64" >&2; exit 1 ;;     esac
+#28 CACHED
+
+#29 [zfs-source 3/3] RUN curl -fL "https://github.com/openzfs/zfs/releases/download/zfs-2.4.5/zfs-2.4.5.tar.gz" -o "zfs-2.4.5.tar.gz" &&     curl -fL "https://github.com/openzfs/zfs/releases/download/zfs-2.4.5/zfs-2.4.5.sha256.asc" -o zfs.sha256.asc &&     grep -E "^[0-9a-f]{64}  zfs-2.4.5\.tar\.gz$" zfs.sha256.asc | sha256sum -c - &&     tar -xf "zfs-2.4.5.tar.gz" && rm "zfs-2.4.5.tar.gz" zfs.sha256.asc && mv zfs-* zfs
+#29 CACHED
+
+#30 [utils-builder 3/3] RUN ./configure --with-config=user --prefix=/usr --sysconfdir=/etc --localstatedir=/var       --with-udevdir=/usr/lib/udev --with-systemdunitdir=/usr/lib/systemd/system       --with-systemdpresetdir=/usr/lib/systemd/system-preset       --enable-systemd --disable-pyzfs --disable-sysvinit &&     make -s -j"$(nproc)" && make -s install DESTDIR=/dest
+#30 CACHED
+
+#31 [tirpc-builder 3/6] RUN curl -fL "https://downloads.sourceforge.net/libtirpc/libtirpc-1.3.6.tar.bz2" -o tirpc.tar.bz2 &&     echo "bbd26a8f0df5690a62a47f6aa30f797f3ef8d02560d1bc449a83066b5a1d3508  tirpc.tar.bz2" | sha256sum -c - &&     tar -xf tirpc.tar.bz2 && rm tirpc.tar.bz2 && mv libtirpc-* libtirpc
+#31 CACHED
+
+#32 [merge 3/3] RUN for d in bin sbin lib; do       if [ -d "/dest/$d" ] && [ ! -L "/dest/$d" ]; then         mkdir -p "/dest/usr/$d" && cp -a "/dest/$d/." "/dest/usr/$d/" && rm -rf "/dest/$d";       fi;     done &&     rm -rf /dest/usr/include /dest/usr/share/man /dest/usr/share/doc            /dest/usr/lib/pkgconfig /dest/usr/share/pkgconfig            /dest/usr/share/zfs/zfs-tests /dest/usr/share/zfs/test-runner /dest/usr/share/zfs/runfiles            /dest/usr/share/zfs/*.sh /dest/usr/sbin/ztest /dest/usr/bin/raidz_test            /dest/usr/lib/dracut /dest/usr/share/initramfs-tools            /dest/etc/bash_completion.d /dest/usr/share/bash-completion /dest/etc/zfs/*.example            /dest/var/run &&     rm -f /dest/usr/bin/dbufstat /dest/usr/bin/zarcstat /dest/usr/bin/zarcsummary /dest/usr/bin/zilstat &&     find /dest -name '*.a' -delete &&     find /dest -name '*.la' -delete &&     test -z "$(find /dest -name 'libtirpc*' -o -name netconfig -o -name bindresvport.blacklist)"
+#32 CACHED
+
+#33 [default 1/2] COPY --from=module-builder /dest/lib/modules/ /usr/lib/modules/
+#33 CACHED
+
+#34 [tirpc-builder 6/6] RUN CFLAGS="-std=gnu17 -O2" ./configure --prefix=/usr --sysconfdir=/etc --disable-gssapi --disable-static &&     make -s -j"$(nproc)" && make -s install
+#34 CACHED
+
+#35 [tirpc-builder 5/6] RUN curl -fL https://raw.githubusercontent.com/bminor/glibc/glibc-2.42/misc/sys/queue.h -o /usr/include/sys/queue.h &&     echo "8b284031772b1ba2035d9b05b24f2cb9b23e7bd324bcccb5e3fcc57d34aafa48  /usr/include/sys/queue.h" | sha256sum -c -
+#35 CACHED
+
+#36 [module-builder  6/12] RUN tar -xf linux.tar.xz && rm linux.tar.xz && mv linux-* linux
+#36 CACHED
+
+#37 [utils-builder 2/3] WORKDIR /build/zfs
+#37 CACHED
+
+#38 [module-builder  9/12] COPY --from=zfs-source /build/zfs /build/zfs
+#38 CACHED
+
+#39 [default 2/2] COPY --from=merge /dest/ /
+#39 CACHED
+
+#40 [test 2/5] COPY --from=default /usr/lib/modules/ /tmp/layer-modules/
+#40 DONE 0.0s
+
+#41 [load-test-image 2/6] COPY --from=default / /
+#41 DONE 0.0s
+
+#42 [load-test-image 3/6] COPY --from=load-test-busybox /bin/busybox.static /load-test/root/bin/busybox
+#42 DONE 0.0s
+
+#43 [test 3/5] COPY --from=default / /
+#43 DONE 0.0s
+
+#44 [load-test-image 4/6] COPY --from=kernel-load-test init /load-test/root/init
+#44 DONE 0.0s
+
+#45 [load-test 2/6] RUN apk add --no-cache qemu-system-x86_64 qemu-system-aarch64
+#45 ...
+
+#46 [load-test-image 5/6] COPY --from=kernel-load-test prepare.sh /load-test/prepare.sh
+#46 DONE 0.0s
+
+#45 [load-test 2/6] RUN apk add --no-cache qemu-system-x86_64 qemu-system-aarch64
+#45 0.344 ( 1/53) Installing libcap-ng (0.9.6-r0)
+#45 0.346 ( 2/53) Installing libffi (3.8.3-r0)
+#45 0.348 ( 3/53) Installing libintl (1.0-r0)
+#45 0.351 ( 4/53) Installing libeconf (0.8.8-r0)
+#45 0.354 ( 5/53) Installing libblkid (2.42.4-r3)
+#45 0.357 ( 6/53) Installing libmount (2.42.4-r3)
+#45 0.362 ( 7/53) Installing pcre2 (10.49-r0)
+#45 0.368 ( 8/53) Installing glib (2.90.2-r0)
+#45 0.400 ( 9/53) Installing brotli-libs (1.2.1-r0)
+#45 0.407 (10/53) Installing gmp (6.3.0-r4)
+#45 0.413 (11/53) Installing nettle (3.10.2-r0)
+#45 0.419 (12/53) Installing libunistring (1.4.2-r0)
+#45 0.429 (13/53) Installing libidn2 (2.3.8-r0)
+#45 0.432 (14/53) Installing libtasn1 (4.21.0-r0)
+#45 0.436 (15/53) Installing p11-kit (0.26.2-r1)
+#45 0.444 (16/53) Installing zstd-libs (1.6.0-r1)
+#45 0.450 (17/53) Installing gnutls (3.8.14-r0)
+#45 0.462 (18/53) Installing numactl (2.0.19-r0)
+#45 0.464 (19/53) Installing liburing (2.15-r0)
+#45 0.466 (20/53) Installing qemu (11.1.4-r0)
+#45 0.475   Executing qemu-11.1.4-r0.pre-install
+#45 0.564   Executing qemu-11.1.4-r0.post-install
+#45 0.566   * 
+#45 0.566   * If you want to run VM as unprivileged user and let Qemu create tunX devices,
+#45 0.566   * then you must add that user to the group "qemu".
+#45 0.566   * If you use KVM for hardware-assisted virtualization, then you may also need
+#45 0.566   * to add that user to the group "kvm".
+#45 0.566   * 
+#45 0.566 (21/53) Installing qemu-bridge-helper (11.1.4-r0)
+#45 0.573 (22/53) Installing qemu-edk2-arm-vars (11.1.4-r0)
+#45 0.616 (23/53) Installing libaio (0.3.113-r3)
+#45 0.618 (24/53) Installing libelf (0.195-r0)
+#45 0.622 (25/53) Installing libbpf (1.8.0-r0)
+#45 0.626 (26/53) Installing capstone (5.0.9-r0)
+#45 0.642 (27/53) Installing libbz2 (1.0.8-r6)
+#45 0.644 (28/53) Installing musl-fts (1.2.7-r7)
+#45 0.647 (29/53) Installing xz-libs (5.8.5-r0)
+#45 0.651 (30/53) Installing libdw (0.195-r0)
+#45 0.656 (31/53) Installing libfdt (1.7.2-r2)
+#45 0.659 (32/53) Installing libjpeg-turbo (3.1.3-r0)
+#45 0.664 (33/53) Installing lzo (2.10-r5)
+#45 0.671 (34/53) Installing pixman (0.46.4-r0)
+#45 0.676 (35/53) Installing libpng (1.6.59-r0)
+#45 0.680 (36/53) Installing gdbm (1.26-r0)
+#45 0.683 (37/53) Installing libsasl (2.1.28-r9)
+#45 0.687 (38/53) Installing libseccomp (2.6.2-r0)
+#45 0.690 (39/53) Installing libslirp (4.9.8-r0)
+#45 0.694 (40/53) Installing libgcc (15.2.0-r9)
+#45 0.698 (41/53) Installing libstdc++ (15.2.0-r9)
+#45 0.710 (42/53) Installing snappy (1.2.2-r0)
+#45 0.713 (43/53) Installing vde2-libs (2.3.3-r7)
+#45 0.716 (44/53) Installing qemu-system-aarch64 (11.1.4-r0)
+#45 0.847 (45/53) Installing qemu-edk2-i386-vars (11.1.4-r0)
+#45 0.849 (46/53) Installing libcom_err (1.47.4-r0)
+#45 0.852 (47/53) Installing e2fsprogs-libs (1.47.4-r0)
+#45 0.857 (48/53) Installing lz4-libs (1.10.0-r1)
+#45 0.861 (49/53) Installing libnl3 (3.12.0-r0)
+#45 0.867 (50/53) Installing libuuid (2.42.4-r3)
+#45 0.869 (51/53) Installing yajl (2.1.0-r9)
+#45 0.873 (52/53) Installing xen-libs (4.22.1-r4)
+#45 0.885 (53/53) Installing qemu-system-x86_64 (11.1.4-r0)
+#45 0.985 Executing busybox-1.38.0-r9.trigger
+#45 0.988 Executing glib-2.90.2-r0.trigger
+#45 0.991 OK: 250.9 MiB in 69 packages
+#45 DONE 1.0s
+
+#47 [load-test 3/6] WORKDIR /load-test
+#47 DONE 0.0s
+
+#48 [load-test-image 6/6] RUN sh /load-test/prepare.sh zfs
+#48 1.409 kernel-load-test: /lib/modules/7.3.8-hadron/updates/zfs.ko.zst signature is untrusted (signer 0E:20:09:98:AF:2B:80:05:3F:65:EF:BD:7C:46:BB:6F:51:B4:6C:46, the kernel signs its modules with 04:FD:29:A7:6D:6B:D4:96:7F:CD:6C:3F:50:73:2E:E6:C3:04:17:EF)
+#48 6.025 kernel-load-test: modprobe resolved, in load order:
+#48 6.026 /lib/modules/7.3.8-hadron/updates/spl.ko.zst
+#48 6.026 /lib/modules/7.3.8-hadron/updates/zfs.ko.zst
+#48 DONE 6.1s
+
+#49 [load-test 4/6] COPY --from=load-test-image /load-test/out/ ./
+#49 DONE 0.0s
+
+#50 [load-test 5/6] COPY --from=kernel-load-test boot.sh ./
+#50 DONE 0.0s
+
+#51 [load-test 6/6] RUN sh boot.sh "amd64" "zfs=2.4.5"
+#51 15.02 LOAD-TEST kernel=7.3.8-hadron
+#51 15.02 LOAD-TEST cmdline=console=ttyS0 loglevel=6 panic=-1 rdinit=/init
+#51 15.02 LOAD-TEST insmod ok 01-spl.ko
+#51 15.02 LOAD-TEST insmod ok 02-zfs.ko
+#51 15.02 LOAD-TEST loaded zfs version=2.4.5-1
+#51 15.02 LOAD-TEST tainted=12289
+#51 15.02 LOAD-TEST result=pass
+#51 15.02 pass: zfs=2.4.5 on kernel 7.3.8-hadron
+#51 15.02 signature: untrusted, signatures enforced: no
+#51 15.02 kernel-load-test: NOTE the module signature is untrusted. This kernel loads the module only while it does not enforce module signatures, so not under Secure Boot.
+#51 DONE 15.0s
+
+#52 [test 4/5] COPY --from=load-test /load-test/result /tmp/load-test-result
+#52 DONE 0.0s
+
+#53 [test 5/5] RUN set -eux;     cat /tmp/load-test-result;     kver=$(ls /tmp/layer-modules);     if [ -n "7.3.8" ]; then       case "${kver}" in "7.3.8"|"7.3.8"[-+]*) ;; *) echo "module built for ${kver}, expected kernel 7.3.8" >&2; exit 1 ;; esac;     fi;     ko=$(find "/usr/lib/modules/${kver}/updates" \( -name 'zfs.ko' -o -name 'zfs.ko.*' \) | head -1);     test -n "${ko}";     modinfo "${ko}" | grep -q "^vermagic: *${kver} ";     if [ -d "/usr/lib/modules/${kver}/kernel" ]; then       depmod "${kver}";       modprobe --dry-run --set-version "${kver}" zfs;     else       echo "base image kernel is $(ls /usr/lib/modules | grep -vx "${kver}"), layer built for ${kver}: skipping depmod/modprobe";     fi;     zfs version 2>&1 | grep -q 'ZFS modules cannot be auto-loaded';     zpool version 2>&1 | grep -q 'ZFS modules cannot be auto-loaded';     for b in mount.zfs zed zdb; do command -v "$b"; done;     test -f /usr/lib/systemd/system/zfs-import-scan.service;     test -f /usr/lib/udev/rules.d/60-zvol.rules
+#53 0.143 + cat /tmp/load-test-result
+#53 0.143 pass: zfs=2.4.5 on kernel 7.3.8-hadron
+#53 0.143 signature: untrusted, signatures enforced: no
+#53 0.144 ++ ls /tmp/layer-modules
+#53 0.145 + kver=7.3.8-hadron
+#53 0.145 + '[' -n 7.3.8 ']'
+#53 0.145 + case "${kver}" in
+#53 0.145 ++ find /usr/lib/modules/7.3.8-hadron/updates '(' -name zfs.ko -o -name 'zfs.ko.*' ')'
+#53 0.145 ++ head -1
+#53 0.146 + ko=/usr/lib/modules/7.3.8-hadron/updates/zfs.ko.zst
+#53 0.146 + test -n /usr/lib/modules/7.3.8-hadron/updates/zfs.ko.zst
+#53 0.146 + modinfo /usr/lib/modules/7.3.8-hadron/updates/zfs.ko.zst
+#53 0.146 + grep -q '^vermagic: *7.3.8-hadron '
+#53 0.241 + '[' -d /usr/lib/modules/7.3.8-hadron/kernel ']'
+#53 0.241 + depmod 7.3.8-hadron
+#53 1.276 + modprobe --dry-run --set-version 7.3.8-hadron zfs
+#53 1.277 + zfs version
+#53 1.277 + grep -q 'ZFS modules cannot be auto-loaded'
+#53 1.280 + zpool version
+#53 1.280 + grep -q 'ZFS modules cannot be auto-loaded'
+#53 1.282 + for b in mount.zfs zed zdb
+#53 1.282 + command -v mount.zfs
+#53 1.282 + for b in mount.zfs zed zdb
+#53 1.282 + command -v zed
+#53 1.282 /usr/sbin/mount.zfs
+#53 1.282 + for b in mount.zfs zed zdb
+#53 1.282 + command -v zdb
+#53 1.282 /usr/sbin/zed
+#53 1.282 /usr/sbin/zdb
+#53 1.282 + test -f /usr/lib/systemd/system/zfs-import-scan.service
+#53 1.282 + test -f /usr/lib/udev/rules.d/60-zvol.rules
+#53 DONE 1.3s

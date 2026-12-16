@@ -1,0 +1,136 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load local bake definitions
+#1 reading docker-bake.hcl 14.55kB / 14.55kB done
+#1 reading docker-bake.override.json 393B / 393B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 14.43kB done
+#2 DONE 0.0s
+
+#3 [context kernel-load-test] load .dockerignore
+#3 transferring kernel-load-test: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load metadata for ghcr.io/kairos-io/hadron-sources/linux:7.3.8
+#4 DONE 0.0s
+
+#5 [internal] load metadata for ghcr.io/kairos-io/hadron:v0.8.1
+#5 DONE 0.0s
+
+#6 [internal] load metadata for ghcr.io/kairos-io/hadron-toolchain:v0.8.1
+#6 DONE 0.0s
+
+#7 [internal] load metadata for docker.io/library/alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+#7 DONE 0.0s
+
+#8 [internal] load .dockerignore
+#8 transferring context: 2B done
+#8 DONE 0.0s
+
+#9 [load-test-busybox 1/2] FROM docker.io/library/alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+#9 resolve docker.io/library/alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc 0.0s done
+#9 DONE 0.0s
+
+#10 [utils-builder 1/9] FROM ghcr.io/kairos-io/hadron-toolchain:v0.8.1@sha256:b0b282e2693d0dbb211783784219bbe589d39388b4a1e35b20e56695ceebd10d
+#10 resolve ghcr.io/kairos-io/hadron-toolchain:v0.8.1@sha256:b0b282e2693d0dbb211783784219bbe589d39388b4a1e35b20e56695ceebd10d 0.0s done
+#10 DONE 0.0s
+
+#11 [load-test-image 1/6] FROM ghcr.io/kairos-io/hadron:v0.8.1@sha256:f3fc6710d03fb74547e380cdeedfd7199085e78e12c744561d2ffe21f0acfd53
+#11 resolve ghcr.io/kairos-io/hadron:v0.8.1@sha256:f3fc6710d03fb74547e380cdeedfd7199085e78e12c744561d2ffe21f0acfd53 0.0s done
+#11 DONE 0.0s
+
+#12 [linux-download 1/1] FROM ghcr.io/kairos-io/hadron-sources/linux:7.3.8@sha256:afe1e7cf547d30ec8b1177780b3928a7a844ef09471e3391a2d8d11167aa8e4e
+#12 resolve ghcr.io/kairos-io/hadron-sources/linux:7.3.8@sha256:afe1e7cf547d30ec8b1177780b3928a7a844ef09471e3391a2d8d11167aa8e4e 0.0s done
+#12 DONE 0.0s
+
+#13 [module-builder  5/14] COPY --from=linux-download /sources/downloads/linux.tar.xz linux.tar.xz
+#13 CACHED
+
+#14 [module-builder  3/14] RUN case "amd64" in       amd64)   echo x86_64 > /karch ;;       arm64)   echo arm64  > /karch ;;       riscv64) echo riscv  > /karch ;;       *) echo "unsupported TARGETARCH=amd64" >&2; exit 1 ;;     esac
+#14 CACHED
+
+#15 [module-builder 11/14] RUN tar -xf drbd.tar.gz && rm drbd.tar.gz && mv drbd-*/ drbd
+#15 CACHED
+
+#16 [module-builder 10/14] RUN curl -fL "https://pkg.linbit.com/downloads/drbd/9/drbd-9.3.5.tar.gz" -o drbd.tar.gz &&     echo "9153b96feb3c9e47ad3de31c2eb0f8b5f6ae0486ff6fcad55a3738cb75831ea1  drbd.tar.gz" | sha256sum -c -
+#16 CACHED
+
+#17 [module-builder  6/14] RUN tar -xf linux.tar.xz && rm linux.tar.xz && mv linux-* linux
+#17 CACHED
+
+#18 [module-builder  7/14] WORKDIR /build/linux
+#18 CACHED
+
+#19 [utils-builder 2/9] WORKDIR /build
+#19 CACHED
+
+#20 [module-builder 12/14] WORKDIR /build/drbd
+#20 CACHED
+
+#21 [module-builder  8/14] RUN cp /usr/share/kernel-misc/kernel-config .config &&     ARCH="$(cat /karch)" make -s olddefconfig &&     ARCH="$(cat /karch)" make -s -j"$(nproc)" modules_prepare &&     cp /usr/share/kernel-misc/Module.symvers .
+#21 CACHED
+
+#22 [module-builder  9/14] WORKDIR /build
+#22 CACHED
+
+#23 [module-builder  4/14] RUN kver=$(cat /usr/share/kernel-misc/kernel-version) &&     if [ "${kver}" != "7.3.8" ]; then       echo "this hadron-toolchain image builds kernel ${kver}, but KERNEL_VERSION is 7.3.8: pass --build-arg KERNEL_VERSION=${kver}" >&2;       exit 1;     fi
+#23 CACHED
+
+#24 [module-builder 13/14] RUN kver=$(cat /usr/share/kernel-misc/kernel-release) &&     ARCH="$(cat /karch)" make -j"$(nproc)" KDIR=/build/linux KVER="${kver}"
+#24 CACHED
+
+#25 [module-builder 14/14] RUN --mount=type=secret,id=module-signing-key     kver=$(cat /usr/share/kernel-misc/kernel-release) &&     key=/run/secrets/module-signing-key &&     if [ -s "${key}" ]; then       fpr=$(openssl x509 -in "${key}" -noout -fingerprint -sha256 | cut -d= -f2 | tr -d ':' | tr 'A-F' 'a-f') &&       if [ "${fpr}" != "abababababababababababababababababababababababababababababababab" ]; then         echo "the module signing key has certificate sha256 ${fpr}, but MODULE_SIGNING_CERT_FPR is 'abababababababababababababababababababababababababababababababab'" >&2;         exit 1;       fi &&       serial=$(openssl x509 -in "${key}" -noout -serial | cut -d= -f2) &&       openssl x509 -in "${key}" -outform DER -out /build/linux/certs/signing_key.x509 &&       ARCH="$(cat /karch)" make install DESTDIR=/dest KDIR=/build/linux KVER="${kver}" CONFIG_MODULE_SIG_KEY="${key}" &&       for ko in "/dest/lib/modules/${kver}"/updates/*.ko*; do         signer=$(modinfo -F sig_key "${ko}" | tr -d ':') &&         if [ "${signer}" != "${serial}" ]; then           echo "${ko} is signed by '${signer}', expected the certificate with serial ${serial}" >&2;           exit 1;         fi;       done;     elif [ -n "abababababababababababababababababababababababababababababababab" ]; then       echo "MODULE_SIGNING_CERT_FPR is set but no module-signing-key secret was passed" >&2;       exit 1;     else       ARCH="$(cat /karch)" make install DESTDIR=/dest KDIR=/build/linux KVER="${kver}" CONFIG_MODULE_SIG_ALL=;     fi
+#25 ...
+
+#26 [context kernel-load-test] load from client
+#26 transferring kernel-load-test: 1.02kB done
+#26 DONE 0.0s
+
+#27 [context kernel-load-test] load from client
+#27 transferring kernel-load-test: 2.66kB done
+#27 DONE 0.0s
+
+#28 [context kernel-load-test] load from client
+#28 transferring kernel-load-test: 3.92kB done
+#28 DONE 0.0s
+
+#25 [module-builder 14/14] RUN --mount=type=secret,id=module-signing-key     kver=$(cat /usr/share/kernel-misc/kernel-release) &&     key=/run/secrets/module-signing-key &&     if [ -s "${key}" ]; then       fpr=$(openssl x509 -in "${key}" -noout -fingerprint -sha256 | cut -d= -f2 | tr -d ':' | tr 'A-F' 'a-f') &&       if [ "${fpr}" != "abababababababababababababababababababababababababababababababab" ]; then         echo "the module signing key has certificate sha256 ${fpr}, but MODULE_SIGNING_CERT_FPR is 'abababababababababababababababababababababababababababababababab'" >&2;         exit 1;       fi &&       serial=$(openssl x509 -in "${key}" -noout -serial | cut -d= -f2) &&       openssl x509 -in "${key}" -outform DER -out /build/linux/certs/signing_key.x509 &&       ARCH="$(cat /karch)" make install DESTDIR=/dest KDIR=/build/linux KVER="${kver}" CONFIG_MODULE_SIG_KEY="${key}" &&       for ko in "/dest/lib/modules/${kver}"/updates/*.ko*; do         signer=$(modinfo -F sig_key "${ko}" | tr -d ':') &&         if [ "${signer}" != "${serial}" ]; then           echo "${ko} is signed by '${signer}', expected the certificate with serial ${serial}" >&2;           exit 1;         fi;       done;     elif [ -n "abababababababababababababababababababababababababababababababab" ]; then       echo "MODULE_SIGNING_CERT_FPR is set but no module-signing-key secret was passed" >&2;       exit 1;     else       ARCH="$(cat /karch)" make install DESTDIR=/dest KDIR=/build/linux KVER="${kver}" CONFIG_MODULE_SIG_ALL=;     fi
+#25 0.127 the module signing key has certificate sha256 50b67f2a3d359189249e6cabb20aa8832b3c5dcbd0fc2ad7c221c4cf5c5de973, but MODULE_SIGNING_CERT_FPR is 'abababababababababababababababababababababababababababababababab'
+#25 ERROR: process "/bin/bash -c kver=$(cat /usr/share/kernel-misc/kernel-release) &&     key=/run/secrets/module-signing-key &&     if [ -s \"${key}\" ]; then       fpr=$(openssl x509 -in \"${key}\" -noout -fingerprint -sha256 | cut -d= -f2 | tr -d ':' | tr 'A-F' 'a-f') &&       if [ \"${fpr}\" != \"${MODULE_SIGNING_CERT_FPR}\" ]; then         echo \"the module signing key has certificate sha256 ${fpr}, but MODULE_SIGNING_CERT_FPR is '${MODULE_SIGNING_CERT_FPR}'\" >&2;         exit 1;       fi &&       serial=$(openssl x509 -in \"${key}\" -noout -serial | cut -d= -f2) &&       openssl x509 -in \"${key}\" -outform DER -out /build/linux/certs/signing_key.x509 &&       ARCH=\"$(cat /karch)\" make install DESTDIR=/dest KDIR=/build/linux KVER=\"${kver}\" CONFIG_MODULE_SIG_KEY=\"${key}\" &&       for ko in \"/dest/lib/modules/${kver}\"/updates/*.ko*; do         signer=$(modinfo -F sig_key \"${ko}\" | tr -d ':') &&         if [ \"${signer}\" != \"${serial}\" ]; then           echo \"${ko} is signed by '${signer}', expected the certificate with serial ${serial}\" >&2;           exit 1;         fi;       done;     elif [ -n \"${MODULE_SIGNING_CERT_FPR}\" ]; then       echo \"MODULE_SIGNING_CERT_FPR is set but no module-signing-key secret was passed\" >&2;       exit 1;     else       ARCH=\"$(cat /karch)\" make install DESTDIR=/dest KDIR=/build/linux KVER=\"${kver}\" CONFIG_MODULE_SIG_ALL=;     fi" did not complete successfully: exit code: 1
+------
+ > [module-builder 14/14] RUN --mount=type=secret,id=module-signing-key     kver=$(cat /usr/share/kernel-misc/kernel-release) &&     key=/run/secrets/module-signing-key &&     if [ -s "${key}" ]; then       fpr=$(openssl x509 -in "${key}" -noout -fingerprint -sha256 | cut -d= -f2 | tr -d ':' | tr 'A-F' 'a-f') &&       if [ "${fpr}" != "abababababababababababababababababababababababababababababababab" ]; then         echo "the module signing key has certificate sha256 ${fpr}, but MODULE_SIGNING_CERT_FPR is 'abababababababababababababababababababababababababababababababab'" >&2;         exit 1;       fi &&       serial=$(openssl x509 -in "${key}" -noout -serial | cut -d= -f2) &&       openssl x509 -in "${key}" -outform DER -out /build/linux/certs/signing_key.x509 &&       ARCH="$(cat /karch)" make install DESTDIR=/dest KDIR=/build/linux KVER="${kver}" CONFIG_MODULE_SIG_KEY="${key}" &&       for ko in "/dest/lib/modules/${kver}"/updates/*.ko*; do         signer=$(modinfo -F sig_key "${ko}" | tr -d ':') &&         if [ "${signer}" != "${serial}" ]; then           echo "${ko} is signed by '${signer}', expected the certificate with serial ${serial}" >&2;           exit 1;         fi;       done;     elif [ -n "abababababababababababababababababababababababababababababababab" ]; then       echo "MODULE_SIGNING_CERT_FPR is set but no module-signing-key secret was passed" >&2;       exit 1;     else       ARCH="$(cat /karch)" make install DESTDIR=/dest KDIR=/build/linux KVER="${kver}" CONFIG_MODULE_SIG_ALL=;     fi:
+0.127 the module signing key has certificate sha256 50b67f2a3d359189249e6cabb20aa8832b3c5dcbd0fc2ad7c221c4cf5c5de973, but MODULE_SIGNING_CERT_FPR is 'abababababababababababababababababababababababababababababababab'
+------
+Dockerfile:129
+--------------------
+ 128 |     ARG MODULE_SIGNING_CERT_FPR=
+ 129 | >>> RUN --mount=type=secret,id=module-signing-key \
+ 130 | >>>     kver=$(cat /usr/share/kernel-misc/kernel-release) && \
+ 131 | >>>     key=/run/secrets/module-signing-key && \
+ 132 | >>>     if [ -s "${key}" ]; then \
+ 133 | >>>       fpr=$(openssl x509 -in "${key}" -noout -fingerprint -sha256 | cut -d= -f2 | tr -d ':' | tr 'A-F' 'a-f') && \
+ 134 | >>>       if [ "${fpr}" != "${MODULE_SIGNING_CERT_FPR}" ]; then \
+ 135 | >>>         echo "the module signing key has certificate sha256 ${fpr}, but MODULE_SIGNING_CERT_FPR is '${MODULE_SIGNING_CERT_FPR}'" >&2; \
+ 136 | >>>         exit 1; \
+ 137 | >>>       fi && \
+ 138 | >>>       serial=$(openssl x509 -in "${key}" -noout -serial | cut -d= -f2) && \
+ 139 | >>>       openssl x509 -in "${key}" -outform DER -out /build/linux/certs/signing_key.x509 && \
+ 140 | >>>       ARCH="$(cat /karch)" make install DESTDIR=/dest KDIR=/build/linux KVER="${kver}" CONFIG_MODULE_SIG_KEY="${key}" && \
+ 141 | >>>       for ko in "/dest/lib/modules/${kver}"/updates/*.ko*; do \
+ 142 | >>>         signer=$(modinfo -F sig_key "${ko}" | tr -d ':') && \
+ 143 | >>>         if [ "${signer}" != "${serial}" ]; then \
+ 144 | >>>           echo "${ko} is signed by '${signer}', expected the certificate with serial ${serial}" >&2; \
+ 145 | >>>           exit 1; \
+ 146 | >>>         fi; \
+ 147 | >>>       done; \
+ 148 | >>>     elif [ -n "${MODULE_SIGNING_CERT_FPR}" ]; then \
+ 149 | >>>       echo "MODULE_SIGNING_CERT_FPR is set but no module-signing-key secret was passed" >&2; \
+ 150 | >>>       exit 1; \
+ 151 | >>>     else \
+ 152 | >>>       ARCH="$(cat /karch)" make install DESTDIR=/dest KDIR=/build/linux KVER="${kver}" CONFIG_MODULE_SIG_ALL=; \
+ 153 | >>>     fi
+ 154 |     
+--------------------
+ERROR: failed to solve: process "/bin/bash -c kver=$(cat /usr/share/kernel-misc/kernel-release) &&     key=/run/secrets/module-signing-key &&     if [ -s \"${key}\" ]; then       fpr=$(openssl x509 -in \"${key}\" -noout -fingerprint -sha256 | cut -d= -f2 | tr -d ':' | tr 'A-F' 'a-f') &&       if [ \"${fpr}\" != \"${MODULE_SIGNING_CERT_FPR}\" ]; then         echo \"the module signing key has certificate sha256 ${fpr}, but MODULE_SIGNING_CERT_FPR is '${MODULE_SIGNING_CERT_FPR}'\" >&2;         exit 1;       fi &&       serial=$(openssl x509 -in \"${key}\" -noout -serial | cut -d= -f2) &&       openssl x509 -in \"${key}\" -outform DER -out /build/linux/certs/signing_key.x509 &&       ARCH=\"$(cat /karch)\" make install DESTDIR=/dest KDIR=/build/linux KVER=\"${kver}\" CONFIG_MODULE_SIG_KEY=\"${key}\" &&       for ko in \"/dest/lib/modules/${kver}\"/updates/*.ko*; do         signer=$(modinfo -F sig_key \"${ko}\" | tr -d ':') &&         if [ \"${signer}\" != \"${serial}\" ]; then           echo \"${ko} is signed by '${signer}', expected the certificate with serial ${serial}\" >&2;           exit 1;         fi;       done;     elif [ -n \"${MODULE_SIGNING_CERT_FPR}\" ]; then       echo \"MODULE_SIGNING_CERT_FPR is set but no module-signing-key secret was passed\" >&2;       exit 1;     else       ARCH=\"$(cat /karch)\" make install DESTDIR=/dest KDIR=/build/linux KVER=\"${kver}\" CONFIG_MODULE_SIG_ALL=;     fi" did not complete successfully: exit code: 1
