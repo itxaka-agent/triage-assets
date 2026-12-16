@@ -1,0 +1,35 @@
+
+> kairos-docs@0.0.0 build
+> docusaurus build
+
+[INFO] [en] Creating an optimized production build...
+
+[ERROR] Error: Unable to build website for locale en.
+    at tryToBuildLocale (/s/node_modules/@docusaurus/core/lib/commands/build/build.js:76:15)
+    at async /s/node_modules/@docusaurus/core/lib/commands/build/build.js:34:9
+    ... 4 lines matching cause stack trace ...
+    at async file:///s/node_modules/@docusaurus/core/bin/docusaurus.mjs:44:3 {
+  [cause]: Error: The docs folder does not exist for version "current". A docs folder is expected to be found at cluster-api-docs.
+      at getVersionMetadataPaths (/s/node_modules/@docusaurus/plugin-content-docs/lib/versions/files.js:135:15)
+      at async createVersionMetadata (/s/node_modules/@docusaurus/plugin-content-docs/lib/versions/version.js:112:68)
+      at async Promise.all (index 0)
+      at async Object.pluginContentDocs [as plugin] (/s/node_modules/@docusaurus/plugin-content-docs/lib/index.js:51:30)
+      at async initializePlugin (/s/node_modules/@docusaurus/core/lib/server/plugins/init.js:91:32)
+      at async Promise.all (index 14)
+      at async initPluginsConfigs (/s/node_modules/@docusaurus/core/lib/server/plugins/init.js:118:22)
+      at async initPlugins (/s/node_modules/@docusaurus/core/lib/server/plugins/init.js:128:39)
+      at async /s/node_modules/@docusaurus/core/lib/server/plugins/plugins.js:143:36
+      at async loadSite (/s/node_modules/@docusaurus/core/lib/server/site.js:164:45)
+      at async buildLocale (/s/node_modules/@docusaurus/core/lib/commands/build/buildLocale.js:34:18)
+      at async runBuildLocaleTask (/s/node_modules/@docusaurus/core/lib/commands/build/build.js:91:5)
+      at async /s/node_modules/@docusaurus/core/lib/commands/build/build.js:72:13
+      at async tryToBuildLocale (/s/node_modules/@docusaurus/core/lib/commands/build/build.js:68:9)
+      at async /s/node_modules/@docusaurus/core/lib/commands/build/build.js:34:9
+      at async mapAsyncSequential (/s/node_modules/@docusaurus/utils/lib/jsUtils.js:21:24)
+      at async Command.build (/s/node_modules/@docusaurus/core/lib/commands/build/build.js:33:5)
+      at async Promise.all (index 0)
+      at async runCLI (/s/node_modules/@docusaurus/core/lib/commands/cli.js:56:5)
+      at async file:///s/node_modules/@docusaurus/core/bin/docusaurus.mjs:44:3
+}
+[INFO] Docusaurus version: 3.10.2
+Node version: v26.12.1

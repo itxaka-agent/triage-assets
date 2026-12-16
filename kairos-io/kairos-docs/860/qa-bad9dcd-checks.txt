@@ -1,0 +1,64 @@
+## 01-shellcheck
+shellcheck_rc=0
+bashn_rc=0
+## 02-status-head
+A cluster-api-docs/creating-a-cluster.md
+A cluster-api-docs/high-availability.md
+A cluster-api-docs/index.md
+A cluster-api-docs/infrastructure-providers.md
+A cluster-api-docs/installation.md
+A cluster-api-docs/kubeadm-workers.md
+A cluster-api-docs/troubleshooting.md
+A cluster-api-docs/upgrades.md
+A cluster-api-fleet-docs/configuration.md
+A cluster-api-fleet-docs/creating-a-cluster.md
+A cluster-api-fleet-docs/how-it-works.md
+A cluster-api-fleet-docs/index.md
+A cluster-api-fleet-docs/installation.md
+A cluster-api-fleet-docs/troubleshooting.md
+M docusaurus.config.ts
+A sidebarsClusterApi.ts
+A sidebarsClusterApiFleet.ts
+A src/components/StageFlow/index.tsx
+A src/components/StageFlow/styles.module.css
+## 02-status-base
+M docusaurus.config.ts
+## 03-paths
+== rel-headco
+OK   cluster-api-docs
+OK   cluster-api-fleet-docs
+OK   hadron-docs
+MISS next (path may be route-only)
+OK   operator-docs
+OK   provider-kubernetes-docs
+OK   quickstart
+OK   ./sidebarsClusterApiFleet.ts
+OK   ./sidebarsClusterApi.ts
+OK   ./sidebarsHadron.ts
+OK   ./sidebarsOperator.ts
+OK   ./sidebarsProviderKubernetes.ts
+OK   ./sidebarsQuickstart.ts
+OK   ./sidebars.ts
+cluster-api-docs/high-availability.md:9:import StageFlow from '@site/src/components/StageFlow';
+cluster-api-docs/creating-a-cluster.md:9:import StageFlow from '@site/src/components/StageFlow';
+cluster-api-docs/kubeadm-workers.md:9:import StageFlow from '@site/src/components/StageFlow';
+cluster-api-fleet-docs/how-it-works.md:9:import StageFlow from '@site/src/components/StageFlow';
+cluster-api-fleet-docs/index.md:10:import StageFlow from '@site/src/components/StageFlow';
+index.tsx
+styles.module.css
+== rel-base
+MISS cluster-api-docs (path may be route-only)
+MISS cluster-api-fleet-docs (path may be route-only)
+OK   hadron-docs
+MISS next (path may be route-only)
+OK   operator-docs
+OK   provider-kubernetes-docs
+OK   quickstart
+MISS ./sidebarsClusterApiFleet.ts (path may be route-only)
+MISS ./sidebarsClusterApi.ts (path may be route-only)
+OK   ./sidebarsHadron.ts
+OK   ./sidebarsOperator.ts
+OK   ./sidebarsProviderKubernetes.ts
+OK   ./sidebarsQuickstart.ts
+OK   ./sidebars.ts
+ls: cannot access 'src/components/StageFlow': No such file or directory
