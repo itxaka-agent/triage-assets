@@ -1,0 +1,25 @@
+# head 4acd2afc, sync list from PR applied on release/v4.9.3, docsVersionCustomFields key v4.9.1->v4.9.3 (what update-docusaurus-config.mjs does), no StageFlow component
+
+> kairos-docs@0.0.0 build
+> docusaurus build
+
+[INFO] [en] Creating an optimized production build...
+[ERROR] Client bundle compiled with errors therefore further build is impossible.
+× Cannot find module '@site/src/components/StageFlow' for matched aliased key '@site'
+
+--------------------------
+
+× Cannot find module '@site/src/components/StageFlow' for matched aliased key '@site'
+
+--------------------------
+
+× Cannot find module '@site/src/components/StageFlow' for matched aliased key '@site'
+
+--------------------------
+
+× Cannot find module '@site/src/components/StageFlow' for matched aliased key '@site'
+
+--------------------------
+
+× Cannot find module '@site/src/components/StageFlow' for matched aliased key '@site'
+exit=1

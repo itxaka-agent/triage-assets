@@ -1,0 +1,8 @@
+# files using StageFlow in the synced folders
+cluster-api-docs/creating-a-cluster.md
+cluster-api-docs/kubeadm-workers.md
+cluster-api-docs/high-availability.md
+cluster-api-fleet-docs/index.md
+cluster-api-fleet-docs/how-it-works.md
+# StageFlow on release/v4.9.3:
+0
