@@ -1,0 +1,73 @@
+### kairos-init: KAIROS_INIT_VERSION="v4.9.4-dev.5+g2d6521ef1"
+### efi listing
+/efi/EFI/BOOT:
+-rwxr-xr-x 1 root root 199560 Dec 16 11:55 BOOTX64.EFI
+
+/efi/EFI/kairos:
+-rwxr-xr-x 1 root root 170102152 Dec 16 11:59 active.efi
+-rwxr-xr-x 1 root root 170102152 Dec 16 11:59 passive.efi
+-rwxr-xr-x 1 root root 170102152 Dec 16 11:59 recovery.efi
+-rwxr-xr-x 1 root root 170102152 Dec 16 11:59 statereset.efi
+
+/efi/loader/entries:
+-rwxr-xr-x 1 root root   64 Dec 16 11:59 active.conf
+-rwxr-xr-x 1 root root   76 Dec 16 11:59 passive+3.conf
+-rwxr-xr-x 1 root root   75 Dec 16 11:59 recovery+3.conf
+-rwxr-xr-x 1 root root   87 Dec 16 11:59 statereset+3.conf
+13 /root/efi0.txt
+2a2285ad02cf3af712e54c05c4e2cb88897feb3fee1c3bbfa9753d28dcb6ea91  /efi/EFI/BOOT/BOOTX64.EFI
+fd04d4691633fc18d255bef08cd32bc17c7fee7c6b733afa675c21e43c9c72f9  /efi/EFI/kairos/recovery.efi
+1234c71aaace86cccd8eacb09e63ccf80d7265aa84870027706f3e9dd3961680  /efi/loader/entries/recovery+3.conf
+### CASE 1: active upgrade with foreign-signed image
+exit=1
+Check the upgrade source and confirm that its signed with a valid key, that key is in the machine DB and it has not been blacklisted.
+2026-12-16T12:05:57Z DBG Remounting partition COS_GRUB as read-only
+1 error occurred:
+	* could not find a signature in EFIVars DB that matches the artifact
+
+
+bash: line 11: cmp: command not found
+CASE1 EFI CHANGED
+/efi/EFI/BOOT:
+-rwxr-xr-x 1 root root 199568 Dec 16 11:58 BOOTX64.EFI
+
+/efi/EFI/kairos:
+-rwxr-xr-x 1 root root 170102152 Dec 16 11:59 active.efi
+-rwxr-xr-x 1 root root 170102152 Dec 16 11:59 passive.efi
+-rwxr-xr-x 1 root root 170102152 Dec 16 11:59 recovery.efi
+-rwxr-xr-x 1 root root 170102152 Dec 16 11:59 statereset.efi
+### CASE 2: recovery upgrade
+exit=0
+
+2026-12-16T12:05:58Z INF Done executing stage 'kairos-uki-upgrade.after.after'
+
+2026-12-16T12:05:58Z DBG Remounting partition COS_GRUB as read-only
+2026-12-16T12:05:58Z DBG Running Lifecycle hook
+2026-12-16T12:05:58Z DBG Finish Lifecycle hook
+bash: line 16: cmp: command not found
+CASE2 EFI CHANGED
+### CASE 3: --boot-entry recovery
+exit=0
+
+2026-12-16T12:05:59Z INF Done executing stage 'kairos-uki-upgrade.after.after'
+
+2026-12-16T12:05:59Z DBG Remounting partition COS_GRUB as read-only
+2026-12-16T12:05:59Z DBG Running Lifecycle hook
+2026-12-16T12:05:59Z DBG Finish Lifecycle hook
+bash: line 20: cmp: command not found
+CASE3 EFI CHANGED
+38697c8986a9e9820efdd66cdbf52bf3d927d80118a8ca181f5cdcc29bd69cfc  /efi/EFI/kairos/recovery.efi
+1234c71aaace86cccd8eacb09e63ccf80d7265aa84870027706f3e9dd3961680  /efi/loader/entries/recovery+3.conf
+65e993e0c7f48dcab2af35a0a015a85e89b0fa36f23b7c06b3f58c78d039bcfa  /efi/loader/entries/recovery.conf
+/efi/EFI/kairos:
+-rwxr-xr-x 1 root root 170102152 Dec 16 11:59 active.efi
+-rwxr-xr-x 1 root root 170102152 Dec 16 11:59 passive.efi
+-rwxr-xr-x 1 root root 170101136 Dec 16 12:05 recovery.efi
+-rwxr-xr-x 1 root root 170102152 Dec 16 11:59 statereset.efi
+
+/efi/loader/entries:
+-rwxr-xr-x 1 root root   64 Dec 16 11:59 active.conf
+-rwxr-xr-x 1 root root   76 Dec 16 11:59 passive+3.conf
+-rwxr-xr-x 1 root root   75 Dec 16 11:59 recovery+3.conf
+-rwxr-xr-x 1 root root   79 Dec 16 12:05 recovery.conf
+-rwxr-xr-x 1 root root   87 Dec 16 11:59 statereset+3.conf
