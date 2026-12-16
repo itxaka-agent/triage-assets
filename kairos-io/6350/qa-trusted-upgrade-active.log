@@ -1,0 +1,38 @@
+2a2285ad02cf3af712e54c05c4e2cb88897feb3fee1c3bbfa9753d28dcb6ea91  /efi/EFI/BOOT/BOOTX64.EFI
+exit=1
+2026-12-16T12:06:36Z ERR dumping the source: mkdir /efi/.kairos-upgrade-staging/EFI: no such file or directory
+1 error occurred:
+	* mkdir /efi/.kairos-upgrade-staging/EFI: no such file or directory
+total 664512
+drwxr-xr-x 4 root root      8192 Dec 16 11:59 .
+drwxr-xr-x 5 root root      8192 Dec 16 11:55 ..
+-rwxr-xr-x 1 root root 170101128 Dec 16 11:59 active.efi
+drwxr-xr-x 2 root root      8192 Dec 16 11:59 active.efi.extra.d
+-rwxr-xr-x 1 root root 170101128 Dec 16 11:59 passive.efi
+drwxr-xr-x 2 root root      8192 Dec 16 11:59 passive.efi.extra.d
+-rwxr-xr-x 1 root root 170101128 Dec 16 11:59 recovery.efi
+-rwxr-xr-x 1 root root 170101128 Dec 16 11:59 statereset.efi
+.
+..
+EFI
+loader
+6d48c9457942a1310b89390d65c567e1d55324b96ed58174c9cc3d54551aa737  /efi/EFI/BOOT/BOOTX64.EFI
+exit=0
+2026-12-16T12:06:38Z WRN (conditional) Skip 'Skipping stage (if statement error: failed to run grep -vq "rd.immucore.uki" /proc/cmdline: exit status 1)' stage name: Boot assessment and branding.Set upgrade sentinel
+2026-12-16T12:06:38Z WRN (conditional) Skip 'Skipping stage (if statement error: failed to run ! grep -q "grub_boot_assessment" /tmp/mnt/STATE/grubcustom && grep -vq "rd.immucore.uki" /proc/cmdline
+2026-12-16T12:06:38Z WRN (conditional) Skip 'Skipping stage (if statement error: failed to run [ -e "/etc/kairos/branding/grubmenu.cfg" ] && grep -vq "rd.immucore.uki" /proc/cmdline: exit status 1)' stage name: Boot assessment a
+2026-12-16T12:06:38Z WRN (conditional) Skip 'Skipping stage (if statement error: failed to run grep -vq "rd.immucore.uki" /proc/cmdline: exit status 1)' stage name: Boot assessment and branding.Add boot assessment grub configura
+2026-12-16T12:06:38Z WRN (conditional) Skip 'Skipping stage (if statement error: failed to run grep -vq "rd.immucore.uki" /proc/cmdline: exit status 1)' stage name: Boot assessment and branding.umount state
+total 664520
+drwxr-xr-x 4 root root      8192 Dec 16 12:06 .
+drwxr-xr-x 5 root root      8192 Dec 16 11:55 ..
+-rwxr-xr-x 1 root root 170112392 Dec 16 12:06 active.efi
+drwxr-xr-x 2 root root      8192 Dec 16 11:59 active.efi.extra.d
+-rwxr-xr-x 1 root root 170102152 Dec 16 12:06 passive.efi
+drwxr-xr-x 2 root root      8192 Dec 16 11:59 passive.efi.extra.d
+-rwxr-xr-x 1 root root 170101136 Dec 16 12:05 recovery.efi
+-rwxr-xr-x 1 root root 170102152 Dec 16 11:59 statereset.efi
+.
+..
+EFI
+loader
