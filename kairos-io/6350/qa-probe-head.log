@@ -1,0 +1,71 @@
+### kairos-init: KAIROS_INIT_VERSION="v4.9.4-dev.7+gf98b18eca"
+### efi listing
+/efi/EFI/BOOT:
+-rwxr-xr-x 1 root root 199560 Dec 16 11:55 BOOTX64.EFI
+
+/efi/EFI/kairos:
+-rwxr-xr-x 1 root root 170101128 Dec 16 11:59 active.efi
+-rwxr-xr-x 1 root root 170101128 Dec 16 11:59 passive.efi
+-rwxr-xr-x 1 root root 170101128 Dec 16 11:59 recovery.efi
+-rwxr-xr-x 1 root root 170101128 Dec 16 11:59 statereset.efi
+
+/efi/loader/entries:
+-rwxr-xr-x 1 root root   64 Dec 16 11:59 active.conf
+-rwxr-xr-x 1 root root   76 Dec 16 11:59 passive+3.conf
+-rwxr-xr-x 1 root root   75 Dec 16 11:59 recovery+3.conf
+-rwxr-xr-x 1 root root   87 Dec 16 11:59 statereset+3.conf
+13 /root/efi0.txt
+2a2285ad02cf3af712e54c05c4e2cb88897feb3fee1c3bbfa9753d28dcb6ea91  /efi/EFI/BOOT/BOOTX64.EFI
+5cf626f30e9cd7a2c677e9a0fb9a12b9bf0ddd52c42030c9d07394ecc1358516  /efi/EFI/kairos/recovery.efi
+1234c71aaace86cccd8eacb09e63ccf80d7265aa84870027706f3e9dd3961680  /efi/loader/entries/recovery+3.conf
+### CASE 1: active upgrade with foreign-signed image
+exit=1
+2026-12-16T12:06:00Z ERR dumping the source: mkdir /efi/.kairos-upgrade-staging/EFI: no such file or directory
+2026-12-16T12:06:00Z DBG Remounting partition COS_GRUB as read-only
+1 error occurred:
+	* mkdir /efi/.kairos-upgrade-staging/EFI: no such file or directory
+
+
+bash: line 11: cmp: command not found
+CASE1 EFI CHANGED
+/efi/EFI/BOOT:
+-rwxr-xr-x 1 root root 199560 Dec 16 11:55 BOOTX64.EFI
+
+/efi/EFI/kairos:
+-rwxr-xr-x 1 root root 170101128 Dec 16 11:59 active.efi
+-rwxr-xr-x 1 root root 170101128 Dec 16 11:59 passive.efi
+-rwxr-xr-x 1 root root 170101128 Dec 16 11:59 recovery.efi
+-rwxr-xr-x 1 root root 170101128 Dec 16 11:59 statereset.efi
+### CASE 2: recovery upgrade
+exit=1
+2026-12-16T12:06:02Z ERR checking the signature of the artifact for entry recovery: could not find a signature in EFIVars DB that matches the artifact
+2026-12-16T12:06:02Z DBG Remounting partition COS_GRUB as read-only
+1 error occurred:
+	* could not find a signature in EFIVars DB that matches the artifact
+
+
+bash: line 16: cmp: command not found
+CASE2 EFI CHANGED
+### CASE 3: --boot-entry recovery
+exit=1
+2026-12-16T12:06:03Z ERR checking the signature of the artifact for entry recovery: could not find a signature in EFIVars DB that matches the artifact
+2026-12-16T12:06:03Z DBG Remounting partition COS_GRUB as read-only
+1 error occurred:
+	* could not find a signature in EFIVars DB that matches the artifact
+
+
+bash: line 20: cmp: command not found
+CASE3 EFI CHANGED
+5cf626f30e9cd7a2c677e9a0fb9a12b9bf0ddd52c42030c9d07394ecc1358516  /efi/EFI/kairos/recovery.efi
+1234c71aaace86cccd8eacb09e63ccf80d7265aa84870027706f3e9dd3961680  /efi/loader/entries/recovery+3.conf
+/efi/EFI/kairos:
+-rwxr-xr-x 1 root root 170101128 Dec 16 11:59 active.efi
+-rwxr-xr-x 1 root root 170101128 Dec 16 11:59 passive.efi
+-rwxr-xr-x 1 root root 170101128 Dec 16 11:59 recovery.efi
+-rwxr-xr-x 1 root root 170101128 Dec 16 11:59 statereset.efi
+
+/efi/loader/entries:
+-rwxr-xr-x 1 root root   64 Dec 16 11:59 active.conf
+-rwxr-xr-x 1 root root   76 Dec 16 11:59 passive+3.conf
+-rwxr-xr-x 1 root root   75 Dec 16 11:59 recovery+3.conf
+-rwxr-xr-x 1 root root   87 Dec 16 11:59 statereset+3.conf
