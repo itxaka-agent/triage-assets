@@ -1,0 +1,23 @@
+$ git rev-parse HEAD
+a5926c2ab728323dca679df2201ee0b7ede6ce66
+$ date -Iseconds
+2026-12-17T10:25:25+01:00
+$ docker run --rm -v ~/projects/kairos-triage-agent/workspace/.scratch/hadron-layers-in-tree:/src:ro -v ~/projects/kairos-triage-agent/workspace/.scratch/h967/shots/slack-steps.sh:/slack-steps.sh:ro -w /src h967-maketests bash /slack-steps.sh
+== kernel job, pull request opened: ok
+   sent: {"text":"Hadron `v0.9.0` ships kernel 7.3.9. This pull request builds the drbd and zfs layers for it: approve and merge it to publish them.","url":"https://github.com/kairos-io/hadron/pull/1000"}
+== kernel job, failed: ok
+   sent: {"text":"The job that adds the kernel of a Hadron release to the layers failed. It opened no pull request.","url":"https://github.com/kairos-io/hadron/actions/runs/42"}
+== coverage job, layers late: ok
+   sent: {"text":"Hadron `v0.9.0` came out 49 hours ago and these layers are still not published for its kernel 7.3.9: drbd, zfs.","url":"https://github.com/kairos-io/hadron/pulls?q=is%3Apr+head%3Alayers-kernel-7.3.9"}
+== coverage job, check broke: ok
+   sent: {"text":"The check of the kernel-module layers for Hadron `v0.9.0` failed before it could tell if they are published.","url":"https://github.com/kairos-io/hadron/actions/runs/42"}
+== no webhook, kernel job: ok
+   log:  ::warning::Hadron `v0.9.0` ships kernel 7.3.9. This pull request builds the drbd and zfs layers for it: approve and merge it to publish them. https://
+== no webhook, coverage job: ok
+   log:  ::warning::Hadron `v0.9.0` came out 49 hours ago and these layers are still not published for its kernel 7.3.9: drbd, zfs. https://github.com/kairos-i
+== Slack answers 500, job not failed: ok
+   sent: {"text":"Hadron `v0.9.0` ships kernel 7.3.9. This pull request builds the drbd and zfs layers for it: approve and merge it to publish them.","url":"https://github.com/kairos-io/hadron/pull/1000"}
+   log:  ::warning::Slack post failed: Hadron `v0.9.0` ships kernel 7.3.9. This pull request builds the drbd and zfs layers for it: approve and merge it to pub
+== Slack unreachable, job not failed: ok
+   log:  ::warning::Slack post failed: Hadron `v0.9.0` came out 49 hours ago and these layers are still not published for its kernel 7.3.9: drbd, zfs. https://
+exit=0
