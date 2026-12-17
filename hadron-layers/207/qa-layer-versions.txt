@@ -1,0 +1,22 @@
+== base
+modinfo: ERROR: Module alias drbd: No such file or directory.
+DRBDADM_BUILDTAG=GIT-hash:\ 1089386bd64e03d7ea16b4040b5cf8b08d7680f3\ build\ by\ @buildkitsandbox\,\ 2026-12-15\ 08:45:53
+modinfo: ERROR: Module alias drbd: No such file or directory.
+modinfo: ERROR: Module alias drbd: No such file or directory.
+DRBDADM_API_VERSION=2
+DRBD_KERNEL_VERSION_CODE=0x000000
+DRBD_KERNEL_VERSION=0
+DRBDADM_VERSION_CODE=0x092401
+DRBDADM_VERSION=9.36.1
+modinfo: ERROR: Module alias /lib/modules/*/updates/drbd.ko: No such file or directory.
+== head
+modinfo: ERROR: Module alias drbd: No such file or directory.
+DRBDADM_BUILDTAG=GIT-hash:\ dde7563092174ba246307db9d97e861623645705\ build\ by\ @buildkitsandbox\,\ 2026-12-17\ 10:05:29
+modinfo: ERROR: Module alias drbd: No such file or directory.
+modinfo: ERROR: Module alias drbd: No such file or directory.
+DRBDADM_API_VERSION=2
+DRBD_KERNEL_VERSION_CODE=0x000000
+DRBD_KERNEL_VERSION=0
+DRBDADM_VERSION_CODE=0x092402
+DRBDADM_VERSION=9.36.2
+modinfo: ERROR: Module alias /lib/modules/*/updates/drbd.ko: No such file or directory.
