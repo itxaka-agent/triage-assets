@@ -1,0 +1,30 @@
+$ git rev-parse HEAD
+ce9df923d288ddc8d16d20eb8b32af6d9d224593
+$ date -Iseconds
+2026-12-17T10:50:58+01:00
+$ docker run --rm -v ~/projects/kairos-triage-agent/workspace/.scratch/hadron-bump-ci:/w:ro -w /w h967-maketests sh -c make test-bump-same-change test-bump-pr-action test-image-inputs test-workflow-gates 2>&1 | grep -vE "^ok: .*(PR_|build-|switched off)" 
+ok: the same bump on a main that moved elsewhere is not pushed again
+ok: the same bump on the same main is not pushed again
+ok: a newer version is pushed
+ok: one more package in the same group is pushed
+ok: the same bump next to a line main changed is pushed
+ok: a branch that carries one more commit is pushed
+ok: a branch that is not on the remote is pushed
+ok: a base that is not a commit is an error
+ok: a new bump that is not a commit is an error
+ok: two arguments are an error
+all bump-same-change checks passed
+ok: an open pull request is updated in place
+ok: a pull request closed without merging is reopened
+ok: a merged pull request does not block the next bump
+ok: a branch with no pull request gets one
+ok: the newest pull request on the branch decides
+ok: a reopened branch whose older pull request merged
+ok: an empty listing is an error, not 'no pull request'
+all bump-pr-action checks passed
+ok: pr-cache-cleanup.yml / purge-pr-cache excludes both forks and dependabot
+ok: pr-cache-cleanup.yml / sweep-stale-pr-cache runs on the schedule event only, where secrets are present
+All workflow secret gate checks passed
+ok: if: ${{ true }} is not gated
+All workflow secret gate script cases passed
+exit=0
