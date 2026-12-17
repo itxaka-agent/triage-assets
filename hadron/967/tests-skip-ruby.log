@@ -1,0 +1,16 @@
+$ git rev-parse HEAD
+c3d834d2650579d4bbe1dce3cd2bd30efeda4f00
+$ date -Iseconds
+2026-12-17T13:30:53+01:00
+$ docker run --rm -v ~/projects/kairos-triage-agent/workspace/.scratch/hadron-layers-in-tree:/w:ro -w /w/layers ruby:3.4-alpine sh -c for t in tests/*_test.rb; do echo "== $t"; ruby $t 2>&1 | grep -E "runs,|Failure|Error"; done
+== tests/autobumper_changelog_test.rb
+8 runs, 14 assertions, 0 failures, 0 errors, 0 skips
+== tests/kernels_test.rb
+11 runs, 46 assertions, 0 failures, 0 errors, 0 skips
+== tests/layer_matrix_test.rb
+19 runs, 59 assertions, 0 failures, 0 errors, 0 skips
+== tests/layers_policy_test.rb
+18 runs, 213 assertions, 0 failures, 0 errors, 0 skips
+== tests/release_coverage_test.rb
+9 runs, 36 assertions, 0 failures, 0 errors, 0 skips
+exit=0
