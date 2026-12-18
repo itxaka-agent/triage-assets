@@ -1,0 +1,27 @@
+QA evidence for kairos-io/hadron#990 at ae70e450171de4efe320c885dc2f225077061045
+
+=== 1. CI jobs on the PR head (run https://github.com/kairos-io/hadron/actions/runs/50263427931) ===
+-- build-trusted-iso-amd64 (job 155037881510)
+quay.io/kairos/auroraboot:v4.9.3 --debug build-uki \
+Unable to find image 'quay.io/kairos/auroraboot:v4.9.3' locally
+Status: Downloaded newer image for quay.io/kairos/auroraboot:v4.9.3
+-- build-bios-iso-amd64 (job 155041511142)
+quay.io/kairos/auroraboot:v4.9.3 --debug build-iso --output /output/ \
+Unable to find image 'quay.io/kairos/auroraboot:v4.9.3' locally
+Status: Downloaded newer image for quay.io/kairos/auroraboot:v4.9.3
+2026-12-18T09:36:24Z INF Generating iso 'kairos-hadron-bios-8ed0ff79e963a92f982607bf63cb27608fe0c602' from '/tmp/auroraboot-build-iso-1863189974/rootfs' to '/output'
+-- acceptance runs on those ISOs
+acceptance-trusted-generic (job 155038600919): SUCCESS! -- 1 Passed | 0 Failed | 0 Pending | 82 Skipped
+acceptance-trusted-boot-assessment (job 155038600959): SUCCESS! -- 1 Passed | 0 Failed | 0 Pending | 82 Skipped
+acceptance (job 155042289271): SUCCESS! -- 1 Passed | 0 Failed | 0 Pending | 82 Skipped
+
+=== 2. Renovate 44.256.1 in a container, --platform=local --dry-run=full, on the PR head and on its parent (70b7927) ===
+-- parent (no regex manager): lines mentioning auroraboot: 0
+-- PR head: regex manager matched files:
+DEBUG: Matched 2 file(s) for manager regex (repository=local)
+-- PR head: deps found by the new regex manager (3 references: 2 in PR_multiarch.yml, 1 in Makefile):
+  depName=quay.io/kairos/auroraboot currentValue=v4.9.3 updates=[]
+  depName=quay.io/kairos/auroraboot currentValue=v4.9.3 updates=[]
+  depName=quay.io/kairos/auroraboot currentValue=v4.9.3 updates=[]
+  packageFile=.github/workflows/PR_multiarch.yml
+  packageFile=Makefile
