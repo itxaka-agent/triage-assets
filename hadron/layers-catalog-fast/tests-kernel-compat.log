@@ -1,0 +1,14 @@
+$ git rev-parse HEAD
+f6fe41a6c80084ec5e576c536bddb631f13be3c9
+$ date -Iseconds
+2026-12-18T10:12:38+01:00
+$ docker run --rm -v ~/projects/kairos-triage-agent/workspace/.scratch/hadron-catalog-fast:/src -w /src ubuntu:24.04 bash -c apt-get update -qq >/dev/null && apt-get install -y -qq jq >/dev/null 2>&1 && bash layers/site/build-data_test.sh
+Discovering layers from docker-bake.hcl...
+  - git: querying versions for kairos-io/hadron-layers/git...
+  - zfs: querying versions for kairos-io/hadron-layers/zfs...
+  - drbd: querying versions for kairos-io/hadron-layers/drbd...
+    (failed to query versions for zfs: package private, missing, or the token cannot read packages)
+    (no sysext package found for zfs)
+Wrote 3 layer(s) with 9 total tag(s) to /tmp/tmp.n5yFsBMeIs/releases.json
+build-data tests passed
+exit=0
