@@ -1,0 +1,49 @@
+\== uname
+7.3.9-hadron
+== config.gz FANOTIFY
+-r--r--r-- 1 root root 28698 Dec 18 10:45 /proc/config.gz
+CONFIG_FANOTIFY=y
+# CONFIG_FANOTIFY_ACCESS_PERMISSIONS is not set
+== /proc/sys/fs/fanotify
+dr-xr-xr-x 1 root root 0 Dec 18 10:45 /proc/sys/fs/fanotify
+max_queued_events  max_user_groups  max_user_marks  watchdog_timeout
+== /proc/sys/fs
+aio-max-nr	 file-nr	   mount-max		 pipe-user-pages-soft
+aio-nr		 fuse		   mqueue		 protected_fifos
+dentry-negative  inode-nr	   nr_open		 protected_hardlinks
+dentry-state	 inode-state	   overflowgid		 protected_regular
+epoll		 inotify	   overflowuid		 protected_symlinks
+fanotify	 lease-break-time  pipe-max-size	 suid_dumpable
+file-max	 leases-enable	   pipe-user-pages-hard
+== systemd
+running
+== udevd journal
+Dec 18 10:45:11 kairos- systemd[1]: systemd-udevd.service: Deactivated successfully.
+Dec 18 10:45:11 kairos- systemd[1]: Stopped Rule-based Manager for Device Events and Files.
+Dec 18 10:45:12 kairos systemd[1]: Starting Rule-based Manager for Device Events and Files...
+Dec 18 10:45:12 kairos systemd-udevd[1002]: Using default interface naming scheme 'v261'.
+Dec 18 10:45:12 kairos systemd-udevd[1002]: /usr/lib/udev/rules.d/ltt2go-udev.rules:4 Failed to resolve user 'tss', ignoring: Unknown user
+Dec 18 10:45:12 kairos systemd-udevd[1002]: /usr/lib/udev/rules.d/tpm-udev.rules:3 Failed to resolve user 'tss', ignoring: Unknown user
+Dec 18 10:45:12 kairos systemd-udevd[1002]: /usr/lib/udev/rules.d/tpm-udev.rules:4 Failed to resolve group 'tss', ignoring: Unknown group
+Dec 18 10:45:12 kairos systemd-udevd[1002]: /usr/lib/udev/rules.d/tpm-udev.rules:5 Failed to resolve user 'tss', ignoring: Unknown user
+Dec 18 10:45:12 kairos systemd-udevd[1002]: /usr/lib/udev/rules.d/tpm-udev.rules:6 Failed to resolve group 'tss', ignoring: Unknown group
+Dec 18 10:45:12 kairos systemd[1]: Started Rule-based Manager for Device Events and Files.
+Dec 18 10:45:12 kairos nfsrahead[1042]: skipping non-NFS device 11:0
+Dec 18 10:45:12 kairos nfsrahead[1048]: skipping non-NFS device 7:6
+Dec 18 10:45:12 kairos nfsrahead[1049]: skipping non-NFS device 7:7
+Dec 18 10:45:12 kairos nfsrahead[1041]: skipping non-NFS device 7:1
+Dec 18 10:45:12 kairos nfsrahead[1043]: skipping non-NFS device 11:2
+Dec 18 10:45:12 kairos nfsrahead[1047]: skipping non-NFS device 11:1
+Dec 18 10:45:12 kairos nfsrahead[1044]: skipping non-NFS device 7:0
+Dec 18 10:45:12 kairos nfsrahead[1050]: skipping non-NFS device 7:3
+Dec 18 10:45:12 kairos nfsrahead[1051]: skipping non-NFS device 7:4
+Dec 18 10:45:12 kairos nfsrahead[1055]: skipping non-NFS device 7:5
+== journal fanotify/udev error grep
+Dec 18 10:45:12 kairos systemd-udevd[1002]: /usr/lib/udev/rules.d/ltt2go-udev.rules:4 Failed to resolve user 'tss', ignoring: Unknown user
+Dec 18 10:45:12 kairos systemd-udevd[1002]: /usr/lib/udev/rules.d/tpm-udev.rules:3 Failed to resolve user 'tss', ignoring: Unknown user
+Dec 18 10:45:12 kairos systemd-udevd[1002]: /usr/lib/udev/rules.d/tpm-udev.rules:4 Failed to resolve group 'tss', ignoring: Unknown group
+Dec 18 10:45:12 kairos systemd-udevd[1002]: /usr/lib/udev/rules.d/tpm-udev.rules:5 Failed to resolve user 'tss', ignoring: Unknown user
+Dec 18 10:45:12 kairos systemd-udevd[1002]: /usr/lib/udev/rules.d/tpm-udev.rules:6 Failed to resolve group 'tss', ignoring: Unknown group
+== fanotify_init test
+fanotify_init OK fd=3, fanotify_mark OK
+rc=0
