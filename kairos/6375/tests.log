@@ -1,0 +1,10 @@
+$ git rev-parse HEAD
+8de5df55118bd402a245d33b26042f6054b89f35
+$ date -Iseconds
+2026-12-18T15:34:58+01:00
+$ docker run --rm -v ~/projects/kairos-triage-agent/workspace/.scratch/compat-sdk-agent:/r -w /r golang:1.27.5 sh -c go test ./sdk/extensions/ ./agent/pkg/extensions/ ./agent/pkg/action/ 2>&1 | grep -v "go: downloading"; cd auroraboot && go test ./pkg/extensions/ 2>&1 | grep -v "go: downloading"
+ok  	github.com/kairos-io/kairos/v4/sdk/extensions	0.030s
+ok  	github.com/kairos-io/kairos/v4/agent/pkg/extensions	0.218s
+ok  	github.com/kairos-io/kairos/v4/agent/pkg/action	15.473s
+ok  	github.com/kairos-io/kairos/auroraboot/pkg/extensions	0.126s
+exit=0
