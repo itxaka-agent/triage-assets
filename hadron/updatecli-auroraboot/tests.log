@@ -1,0 +1,24 @@
+$ git rev-parse HEAD
+d120a2be6f351c4c9f7e70d55df3476892880316
+$ date -Iseconds
+2026-12-18T14:22:56+01:00
+$ docker run --rm -v ~/projects/kairos-triage-agent/workspace/.scratch/hadron-aurora2:/r -w /r ruby:3 sh -c ruby layers/tests/autobumper_changelog_test.rb && ruby layers/tests/layers_policy_test.rb
+Run options: --seed 55497
+
+# Running:
+
+.........
+
+Finished in 0.001222s, 7362.5476 runs/s, 12270.9127 assertions/s.
+
+9 runs, 15 assertions, 0 failures, 0 errors, 0 skips
+Run options: --seed 62991
+
+# Running:
+
+..........................
+
+Finished in 0.034851s, 746.0244 runs/s, 8579.2801 assertions/s.
+
+26 runs, 299 assertions, 0 failures, 0 errors, 0 skips
+exit=0
