@@ -1,0 +1,25 @@
+QA evidence for kairos-io/hadron#987 at 719db91b7b8c2176e5e2d4c33b7f5aa704de300b
+Source: public CI logs of job build-trusted-iso-amd64 (PR_multiarch.yml)
+
+=== HEAD (PR #987), run https://github.com/kairos-io/hadron/actions/runs/50262465513 job 155036287894 ===
+2026-12-18T09:26:16.3709148Z quay.io/kairos/auroraboot:v0.28.0 --debug build-uki \
+2026-12-18T09:26:16.3711103Z --sdboot-in-source \
+2026-12-18T09:26:34.9188073Z 2026-12-18T09:26:34Z INF [1] Copying hadron-init-trusted:56495910e00ef7a2d813f5d47a84a42fcab72c95 source to /tmp/auroraboot-build-uki-1860826513
+2026-12-18T09:26:51.1424221Z 2026/12/18 09:26:51 INFO Signing systemd-boot path=/tmp/auroraboot-build-uki-1860826513/usr/lib/systemd/boot/efi/systemd-bootx64.efi
+2026-12-18T09:26:51.1456824Z 2026/12/18 09:26:51 DEBUG Getting SBAT path=/tmp/auroraboot-build-uki-1860826513/usr/lib/systemd/boot/efi/linuxx64.efi.stub
+2026-12-18T09:26:51.1490276Z 2026/12/18 09:26:51 DEBUG Generated SBAT sbat="sbat,1,SBAT Version,sbat,1,https://github.com/rhboot/shim/blob/main/SBAT.md\nsystemd-stub,1,The systemd Developers,systemd,262,https://systemd.io/\nsystemd-stub.Hadron,1,Hadron Linux,systemd,1,hadron-linux.io\n\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00
+
+=== BASE (hadron#991 head ff4fcd1, no flag), job 155038886467 ===
+2026-12-18T09:31:00.7823805Z quay.io/kairos/auroraboot:v0.28.0 --debug build-uki \
+2026-12-18T09:31:22.1751338Z 2026-12-18T09:31:22Z INF [1] Copying hadron-init-trusted:baff43adc6d0b4f537763a8881c3deb248968140 source to /tmp/auroraboot-build-uki-657869936
+2026-12-18T09:31:33.3852138Z 2026/12/18 09:31:33 INFO Signing systemd-boot path=/amd/systemd-boot/systemd-bootx64.efi
+2026-12-18T09:31:33.3873058Z 2026/12/18 09:31:33 DEBUG Getting SBAT path=/amd/systemd-boot/linuxx64.efi.stub
+2026-12-18T09:31:33.3881546Z 2026/12/18 09:31:33 DEBUG Generated SBAT sbat="sbat,1,SBAT Version,sbat,1,https://github.com/rhboot/shim/blob/main/SBAT.md\nsystemd-stub,1,The systemd Developers,systemd,259,https://systemd.io/\nsystemd-stub.Kairos,1,Kairos,systemd,kairos-259,kairos.io\n\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x0
+
+=== Acceptance runs on HEAD (first: acceptance-trusted-generic, second: acceptance-trusted-boot-assessment) ===
+Ran 1 of 83 Specs in 428.824 seconds
+SUCCESS! -- 1 Passed | 0 Failed | 0 Pending | 82 Skipped
+Test Suite Passed
+Ran 1 of 83 Specs in 492.308 seconds
+SUCCESS! -- 1 Passed | 0 Failed | 0 Pending | 82 Skipped
+Test Suite Passed
