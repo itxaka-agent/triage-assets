@@ -1,0 +1,57 @@
+$ systemd-sysext unmerge >/dev/null 2>&1; cp /etc/os-release /run/os-release.orig; for v in 0.6.5 0.6.3 0.7.1 0.6.4; do umount /etc/os-release 2>/dev/null; sed "s/^VERSION_ID=.*/VERSION_ID=\"$v\"/" /run/os-release.orig > /run/os-release.$v; mount --bind /run/os-release.$v /etc/os-release; echo "=== host $(grep ^VERSION_ID /etc/os-release) ID=$(grep ^ID= /etc/os-release)"; systemd-sysext unmerge >/dev/null 2>&1; SYSTEMD_LOG_LEVEL=debug systemd-sysext merge > /run/merge-$v.log 2>&1; grep -E "MATCH_OS_(VERSION|ID)=" /run/merge-$v.log | cut -c1-200; systemd-sysext status --no-pager 2>&1 | cat; done; umount /etc/os-release; grep VERSION_ID /etc/os-release
+=== host VERSION_ID="0.6.5" ID=ID=hadron
+MATCH_OS_VERSION= of extension 'badver' does not match this system, ignoring extension.
+MATCH_OS_ID= of extension 'badid' does not match this system, ignoring extension.
+MATCH_OS_VERSION= of extension 'okver' does not match this system, ignoring extension.
+HIERARCHY  EXTENSIONS SINCE
+/usr/bin   -          -
+/usr/lib   def        Fri 2026-12-18 14:54:37 UTC
+           okid       
+           semver     
+/usr/sbin  -          -
+/usr/share def        Fri 2026-12-18 14:54:37 UTC
+           okid       
+           semver     
+/usr/src   -          -
+=== host VERSION_ID="0.6.3" ID=ID=hadron
+MATCH_OS_VERSION= of extension 'semver' does not match this system, ignoring extension.
+MATCH_OS_VERSION= of extension 'badver' does not match this system, ignoring extension.
+MATCH_OS_ID= of extension 'badid' does not match this system, ignoring extension.
+MATCH_OS_VERSION= of extension 'okver' does not match this system, ignoring extension.
+HIERARCHY  EXTENSIONS SINCE
+/usr/bin   -          -
+/usr/lib   def        Fri 2026-12-18 14:54:37 UTC
+           okid       
+/usr/sbin  -          -
+/usr/share def        Fri 2026-12-18 14:54:37 UTC
+           okid       
+/usr/src   -          -
+=== host VERSION_ID="0.7.1" ID=ID=hadron
+MATCH_OS_ID= of extension 'badid' does not match this system, ignoring extension.
+MATCH_OS_VERSION= of extension 'okver' does not match this system, ignoring extension.
+MATCH_OS_VERSION= of extension 'badver' does not match this system, ignoring extension.
+MATCH_OS_VERSION= of extension 'semver' does not match this system, ignoring extension.
+HIERARCHY  EXTENSIONS SINCE
+/usr/bin   -          -
+/usr/lib   def        Fri 2026-12-18 14:54:38 UTC
+           okid       
+/usr/sbin  -          -
+/usr/share def        Fri 2026-12-18 14:54:38 UTC
+           okid       
+/usr/src   -          -
+=== host VERSION_ID="0.6.4" ID=ID=hadron
+MATCH_OS_VERSION= of extension 'badver' does not match this system, ignoring extension.
+MATCH_OS_VERSION= of extension 'okver' does not match this system, ignoring extension.
+MATCH_OS_ID= of extension 'badid' does not match this system, ignoring extension.
+HIERARCHY  EXTENSIONS SINCE
+/usr/bin   -          -
+/usr/lib   def        Fri 2026-12-18 14:54:38 UTC
+           okid       
+           semver     
+/usr/sbin  -          -
+/usr/share def        Fri 2026-12-18 14:54:38 UTC
+           okid       
+           semver     
+/usr/src   -          -
+VERSION_ID="qa6374"
+
