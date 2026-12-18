@@ -1,0 +1,42 @@
+# QA log for kairos-io/hadron#982 at b66e1964404356fef5589c6e8f1530472fdb6860, 2026-12-18T08:13:37+00:00
+
+$ git ls-remote --tags https://github.com/sigstore/cosign v3.1.6 v3.1.7
+859cd19d53aa3ad500ece5640efdc577e6243afb	refs/tags/v3.1.6
+f45ba0e796bc66c5674e7195a099ec9cde2dae3a	refs/tags/v3.1.7
+
+$ sha256sum cosign-<v>, against the published cosign_checksums.txt
+v3.1.6 published: 318a99ade4156a0c4113aa983b46c0a0830fa7896a096c63121ee47b610a94c6
+v3.1.6 downloaded: 318a99ade4156a0c4113aa983b46c0a0830fa7896a096c63121ee47b610a94c6
+v3.1.7 published: 51c91de4d1a42872db0067b48518175e8cb08f6c1d53c21bdc8cb1c552f53afe
+v3.1.7 downloaded: 51c91de4d1a42872db0067b48518175e8cb08f6c1d53c21bdc8cb1c552f53afe
+
+$ per version, in an alpine container, against a local registry:2 on 127.0.0.1:5099:
+  cosign version; cosign sign --key <fresh key> --use-signing-config=false --tlog-upload=false <img>@<digest>; cosign verify --key <pub> --insecure-ignore-tlog <img>@<digest>
+  last block: signature made by v3.1.7 verified with the v3.1.6 binary
+=========== v3.1.6
+GitVersion:    v3.1.6
+GitCommit:     252f10a80ba871152a12e5ee324ad1e02c85d079
+Flag --tlog-upload has been deprecated, prefer using a --signing-config file with no transparency log services
+Signing artifact...
+Pushing signature to: 127.0.0.1:5099/qa/busybox
+The following checks were performed on each of these signatures:
+  - The cosign claims were validated
+  - Existence of the claims in the transparency log was verified offline
+  - The signatures were verified against the specified public key
+
+[{"critical":{"identity":{"docker-reference":"127.0.0.1:5099/qa/busybox@sha256:60b3536cdae28c42a469bc8291dbedbf721fee7507b4ddb0f6e1b8a79e88e339"},"image":{"docker-manifest-digest":"sha256:60b3536cdae28c42a469bc8291dbedbf721fee7507b4ddb0f6e1b8a79e88e339"},"type":"https://sigstore.dev/cosign/sign/v1"},"optional":{}}]
+=========== v3.1.7
+GitVersion:    v3.1.7
+GitCommit:     b885999ed48e497e2d8992e9bb89a3b69eedf687
+Flag --tlog-upload has been deprecated, prefer using a --signing-config file with no transparency log services
+Signing artifact...
+Pushing signature to: 127.0.0.1:5099/qa/busybox
+The following checks were performed on each of these signatures:
+  - The cosign claims were validated
+  - Existence of the claims in the transparency log was verified offline
+  - The signatures were verified against the specified public key
+
+[{"critical":{"identity":{"docker-reference":"127.0.0.1:5099/qa/busybox@sha256:60b3536cdae28c42a469bc8291dbedbf721fee7507b4ddb0f6e1b8a79e88e339"},"image":{"docker-manifest-digest":"sha256:60b3536cdae28c42a469bc8291dbedbf721fee7507b4ddb0f6e1b8a79e88e339"},"type":"https://sigstore.dev/cosign/sign/v1"},"optional":{}}]
+  - The signatures were verified against the specified public key
+
+[{"critical":{"identity":{"docker-reference":"127.0.0.1:5099/qa/busybox@sha256:60b3536cdae28c42a469bc8291dbedbf721fee7507b4ddb0f6e1b8a79e88e339"},"image":{"docker-manifest-digest":"sha256:60b3536cdae28c42a469bc8291dbedbf721fee7507b4ddb0f6e1b8a79e88e339"},"type":"https://sigstore.dev/cosign/sign/v1"},"optional":{}}]
