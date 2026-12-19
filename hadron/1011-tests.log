@@ -1,0 +1,15 @@
+$ git rev-parse HEAD
+edbe6b67cbbbfa90f2edf2d72268e629977d6244
+$ date -Iseconds
+2026-12-19T11:16:16+01:00
+$ docker run --rm -v /home/itxaka/projects/kairos-triage-agent/workspace/.scratch/hadron-sysext-modules:/r -w /r ruby:3.4-alpine ruby layers/tests/layers_policy_test.rb
+Run options: --seed 12926
+
+# Running:
+
+...........................
+
+Finished in 0.033430s, 807.6494 runs/s, 9661.8794 assertions/s.
+
+27 runs, 323 assertions, 0 failures, 0 errors, 0 skips
+exit=0
