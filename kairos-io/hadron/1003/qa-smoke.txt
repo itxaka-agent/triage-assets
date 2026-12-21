@@ -1,0 +1,9 @@
+$ containerd-shim-spin-v2 -v   (run in ghcr.io/kairos-io/hadron:v0.8.2, amd64, binary from the layer built at 3ddf046)
+containerd-shim-spin-v2:
+  Runtime: spin
+  Version: 0.29.0
+  Revision: 4f63874f88d2bec
+$ sha256sum of release tarball containerd-shim-spin-v2-linux-x86_64.tar.gz as downloaded:
+f243375bd01d19618dcd7c00e1d41f4944cba8caa0641049c9daa5a0fec88b1d
+GitHub release asset digest for the same file:
+sha256:f243375bd01d19618dcd7c00e1d41f4944cba8caa0641049c9daa5a0fec88b1d
