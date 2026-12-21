@@ -1,0 +1,1289 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load local bake definitions
+#1 reading docker-bake.hcl 14.67kB / 14.67kB done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 6.51kB done
+#2 WARN: InvalidDefaultArgInFrom: Default value for ARG ghcr.io/kairos-io/hadron-toolchain:${HADRON_TOOLCHAIN_VERSION} results in empty or invalid base image name (line 5)
+#2 WARN: InvalidDefaultArgInFrom: Default value for ARG ghcr.io/kairos-io/hadron:${HADRON_VERSION} results in empty or invalid base image name (line 128)
+#2 DONE 0.0s
+
+#3 [internal] load metadata for ghcr.io/kairos-io/hadron:v0.8.1
+#3 DONE 0.0s
+
+#4 [internal] load metadata for ghcr.io/kairos-io/hadron-toolchain:v0.8.1
+#4 DONE 0.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [test 1/6] FROM ghcr.io/kairos-io/hadron:v0.8.1@sha256:f3fc6710d03fb74547e380cdeedfd7199085e78e12c744561d2ffe21f0acfd53
+#6 resolve ghcr.io/kairos-io/hadron:v0.8.1@sha256:f3fc6710d03fb74547e380cdeedfd7199085e78e12c744561d2ffe21f0acfd53 done
+#6 DONE 0.0s
+
+#7 [downloader  1/15] FROM ghcr.io/kairos-io/hadron-toolchain:v0.8.1@sha256:b0b282e2693d0dbb211783784219bbe589d39388b4a1e35b20e56695ceebd10d
+#7 resolve ghcr.io/kairos-io/hadron-toolchain:v0.8.1@sha256:b0b282e2693d0dbb211783784219bbe589d39388b4a1e35b20e56695ceebd10d 0.0s done
+#7 CACHED
+
+#8 [downloader  2/15] RUN mkdir -p /output
+#8 DONE 0.1s
+
+#9 [downloader  3/15] WORKDIR /sources
+#9 DONE 0.0s
+
+#10 [downloader  4/15] RUN curl -L https://gnupg.org/ftp/gcrypt/gnupg/gnupg-2.5.25.tar.bz2 -o gnupg.tar.bz2
+#10 0.181   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+#10 0.181                                  Dload  Upload  Total   Spent   Left   Speed
+#10 0.181   0      0   0      0   0      0      0      0                              0100  8.05M 100  8.05M   0      0 17.04M      0                              0100  8.05M 100  8.05M   0      0 17.04M      0                              0100  8.05M 100  8.05M   0      0 17.04M      0                              0
+#10 DONE 0.6s
+
+#11 [downloader  5/15] RUN curl -L https://gnupg.org/ftp/gcrypt/gpgrt/libgpg-error-1.62.tar.bz2 -o libgpg-error.tar.bz2
+#11 0.211   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+#11 0.211                                  Dload  Upload  Total   Spent   Left   Speed
+#11 0.211   0      0   0      0   0      0      0      0                              0100  1.09M 100  1.09M   0      0  3.37M      0                              0100  1.09M 100  1.09M   0      0  3.37M      0                              0100  1.09M 100  1.09M   0      0  3.37M      0                              0
+#11 DONE 0.5s
+
+#12 [downloader  6/15] RUN curl -L https://gnupg.org/ftp/gcrypt/libgcrypt/libgcrypt-1.12.5.tar.bz2 -o libgcrypt.tar.bz2
+#12 0.221   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+#12 0.221                                  Dload  Upload  Total   Spent   Left   Speed
+#12 0.221   0      0   0      0   0      0      0      0                              0100  4.31M 100  4.31M   0      0  6.80M      0                              0100  4.31M 100  4.31M   0      0  6.80M      0                              0100  4.31M 100  4.31M   0      0  6.80M      0                              0
+#12 DONE 0.8s
+
+#13 [downloader  7/15] RUN curl -L https://gnupg.org/ftp/gcrypt/libassuan/libassuan-3.0.2.tar.bz2 -o libassuan.tar.bz2
+#13 0.204   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+#13 0.204                                  Dload  Upload  Total   Spent   Left   Speed
+#13 0.204   0      0   0      0   0      0      0      0                              0100 579.9k 100 579.9k   0      0  1.96M      0                              0100 579.9k 100 579.9k   0      0  1.96M      0                              0100 579.9k 100 579.9k   0      0  1.96M      0                              0
+#13 DONE 0.4s
+
+#14 [downloader  8/15] RUN curl -L https://gnupg.org/ftp/gcrypt/libksba/libksba-1.9.2.tar.bz2 -o libksba.tar.bz2
+#14 0.197   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+#14 0.197                                  Dload  Upload  Total   Spent   Left   Speed
+#14 0.197   0      0   0      0   0      0      0      0                              0100 750.2k 100 750.2k   0      0  2.26M      0                              0100 750.2k 100 750.2k   0      0  2.26M      0                              0100 750.2k 100 750.2k   0      0  2.26M      0                              0
+#14 DONE 0.5s
+
+#15 [downloader  9/15] RUN curl -L https://gnupg.org/ftp/gcrypt/npth/npth-1.8.tar.bz2 -o npth.tar.bz2
+#15 0.205   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+#15 0.205                                  Dload  Upload  Total   Spent   Left   Speed
+#15 0.205   0      0   0      0   0      0      0      0                              0100 310.2k 100 310.2k   0      0  1.20M      0                              0100 310.2k 100 310.2k   0      0  1.20M      0                              0100 310.2k 100 310.2k   0      0  1.20M      0                              0
+#15 DONE 0.4s
+
+#16 [downloader 10/15] RUN tar -xf gnupg.tar.bz2 && mv gnupg-* gnupg
+#16 DONE 1.3s
+
+#17 [downloader 11/15] RUN tar -xf libgpg-error.tar.bz2 && mv libgpg-error-* libgpg-error
+#17 DONE 0.4s
+
+#18 [downloader 12/15] RUN tar -xf libgcrypt.tar.bz2 && mv libgcrypt-* libgcrypt
+#18 DONE 0.8s
+
+#19 [downloader 13/15] RUN tar -xf libassuan.tar.bz2 && mv libassuan-* libassuan
+#19 DONE 0.3s
+
+#20 [downloader 14/15] RUN tar -xf libksba.tar.bz2 && mv libksba-* libksba
+#20 DONE 0.3s
+
+#21 [downloader 15/15] RUN tar -xf npth.tar.bz2 && mv npth-* npth
+#21 DONE 0.2s
+
+#22 [libgpg-error 1/3] WORKDIR /sources/libgpg-error
+#22 DONE 0.0s
+
+#23 [libgpg-error 2/3] RUN ./configure --quiet --prefix=/usr --host=x86_64-hadron-linux-musl --build=x86_64-hadron-linux-musl --enable-lto --enable-shared --disable-static --disable-dependency-tracking --disable-doc --disable-tests     --disable-shared --enable-static
+#23 0.171 configure: WARNING: unrecognized options: --enable-lto
+#23 4.105 config.status: creating po/POTFILES
+#23 4.109 config.status: creating po/Makefile
+#23 4.116 configure: WARNING: unrecognized options: --enable-lto
+#23 4.116 
+#23 4.116         libgpg-error v1.62 has been configured as follows:
+#23 4.116 
+#23 4.116         Revision: af08f30  (44808)
+#23 4.116         Platform: x86_64-hadron-linux-musl
+#23 4.116 
+#23 DONE 4.2s
+
+#24 [libgpg-error 3/3] RUN make -s -j${JOBS} && make -s -j${JOBS} install DESTDIR=/output
+#24 0.139 Making all in m4
+#24 0.140 Making all in src
+#24 0.202 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -Wl,--gc-sections -Wl,--as-needed -flto=auto -o gen-posix-lock-obj gen-posix-lock-obj.o 
+#24 0.260 Confirm gpg-error-config works... libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/usr/etc\" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c init.c -o libgpg_error_la-init.o
+#24 0.288 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/usr/etc\" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c estream-printf.c -o libgpg_error_la-estream-printf.o
+#24 0.289 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/usr/etc\" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c code-to-errno.c -o libgpg_error_la-code-to-errno.o
+#24 0.290 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/usr/etc\" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c estream.c -o libgpg_error_la-estream.o
+#24 0.290 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/usr/etc\" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c spawn-posix.c -o libgpg_error_la-spawn-posix.o
+#24 0.290 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/usr/etc\" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c stringutils.c -o libgpg_error_la-stringutils.o
+#24 0.291 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/usr/etc\" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c posix-lock.c -o libgpg_error_la-posix-lock.o
+#24 0.291 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/usr/etc\" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c posix-thread.c -o libgpg_error_la-posix-thread.o
+#24 0.291 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/usr/etc\" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c strsource.c -o libgpg_error_la-strsource.o
+#24 0.293 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/usr/etc\" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c b64dec.c -o libgpg_error_la-b64dec.o
+#24 0.297 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/usr/etc\" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c syscall-clamp.c -o libgpg_error_la-syscall-clamp.o
+#24 0.297 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/usr/etc\" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c b64enc.c -o libgpg_error_la-b64enc.o
+#24 0.297 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/usr/etc\" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c sysutils.c -o libgpg_error_la-sysutils.o
+#24 0.300 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/usr/etc\" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c name-value.c -o libgpg_error_la-name-value.o
+#24 0.300 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/usr/etc\" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c version.c -o libgpg_error_la-version.o
+#24 0.300 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/usr/etc\" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c strlist.c -o libgpg_error_la-strlist.o
+#24 0.300 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/usr/etc\" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c visibility.c -o libgpg_error_la-visibility.o
+#24 0.300 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/usr/etc\" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c argparse.c -o libgpg_error_la-argparse.o
+#24 0.300 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/usr/etc\" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c strerror.c -o libgpg_error_la-strerror.o
+#24 0.302 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/usr/etc\" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c code-from-errno.c -o libgpg_error_la-code-from-errno.o
+#24 0.308 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -DLOCALEDIR=\"/usr/share/locale\" -DSYSCONFDIR=\"/usr/etc\" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -c logging.c -o libgpg_error_la-logging.o
+#24 0.499 libtool: link: gcc-ar cr .libs/libgpg-error.a  libgpg_error_la-posix-lock.o libgpg_error_la-posix-thread.o libgpg_error_la-spawn-posix.o libgpg_error_la-init.o libgpg_error_la-version.o libgpg_error_la-estream.o libgpg_error_la-estream-printf.o libgpg_error_la-strsource.o libgpg_error_la-strerror.o libgpg_error_la-code-to-errno.o libgpg_error_la-code-from-errno.o libgpg_error_la-visibility.o libgpg_error_la-sysutils.o libgpg_error_la-stringutils.o libgpg_error_la-strlist.o libgpg_error_la-name-value.o libgpg_error_la-syscall-clamp.o libgpg_error_la-logging.o libgpg_error_la-b64dec.o libgpg_error_la-b64enc.o libgpg_error_la-argparse.o
+#24 0.506 libtool: link: gcc-ranlib .libs/libgpg-error.a
+#24 0.515 libtool: link: ( cd ".libs" && rm -f "libgpg-error.la" && ln -s "../libgpg-error.la" "libgpg-error.la" )
+#24 0.562 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wpointer-arith -Wno-psabi -fvisibility=hidden -Wl,--gc-sections -Wl,--as-needed -flto=auto -o gpg-error gpg_error-strsource-sym.o gpg_error-strerror-sym.o gpg_error-gpg-error.o  ./.libs/libgpg-error.a
+#24 2.386 good
+#24 2.388 Making all in po
+#24 2.390 Making all in lang
+#24 2.393 Making all in cl
+#24 2.409 Making install in m4
+#24 2.412 Making install in src
+#24 2.422  /usr/bin/mkdir -p '/output/usr/lib'
+#24 2.422  /usr/bin/mkdir -p '/output/usr/bin'
+#24 2.422  /usr/bin/mkdir -p '/output/usr/share/aclocal'
+#24 2.423  /bin/sh ../libtool   --mode=install /usr/bin/install -c   libgpg-error.la '/output/usr/lib'
+#24 2.423  /usr/bin/mkdir -p '/output/usr/include'
+#24 2.424  /usr/bin/mkdir -p '/output/usr/lib/pkgconfig'
+#24 2.424  /usr/bin/install -c -m 644 gpg-error.m4 gpgrt.m4 '/output/usr/share/aclocal'
+#24 2.424  /usr/bin/install -c gpgrt-config '/output/usr/bin'
+#24 2.424  /usr/bin/install -c -m 644 gpg-error.h gpgrt.h '/output/usr/include'
+#24 2.425  /usr/bin/install -c -m 644 gpg-error.pc '/output/usr/lib/pkgconfig'
+#24 2.441 libtool: install: /usr/bin/install -c .libs/libgpg-error.lai /output/usr/lib/libgpg-error.la
+#24 2.443 libtool: install: /usr/bin/install -c .libs/libgpg-error.a /output/usr/lib/libgpg-error.a
+#24 2.446 libtool: install: chmod 644 /output/usr/lib/libgpg-error.a
+#24 2.448 libtool: install: gcc-ranlib /output/usr/lib/libgpg-error.a
+#24 2.452 libtool: warning: remember to run 'libtool --finish /usr/lib'
+#24 2.453  /usr/bin/mkdir -p '/output/usr/bin'
+#24 2.455   /bin/sh ../libtool   --mode=install /usr/bin/install -c gpg-error '/output/usr/bin'
+#24 2.475 libtool: install: /usr/bin/install -c gpg-error /output/usr/bin/gpg-error
+#24 2.477 Making install in po
+#24 2.483 installing cs.gmo as /output/usr/share/locale/cs/LC_MESSAGES/libgpg-error.mo
+#24 2.487 installing da.gmo as /output/usr/share/locale/da/LC_MESSAGES/libgpg-error.mo
+#24 2.491 installing de.gmo as /output/usr/share/locale/de/LC_MESSAGES/libgpg-error.mo
+#24 2.496 installing eo.gmo as /output/usr/share/locale/eo/LC_MESSAGES/libgpg-error.mo
+#24 2.500 installing es.gmo as /output/usr/share/locale/es/LC_MESSAGES/libgpg-error.mo
+#24 2.504 installing fr.gmo as /output/usr/share/locale/fr/LC_MESSAGES/libgpg-error.mo
+#24 2.507 installing hu.gmo as /output/usr/share/locale/hu/LC_MESSAGES/libgpg-error.mo
+#24 2.511 installing it.gmo as /output/usr/share/locale/it/LC_MESSAGES/libgpg-error.mo
+#24 2.515 installing ja.gmo as /output/usr/share/locale/ja/LC_MESSAGES/libgpg-error.mo
+#24 2.519 installing nl.gmo as /output/usr/share/locale/nl/LC_MESSAGES/libgpg-error.mo
+#24 2.523 installing pl.gmo as /output/usr/share/locale/pl/LC_MESSAGES/libgpg-error.mo
+#24 2.526 installing pt.gmo as /output/usr/share/locale/pt/LC_MESSAGES/libgpg-error.mo
+#24 2.530 installing ro.gmo as /output/usr/share/locale/ro/LC_MESSAGES/libgpg-error.mo
+#24 2.533 installing ru.gmo as /output/usr/share/locale/ru/LC_MESSAGES/libgpg-error.mo
+#24 2.537 installing sr.gmo as /output/usr/share/locale/sr/LC_MESSAGES/libgpg-error.mo
+#24 2.541 installing sv.gmo as /output/usr/share/locale/sv/LC_MESSAGES/libgpg-error.mo
+#24 2.544 installing tr.gmo as /output/usr/share/locale/tr/LC_MESSAGES/libgpg-error.mo
+#24 2.548 installing uk.gmo as /output/usr/share/locale/uk/LC_MESSAGES/libgpg-error.mo
+#24 2.552 installing vi.gmo as /output/usr/share/locale/vi/LC_MESSAGES/libgpg-error.mo
+#24 2.555 installing zh_CN.gmo as /output/usr/share/locale/zh_CN/LC_MESSAGES/libgpg-error.mo
+#24 2.559 installing zh_TW.gmo as /output/usr/share/locale/zh_TW/LC_MESSAGES/libgpg-error.mo
+#24 2.560 Making install in lang
+#24 2.563 Making install in cl
+#24 2.566  /usr/bin/mkdir -p '/output/usr/share/common-lisp/source/gpg-error'
+#24 2.567  /usr/bin/mkdir -p '/output/usr/share/common-lisp/source/gpg-error'
+#24 2.568  /usr/bin/install -c -m 644 gpg-error.asd gpg-error-package.lisp gpg-error.lisp '/output/usr/share/common-lisp/source/gpg-error'
+#24 2.568  /usr/bin/install -c -m 644 gpg-error-codes.lisp '/output/usr/share/common-lisp/source/gpg-error'
+#24 DONE 2.6s
+
+#25 [merge 1/7] COPY --from=libgpg-error /output/ /output/
+#25 DONE 0.0s
+
+#26 [gpg 1/9] COPY --from=libgpg-error /output/ /
+#26 DONE 0.0s
+
+#27 [libksba 2/5] WORKDIR /sources/libksba
+#27 DONE 0.0s
+
+#28 [npth 2/5] WORKDIR /sources/npth
+#28 DONE 0.0s
+
+#29 [libgcrypt 2/5] WORKDIR /sources/libgcrypt
+#29 DONE 0.0s
+
+#30 [libassuan 2/5] WORKDIR /sources/libassuan
+#30 DONE 0.0s
+
+#31 [libassuan 3/5] RUN ./configure --quiet --prefix=/usr --host=x86_64-hadron-linux-musl --build=x86_64-hadron-linux-musl --enable-lto --enable-shared --disable-static --disable-dependency-tracking --disable-doc --disable-tests     --disable-shared --enable-static
+#31 0.222 configure: WARNING: unrecognized options: --enable-lto, --disable-tests
+#31 0.835 ./configure: line 7479: /usr/bin/file: No such file or directory
+#31 ...
+
+#32 [npth 3/5] RUN ./configure --quiet --prefix=/usr --host=x86_64-hadron-linux-musl --build=x86_64-hadron-linux-musl --enable-lto --enable-shared --disable-static --disable-dependency-tracking --disable-doc --disable-tests     --disable-shared --enable-static
+#32 0.238 configure: WARNING: unrecognized options: --enable-lto, --disable-doc
+#32 0.878 ./configure: line 8297: /usr/bin/file: No such file or directory
+#32 2.460 configure: WARNING: unrecognized options: --enable-lto, --disable-doc
+#32 2.460 
+#32 2.460         npth v1.8 prepared for make
+#32 2.460 
+#32 2.460         Revision: 64905e7  (25744)
+#32 2.460         Platform: x86_64-hadron-linux-musl
+#32 2.460 
+#32 DONE 2.5s
+
+#33 [npth 4/5] RUN make -s -j${JOBS}
+#33 0.189 Making all in src
+#33 0.198 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -c npth-sigev.c -o npth-sigev.o
+#33 0.199 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -c npth.c -o npth.o
+#33 0.249 libtool: link: gcc-ar cru .libs/libnpth.a  npth.o npth-sigev.o
+#33 0.251 libtool: link: gcc-ranlib .libs/libnpth.a
+#33 0.258 libtool: link: ( cd ".libs" && rm -f "libnpth.la" && ln -s "../libnpth.la" "libnpth.la" )
+#33 DONE 0.3s
+
+#34 [npth 5/5] RUN make -s -j${JOBS} install DESTDIR=/output
+#34 0.150 Making install in src
+#34 0.153  /usr/bin/mkdir -p '/output/usr/lib'
+#34 0.153  /usr/bin/mkdir -p '/output/usr/include'
+#34 0.153  /bin/sh ../libtool   --mode=install /usr/bin/install -c   libnpth.la '/output/usr/lib'
+#34 0.154  /usr/bin/install -c -m 644 npth.h '/output/usr/include'
+#34 0.158 libtool: install: /usr/bin/install -c .libs/libnpth.lai /output/usr/lib/libnpth.la
+#34 0.159 libtool: install: /usr/bin/install -c .libs/libnpth.a /output/usr/lib/libnpth.a
+#34 0.160 libtool: install: chmod 644 /output/usr/lib/libnpth.a
+#34 0.161 libtool: install: gcc-ranlib /output/usr/lib/libnpth.a
+#34 0.163 libtool: install: warning: remember to run `libtool --finish /usr/lib'
+#34 0.167  /usr/bin/mkdir -p '/output/usr/share/aclocal'
+#34 0.168  /usr/bin/mkdir -p '/output/usr/lib/pkgconfig'
+#34 0.168  /usr/bin/install -c -m 644 npth.m4 '/output/usr/share/aclocal'
+#34 0.169  /usr/bin/install -c -m 644 npth.pc '/output/usr/lib/pkgconfig'
+#34 DONE 0.2s
+
+#35 [libgcrypt 3/5] RUN ./configure --quiet --prefix=/usr --host=x86_64-hadron-linux-musl --build=x86_64-hadron-linux-musl --enable-lto --enable-shared --disable-static --disable-dependency-tracking --disable-doc --disable-tests     --disable-shared --enable-static
+#35 0.234 configure: WARNING: unrecognized options: --enable-lto, --disable-tests
+#35 ...
+
+#36 [libksba 3/5] RUN ./configure --quiet --prefix=/usr --host=x86_64-hadron-linux-musl --build=x86_64-hadron-linux-musl --enable-lto --enable-shared --disable-static --disable-dependency-tracking --disable-doc --disable-tests     --disable-shared --enable-static
+#36 0.242 configure: WARNING: unrecognized options: --enable-lto, --disable-tests
+#36 3.288 configure: WARNING: unrecognized options: --enable-lto, --disable-tests
+#36 3.288 
+#36 3.288         Libksba v1.9.2 has been configured as follows:
+#36 3.288 
+#36 3.288         Revision:  63dc48f  (25564)
+#36 3.288         Platform:  x86_64-hadron-linux-musl
+#36 3.288 
+#36 3.288 
+#36 DONE 3.3s
+
+#37 [libksba 4/5] RUN make -s -j${JOBS}
+#37 0.167 Making all in m4
+#37 0.168 Making all in gl
+#37 0.195 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -Wno-pointer-sign -fvisibility=hidden -c dummyobj.c -o dummyobj.o
+#37 0.247 libtool: link: gcc-ar cr .libs/libgnu.a  dummyobj.o
+#37 0.249 libtool: link: gcc-ranlib .libs/libgnu.a
+#37 0.253 libtool: link: ( cd ".libs" && rm -f "libgnu.la" && ln -s "../libgnu.la" "libgnu.la" )
+#37 0.256 Making all in src
+#37 ...
+
+#31 [libassuan 3/5] RUN ./configure --quiet --prefix=/usr --host=x86_64-hadron-linux-musl --build=x86_64-hadron-linux-musl --enable-lto --enable-shared --disable-static --disable-dependency-tracking --disable-doc --disable-tests     --disable-shared --enable-static
+#31 3.729 configure: WARNING: unrecognized options: --enable-lto, --disable-tests
+#31 3.729 
+#31 3.729         Libassuan v3.0.2 has been configured as follows:
+#31 3.729 
+#31 3.729         Revision: 0f84595  (3972)
+#31 3.729         Platform: x86_64-hadron-linux-musl
+#31 3.729 
+#31 DONE 3.8s
+
+#37 [libksba 4/5] RUN make -s -j${JOBS}
+#37 0.497 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../gl -I../gl -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -Wno-pointer-sign -fvisibility=hidden -c writer.c -o writer.o
+#37 0.503 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../gl -I../gl -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -Wno-pointer-sign -fvisibility=hidden -c visibility.c -o visibility.o
+#37 0.504 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../gl -I../gl -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -Wno-pointer-sign -fvisibility=hidden -c asn1-func2.c -o asn1-func2.o
+#37 0.508 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../gl -I../gl -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -Wno-pointer-sign -fvisibility=hidden -c reader.c -o reader.o
+#37 0.513 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../gl -I../gl -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -Wno-pointer-sign -fvisibility=hidden -c asn1-parse.c -o asn1-parse.o
+#37 0.517 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../gl -I../gl -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -Wno-pointer-sign -fvisibility=hidden -c cert.c -o cert.o
+#37 0.517 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../gl -I../gl -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -Wno-pointer-sign -fvisibility=hidden -c asn1-func.c -o asn1-func.o
+#37 0.519 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../gl -I../gl -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -Wno-pointer-sign -fvisibility=hidden -c oid.c -o oid.o
+#37 0.519 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../gl -I../gl -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -Wno-pointer-sign -fvisibility=hidden -c der-builder.c -o der-builder.o
+#37 0.528 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../gl -I../gl -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -Wno-pointer-sign -fvisibility=hidden -c asn1-tables.c -o asn1-tables.o
+#37 0.530 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../gl -I../gl -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -Wno-pointer-sign -fvisibility=hidden -c crl.c -o crl.o
+#37 0.530 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../gl -I../gl -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -Wno-pointer-sign -fvisibility=hidden -c ber-help.c -o ber-help.o
+#37 0.530 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../gl -I../gl -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -Wno-pointer-sign -fvisibility=hidden -c der-encoder.c -o der-encoder.o
+#37 0.530 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../gl -I../gl -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -Wno-pointer-sign -fvisibility=hidden -c der-parser.c -o der-parser.o
+#37 0.531 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../gl -I../gl -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -Wno-pointer-sign -fvisibility=hidden -c ber-decoder.c -o ber-decoder.o
+#37 0.531 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../gl -I../gl -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -Wno-pointer-sign -fvisibility=hidden -c keyinfo.c -o keyinfo.o
+#37 0.538 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../gl -I../gl -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -Wno-pointer-sign -fvisibility=hidden -c dn.c -o dn.o
+#37 0.539 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../gl -I../gl -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -Wno-pointer-sign -fvisibility=hidden -c certreq.c -o certreq.o
+#37 0.542 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../gl -I../gl -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -Wno-pointer-sign -fvisibility=hidden -c ocsp.c -o ocsp.o
+#37 0.544 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../gl -I../gl -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -Wno-pointer-sign -fvisibility=hidden -c name.c -o name.o
+#37 0.545 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../gl -I../gl -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -Wno-pointer-sign -fvisibility=hidden -c cms.c -o cms.o
+#37 0.546 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../gl -I../gl -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -Wno-pointer-sign -fvisibility=hidden -c cms-parser.c -o cms-parser.o
+#37 0.549 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../gl -I../gl -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -Wno-pointer-sign -fvisibility=hidden -c version.c -o version.o
+#37 0.551 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../gl -I../gl -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -Wno-pointer-sign -fvisibility=hidden -c time.c -o time.o
+#37 0.553 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../gl -I../gl -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -Wno-pointer-sign -fvisibility=hidden -c util.c -o util.o
+#37 0.655 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -Wno-pointer-sign -fvisibility=hidden -Wl,--gc-sections -Wl,--as-needed -flto=auto -o ber-dump ber_dump-ber-dump.o ber_dump-ber-decoder.o ber_dump-ber-help.o ber_dump-reader.o ber_dump-writer.o ber_dump-asn1-parse.o ber_dump-asn1-func.o ber_dump-oid.o ber_dump-time.o ber_dump-util.o  /usr/lib/libgpg-error.a ../gl/.libs/libgnu.a
+#37 0.801 libtool: link: gcc-ar cr .libs/libksba.a  visibility.o reader.o writer.o asn1-parse.o asn1-func.o asn1-func2.o ber-help.o ber-decoder.o der-encoder.o der-builder.o der-parser.o cert.o cms.o cms-parser.o crl.o certreq.o ocsp.o keyinfo.o oid.o name.o dn.o time.o version.o util.o asn1-tables.o
+#37 0.809 libtool: link: gcc-ranlib .libs/libksba.a
+#37 0.819 libtool: link: ( cd ".libs" && rm -f "libksba.la" && ln -s "../libksba.la" "libksba.la" )
+#37 1.717 Making all in tests
+#37 1.794 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -Wno-pointer-sign -fvisibility=hidden -Wl,--gc-sections -Wl,--as-needed -flto=auto -o t-oid t-oid.o  ../src/.libs/libksba.a /usr/lib/libgpg-error.a
+#37 1.805 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -Wno-pointer-sign -fvisibility=hidden -Wl,--gc-sections -Wl,--as-needed -flto=auto -o t-der-builder t-der-builder.o  ../src/.libs/libksba.a /usr/lib/libgpg-error.a
+#37 1.815 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -Wno-pointer-sign -fvisibility=hidden -Wl,--gc-sections -Wl,--as-needed -flto=auto -o t-dnparser t-dnparser.o  ../src/.libs/libksba.a /usr/lib/libgpg-error.a
+#37 1.818 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -Wno-pointer-sign -fvisibility=hidden -Wl,--gc-sections -Wl,--as-needed -flto=auto -o t-cms-parser t-cms-parser.o  ../src/.libs/libksba.a /usr/lib/libgpg-error.a
+#37 1.819 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -Wno-pointer-sign -fvisibility=hidden -Wl,--gc-sections -Wl,--as-needed -flto=auto -o t-reader t-reader.o  ../src/.libs/libksba.a /usr/lib/libgpg-error.a
+#37 1.838 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -Wno-pointer-sign -fvisibility=hidden -Wl,--gc-sections -Wl,--as-needed -flto=auto -o t-crl-parser t-crl-parser.o  ../src/.libs/libksba.a /usr/lib/libgpg-error.a
+#37 1.852 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -Wno-pointer-sign -fvisibility=hidden -Wl,--gc-sections -Wl,--as-needed -flto=auto -o t-ocsp t-ocsp.o sha1.o  ../src/.libs/libksba.a /usr/lib/libgpg-error.a
+#37 1.854 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -Wno-pointer-sign -fvisibility=hidden -Wl,--gc-sections -Wl,--as-needed -flto=auto -o cert-basic cert-basic.o  ../src/.libs/libksba.a /usr/lib/libgpg-error.a
+#37 ...
+
+#38 [libassuan 4/5] RUN make -s -j${JOBS}
+#38 0.223 Making all in m4
+#38 0.225 Making all in src
+#38 0.262 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I.. -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -fPIC -DPIC -c debug.c -o libassuan_la-debug.o
+#38 0.263 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I.. -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -fPIC -DPIC -c sysutils.c -o libassuan_la-sysutils.o
+#38 0.263 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I.. -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -fPIC -DPIC -c assuan-error.c -o libassuan_la-assuan-error.o
+#38 0.263 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I.. -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -fPIC -DPIC -c context.c -o libassuan_la-context.o
+#38 0.263 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I.. -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -fPIC -DPIC -c system.c -o libassuan_la-system.o
+#38 0.263 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I.. -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -fPIC -DPIC -c client.c -o libassuan_la-client.o
+#38 0.264 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I.. -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -fPIC -DPIC -c assuan.c -o libassuan_la-assuan.o
+#38 0.264 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I.. -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -fPIC -DPIC -c conversion.c -o libassuan_la-conversion.o
+#38 0.265 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I.. -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -fPIC -DPIC -c server.c -o libassuan_la-server.o
+#38 0.265 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I.. -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -fPIC -DPIC -c assuan-buffer.c -o libassuan_la-assuan-buffer.o
+#38 0.266 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I.. -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -fPIC -DPIC -c assuan-inquire.c -o libassuan_la-assuan-inquire.o
+#38 0.266 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I.. -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -fPIC -DPIC -c assuan-listen.c -o libassuan_la-assuan-listen.o
+#38 0.266 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I.. -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -fPIC -DPIC -c assuan-handler.c -o libassuan_la-assuan-handler.o
+#38 0.270 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I.. -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -fPIC -DPIC -c assuan-pipe-server.c -o libassuan_la-assuan-pipe-server.o
+#38 0.270 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I.. -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -fPIC -DPIC -c assuan-socket-server.c -o libassuan_la-assuan-socket-server.o
+#38 0.272 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I.. -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -fPIC -DPIC -c assuan-pipe-connect.c -o libassuan_la-assuan-pipe-connect.o
+#38 0.272 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I.. -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -fPIC -DPIC -c assuan-socket-connect.c -o libassuan_la-assuan-socket-connect.o
+#38 0.272 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I.. -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -fPIC -DPIC -c assuan-uds.c -o libassuan_la-assuan-uds.o
+#38 0.273 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I.. -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -fPIC -DPIC -c assuan-logging.c -o libassuan_la-assuan-logging.o
+#38 0.274 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I.. -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -fPIC -DPIC -c system-posix.c -o libassuan_la-system-posix.o
+#38 0.274 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I.. -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -fPIC -DPIC -c assuan-io.c -o libassuan_la-assuan-io.o
+#38 0.283 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I.. -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -fPIC -DPIC -c assuan-socket.c -o libassuan_la-assuan-socket.o
+#38 0.288 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I.. -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -fPIC -DPIC -c funopen.c -o funopen.o
+#38 0.410 libtool: link: gcc-ar cru .libs/libassuan.a  libassuan_la-assuan.o libassuan_la-context.o libassuan_la-system.o libassuan_la-debug.o libassuan_la-conversion.o libassuan_la-sysutils.o libassuan_la-client.o libassuan_la-server.o libassuan_la-assuan-error.o libassuan_la-assuan-buffer.o libassuan_la-assuan-handler.o libassuan_la-assuan-inquire.o libassuan_la-assuan-listen.o libassuan_la-assuan-pipe-server.o libassuan_la-assuan-socket-server.o libassuan_la-assuan-pipe-connect.o libassuan_la-assuan-socket-connect.o libassuan_la-assuan-uds.o libassuan_la-assuan-logging.o libassuan_la-assuan-socket.o libassuan_la-system-posix.o libassuan_la-assuan-io.o funopen.o
+#38 0.415 libtool: link: gcc-ranlib .libs/libassuan.a
+#38 0.424 libtool: link: ( cd ".libs" && rm -f "libassuan.la" && ln -s "../libassuan.la" "libassuan.la" )
+#38 0.427 Making all in tests
+#38 0.492 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -fPIC -DPIC -Wl,--gc-sections -Wl,--as-needed -flto=auto -o socks5 socks5.o  ../src/.libs/libassuan.a /usr/lib/libgpg-error.a
+#38 0.496 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -fPIC -DPIC -Wl,--gc-sections -Wl,--as-needed -flto=auto -o version version.o  ../src/.libs/libassuan.a /usr/lib/libgpg-error.a
+#38 0.502 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -fPIC -DPIC -Wl,--gc-sections -Wl,--as-needed -flto=auto -o pipeconnect pipeconnect.o  ../src/.libs/libassuan.a /usr/lib/libgpg-error.a
+#38 0.514 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -Wall -Wcast-align -Wshadow -Wstrict-prototypes -Wpointer-arith -fPIC -DPIC -Wl,--gc-sections -Wl,--as-needed -flto=auto -o fdpassing fdpassing.o  ../src/.libs/libassuan.a /usr/lib/libgpg-error.a
+#38 DONE 1.7s
+
+#39 [libassuan 5/5] RUN make -s -j${JOBS} install DESTDIR=/output
+#39 0.216 Making install in m4
+#39 0.218 Making install in src
+#39 0.229  /usr/bin/mkdir -p '/output/usr/lib'
+#39 0.230  /usr/bin/mkdir -p '/output/usr/share/aclocal'
+#39 0.231  /usr/bin/mkdir -p '/output/usr/include'
+#39 0.231  /bin/sh ../libtool   --mode=install /usr/bin/install -c   libassuan.la '/output/usr/lib'
+#39 0.231  /usr/bin/mkdir -p '/output/usr/lib/pkgconfig'
+#39 0.233  /usr/bin/install -c -m 644 libassuan.m4 '/output/usr/share/aclocal'
+#39 0.233  /usr/bin/install -c -m 644 libassuan.pc '/output/usr/lib/pkgconfig'
+#39 0.234  /usr/bin/install -c -m 644 assuan.h '/output/usr/include'
+#39 0.240 libtool: install: /usr/bin/install -c .libs/libassuan.lai /output/usr/lib/libassuan.la
+#39 0.243 libtool: install: /usr/bin/install -c .libs/libassuan.a /output/usr/lib/libassuan.a
+#39 0.244 libtool: install: chmod 644 /output/usr/lib/libassuan.a
+#39 0.246 libtool: install: gcc-ranlib /output/usr/lib/libassuan.a
+#39 0.250 libtool: install: warning: remember to run `libtool --finish /usr/lib'
+#39 0.253 Making install in tests
+#39 DONE 0.4s
+
+#35 [libgcrypt 3/5] RUN ./configure --quiet --prefix=/usr --host=x86_64-hadron-linux-musl --build=x86_64-hadron-linux-musl --enable-lto --enable-shared --disable-static --disable-dependency-tracking --disable-doc --disable-tests     --disable-shared --enable-static
+#35 ...
+
+#37 [libksba 4/5] RUN make -s -j${JOBS}
+#37 DONE 3.7s
+
+#40 [libksba 5/5] RUN make -s -j${JOBS} install DESTDIR=/output
+#40 0.158 Making install in m4
+#40 0.160 Making install in gl
+#40 0.164 Making install in src
+#40 0.172  /usr/bin/mkdir -p '/output/usr/lib'
+#40 0.172  /usr/bin/mkdir -p '/output/usr/share/aclocal'
+#40 0.172  /usr/bin/mkdir -p '/output/usr/include'
+#40 0.173  /usr/bin/mkdir -p '/output/usr/lib/pkgconfig'
+#40 0.173  /bin/sh ../libtool   --mode=install /usr/bin/install -c   libksba.la '/output/usr/lib'
+#40 0.174  /usr/bin/install -c -m 644 ksba.h '/output/usr/include'
+#40 0.174  /usr/bin/install -c -m 644 ksba.m4 '/output/usr/share/aclocal'
+#40 0.174  /usr/bin/install -c -m 644 ksba.pc '/output/usr/lib/pkgconfig'
+#40 0.188 libtool: install: /usr/bin/install -c .libs/libksba.lai /output/usr/lib/libksba.la
+#40 0.190 libtool: install: /usr/bin/install -c .libs/libksba.a /output/usr/lib/libksba.a
+#40 0.193 libtool: install: chmod 644 /output/usr/lib/libksba.a
+#40 0.196 libtool: install: gcc-ranlib /output/usr/lib/libksba.a
+#40 0.201 libtool: warning: remember to run 'libtool --finish /usr/lib'
+#40 0.202 Making install in tests
+#40 DONE 0.2s
+
+#35 [libgcrypt 3/5] RUN ./configure --quiet --prefix=/usr --host=x86_64-hadron-linux-musl --build=x86_64-hadron-linux-musl --enable-lto --enable-shared --disable-static --disable-dependency-tracking --disable-doc --disable-tests     --disable-shared --enable-static
+#35 7.538 configure: WARNING: unrecognized options: --enable-lto, --disable-tests
+#35 DONE 7.6s
+
+#41 [libgcrypt 4/5] RUN make -s -j${JOBS}
+#41 0.121 Making all in compat
+#41 0.146 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c compat.c -o compat.o
+#41 0.211 libtool: link: gcc-ar cr .libs/libcompat.a  compat.o
+#41 0.214 libtool: link: gcc-ranlib .libs/libcompat.a
+#41 0.220 libtool: link: ( cd ".libs" && rm -f "libcompat.la" && ln -s "../libcompat.la" "libcompat.la" )
+#41 0.222 Making all in mpi
+#41 0.256 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c mpi-bit.c -o mpi-bit.o
+#41 0.256 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c mpicoder.c -o mpicoder.o
+#41 0.256 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c mpi-add.c -o mpi-add.o
+#41 0.256 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c mpi-mul.c -o mpi-mul.o
+#41 0.256 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c mpi-mpow.c -o mpi-mpow.o
+#41 0.258 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c mpi-inline.c -o mpi-inline.o
+#41 0.258 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c ec.c -o ec.o
+#41 0.260 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c mpih-mul.c -o mpih-mul.o
+#41 0.260 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c mpih-mul2-asm.S -o mpih-mul2-asm.o
+#41 0.261 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c mpi-inv.c -o mpi-inv.o
+#41 0.261 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c mpih-const-time.c -o mpih-const-time.o
+#41 0.262 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c mpi-mod.c -o mpi-mod.o
+#41 0.263 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c mpi-gcd.c -o mpi-gcd.o
+#41 0.263 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c mpih-div.c -o mpih-div.o
+#41 0.264 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c mpi-pow.c -o mpi-pow.o
+#41 0.265 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c mpiutil.c -o mpiutil.o
+#41 0.265 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c mpih-rshift-asm.S -o mpih-rshift-asm.o
+#41 0.267 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c mpi-div.c -o mpi-div.o
+#41 0.267 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c mpi-scan.c -o mpi-scan.o
+#41 0.267 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c mpih-pow.c -o mpih-pow.o
+#41 0.268 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c ec-hw-s390x.c -o ec-hw-s390x.o
+#41 0.268 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c ec-ed25519.c -o ec-ed25519.o
+#41 0.268 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c ec-nist.c -o ec-nist.o
+#41 0.270 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c mpih-add1-asm.S -o mpih-add1-asm.o
+#41 0.270 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c mpih-sub1-asm.S -o mpih-sub1-asm.o
+#41 0.273 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c mpi-cmp.c -o mpi-cmp.o
+#41 0.274 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c mpih-lshift-asm.S -o mpih-lshift-asm.o
+#41 0.275 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c mpih-mul3-asm.S -o mpih-mul3-asm.o
+#41 0.276 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c mpih-mul1-asm.S -o mpih-mul1-asm.o
+#41 0.405 libtool: link: gcc-ar cr .libs/libmpi.a  mpi-add.o mpi-bit.o mpi-cmp.o mpi-div.o mpi-gcd.o mpi-inline.o mpi-inv.o mpi-mul.o mpi-mod.o mpi-pow.o mpi-mpow.o mpi-scan.o mpicoder.o mpih-div.o mpih-mul.o mpih-pow.o mpih-const-time.o mpiutil.o ec.o ec-ed25519.o ec-nist.o ec-hw-s390x.o mpih-add1-asm.o mpih-sub1-asm.o mpih-mul1-asm.o mpih-mul2-asm.o mpih-mul3-asm.o mpih-lshift-asm.o mpih-rshift-asm.o
+#41 0.411 libtool: link: gcc-ranlib .libs/libmpi.a
+#41 0.419 libtool: link: ( cd ".libs" && rm -f "libmpi.la" && ln -s "../libmpi.la" "libmpi.la" )
+#41 0.422 Making all in cipher
+#41 0.464 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c cipher-ofb.c -o cipher-ofb.o
+#41 0.469 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c cipher-cfb.c -o cipher-cfb.o
+#41 0.472 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c cipher-ctr.c -o cipher-ctr.o
+#41 0.473 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c cipher-cbc.c -o cipher-cbc.o
+#41 0.477 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c cipher-gcm-siv.c -o cipher-gcm-siv.o
+#41 0.477 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c cipher-eax.c -o cipher-eax.o
+#41 0.477 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c cipher-gcm.c -o cipher-gcm.o
+#41 0.478 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c md.c -o md.o
+#41 0.478 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c cipher.c -o cipher.o
+#41 0.482 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c cipher-poly1305.c -o cipher-poly1305.o
+#41 0.486 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c pubkey.c -o pubkey.o
+#41 0.486 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c mac.c -o mac.o
+#41 0.489 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c mac-gmac.c -o mac-gmac.o
+#41 0.490 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c cipher-xts.c -o cipher-xts.o
+#41 0.493 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c cipher-ocb.c -o cipher-ocb.o
+#41 0.493 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c cipher-cmac.c -o cipher-cmac.o
+#41 0.495 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c rsa-common.c -o rsa-common.o
+#41 0.499 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c cipher-ccm.c -o cipher-ccm.o
+#41 0.500 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c cipher-siv.c -o cipher-siv.o
+#41 0.500 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c mac-cmac.c -o mac-cmac.o
+#41 0.501 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c pubkey-util.c -o pubkey-util.o
+#41 0.502 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c kem.c -o kem.o
+#41 0.502 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c cipher-aeswrap.c -o cipher-aeswrap.o
+#41 0.504 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c mac-hmac.c -o mac-hmac.o
+#41 0.504 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c dsa-common.c -o dsa-common.o
+#41 0.507 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c mac-poly1305.c -o mac-poly1305.o
+#41 0.518 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c poly1305.c -o poly1305.o
+#41 0.519 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c mceliece6688128f.c -o mceliece6688128f.o
+#41 0.521 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c hash-common.c -o hash-common.o
+#41 0.522 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c sntrup761.c -o sntrup761.o
+#41 0.528 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c cast5.c -o cast5.o
+#41 0.536 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c kdf.c -o kdf.o
+#41 0.537 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c primegen.c -o primegen.o
+#41 0.538 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c arcfour.c -o arcfour.o
+#41 0.539 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c des.c -o des.o
+#41 0.541 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c serpent.c -o serpent.o
+#41 0.542 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c rijndael-amd64.S -o rijndael-amd64.o
+#41 0.545 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c kem-ecc.c -o kem-ecc.o
+#41 0.545 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c twofish.c -o twofish.o
+#41 0.545 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c camellia.c -o camellia.o
+#41 0.545 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c rijndael.c -o rijndael.o
+#41 0.545 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c rfc2268.c -o rfc2268.o
+#41 0.555 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c chacha20.c -o chacha20.o
+#41 0.559 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c aria.c -o aria.o
+#41 0.559 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c blowfish.c -o blowfish.o
+#41 0.563 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c arcfour-amd64.S -o arcfour-amd64.o
+#41 0.563 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c rijndael-vaes.c -o rijndael-vaes.o
+#41 0.566 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c des-amd64.S -o des-amd64.o
+#41 0.566 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c rijndael-ssse3-amd64.c -o rijndael-ssse3-amd64.o
+#41 0.566 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c camellia-glue.c -o camellia-glue.o
+#41 0.583 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c sm4.c -o sm4.o
+#41 0.584 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c rijndael-aesni.c -o rijndael-aesni.o
+#41 0.585 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c rijndael-vaes-avx512-amd64.S -o rijndael-vaes-avx512-amd64.o
+#41 0.588 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c salsa20.c -o salsa20.o
+#41 0.595 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c cast5-amd64.S -o cast5-amd64.o
+#41 0.597 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c blowfish-amd64.S -o blowfish-amd64.o
+#41 0.602 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c twofish-amd64.S -o twofish-amd64.o
+#41 0.602 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c camellia-aesni-avx-amd64.S -o camellia-aesni-avx-amd64.o
+#41 0.603 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c idea.c -o idea.o
+#41 0.603 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c camellia-vaes-avx2-amd64.S -o camellia-vaes-avx2-amd64.o
+#41 0.608 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c twofish-avx2-amd64.S -o twofish-avx2-amd64.o
+#41 0.610 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c rijndael-padlock.c -o rijndael-padlock.o
+#41 0.610 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c seed.c -o seed.o
+#41 0.619 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c chacha20-amd64-avx2.S -o chacha20-amd64-avx2.o
+#41 0.619 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c rijndael-vaes-avx2-amd64.S -o rijndael-vaes-avx2-amd64.o
+#41 0.620 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c camellia-gfni-avx512-amd64.S -o camellia-gfni-avx512-amd64.o
+#41 0.632 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c rijndael-ssse3-amd64-asm.S -o rijndael-ssse3-amd64-asm.o
+#41 0.633 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c serpent-sse2-amd64.S -o serpent-sse2-amd64.o
+#41 0.649 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c serpent-avx2-amd64.S -o serpent-avx2-amd64.o
+#41 0.652 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -mavx512f -mavx512bw -c serpent-avx512-x86.c -o serpent-avx512-x86.o
+#41 0.653 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c camellia-gfni-avx2-amd64.S -o camellia-gfni-avx2-amd64.o
+#41 0.662 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c sm4-aesni-avx2-amd64.S -o sm4-aesni-avx2-amd64.o
+#41 0.665 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c camellia-aesni-avx2-amd64.S -o camellia-aesni-avx2-amd64.o
+#41 0.665 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c chacha20-amd64-avx512.S -o chacha20-amd64-avx512.o
+#41 0.667 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c sm4-aesni-avx-amd64.S -o sm4-aesni-avx-amd64.o
+#41 0.674 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c salsa20-amd64.S -o salsa20-amd64.o
+#41 0.679 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c chacha20-amd64-ssse3.S -o chacha20-amd64-ssse3.o
+#41 0.691 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c aria-aesni-avx2-amd64.S -o aria-aesni-avx2-amd64.o
+#41 0.693 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c sm4-gfni-avx2-amd64.S -o sm4-gfni-avx2-amd64.o
+#41 0.696 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c sm4-intel-avx512-amd64.S -o sm4-intel-avx512-amd64.o
+#41 0.706 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c sm4-gfni-avx512-amd64.S -o sm4-gfni-avx512-amd64.o
+#41 0.716 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c sm4-intel-avx2-amd64.S -o sm4-intel-avx2-amd64.o
+#41 0.733 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c aria-gfni-avx512-amd64.S -o aria-gfni-avx512-amd64.o
+#41 0.748 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c ecc.c -o ecc.o
+#41 0.754 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c aria-aesni-avx-amd64.S -o aria-aesni-avx-amd64.o
+#41 0.757 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c dsa.c -o dsa.o
+#41 0.769 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c elgamal.c -o elgamal.o
+#41 0.774 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c rsa.c -o rsa.o
+#41 0.787 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c ecc-ecdh.c -o ecc-ecdh.o
+#41 0.789 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c ecc-misc.c -o ecc-misc.o
+#41 0.794 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c ecc-ecdsa.c -o ecc-ecdsa.o
+#41 0.794 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c pubkey-dilithium.c -o pubkey-dilithium.o
+#41 0.798 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c ecc-eddsa.c -o ecc-eddsa.o
+#41 0.799 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c ecc-sm2.c -o ecc-sm2.o
+#41 0.802 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c crc.c -o crc.o
+#41 0.802 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c dilithium.c -o dilithium.o
+#41 0.814 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c gostr3411-94.c -o gostr3411-94.o
+#41 0.815 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c ecc-gost.c -o ecc-gost.o
+#41 0.819 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c md5.c -o md5.o
+#41 0.826 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c ecc-curves.c -o ecc-curves.o
+#41 0.827 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c sha256.c -o sha256.o
+#41 0.827 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c rmd160.c -o rmd160.o
+#41 0.833 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c stribog.c -o stribog.o
+#41 0.836 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c md4.c -o md4.o
+#41 0.848 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c sha256-avx-amd64.S -o sha256-avx-amd64.o
+#41 0.848 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c kyber.c -o kyber.o
+#41 0.849 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c sha512.c -o sha512.o
+#41 0.849 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c whirlpool.c -o whirlpool.o
+#41 0.854 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c keccak-amd64-avx512.S -o keccak-amd64-avx512.o
+#41 0.855 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c keccak.c -o keccak.o
+#41 0.855 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c sm3.c -o sm3.o
+#41 0.862 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c sha256-avx2-bmi2-amd64.S -o sha256-avx2-bmi2-amd64.o
+#41 0.867 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c sha512-avx-amd64.S -o sha512-avx-amd64.o
+#41 0.871 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c sha1.c -o sha1.o
+#41 0.872 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c crc-intel-pclmul.c -o crc-intel-pclmul.o
+#41 0.880 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c blake2.c -o blake2.o
+#41 0.889 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c sha512-avx2-bmi2-amd64.S -o sha512-avx2-bmi2-amd64.o
+#41 0.896 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c sha512-ssse3-amd64.S -o sha512-ssse3-amd64.o
+#41 0.901 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c sha256-ssse3-amd64.S -o sha256-ssse3-amd64.o
+#41 0.906 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c whirlpool-sse2-amd64.S -o whirlpool-sse2-amd64.o
+#41 0.915 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c sha256-intel-shaext.c -o sha256-intel-shaext.o
+#41 0.920 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c poly1305-amd64-avx512.S -o poly1305-amd64-avx512.o
+#41 0.923 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c blake2s-amd64-avx512.S -o blake2s-amd64-avx512.o
+#41 0.925 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c blake2b-amd64-avx2.S -o blake2b-amd64-avx2.o
+#41 0.925 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c sha512-avx512-amd64.S -o sha512-avx512-amd64.o
+#41 0.929 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c sha1-avx-amd64.S -o sha1-avx-amd64.o
+#41 0.932 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c sha512-intel-shaext.c -o sha512-intel-shaext.o
+#41 0.933 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c sha1-avx2-bmi2-amd64.S -o sha1-avx2-bmi2-amd64.o
+#41 0.933 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c sm3-intel-avx2-amd64.S -o sm3-intel-avx2-amd64.o
+#41 0.943 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -O1 -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c tiger.c -o tiger.o
+#41 0.957 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c sm3-avx-bmi2-amd64.S -o sm3-avx-bmi2-amd64.o
+#41 0.959 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c blake2b-amd64-avx512.S -o blake2b-amd64-avx512.o
+#41 0.960 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c sha1-ssse3-amd64.S -o sha1-ssse3-amd64.o
+#41 0.965 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c gost28147.c -o gost28147.o
+#41 0.965 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c cipher-gcm-intel-pclmul.c -o cipher-gcm-intel-pclmul.o
+#41 0.965 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c blake2s-amd64-avx.S -o blake2s-amd64-avx.o
+#41 0.969 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Wa,--noexecstack -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -c sha1-avx-bmi2-amd64.S -o sha1-avx-bmi2-amd64.o
+#41 0.972 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c sha1-intel-shaext.c -o sha1-intel-shaext.o
+#41 0.985 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -I../mpi -I../mpi -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c scrypt.c -o scrypt.o
+#41 1.432 libtool: link: gcc-ar cr .libs/libcipher.a  cipher.o cipher-cbc.o cipher-cfb.o cipher-ofb.o cipher-ctr.o cipher-aeswrap.o cipher-ccm.o cipher-cmac.o cipher-gcm.o cipher-poly1305.o cipher-ocb.o cipher-xts.o cipher-eax.o cipher-siv.o cipher-gcm-siv.o pubkey.o pubkey-util.o md.o mac.o mac-hmac.o mac-cmac.o mac-gmac.o mac-poly1305.o poly1305.o kem.o sntrup761.o kem-ecc.o mceliece6688128f.o kdf.o primegen.o hash-common.o dsa-common.o rsa-common.o arcfour.o blowfish.o cast5.o des.o rijndael.o twofish.o serpent.o rfc2268.o seed.o camellia.o camellia-glue.o idea.o salsa20.o gost28147.o chacha20.o sm4.o aria.o arcfour-amd64.o blowfish-amd64.o cast5-amd64.o des-amd64.o rijndael-amd64.o rijndael-ssse3-amd64.o rijndael-ssse3-amd64-asm.o rijndael-vaes.o rijndael-vaes-avx2-amd64.o rijndael-vaes-avx512-amd64.o rijndael-aesni.o rijndael-padlock.o twofish-amd64.o twofish-avx2-amd64.o serpent-sse2-amd64.o serpent-avx2-amd64.o serpent-avx512-x86.o camellia-aesni-avx-amd64.o camellia-aesni-avx2-amd64.o camellia-vaes-avx2-amd64.o camellia-gfni-avx2-amd64.o camellia-gfni-avx512-amd64.o salsa20-amd64.o chacha20-amd64-ssse3.o chacha20-amd64-avx2.o chacha20-amd64-avx512.o sm4-aesni-avx-amd64.o sm4-aesni-avx2-amd64.o sm4-gfni-avx2-amd64.o sm4-gfni-avx512-amd64.o sm4-intel-avx2-amd64.o sm4-intel-avx512-amd64.o aria-aesni-avx-amd64.o aria-aesni-avx2-amd64.o aria-gfni-avx512-amd64.o dsa.o rsa.o elgamal.o ecc.o ecc-curves.o ecc-misc.o ecc-ecdh.o ecc-ecdsa.o ecc-eddsa.o ecc-gost.o ecc-sm2.o kyber.o dilithium.o pubkey-dilithium.o crc.o gostr3411-94.o stribog.o md4.o md5.o rmd160.o sha256.o sha512.o keccak.o tiger.o whirlpool.o blake2.o sm3.o sha1.o crc-intel-pclmul.o sha256-ssse3-amd64.o sha256-avx-amd64.o sha256-avx2-bmi2-amd64.o sha256-intel-shaext.o sha512-ssse3-amd64.o sha512-avx-amd64.o sha512-avx2-bmi2-amd64.o sha512-avx512-amd64.o sha512-intel-shaext.o keccak-amd64-avx512.o whirlpool-sse2-amd64.o blake2b-amd64-avx2.o blake2b-amd64-avx512.o blake2s-amd64-avx.o blake2s-amd64-avx512.o sm3-avx-bmi2-amd64.o sm3-intel-avx2-amd64.o sha1-ssse3-amd64.o sha1-avx-amd64.o sha1-avx-bmi2-amd64.o sha1-avx2-bmi2-amd64.o sha1-intel-shaext.o cipher-gcm-intel-pclmul.o poly1305-amd64-avx512.o scrypt.o
+#41 1.453 libtool: link: gcc-ranlib .libs/libcipher.a
+#41 1.473 libtool: link: ( cd ".libs" && rm -f "libcipher.la" && ln -s "../libcipher.la" "libcipher.la" )
+#41 1.477 Making all in random
+#41 1.498 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c random-csprng.c -o random-csprng.o
+#41 1.498 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c random-system.c -o random-system.o
+#41 1.498 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c rndgetentropy.c -o rndgetentropy.o
+#41 1.498 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -O0 -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c ./rndjent.c -o rndjent.o
+#41 1.499 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c random.c -o random.o
+#41 1.499 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c random-drbg.c -o random-drbg.o
+#41 1.503 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -I../src -I../src -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c rndhw.c -o rndhw.o
+#41 1.680 libtool: link: gcc-ar cr .libs/librandom.a  random.o random-csprng.o random-drbg.o random-system.o rndjent.o rndhw.o rndgetentropy.o
+#41 1.769 libtool: link: gcc-ranlib .libs/librandom.a
+#41 1.795 libtool: link: ( cd ".libs" && rm -f "librandom.la" && ln -s "../librandom.la" "librandom.la" )
+#41 1.798 Making all in src
+#41 1.825 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c misc.c -o libgcrypt_la-misc.o
+#41 1.826 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c visibility.c -o libgcrypt_la-visibility.o
+#41 1.826 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c sexp.c -o libgcrypt_la-sexp.o
+#41 1.827 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c const-time.c -o libgcrypt_la-const-time.o
+#41 1.828 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c global.c -o libgcrypt_la-global.o
+#41 1.828 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c fips.c -o libgcrypt_la-fips.o
+#41 1.829 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c secmem.c -o libgcrypt_la-secmem.o
+#41 1.829 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c hwfeatures.c -o libgcrypt_la-hwfeatures.o
+#41 1.830 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c context.c -o libgcrypt_la-context.o
+#41 1.830 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c missing-string.c -o libgcrypt_la-missing-string.o
+#41 1.830 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c hwf-x86.c -o libgcrypt_la-hwf-x86.o
+#41 1.831 libtool: compile:  x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I. -I.. -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -c stdmem.c -o libgcrypt_la-stdmem.o
+#41 1.874 libtool: link: x86_64-hadron-linux-musl-gcc -DSTANDALONE -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o hmac256 hmac256-hmac256.o 
+#41 1.895 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o dumpsexp dumpsexp-dumpsexp.o 
+#41 1.991 libtool: link: (cd .libs/libgcrypt.lax/libcipher.a && gcc-ar x "/sources/libgcrypt/src/../cipher/.libs/libcipher.a")
+#41 2.006 libtool: link: (cd .libs/libgcrypt.lax/librandom.a && gcc-ar x "/sources/libgcrypt/src/../random/.libs/librandom.a")
+#41 2.016 libtool: link: (cd .libs/libgcrypt.lax/libmpi.a && gcc-ar x "/sources/libgcrypt/src/../mpi/.libs/libmpi.a")
+#41 2.028 libtool: link: (cd .libs/libgcrypt.lax/libcompat.a && gcc-ar x "/sources/libgcrypt/src/../compat/.libs/libcompat.a")
+#41 2.042 libtool: link: gcc-ar cr .libs/libgcrypt.a  libgcrypt_la-visibility.o libgcrypt_la-misc.o libgcrypt_la-global.o libgcrypt_la-sexp.o libgcrypt_la-hwfeatures.o libgcrypt_la-stdmem.o libgcrypt_la-secmem.o libgcrypt_la-missing-string.o libgcrypt_la-fips.o libgcrypt_la-context.o libgcrypt_la-const-time.o libgcrypt_la-hwf-x86.o  .libs/libgcrypt.lax/libcipher.a/arcfour-amd64.o .libs/libgcrypt.lax/libcipher.a/arcfour.o .libs/libgcrypt.lax/libcipher.a/aria-aesni-avx-amd64.o .libs/libgcrypt.lax/libcipher.a/aria-aesni-avx2-amd64.o .libs/libgcrypt.lax/libcipher.a/aria-gfni-avx512-amd64.o .libs/libgcrypt.lax/libcipher.a/aria.o .libs/libgcrypt.lax/libcipher.a/blake2.o .libs/libgcrypt.lax/libcipher.a/blake2b-amd64-avx2.o .libs/libgcrypt.lax/libcipher.a/blake2b-amd64-avx512.o .libs/libgcrypt.lax/libcipher.a/blake2s-amd64-avx.o .libs/libgcrypt.lax/libcipher.a/blake2s-amd64-avx512.o .libs/libgcrypt.lax/libcipher.a/blowfish-amd64.o .libs/libgcrypt.lax/libcipher.a/blowfish.o .libs/libgcrypt.lax/libcipher.a/camellia-aesni-avx-amd64.o .libs/libgcrypt.lax/libcipher.a/camellia-aesni-avx2-amd64.o .libs/libgcrypt.lax/libcipher.a/camellia-gfni-avx2-amd64.o .libs/libgcrypt.lax/libcipher.a/camellia-gfni-avx512-amd64.o .libs/libgcrypt.lax/libcipher.a/camellia-glue.o .libs/libgcrypt.lax/libcipher.a/camellia-vaes-avx2-amd64.o .libs/libgcrypt.lax/libcipher.a/camellia.o .libs/libgcrypt.lax/libcipher.a/cast5-amd64.o .libs/libgcrypt.lax/libcipher.a/cast5.o .libs/libgcrypt.lax/libcipher.a/chacha20-amd64-avx2.o .libs/libgcrypt.lax/libcipher.a/chacha20-amd64-avx512.o .libs/libgcrypt.lax/libcipher.a/chacha20-amd64-ssse3.o .libs/libgcrypt.lax/libcipher.a/chacha20.o .libs/libgcrypt.lax/libcipher.a/cipher-aeswrap.o .libs/libgcrypt.lax/libcipher.a/cipher-cbc.o .libs/libgcrypt.lax/libcipher.a/cipher-ccm.o .libs/libgcrypt.lax/libcipher.a/cipher-cfb.o .libs/libgcrypt.lax/libcipher.a/cipher-cmac.o .libs/libgcrypt.lax/libcipher.a/cipher-ctr.o .libs/libgcrypt.lax/libcipher.a/cipher-eax.o .libs/libgcrypt.lax/libcipher.a/cipher-gcm-intel-pclmul.o .libs/libgcrypt.lax/libcipher.a/cipher-gcm-siv.o .libs/libgcrypt.lax/libcipher.a/cipher-gcm.o .libs/libgcrypt.lax/libcipher.a/cipher-ocb.o .libs/libgcrypt.lax/libcipher.a/cipher-ofb.o .libs/libgcrypt.lax/libcipher.a/cipher-poly1305.o .libs/libgcrypt.lax/libcipher.a/cipher-siv.o .libs/libgcrypt.lax/libcipher.a/cipher-xts.o .libs/libgcrypt.lax/libcipher.a/cipher.o .libs/libgcrypt.lax/libcipher.a/crc-intel-pclmul.o .libs/libgcrypt.lax/libcipher.a/crc.o .libs/libgcrypt.lax/libcipher.a/des-amd64.o .libs/libgcrypt.lax/libcipher.a/des.o .libs/libgcrypt.lax/libcipher.a/dilithium.o .libs/libgcrypt.lax/libcipher.a/dsa-common.o .libs/libgcrypt.lax/libcipher.a/dsa.o .libs/libgcrypt.lax/libcipher.a/ecc-curves.o .libs/libgcrypt.lax/libcipher.a/ecc-ecdh.o .libs/libgcrypt.lax/libcipher.a/ecc-ecdsa.o .libs/libgcrypt.lax/libcipher.a/ecc-eddsa.o .libs/libgcrypt.lax/libcipher.a/ecc-gost.o .libs/libgcrypt.lax/libcipher.a/ecc-misc.o .libs/libgcrypt.lax/libcipher.a/ecc-sm2.o .libs/libgcrypt.lax/libcipher.a/ecc.o .libs/libgcrypt.lax/libcipher.a/elgamal.o .libs/libgcrypt.lax/libcipher.a/gost28147.o .libs/libgcrypt.lax/libcipher.a/gostr3411-94.o .libs/libgcrypt.lax/libcipher.a/hash-common.o .libs/libgcrypt.lax/libcipher.a/idea.o .libs/libgcrypt.lax/libcipher.a/kdf.o .libs/libgcrypt.lax/libcipher.a/keccak-amd64-avx512.o .libs/libgcrypt.lax/libcipher.a/keccak.o .libs/libgcrypt.lax/libcipher.a/kem-ecc.o .libs/libgcrypt.lax/libcipher.a/kem.o .libs/libgcrypt.lax/libcipher.a/kyber.o .libs/libgcrypt.lax/libcipher.a/mac-cmac.o .libs/libgcrypt.lax/libcipher.a/mac-gmac.o .libs/libgcrypt.lax/libcipher.a/mac-hmac.o .libs/libgcrypt.lax/libcipher.a/mac-poly1305.o .libs/libgcrypt.lax/libcipher.a/mac.o .libs/libgcrypt.lax/libcipher.a/mceliece6688128f.o .libs/libgcrypt.lax/libcipher.a/md.o .libs/libgcrypt.lax/libcipher.a/md4.o .libs/libgcrypt.lax/libcipher.a/md5.o .libs/libgcrypt.lax/libcipher.a/poly1305-amd64-avx512.o .libs/libgcrypt.lax/libcipher.a/poly1305.o .libs/libgcrypt.lax/libcipher.a/primegen.o .libs/libgcrypt.lax/libcipher.a/pubkey-dilithium.o .libs/libgcrypt.lax/libcipher.a/pubkey-util.o .libs/libgcrypt.lax/libcipher.a/pubkey.o .libs/libgcrypt.lax/libcipher.a/rfc2268.o .libs/libgcrypt.lax/libcipher.a/rijndael-aesni.o .libs/libgcrypt.lax/libcipher.a/rijndael-amd64.o .libs/libgcrypt.lax/libcipher.a/rijndael-padlock.o .libs/libgcrypt.lax/libcipher.a/rijndael-ssse3-amd64-asm.o .libs/libgcrypt.lax/libcipher.a/rijndael-ssse3-amd64.o .libs/libgcrypt.lax/libcipher.a/rijndael-vaes-avx2-amd64.o .libs/libgcrypt.lax/libcipher.a/rijndael-vaes-avx512-amd64.o .libs/libgcrypt.lax/libcipher.a/rijndael-vaes.o .libs/libgcrypt.lax/libcipher.a/rijndael.o .libs/libgcrypt.lax/libcipher.a/rmd160.o .libs/libgcrypt.lax/libcipher.a/rsa-common.o .libs/libgcrypt.lax/libcipher.a/rsa.o .libs/libgcrypt.lax/libcipher.a/salsa20-amd64.o .libs/libgcrypt.lax/libcipher.a/salsa20.o .libs/libgcrypt.lax/libcipher.a/scrypt.o .libs/libgcrypt.lax/libcipher.a/seed.o .libs/libgcrypt.lax/libcipher.a/serpent-avx2-amd64.o .libs/libgcrypt.lax/libcipher.a/serpent-avx512-x86.o .libs/libgcrypt.lax/libcipher.a/serpent-sse2-amd64.o .libs/libgcrypt.lax/libcipher.a/serpent.o .libs/libgcrypt.lax/libcipher.a/sha1-avx-amd64.o .libs/libgcrypt.lax/libcipher.a/sha1-avx-bmi2-amd64.o .libs/libgcrypt.lax/libcipher.a/sha1-avx2-bmi2-amd64.o .libs/libgcrypt.lax/libcipher.a/sha1-intel-shaext.o .libs/libgcrypt.lax/libcipher.a/sha1-ssse3-amd64.o .libs/libgcrypt.lax/libcipher.a/sha1.o .libs/libgcrypt.lax/libcipher.a/sha256-avx-amd64.o .libs/libgcrypt.lax/libcipher.a/sha256-avx2-bmi2-amd64.o .libs/libgcrypt.lax/libcipher.a/sha256-intel-shaext.o .libs/libgcrypt.lax/libcipher.a/sha256-ssse3-amd64.o .libs/libgcrypt.lax/libcipher.a/sha256.o .libs/libgcrypt.lax/libcipher.a/sha512-avx-amd64.o .libs/libgcrypt.lax/libcipher.a/sha512-avx2-bmi2-amd64.o .libs/libgcrypt.lax/libcipher.a/sha512-avx512-amd64.o .libs/libgcrypt.lax/libcipher.a/sha512-intel-shaext.o .libs/libgcrypt.lax/libcipher.a/sha512-ssse3-amd64.o .libs/libgcrypt.lax/libcipher.a/sha512.o .libs/libgcrypt.lax/libcipher.a/sm3-avx-bmi2-amd64.o .libs/libgcrypt.lax/libcipher.a/sm3-intel-avx2-amd64.o .libs/libgcrypt.lax/libcipher.a/sm3.o .libs/libgcrypt.lax/libcipher.a/sm4-aesni-avx-amd64.o .libs/libgcrypt.lax/libcipher.a/sm4-aesni-avx2-amd64.o .libs/libgcrypt.lax/libcipher.a/sm4-gfni-avx2-amd64.o .libs/libgcrypt.lax/libcipher.a/sm4-gfni-avx512-amd64.o .libs/libgcrypt.lax/libcipher.a/sm4-intel-avx2-amd64.o .libs/libgcrypt.lax/libcipher.a/sm4-intel-avx512-amd64.o .libs/libgcrypt.lax/libcipher.a/sm4.o .libs/libgcrypt.lax/libcipher.a/sntrup761.o .libs/libgcrypt.lax/libcipher.a/stribog.o .libs/libgcrypt.lax/libcipher.a/tiger.o .libs/libgcrypt.lax/libcipher.a/twofish-amd64.o .libs/libgcrypt.lax/libcipher.a/twofish-avx2-amd64.o .libs/libgcrypt.lax/libcipher.a/twofish.o .libs/libgcrypt.lax/libcipher.a/whirlpool-sse2-amd64.o .libs/libgcrypt.lax/libcipher.a/whirlpool.o  .libs/libgcrypt.lax/librandom.a/random-csprng.o .libs/libgcrypt.lax/librandom.a/random-drbg.o .libs/libgcrypt.lax/librandom.a/random-system.o .libs/libgcrypt.lax/librandom.a/random.o .libs/libgcrypt.lax/librandom.a/rndgetentropy.o .libs/libgcrypt.lax/librandom.a/rndhw.o .libs/libgcrypt.lax/librandom.a/rndjent.o  .libs/libgcrypt.lax/libmpi.a/ec-ed25519.o .libs/libgcrypt.lax/libmpi.a/ec-hw-s390x.o .libs/libgcrypt.lax/libmpi.a/ec-nist.o .libs/libgcrypt.lax/libmpi.a/ec.o .libs/libgcrypt.lax/libmpi.a/mpi-add.o .libs/libgcrypt.lax/libmpi.a/mpi-bit.o .libs/libgcrypt.lax/libmpi.a/mpi-cmp.o .libs/libgcrypt.lax/libmpi.a/mpi-div.o .libs/libgcrypt.lax/libmpi.a/mpi-gcd.o .libs/libgcrypt.lax/libmpi.a/mpi-inline.o .libs/libgcrypt.lax/libmpi.a/mpi-inv.o .libs/libgcrypt.lax/libmpi.a/mpi-mod.o .libs/libgcrypt.lax/libmpi.a/mpi-mpow.o .libs/libgcrypt.lax/libmpi.a/mpi-mul.o .libs/libgcrypt.lax/libmpi.a/mpi-pow.o .libs/libgcrypt.lax/libmpi.a/mpi-scan.o .libs/libgcrypt.lax/libmpi.a/mpicoder.o .libs/libgcrypt.lax/libmpi.a/mpih-add1-asm.o .libs/libgcrypt.lax/libmpi.a/mpih-const-time.o .libs/libgcrypt.lax/libmpi.a/mpih-div.o .libs/libgcrypt.lax/libmpi.a/mpih-lshift-asm.o .libs/libgcrypt.lax/libmpi.a/mpih-mul.o .libs/libgcrypt.lax/libmpi.a/mpih-mul1-asm.o .libs/libgcrypt.lax/libmpi.a/mpih-mul2-asm.o .libs/libgcrypt.lax/libmpi.a/mpih-mul3-asm.o .libs/libgcrypt.lax/libmpi.a/mpih-pow.o .libs/libgcrypt.lax/libmpi.a/mpih-rshift-asm.o .libs/libgcrypt.lax/libmpi.a/mpih-sub1-asm.o .libs/libgcrypt.lax/libmpi.a/mpiutil.o  .libs/libgcrypt.lax/libcompat.a/compat.o 
+#41 2.064 libtool: link: gcc-ranlib .libs/libgcrypt.a
+#41 2.081 libtool: link: rm -fr .libs/libgcrypt.lax
+#41 2.089 libtool: link: ( cd ".libs" && rm -f "libgcrypt.la" && ln -s "../libgcrypt.la" "libgcrypt.la" )
+#41 2.135 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o mpicalc mpicalc-mpicalc.o  ./.libs/libgcrypt.a /usr/lib/libgpg-error.a
+#41 3.593 Making all in tests
+#41 3.798 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o version version.o  ../src/.libs/libgcrypt.a ../compat/.libs/libcompat.a /usr/lib/libgpg-error.a
+#41 3.804 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o prime prime.o  ../src/.libs/libgcrypt.a /usr/lib/libgpg-error.a ../compat/.libs/libcompat.a
+#41 3.809 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o hmac hmac.o  ../src/.libs/libgcrypt.a ../compat/.libs/libcompat.a /usr/lib/libgpg-error.a
+#41 3.809 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o testdrv testdrv.o 
+#41 3.815 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o t-secmem t-secmem.o  ../src/.libs/libgcrypt.a /usr/lib/libgpg-error.a ../compat/.libs/libcompat.a
+#41 3.817 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o t-lock t_lock-t-lock.o  ../src/.libs/libgcrypt.a ../compat/.libs/libcompat.a /usr/lib/libgpg-error.a -lpthread
+#41 3.818 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o keygen keygen.o  ../src/.libs/libgcrypt.a ../compat/.libs/libcompat.a /usr/lib/libgpg-error.a
+#41 3.818 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o mpitests mpitests.o  ../src/.libs/libgcrypt.a ../compat/.libs/libcompat.a /usr/lib/libgpg-error.a
+#41 3.830 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o keygrip keygrip.o  ../src/.libs/libgcrypt.a ../compat/.libs/libcompat.a /usr/lib/libgpg-error.a
+#41 3.833 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o aeswrap aeswrap.o  ../src/.libs/libgcrypt.a ../compat/.libs/libcompat.a /usr/lib/libgpg-error.a
+#41 3.834 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o t-mpi-bit t-mpi-bit.o  ../src/.libs/libgcrypt.a /usr/lib/libgpg-error.a ../compat/.libs/libcompat.a
+#41 3.839 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o t-rsa-15 t-rsa-15.o  ../src/.libs/libgcrypt.a ../compat/.libs/libcompat.a /usr/lib/libgpg-error.a
+#41 3.843 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o pubkey pubkey.o  ../src/.libs/libgcrypt.a ../compat/.libs/libcompat.a /usr/lib/libgpg-error.a
+#41 3.844 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o t-dsa t-dsa.o  ../src/.libs/libgcrypt.a ../compat/.libs/libcompat.a /usr/lib/libgpg-error.a
+#41 3.848 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o t-thread-local t_thread_local-t-thread-local.o  ../src/.libs/libgcrypt.a ../compat/.libs/libcompat.a /usr/lib/libgpg-error.a -lpthread
+#41 3.848 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o t-kdf t_kdf-t-kdf.o  ../src/.libs/libgcrypt.a ../compat/.libs/libcompat.a /usr/lib/libgpg-error.a -lpthread
+#41 3.850 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o t-rsa-pss t-rsa-pss.o  ../src/.libs/libgcrypt.a ../compat/.libs/libcompat.a /usr/lib/libgpg-error.a
+#41 3.864 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o curves curves.o  ../src/.libs/libgcrypt.a ../compat/.libs/libcompat.a /usr/lib/libgpg-error.a
+#41 3.864 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o t-kem t-kem.o  ../src/.libs/libgcrypt.a ../compat/.libs/libcompat.a /usr/lib/libgpg-error.a
+#41 3.865 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o t-convert t-convert.o  ../src/.libs/libgcrypt.a ../compat/.libs/libcompat.a /usr/lib/libgpg-error.a
+#41 3.867 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o t-mlkem t-mlkem.o  ../src/.libs/libgcrypt.a ../compat/.libs/libcompat.a /usr/lib/libgpg-error.a
+#41 3.870 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o t-x448 t-x448.o  ../src/.libs/libgcrypt.a ../compat/.libs/libcompat.a /usr/lib/libgpg-error.a
+#41 3.875 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o gchash gchash.o  ../src/.libs/libgcrypt.a ../compat/.libs/libcompat.a /usr/lib/libgpg-error.a
+#41 3.875 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o t-cipher-internal t_cipher_internal-t-cipher-internal.o  ../src/.libs/libgcrypt.a ../compat/.libs/libcompat.a /usr/lib/libgpg-error.a
+#41 3.880 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o t-ed25519 t-ed25519.o  ../src/.libs/libgcrypt.a ../compat/.libs/libcompat.a /usr/lib/libgpg-error.a
+#41 3.880 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o t-rsa-testparm t-rsa-testparm.o  ../src/.libs/libgcrypt.a ../compat/.libs/libcompat.a /usr/lib/libgpg-error.a
+#41 3.883 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o t-sexp t-sexp.o  ../src/.libs/libgcrypt.a ../compat/.libs/libcompat.a /usr/lib/libgpg-error.a
+#41 3.883 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o dsa-rfc6979 dsa-rfc6979.o  ../src/.libs/libgcrypt.a ../compat/.libs/libcompat.a /usr/lib/libgpg-error.a
+#41 3.886 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o t-cv25519 t-cv25519.o  ../src/.libs/libgcrypt.a ../compat/.libs/libcompat.a /usr/lib/libgpg-error.a
+#41 3.895 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o genhashdata genhashdata.o  ../src/.libs/libgcrypt.a ../compat/.libs/libcompat.a /usr/lib/libgpg-error.a
+#41 3.896 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o t-mldsa t-mldsa.o  ../src/.libs/libgcrypt.a ../compat/.libs/libcompat.a /usr/lib/libgpg-error.a
+#41 3.899 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o random random.o  ../src/.libs/libgcrypt.a ../compat/.libs/libcompat.a /usr/lib/libgpg-error.a
+#41 3.907 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o t-fips-service-ind t-fips-service-ind.o  ../src/.libs/libgcrypt.a ../compat/.libs/libcompat.a /usr/lib/libgpg-error.a
+#41 3.908 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o rsacvt rsacvt.o  ../src/.libs/libgcrypt.a ../compat/.libs/libcompat.a /usr/lib/libgpg-error.a
+#41 3.909 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o hashtest hashtest.o  ../src/.libs/libgcrypt.a ../compat/.libs/libcompat.a /usr/lib/libgpg-error.a
+#41 3.911 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o t-ecdsa t-ecdsa.o  ../src/.libs/libgcrypt.a ../compat/.libs/libcompat.a /usr/lib/libgpg-error.a
+#41 3.915 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o fips186-dsa fips186-dsa.o  ../src/.libs/libgcrypt.a ../compat/.libs/libcompat.a /usr/lib/libgpg-error.a
+#41 3.916 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o t-ed448 t-ed448.o  ../src/.libs/libgcrypt.a ../compat/.libs/libcompat.a /usr/lib/libgpg-error.a
+#41 3.948 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o t-sntrup761 t_sntrup761-t-sntrup761.o  ../src/.libs/libgcrypt.a ../compat/.libs/libcompat.a /usr/lib/libgpg-error.a
+#41 3.956 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o t-mpi-point t-mpi-point.o  ../src/.libs/libgcrypt.a ../compat/.libs/libcompat.a /usr/lib/libgpg-error.a
+#41 3.956 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o pkcs1v2 pkcs1v2.o  ../src/.libs/libgcrypt.a ../compat/.libs/libcompat.a /usr/lib/libgpg-error.a
+#41 4.011 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o benchmark benchmark.o  ../src/.libs/libgcrypt.a ../compat/.libs/libcompat.a /usr/lib/libgpg-error.a
+#41 4.054 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o fipsdrv fipsdrv.o  ../src/.libs/libgcrypt.a ../compat/.libs/libcompat.a /usr/lib/libgpg-error.a
+#41 4.242 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o bench-slope bench-slope.o  ../src/.libs/libgcrypt.a ../compat/.libs/libcompat.a /usr/lib/libgpg-error.a
+#41 5.264 libtool: link: x86_64-hadron-linux-musl-gcc -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -fvisibility=hidden -fno-delete-null-pointer-checks -Wall -Wl,--gc-sections -Wl,--as-needed -flto=auto -o basic basic.o  ../src/.libs/libgcrypt.a ../compat/.libs/libcompat.a /usr/lib/libgpg-error.a
+#41 24.44 In function '_gcry_ecc_curve_mul_point',
+#41 24.44     inlined from '_gcry_ecc_mul_point' at ../cipher/ecc-ecdh.c:399:10,
+#41 24.44     inlined from 'gcry_ecc_mul_point' at ../src/visibility.c:1218:10,
+#41 24.44     inlined from 'test_cv_x25519' at t-cv25519.c:406:9,
+#41 24.44     inlined from 'test_cv' at t-cv25519.c:442:3:
+#41 24.45 ../cipher/ecc-ecdh.c:336:15: warning: 'memcpy' writing 65 bytes into a region of size 32 overflows the destination [-Wstringop-overflow=]
+#41 24.45   336 |               memcpy (result, buf, len);
+#41 24.45       |               ^
+#41 24.45 t-cv25519.c: In function 'test_cv':
+#41 24.45 t-cv25519.c:371:17: note: destination object 'result' of size 32
+#41 24.45   371 |   unsigned char result[32];
+#41 24.45       |                 ^
+#41 35.16 In function '_gcry_ecc_curve_mul_point',
+#41 35.16     inlined from '_gcry_ecc_mul_point' at ../cipher/ecc-ecdh.c:399:10,
+#41 35.16     inlined from 'gcry_ecc_mul_point' at ../src/visibility.c:1218:10,
+#41 35.16     inlined from 'test_cv_x448' at t-x448.c:271:9,
+#41 35.16     inlined from 'test_cv' at t-x448.c:306:3:
+#41 35.16 ../cipher/ecc-ecdh.c:336:15: warning: 'memcpy' writing 113 bytes into a region of size 56 overflows the destination [-Wstringop-overflow=]
+#41 35.16   336 |               memcpy (result, buf, len);
+#41 35.16       |               ^
+#41 35.16 t-x448.c: In function 'test_cv':
+#41 35.16 t-x448.c:250:17: note: destination object 'result' of size 56
+#41 35.16   250 |   unsigned char result[56];
+#41 35.16       |                 ^
+#41 DONE 38.9s
+
+#42 [libgcrypt 5/5] RUN make -s -j${JOBS} install DESTDIR=/output
+#42 0.301 Making install in compat
+#42 0.304 Making install in mpi
+#42 0.307 Making install in cipher
+#42 0.315 Making install in random
+#42 0.318 Making install in src
+#42 0.324  /usr/bin/mkdir -p '/output/usr/lib'
+#42 0.324  /usr/bin/mkdir -p '/output/usr/share/aclocal'
+#42 0.324  /usr/bin/mkdir -p '/output/usr/lib/pkgconfig'
+#42 0.324  /usr/bin/mkdir -p '/output/usr/include'
+#42 0.325  /bin/sh ../libtool   --mode=install /usr/bin/install -c   libgcrypt.la '/output/usr/lib'
+#42 0.325  /usr/bin/install -c -m 644 libgcrypt.m4 '/output/usr/share/aclocal'
+#42 0.326  /usr/bin/install -c -m 644 libgcrypt.pc '/output/usr/lib/pkgconfig'
+#42 0.326  /usr/bin/install -c -m 644 gcrypt.h '/output/usr/include'
+#42 0.340 libtool: install: /usr/bin/install -c .libs/libgcrypt.lai /output/usr/lib/libgcrypt.la
+#42 0.342 libtool: install: /usr/bin/install -c .libs/libgcrypt.a /output/usr/lib/libgcrypt.a
+#42 0.345 libtool: install: chmod 644 /output/usr/lib/libgcrypt.a
+#42 0.347 libtool: install: gcc-ranlib /output/usr/lib/libgcrypt.a
+#42 0.364 libtool: warning: remember to run 'libtool --finish /usr/lib'
+#42 0.365  /usr/bin/mkdir -p '/output/usr/bin'
+#42 0.367   /bin/sh ../libtool   --mode=install /usr/bin/install -c dumpsexp hmac256 mpicalc '/output/usr/bin'
+#42 0.385 libtool: install: /usr/bin/install -c dumpsexp /output/usr/bin/dumpsexp
+#42 0.387 libtool: install: /usr/bin/install -c hmac256 /output/usr/bin/hmac256
+#42 0.389 libtool: install: /usr/bin/install -c mpicalc /output/usr/bin/mpicalc
+#42 0.391 Making install in tests
+#42 DONE 0.5s
+
+#43 [gpg 2/9] COPY --from=libgcrypt /output/ /
+#43 ...
+
+#44 [merge 2/7] COPY --from=libgcrypt /output/ /output/
+#44 DONE 0.4s
+
+#43 [gpg 2/9] COPY --from=libgcrypt /output/ /
+#43 DONE 0.5s
+
+#45 [merge 3/7] COPY --from=libksba /output/ /output/
+#45 DONE 0.1s
+
+#46 [gpg 3/9] COPY --from=libksba /output/ /
+#46 DONE 0.1s
+
+#47 [gpg 4/9] COPY --from=libassuan /output/ /
+#47 ...
+
+#48 [merge 4/7] COPY --from=libassuan /output/ /output/
+#48 DONE 0.3s
+
+#47 [gpg 4/9] COPY --from=libassuan /output/ /
+#47 DONE 0.2s
+
+#49 [gpg 5/9] COPY --from=npth /output/ /
+#49 DONE 0.2s
+
+#50 [merge 5/7] COPY --from=npth /output/ /output/
+#50 DONE 0.2s
+
+#51 [gpg 6/9] WORKDIR /sources/gnupg
+#51 DONE 0.1s
+
+#52 [gpg 7/9] RUN ./configure  --prefix=/usr --host=x86_64-hadron-linux-musl --build=x86_64-hadron-linux-musl --enable-lto --enable-shared --disable-static --disable-dependency-tracking --disable-doc     --disable-gpgsm --disable-scdaemon --disable-dirmngr --disable-keyboxd --disable-tpm2d --disable-gpgtar     --disable-tofu --disable-libdns --disable-photo-viewers --disable-card-support --disable-ccid-driver --disable-ntbtls     --disable-ldap --disable-nls --disable-tests --disable-wks-tools
+#52 0.223 configure: WARNING: unrecognized options: --enable-lto, --enable-shared, --disable-static
+#52 0.255 checking for a BSD-compatible install... /usr/bin/install -c
+#52 0.264 checking whether build environment is sane... yes
+#52 0.270 checking for a thread-safe mkdir -p... /usr/bin/mkdir -p
+#52 0.271 checking for gawk... gawk
+#52 0.272 checking whether make sets $(MAKE)... yes
+#52 0.280 checking whether make supports nested variables... yes
+#52 0.291 checking build system type... x86_64-hadron-linux-musl
+#52 0.294 checking host system type... x86_64-hadron-linux-musl
+#52 0.297 configure: autobuild project... gnupg
+#52 0.297 configure: autobuild revision... 2.5.25
+#52 0.298 configure: autobuild hostname... buildkitsandbox
+#52 0.299 configure: autobuild timestamp... 20261221-123628
+#52 0.300 checking whether make supports the include directive... yes (GNU style)
+#52 0.306 checking for x86_64-hadron-linux-musl-gcc... x86_64-hadron-linux-musl-gcc
+#52 0.323 checking whether the C compiler works... yes
+#52 0.357 checking for C compiler default output file name... a.out
+#52 0.358 checking for suffix of executables... 
+#52 0.395 checking whether we are cross compiling... no
+#52 0.431 checking for suffix of object files... o
+#52 0.442 checking whether we are using the GNU C compiler... yes
+#52 0.453 checking whether x86_64-hadron-linux-musl-gcc accepts -g... yes
+#52 0.467 checking for x86_64-hadron-linux-musl-gcc option to accept ISO C89... none needed
+#52 0.481 checking whether x86_64-hadron-linux-musl-gcc understands -c and -o together... yes
+#52 0.503 checking dependency style of x86_64-hadron-linux-musl-gcc... none
+#52 0.503 checking how to run the C preprocessor... x86_64-hadron-linux-musl-gcc -E
+#52 0.538 checking for grep that handles long lines and -e... /usr/bin/grep
+#52 0.539 checking for egrep... /usr/bin/grep -E
+#52 0.540 checking for ANSI C header files... yes
+#52 0.613 checking for sys/types.h... yes
+#52 0.632 checking for sys/stat.h... yes
+#52 0.647 checking for stdlib.h... yes
+#52 0.662 checking for string.h... yes
+#52 0.682 checking for memory.h... yes
+#52 0.696 checking for strings.h... yes
+#52 0.712 checking for inttypes.h... yes
+#52 0.729 checking for stdint.h... yes
+#52 0.745 checking for unistd.h... yes
+#52 0.760 checking minix/config.h usability... no
+#52 0.774 checking minix/config.h presence... no
+#52 0.785 checking for minix/config.h... no
+#52 0.786 checking whether it is safe to define __EXTENSIONS__... yes
+#52 0.806 checking whether SELinux support is requested... no
+#52 0.806 checking whether to allocate extra secure memory... no
+#52 0.806 checking calibrated passphrase-stretching (s2k) duration... 100 milliseconds
+#52 0.807 checking whether to enable trust models... yes
+#52 0.807 checking whether to enable TOFU... no
+#52 0.807 checking whether to enable libdns... no
+#52 0.808 checking whether to enable the RSA public key for gpg... yes
+#52 0.808 checking whether to enable the ECDH public key for gpg... yes
+#52 0.808 checking whether to enable the ECDSA public key for gpg... yes
+#52 0.808 checking whether to enable the EdDSA public key for gpg... yes
+#52 0.808 checking whether to enable the IDEA cipher for gpg... yes
+#52 0.808 checking whether to enable the CAST5 cipher for gpg... yes
+#52 0.808 checking whether to enable the BLOWFISH cipher for gpg... yes
+#52 0.808 checking whether to enable the AES128 cipher for gpg... yes
+#52 0.808 checking whether to enable the AES192 cipher for gpg... yes
+#52 0.808 checking whether to enable the AES256 cipher for gpg... yes
+#52 0.808 checking whether to enable the TWOFISH cipher for gpg... yes
+#52 0.808 checking whether to enable the CAMELLIA128 cipher for gpg... yes
+#52 0.808 checking whether to enable the CAMELLIA192 cipher for gpg... yes
+#52 0.808 checking whether to enable the CAMELLIA256 cipher for gpg... yes
+#52 0.808 checking whether to enable the MD5 hash for gpg... yes
+#52 0.808 checking whether to enable the RIPE-MD160 hash for gpg... yes
+#52 0.808 checking whether to enable the SHA-224 hash for gpg... yes
+#52 0.808 checking whether to enable the SHA-384 hash for gpg... yes
+#52 0.808 checking whether to enable the SHA-512 hash for gpg... yes
+#52 0.809 checking whether to enable the ZIP and ZLIB compression algorithm... yes
+#52 0.809 checking whether to enable the BZIP2 compression algorithm... yes
+#52 0.809 checking whether to enable external program execution... yes
+#52 0.809 checking whether to enable photo ID viewing... no
+#52 0.809 checking for the size of the key and uid cache... 4096
+#52 0.811 checking whether use of capabilities is requested... no
+#52 0.811 checking whether smartcard support is requested... no
+#52 0.811 checking whether to enable the internal CCID driver... no
+#52 0.811 checking whether to auto start dirmngr... yes
+#52 0.811 checking whether to enable maintainer-specific portions of Makefiles... no
+#52 0.811 configure: checking for programs
+#52 0.811 checking whether make sets $(MAKE)... (cached) yes
+#52 0.812 checking whether build environment is sane... yes
+#52 0.817 checking whether make supports nested variables... (cached) yes
+#52 0.817 checking for gawk... (cached) gawk
+#52 0.817 checking for x86_64-hadron-linux-musl-gcc... (cached) x86_64-hadron-linux-musl-gcc
+#52 0.834 checking whether we are using the GNU C compiler... (cached) yes
+#52 0.834 checking whether x86_64-hadron-linux-musl-gcc accepts -g... (cached) yes
+#52 0.834 checking for x86_64-hadron-linux-musl-gcc option to accept ISO C89... (cached) none needed
+#52 0.834 checking whether x86_64-hadron-linux-musl-gcc understands -c and -o together... (cached) yes
+#52 0.834 checking dependency style of x86_64-hadron-linux-musl-gcc... (cached) none
+#52 0.835 checking how to run the C preprocessor... x86_64-hadron-linux-musl-gcc -E
+#52 0.854 checking whether ln -s works... yes
+#52 0.854 checking for x86_64-hadron-linux-musl-ranlib... gcc-ranlib
+#52 0.854 checking for x86_64-hadron-linux-musl-ar... gcc-ar
+#52 0.854 checking for perl... /usr/bin/perl
+#52 0.854 checking for x86_64-hadron-linux-musl-windres... no
+#52 0.855 checking for windres... no
+#52 0.855 checking for yat2m... :
+#52 0.855 checking for library containing strerror... none required
+#52 0.896 checking for special C compiler options needed for large files... no
+#52 0.896 checking for _FILE_OFFSET_BITS value needed for large files... no
+#52 0.908 configure: awk with an option -n for hexadecimal
+#52 0.908 checking for cc for build... x86_64-hadron-linux-musl-gcc
+#52 0.909 checking for x86_64-hadron-linux-musl-pkg-config... no
+#52 0.909 checking for pkg-config... /usr/bin/pkg-config
+#52 0.909 checking pkg-config is at least version 0.9.0... yes
+#52 0.910 configure: checking for libraries
+#52 0.911 checking for gpg-error-config... no
+#52 0.911 checking for gpgrt-config... /usr/bin/gpgrt-config
+#52 1.079 configure: Use gpgrt-config with /usr/lib as gpg-error-config
+#52 1.240 checking for GPG Error - version >= 1.56... yes (1.62)
+#52 2.439 configure: Use gpgrt-config as libgcrypt-config
+#52 2.442 checking for LIBGCRYPT - version >= 1.12.0... yes (1.12.5)
+#52 3.296 checking LIBGCRYPT API version... okay
+#52 4.777 configure: Use gpgrt-config as libassuan-config
+#52 4.780 checking for LIBASSUAN - version >= 3.0.0... yes (3.0.2)
+#52 5.226 checking LIBASSUAN API version... okay
+#52 6.508 configure: Use gpgrt-config as ksba-config
+#52 6.511 checking for KSBA - version >= 1.8.0... yes (1.9.2)
+#52 7.582 checking KSBA API version... okay
+#52 9.275 checking for library containing dlopen... none required
+#52 9.316 checking for encfs... /usr/bin/encfs
+#52 9.317 checking for fusermount... /usr/bin/fusermount
+#52 9.504 configure: Use gpgrt-config as npth-config
+#52 9.841 checking for NPTH - version >= 1.2... yes (1.8)
+#52 10.01 checking NPTH API version... okay
+#52 10.54 checking for LIBGNUTLS... no
+#52 10.55 configure: WARNING:
+#52 10.55 ***
+#52 10.55 *** Neither NTBTLS nor GNUTLS available - not building dirmngr.
+#52 10.55 ***
+#52 10.55 *** Package 'gnutls' not found
+#52 10.55 configure: checking for networking options
+#52 10.55 checking for gethostbyname... yes
+#52 10.59 checking for setsockopt... yes
+#52 10.63 configure: WARNING:
+#52 10.63 ***
+#52 10.63 *** Building without LDAP support.
+#52 10.63 *** No CRL access or X.509 certificate search available.
+#52 10.63 ***
+#52 10.63 checking for sendmail... no
+#52 10.64 checking for ld used by GCC... /usr/x86_64-hadron-linux-musl/bin/ld
+#52 10.64 checking if the linker (/usr/x86_64-hadron-linux-musl/bin/ld) is GNU ld... yes
+#52 10.65 checking for shared library run path origin... done
+#52 10.66 checking for iconv... yes
+#52 10.71 checking for working iconv... yes
+#52 10.75 checking for iconv declaration... 
+#52 10.77          extern size_t iconv (iconv_t cd, char * *inbuf, size_t *inbytesleft, char * *outbuf, size_t *outbytesleft);
+#52 10.77 configure: checking for gettext
+#52 10.77 checking whether NLS is requested... no
+#52 10.77 checking for msgfmt... no
+#52 10.77 checking for gmsgfmt... :
+#52 10.78 checking for xgettext... no
+#52 10.78 checking for msgmerge... no
+#52 10.78 checking for CFPreferencesCopyAppValue... no
+#52 10.80 checking for CFLocaleCopyPreferredLanguages... no
+#52 10.81 checking whether to use NLS... no
+#52 10.81 checking for strchr... yes
+#52 10.85 checking for nl_langinfo and CODESET... yes
+#52 10.89 checking for LC_MESSAGES... yes
+#52 10.93 configure: checking for header files
+#52 10.93 checking for unistd.h... (cached) yes
+#52 10.94 checking langinfo.h usability... yes
+#52 10.95 checking langinfo.h presence... yes
+#52 10.96 checking for langinfo.h... yes
+#52 10.96 checking termio.h usability... no
+#52 10.98 checking termio.h presence... no
+#52 10.99 checking for termio.h... no
+#52 10.99 checking locale.h usability... yes
+#52 11.01 checking locale.h presence... yes
+#52 11.01 checking for locale.h... yes
+#52 11.02 checking pwd.h usability... yes
+#52 11.03 checking pwd.h presence... yes
+#52 11.04 checking for pwd.h... yes
+#52 11.04 checking for inttypes.h... (cached) yes
+#52 11.05 checking signal.h usability... yes
+#52 11.06 checking signal.h presence... yes
+#52 11.07 checking for signal.h... yes
+#52 11.07 checking sys/select.h usability... yes
+#52 11.09 checking sys/select.h presence... yes
+#52 11.10 checking for sys/select.h... yes
+#52 11.10 checking sys/time.h usability... yes
+#52 11.11 checking sys/time.h presence... yes
+#52 11.12 checking for sys/time.h... yes
+#52 11.12 checking for stdint.h... (cached) yes
+#52 11.13 checking for signal.h... (cached) yes
+#52 11.13 checking termios.h usability... yes
+#52 11.15 checking termios.h presence... yes
+#52 11.16 checking for termios.h... yes
+#52 11.16 checking ucred.h usability... no
+#52 11.18 checking ucred.h presence... no
+#52 11.19 checking for ucred.h... no
+#52 11.19 checking sys/ucred.h usability... no
+#52 11.21 checking sys/ucred.h presence... no
+#52 11.22 checking for sys/ucred.h... no
+#52 11.22 checking sys/sysmacros.h usability... yes
+#52 11.24 checking sys/sysmacros.h presence... yes
+#52 11.25 checking for sys/sysmacros.h... yes
+#52 11.25 checking sys/mkdev.h usability... no
+#52 11.27 checking sys/mkdev.h presence... no
+#52 11.28 checking for sys/mkdev.h... no
+#52 11.28 configure: checking for system characteristics
+#52 11.28 checking for an ANSI C-conforming const... yes
+#52 11.29 checking for inline... inline
+#52 11.30 checking for working volatile... yes
+#52 11.31 checking whether byte ordering is bigendian... no
+#52 11.36 checking for size_t... yes
+#52 11.39 checking for mode_t... yes
+#52 11.42 checking for sigdescr_np... no
+#52 11.47 checking whether sys_siglist is declared... no
+#52 11.49 checking whether _sys_siglist is declared... no
+#52 11.50 checking for sys/socket.h... yes
+#52 11.52 checking for socklen_t... yes
+#52 11.55 checking for library containing inet_addr... none required
+#52 11.59 checking for byte... no
+#52 11.61 checking for ushort... yes
+#52 11.64 checking for ulong... yes
+#52 11.67 checking for u16... no
+#52 11.69 checking for u32... no
+#52 11.71 checking size of unsigned short... 2
+#52 11.76 checking size of unsigned int... 4
+#52 11.80 checking size of unsigned long... 8
+#52 11.85 checking size of unsigned long long... 8
+#52 11.89 checking size of size_t... 8
+#52 11.93 checking size of time_t... 8
+#52 11.98 checking whether time_t is unsigned... no
+#52 11.99 checking for SOCKET... no
+#52 12.01 configure: checking for library functions
+#52 12.01 checking whether getpagesize is declared... yes
+#52 12.02 checking for _LARGEFILE_SOURCE value needed for large files... no
+#52 12.06 checking for vprintf... yes
+#52 12.11 checking for _doprnt... no
+#52 12.14 checking for pid_t... yes
+#52 12.17 checking vfork.h usability... no
+#52 12.19 checking vfork.h presence... no
+#52 12.20 checking for vfork.h... no
+#52 12.20 checking for fork... yes
+#52 12.25 checking for vfork... yes
+#52 12.29 checking for working fork... yes
+#52 12.33 checking for working vfork... (cached) yes
+#52 12.33 checking for atexit... yes
+#52 12.37 checking for canonicalize_file_name... no
+#52 12.43 checking for clock_gettime... yes
+#52 12.49 checking for ctermid... yes
+#52 12.53 checking for explicit_bzero... yes
+#52 12.58 checking for fcntl... yes
+#52 12.62 checking for flockfile... yes
+#52 12.66 checking for fsync... yes
+#52 12.71 checking for ftello... yes
+#52 12.84 checking for ftruncate... yes
+#52 12.88 checking for funlockfile... yes
+#52 12.92 checking for getaddrinfo... yes
+#52 12.97 checking for getenv... yes
+#52 13.02 checking for getpagesize... yes
+#52 13.06 checking for getpwnam... yes
+#52 13.25 checking for getpwuid... yes
+#52 13.30 checking for getrlimit... yes
+#52 13.34 checking for getrusage... yes
+#52 13.39 checking for gettimeofday... yes
+#52 13.43 checking for gmtime_r... yes
+#52 13.48 checking for inet_ntop... yes
+#52 13.52 checking for inet_pton... yes
+#52 13.57 checking for isascii... yes
+#52 13.62 checking for lstat... yes
+#52 13.66 checking for memicmp... no
+#52 13.94 checking for memmove... yes
+#52 13.99 checking for memrchr... yes
+#52 14.03 checking for mmap... yes
+#52 14.08 checking for nl_langinfo... yes
+#52 14.12 checking for pipe... yes
+#52 14.17 checking for raise... yes
+#52 14.21 checking for rand... yes
+#52 14.25 checking for setenv... yes
+#52 14.29 checking for setlocale... yes
+#52 14.33 checking for setrlimit... yes
+#52 14.38 checking for sigaction... yes
+#52 14.42 checking for sigprocmask... yes
+#52 14.47 checking for stat... yes
+#52 14.51 checking for stpcpy... yes
+#52 14.55 checking for strcasecmp... yes
+#52 14.60 checking for strerror... yes
+#52 14.64 checking for strftime... yes
+#52 14.69 checking for stricmp... no
+#52 14.73 checking for strlwr... no
+#52 14.77 checking for strncasecmp... yes
+#52 14.81 checking for strpbrk... yes
+#52 14.86 checking for strsep... yes
+#52 14.90 checking for strtol... yes
+#52 14.94 checking for strtoul... yes
+#52 14.98 checking for strtoull... yes
+#52 15.02 checking for tcgetattr... yes
+#52 15.07 checking for timegm... yes
+#52 15.11 checking for times... yes
+#52 15.15 checking for ttyname... yes
+#52 15.19 checking for unsetenv... yes
+#52 15.23 checking for wait4... yes
+#52 15.28 checking for waitpid... yes
+#52 15.32 checking for library containing nanosleep... none required
+#52 15.36 checking for inotify_init... yes
+#52 15.39 checking for struct sigaction... yes
+#52 15.42 checking for sigset_t... yes
+#52 15.44 checking for struct ucred.pid... yes
+#52 15.46 checking for struct ucred.cr_pid... no
+#52 15.49 checking for struct sockpeercred.pid... no
+#52 15.52 checking for getpeerucred... no
+#52 15.56 checking zlib.h usability... yes
+#52 15.57 checking zlib.h presence... yes
+#52 15.58 checking for zlib.h... yes
+#52 15.58 checking for deflateInit2_ in -lz... yes
+#52 15.62 checking for bzlib.h... no
+#52 15.63 checking whether readline via "-lreadline" is present and sane... no
+#52 15.68 checking whether readline via "-lreadline -ltermcap" is present and sane... no
+#52 15.70 checking whether readline via "-lreadline -lcurses" is present and sane... no
+#52 15.72 checking whether readline via "-lreadline -lncurses" is present and sane... no
+#52 15.74 configure: checking for cc features
+#52 15.74 checking if gcc ignores unknown -Wno-* options... yes
+#52 15.75 checking if gcc supports -Wpointer-arith... yes
+#52 15.77 checking whether to enable log_clock... no
+#52 15.77 checking whether "make check" shall run all tests... no
+#52 15.77 checking whether tests should be run... no
+#52 15.83 checking that generated files are newer than configure... done
+#52 15.83 checking that generated files are newer than configure... done
+#52 15.83 configure: creating ./config.status
+#52 15.90 config.status: creating m4/Makefile
+#52 15.91 config.status: creating Makefile
+#52 15.92 config.status: creating po/Makefile.in
+#52 15.93 config.status: creating common/Makefile
+#52 15.97 config.status: creating common/w32info-rc.h
+#52 15.98 config.status: creating regexp/Makefile
+#52 15.99 config.status: creating kbx/Makefile
+#52 16.02 config.status: creating g10/Makefile
+#52 16.04 config.status: creating sm/Makefile
+#52 16.05 config.status: creating agent/Makefile
+#52 16.07 config.status: creating scd/Makefile
+#52 16.09 config.status: creating tpm2d/Makefile
+#52 16.12 config.status: creating g13/Makefile
+#52 16.14 config.status: creating dirmngr/Makefile
+#52 16.17 config.status: creating tools/Makefile
+#52 16.20 config.status: creating doc/Makefile
+#52 16.21 config.status: creating tests/Makefile
+#52 16.23 config.status: creating tests/gpgscm/Makefile
+#52 16.24 config.status: creating tests/openpgp/Makefile
+#52 16.25 config.status: creating tests/cms/Makefile
+#52 16.26 config.status: creating tests/migrations/Makefile
+#52 16.28 config.status: creating tests/tpm2dtests/Makefile
+#52 16.29 config.status: creating tests/gpgme/Makefile
+#52 16.30 config.status: creating tests/pkits/Makefile
+#52 16.31 config.status: creating g10/gpg.w32-manifest
+#52 16.32 config.status: creating g10/gpgv.w32-manifest
+#52 16.33 config.status: creating sm/gpgsm.w32-manifest
+#52 16.34 config.status: creating kbx/keyboxd.w32-manifest
+#52 16.35 config.status: creating agent/gpg-agent.w32-manifest
+#52 16.36 config.status: creating scd/scdaemon.w32-manifest
+#52 16.37 config.status: creating dirmngr/dirmngr.w32-manifest
+#52 16.38 config.status: creating dirmngr/dirmngr_ldap.w32-manifest
+#52 16.39 config.status: creating dirmngr/dirmngr-client.w32-manifest
+#52 16.40 config.status: creating tools/gpg-connect-agent.w32-manifest
+#52 16.41 config.status: creating tools/gpgconf.w32-manifest
+#52 16.42 config.status: creating tools/gpgtar.w32-manifest
+#52 16.43 config.status: creating tools/gpg-check-pattern.w32-manifest
+#52 16.44 config.status: creating tools/gpg-wks-client.w32-manifest
+#52 16.45 config.status: creating tools/gpg-card.w32-manifest
+#52 16.46 config.status: creating config.h
+#52 16.47 config.status: executing depfiles commands
+#52 16.47 config.status: executing po-directories commands
+#52 16.48 config.status: creating po/POTFILES
+#52 16.48 config.status: creating po/Makefile
+#52 16.49 configure: WARNING: unrecognized options: --enable-lto, --enable-shared, --disable-static
+#52 16.49 
+#52 16.49         GnuPG v2.5.25 has been configured as follows:
+#52 16.49 
+#52 16.49         Revision:  b741312bc  (46913)
+#52 16.49         Platform:  GNU/Linux (x86_64-hadron-linux-musl)
+#52 16.49 
+#52 16.49         OpenPGP:   yes
+#52 16.49         S/MIME:    no
+#52 16.49         Agent:     yes
+#52 16.49         Smartcard: no 
+#52 16.49         TPM:       no 
+#52 16.49         G13:       no
+#52 16.49         Dirmngr:   no
+#52 16.49         Keyboxd:   no
+#52 16.49         Gpgtar:    no
+#52 16.49         WKS tools: no
+#52 16.49 
+#52 16.49         Protect tool:       (default)
+#52 16.49         LDAP wrapper:       (default)
+#52 16.49         Default agent:      (default)
+#52 16.49         Default pinentry:   (default)
+#52 16.49         Default scdaemon:   (default)
+#52 16.49         Default keyboxd:    (default)
+#52 16.49         Default tpm2daemon: (default)
+#52 16.49         Default dirmngr:    (default)
+#52 16.49 
+#52 16.49         Dirmngr auto start:  yes
+#52 16.49         Readline support:    no
+#52 16.49         LDAP support:        no
+#52 16.49         TLS support:         no
+#52 16.49         TOFU support:        no
+#52 16.49         Tor support:         only .onion
+#52 16.49 
+#52 16.49         Warning: The use of the test suite has been disabled!
+#52 16.49                  This is in almost all cases a bad idea.  Take care.
+#52 16.49 
+#52 DONE 16.6s
+
+#53 [gpg 8/9] RUN make -s -j${JOBS}
+#53 0.173 Making all in m4
+#53 0.174 Making all in common
+#53 7.752 Making all in regexp
+#53 7.879 Making all in kbx
+#53 10.96 Making all in g10
+#53 21.68 Making all in agent
+#53 21.84 protect-tool.c: In function 'read_key':
+#53 21.84 protect-tool.c:314:15: warning: unused variable 's' [-Wunused-variable]
+#53 21.84   314 |   const char *s;
+#53 21.84       |               ^
+#53 25.86 command.c: In function 'reset_notify':
+#53 25.86 command.c:243:3: warning: 'memset' writing 20 bytes into a region of size 0 overflows the destination [-Wstringop-overflow=]
+#53 25.86   243 |   memset (ctrl->keygrip, 0, 20);
+#53 25.86       |   ^
+#53 25.86 lto1: note: destination object is likely at address zero
+#53 28.37 Making all in tools
+#53 38.93 Making all in po
+#53 38.95 created links to binaries
+#53 DONE 39.0s
+
+#54 [gpg 9/9] RUN make -s -j${JOBS} install DESTDIR=/output
+#54 0.138 Making install in m4
+#54 0.140 Making install in common
+#54 0.152 Making install in regexp
+#54 0.156 Making install in kbx
+#54 0.163  /usr/bin/mkdir -p '/output/usr/bin'
+#54 0.165   /usr/bin/install -c kbxutil '/output/usr/bin'
+#54 0.167 Making install in g10
+#54 0.176  /usr/bin/mkdir -p '/output/usr/bin'
+#54 0.177 mkdir -p -- /output/usr/share/gnupg
+#54 0.178   /usr/bin/install -c gpg gpgv '/output/usr/bin'
+#54 0.181 Making install in agent
+#54 0.187  /usr/bin/mkdir -p '/output/usr/bin'
+#54 0.187  /usr/bin/mkdir -p '/output/usr/libexec'
+#54 0.189   /usr/bin/install -c gpg-agent '/output/usr/bin'
+#54 0.189   /usr/bin/install -c gpg-protect-tool gpg-preset-passphrase '/output/usr/libexec'
+#54 0.191 Making install in tools
+#54 0.199  /usr/bin/mkdir -p '/output/usr/bin'
+#54 0.199  /usr/bin/mkdir -p '/output/usr/bin'
+#54 0.199  /usr/bin/mkdir -p '/output/usr/libexec'
+#54 0.200  /usr/bin/mkdir -p '/output/usr/sbin'
+#54 0.201   /usr/bin/install -c gpgconf gpg-connect-agent gpg-card gpg-wks-client watchgnupg gpgparsemail gpgsplit gpg-mail-tube '/output/usr/bin'
+#54 0.201  /usr/bin/install -c gpg-authcode-sign.sh '/output/usr/bin'
+#54 0.201   /usr/bin/install -c gpg-check-pattern gpg-pair-tool gpg-auth '/output/usr/libexec'
+#54 0.202  /usr/bin/install -c addgnupghome applygnupgdefaults '/output/usr/sbin'
+#54 0.206 Making install in po
+#54 0.226 created links to binaries
+#54 0.229  /usr/bin/mkdir -p '/output/usr/share/doc/gnupg'
+#54 0.231  /usr/bin/install -c -m 644 README '/output/usr/share/doc/gnupg'
+#54 DONE 0.3s
+
+#55 [merge 6/7] COPY --from=gpg /output/ /output/
+#55 DONE 0.0s
+
+#56 [merge 7/7] RUN find /output -name "*.h"  -delete &&     find /output -name "*.a"  -delete &&     find /output -name "*.la" -delete &&     find /output -name "*.pc" -delete &&     rm -rf /output/usr/include            /output/usr/share/man            /output/usr/share/doc            /output/usr/share/info            /output/usr/share/aclocal            /output/usr/share/common-lisp
+#56 DONE 0.1s
+
+#57 [default 1/1] COPY --from=merge /output/ /
+#57 DONE 0.0s
+
+#6 [test 1/6] FROM ghcr.io/kairos-io/hadron:v0.8.1@sha256:f3fc6710d03fb74547e380cdeedfd7199085e78e12c744561d2ffe21f0acfd53
+#6 CACHED
+
+#58 [test 2/6] COPY --from=default / /
+#58 DONE 0.0s
+
+#59 [test 3/6] RUN gpg --version
+#59 0.117 gpg (GnuPG) 2.5.25
+#59 0.117 libgcrypt 1.12.5
+#59 0.117 Copyright (C) 2026 g10 Code GmbH
+#59 0.117 License GNU GPL-3.0-or-later <https://gnu.org/licenses/gpl.html>
+#59 0.117 This is free software: you are free to change and redistribute it.
+#59 0.117 There is NO WARRANTY, to the extent permitted by law.
+#59 0.117 
+#59 0.117 Home: /root/.gnupg
+#59 0.117 Supported algorithms:
+#59 0.117 Pubkey: RSA, Kyber, ELG, DSA, ECDH, ECDSA, EDDSA
+#59 0.117 Cipher: IDEA, 3DES, CAST5, BLOWFISH, AES, AES192, AES256, TWOFISH,
+#59 0.117         CAMELLIA128, CAMELLIA192, CAMELLIA256
+#59 0.117 Hash: SHA1, RIPEMD160, SHA256, SHA384, SHA512, SHA224
+#59 0.117 Compression: Uncompressed, ZIP, ZLIB
+#59 DONE 0.1s
+
+#60 [test 4/6] RUN gpgv --version
+#60 0.139 gpgv (GnuPG) 2.5.25
+#60 0.139 libgcrypt 1.12.5
+#60 0.139 Copyright (C) 2026 g10 Code GmbH
+#60 0.139 License GNU GPL-3.0-or-later <https://gnu.org/licenses/gpl.html>
+#60 0.139 This is free software: you are free to change and redistribute it.
+#60 0.139 There is NO WARRANTY, to the extent permitted by law.
+#60 DONE 0.2s
+
+#61 [test 5/6] RUN set -eu;     helpers='libgpg-error|libgcrypt|libassuan|libksba|libnpth|libsqlite3';     if find / -xdev \( -path /proc -o -path /sys \) -prune -o -name '*.so*' -print | grep -E "/($helpers)\.so"; then         echo "layer ships shared helper libraries"; exit 1;     fi;     for f in /usr/bin/* /usr/sbin/* /usr/libexec/*; do         [ -f "$f" ] || continue;         if ldd "$f" 2>&1 | grep -E "$helpers"; then             echo "$f links a shared helper library"; exit 1;         fi;     done
+#61 DONE 2.4s
+
+#62 [test 6/6] RUN set -eux;     export GNUPGHOME=$(mktemp -d);     gpg --batch --pinentry-mode loopback --passphrase ''         --quick-gen-key 'Hadron Test <test@hadron.local>' rsa2048 default 1y;     gpg --list-keys | grep -q test@hadron.local;     echo "hadron layer smoke test" > /tmp/msg;     gpg --batch --pinentry-mode loopback --passphrase '' --sign /tmp/msg;     gpg --verify /tmp/msg.gpg;     rm -rf "$GNUPGHOME" /tmp/msg /tmp/msg.gpg
+#62 0.304 ++ mktemp -d
+#62 0.305 + export GNUPGHOME=/tmp/tmp.38rf9TBDs1
+#62 0.305 + GNUPGHOME=/tmp/tmp.38rf9TBDs1
+#62 0.305 + gpg --batch --pinentry-mode loopback --passphrase '' --quick-gen-key 'Hadron Test <test@hadron.local>' rsa2048 default 1y
+#62 0.306 gpg: keybox '/tmp/tmp.38rf9TBDs1/pubring.kbx' created
+#62 0.444 gpg: /tmp/tmp.38rf9TBDs1/trustdb.gpg: trustdb created
+#62 0.444 gpg: directory '/tmp/tmp.38rf9TBDs1/openpgp-revocs.d' created
+#62 0.448 gpg: revocation certificate stored as '/tmp/tmp.38rf9TBDs1/openpgp-revocs.d/CE159B86D21C189D6BBAF9A1BACEDAEEA1B86FA6.rev'
+#62 0.449 + gpg --list-keys
+#62 0.449 + grep -q test@hadron.local
+#62 0.449 gpg: checking the trustdb
+#62 0.450 gpg: marginals needed: 3  completes needed: 1  trust model: pgp
+#62 0.450 gpg: depth: 0  valid:   1  signed:   0  trust: 0-, 0q, 0n, 0m, 0f, 1u
+#62 0.450 gpg: next trustdb check due at 2027-12-21
+#62 0.450 + echo 'hadron layer smoke test'
+#62 0.450 + gpg --batch --pinentry-mode loopback --passphrase '' --sign /tmp/msg
+#62 0.457 + gpg --verify /tmp/msg.gpg
+#62 0.457 gpg: Signature made Mon Dec 21 12:37:27 2026 UTC
+#62 0.457 gpg:                using RSA key CE159B86D21C189D6BBAF9A1BACEDAEEA1B86FA6
+#62 0.458 gpg: Good signature from "Hadron Test <test@hadron.local>" [ultimate]
+#62 0.458 + rm -rf /tmp/tmp.38rf9TBDs1 /tmp/msg /tmp/msg.gpg
+#62 DONE 0.5s
+
+ 2 warnings found (use docker --debug to expand):
+ - InvalidDefaultArgInFrom: Default value for ARG ghcr.io/kairos-io/hadron-toolchain:${HADRON_TOOLCHAIN_VERSION} results in empty or invalid base image name (line 5)
+ - InvalidDefaultArgInFrom: Default value for ARG ghcr.io/kairos-io/hadron:${HADRON_VERSION} results in empty or invalid base image name (line 128)
