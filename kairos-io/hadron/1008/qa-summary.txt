@@ -1,0 +1,20 @@
+runtime   org.freedesktop.fwupd         2.1.10
+runtime   com.hughsie.libxmlb           0.3.30
+compile   com.hughsie.libxmlb           0.3.30
+runtime   org.kernel                    7.3.9-arch1-1
+compile   info.libusb                   1.0.30
+compile   org.freedesktop.fwupd         2.1.10
+
+/usr/lib/libglib-2.0.so.0.9000.3
+/usr/lib/libpcre2-8.so.0.17.0
+{
+  "Plugins": [
+    {
+      "Name": "acpi_phat",
+      "Flags": [
+        "disabled"
+      ]
+    },
+    {
+      "Name": "algoltek_usb",
+      "Flags": [
