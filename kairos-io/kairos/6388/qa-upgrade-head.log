@@ -1,0 +1,45 @@
+Warning: Permanently added '[127.0.0.1]:2231' (ED25519) to the list of known hosts.
+=== version
+kairos v4.9.4-dev.14+gbec7266db
+=== A: before-upgrade hook writes /run/cos/fail_upgrade, no strict key
+-rw-r--r-- 1 root root 509607936 2026-12-21 11:40:24.736766477 +0000 active.img
+-rw-r--r-- 1 root root 509607936 2026-12-21 11:40:25.307313624 +0000 passive.img
+2026-12-21T11:42:26Z INF Processing stage step '/oem/91_failupgrade.yaml.block-upgrade'. ( commands: 2, files: 0, ... )
+2026-12-21T11:42:26Z INF Running layout plugin
+2026-12-21T11:42:26Z INF Done executing stage 'before-upgrade'
+2026-12-21T11:42:26Z INF Running stage: before-upgrade.after
+2026-12-21T11:42:26Z INF Done executing stage 'before-upgrade.after'
+2026-12-21T11:42:26Z INF Running stage: before-upgrade.before
+2026-12-21T11:42:26Z INF Done executing stage 'before-upgrade.before'
+2026-12-21T11:42:26Z INF Running stage: before-upgrade
+2026-12-21T11:42:26Z INF Done executing stage 'before-upgrade'
+2026-12-21T11:42:26Z INF Running stage: before-upgrade.after
+2026-12-21T11:42:26Z INF Done executing stage 'before-upgrade.after'
+2026-12-21T11:42:26Z ERR Aborting upgrade: upgrade failed: blocked by QA test hook
+1 error occurred:
+	* upgrade failed: blocked by QA test hook
+A exit code: 1
+--- state after A
+-rw-r--r-- 1 root root 509607936 2026-12-21 11:40:24.736766477 +0000 active.img
+-rw-r--r-- 1 root root 509607936 2026-12-21 11:40:25.307313624 +0000 passive.img
+=== B: control, no hook, no sentinel
+2026-12-21T11:42:28Z INF Processing stage step 'Boot assessment and branding.umount state'. ( commands: 1, files: 0, ... )
+2026-12-21T11:42:28Z INF Running layout plugin
+2026-12-21T11:42:28Z INF Done executing stage 'after-upgrade'
+2026-12-21T11:42:28Z INF Running stage: after-upgrade.after
+2026-12-21T11:42:28Z INF Done executing stage 'after-upgrade.after'
+2026-12-21T11:42:28Z INF Running stage: after-upgrade.before
+2026-12-21T11:42:28Z INF Done executing stage 'after-upgrade.before'
+2026-12-21T11:42:28Z INF Running stage: after-upgrade
+2026-12-21T11:42:28Z INF Done executing stage 'after-upgrade'
+2026-12-21T11:42:28Z INF Running stage: after-upgrade.after
+2026-12-21T11:42:28Z INF Done executing stage 'after-upgrade.after'
+2026-12-21T11:42:28Z INF Upgrade completed
+2026-12-21T11:42:28Z WRN Remember that recovery is upgraded separately by passing the --recovery flag to the upgrade command!
+See more info about this on https://kairos.io/docs/upgrade/
+2026-12-21T11:42:28Z INF Setting default boot entry to cos
+2026-12-21T11:42:28Z INF Default boot entry set to cos
+B exit code: 0
+--- state after B
+-rw------- 1 root root 3221225472 2026-12-21 11:42:28.556874493 +0000 active.img
+-rw-r--r-- 1 root root  509607936 2026-12-21 11:42:28.570875017 +0000 passive.img
