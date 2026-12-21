@@ -1,0 +1,13 @@
+#53 [load-test 6/6] RUN sh boot.sh "amd64" "zfs=2.4.5"
+#53 8.337 LOAD-TEST kernel=7.3.9-hadron
+#53 8.338 LOAD-TEST cmdline=console=ttyS0 loglevel=6 panic=-1 rdinit=/init
+#53 8.338 LOAD-TEST insmod ok 01-spl.ko
+#53 8.338 LOAD-TEST insmod ok 02-zfs.ko
+#53 8.338 LOAD-TEST loaded zfs version=2.4.5-1
+#53 8.338 LOAD-TEST tainted=12289
+#53 8.338 LOAD-TEST result=pass
+#53 8.339 pass: zfs=2.4.5 on kernel 7.3.9-hadron
+#53 8.339 signature: unsigned, signatures enforced: no
+#53 8.339 kernel-load-test: NOTE the module signature is unsigned. This kernel loads the module only while it does not enforce module signatures, so not under Secure Boot.
+#53 DONE 8.4s
+
