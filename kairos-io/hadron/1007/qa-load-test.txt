@@ -1,0 +1,28 @@
+#51 4.928 LOAD-TEST kernel=7.3.9-hadron
+#51 4.928 LOAD-TEST cmdline=console=ttyS0 loglevel=6 panic=-1 rdinit=/init
+#51 4.928 LOAD-TEST insmod ok 01-lru_cache.ko
+#51 4.928 LOAD-TEST insmod ok 02-drbd.ko
+#51 4.928 LOAD-TEST insmod ok 03-drbd_transport_tcp.ko
+#51 4.928 LOAD-TEST loaded drbd version=9.3.5
+#51 4.928 LOAD-TEST loaded drbd_transport_tcp version=9.3.5
+#51 4.928 LOAD-TEST tainted=12288
+#51 4.928 LOAD-TEST result=pass
+#51 4.929 pass: drbd=9.3.5 on kernel 7.3.9-hadron
+#53 1.173 + test 9.3.5 = 9.3.5
+#53 1.173 + modinfo -k 7.3.9-hadron -F vermagic drbd
+#53 1.173 + grep -q '^7.3.9-hadron '
+#53 1.191 + modinfo -k 7.3.9-hadron -F filename drbd
+#53 1.191 + grep -q /updates/
+#53 1.192 + drbdadm --version
+#53 1.192 + grep -qi DRBDADM_VERSION=
+#53 1.193 modinfo: ERROR: Module alias drbd: No such file or directory.
+#53 1.195 modinfo: ERROR: Module alias drbd: No such file or directory.
+#53 1.196 modinfo: ERROR: Module alias drbd: No such file or directory.
+#53 1.196 + command -v drbdsetup
+#53 1.196 ++ command -v drbdsetup
+#53 1.197 + '[' -x /usr/sbin/drbdsetup ']'
+#53 1.197 + command -v drbdmeta
+#53 1.197 ++ command -v drbdmeta
+#53 1.197 + '[' -x /usr/sbin/drbdmeta ']'
+#53 1.197 + cat /tmp/load-test-result
+#53 1.197 pass: drbd=9.3.5 on kernel 7.3.9-hadron
