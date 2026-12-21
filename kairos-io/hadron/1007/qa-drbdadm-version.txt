@@ -1,0 +1,9 @@
+modinfo: ERROR: Module alias drbd: No such file or directory.
+DRBDADM_BUILDTAG=GIT-hash:\ dde7563092174ba246307db9d97e861623645705\ build\ by\ @buildkitsandbox\,\ 2026-12-21\ 12:39:23
+modinfo: ERROR: Module alias drbd: No such file or directory.
+modinfo: ERROR: Module alias drbd: No such file or directory.
+DRBDADM_API_VERSION=2
+DRBD_KERNEL_VERSION_CODE=0x000000
+DRBD_KERNEL_VERSION=0
+DRBDADM_VERSION_CODE=0x092402
+DRBDADM_VERSION=9.36.2
