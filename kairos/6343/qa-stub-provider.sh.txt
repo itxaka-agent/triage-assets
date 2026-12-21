@@ -1,0 +1,16 @@
+#!/bin/sh
+# QA stub provider: logs every event and its payload, answers two of them.
+EV="$1"
+PAY="$(cat)"
+echo "$(date +%T) EVENT=$EV PAYLOAD=$PAY" >> /var/log/qa-provider.log
+case "$EV" in
+agent.install)
+  T=$(printf '%s' "$PAY" | grep -o 'type[^a-z]*[a-z]*' | tail -1 | sed 's/[^a-z]*$//; s/.*[^a-z]//')
+  [ -z "$T" ] && T=none
+  printf '%s\n' '{"data": "{\"cc\": \"#cloud-config\\nstages:\\n  initramfs:\\n    - name: qa-provider-cc\\n      hostname: qa-from-provider-'"$T"'\\n\"}"}'
+  ;;
+agent.interactive-install)
+  echo '{"data": "[{\"YAMLSection\":\"qa.provider_prompt\",\"Prompt\":\"QA provider prompt: type anything\"}]"}'
+  ;;
+*) echo '{}' ;;
+esac
