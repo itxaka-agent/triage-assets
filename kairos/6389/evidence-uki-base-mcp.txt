@@ -1,0 +1,62 @@
+===== mcp-initialize.txt =====
+
+HTTP/1.1 200 OK
+Cache-Control: no-cache, no-transform
+Connection: keep-alive
+Content-Type: text/event-stream
+Mcp-Session-Id: 6LMWNNAK3NCBXO7ZU55YHVY6PT
+Date: Mon, 21 Dec 2026 13:03:55 GMT
+Transfer-Encoding: chunked
+
+event: message
+data: {"jsonrpc":"2.0","id":1,"result":{"capabilities":{"logging":{},"tools":{"listChanged":true}},"protocolVersion":"2025-03-26","serverInfo":{"name":"kairos-installer","version":"v1"}}}
+
+root@kairos-2363:~# echo END""_6afb56b8:$?
+
+===== mcp-install-response.txt =====
+
+event: message
+data: {"jsonrpc":"2.0","id":3,"result":{"content":[{"type":"text","text":"Installed Kairos to /dev/vda. Steps reached: partition, before-install, active, bootloader, after-install, done."}],"structuredContent":{"cloud_config":"#cloud-config\ninstall:\n    device: /dev/vda\n    poweroff: false\n    reboot: false\nqa:\n    provider_prompt: answer-mcp-9\nusers:\n    - groups:\n        - admin\n      name: kairos\n","device":"/dev/vda","steps_reached":["partition","before-install","active","bootloader","after-install","done"],"succeeded":true}}}
+
+root@kairos-2363:~# echo END""_e0840e4b:$?
+
+===== oem-mcp.txt =====
+
+luks-oem-unlocked-with-tpm
+90_custom.yaml	lost+found
+13:qa:
+14:    provider_prompt: answer-mcp-9
+---
+#cloud-config
+
+# Sources:
+# - reader
+# - reader
+# - reader
+# - cmdline
+
+install:
+    device: /dev/vda
+    poweroff: false
+    reboot: false
+qa:
+    provider_prompt: answer-mcp-9
+users:
+    - groups:
+        - admin
+      name: kairos
+root@kairos-2363:~# echo END""_c8c79746:$?
+
+===== provider-mcp.txt =====
+
+13:03:36 EVENT=agent.bootstrap PAYLOAD={"name":"agent.bootstrap","data":"{\"api\":\"\",\"config\":\"#cloud-config\n\n{}\n\",\"logfile\":\"/var/log/kairos/agent-provider.log\"}","file":""}
+13:03:37 EVENT=agent.interactive-install PAYLOAD={"name":"agent.interactive-install","data":"{\"config\":\"\"}","file":""}
+root@kairos-2363:~# echo END""_4e453302:$?
+
+===== results.json =====
+{"path": "mcp", "agent.install": 0, "types": [], "modes": [], "interactive-install": 1, "challenge": 0, "oem_has_provider_cc": false, "oem_has_answer": true, "succeeded": true}
+
+===== steps.log =====
+14:03:46 serial shell up
+14:04:24 mcp: {'agent.install': 0, 'types': [], 'modes': [], 'interactive-install': 1, 'challenge': 0}
+14:04:24 DONE

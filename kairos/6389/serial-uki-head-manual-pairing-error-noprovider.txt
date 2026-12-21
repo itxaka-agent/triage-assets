@@ -1,0 +1,2475 @@
+[=3hBdsDxe: loading Boot0002 "UEFI QEMU DVD-ROM QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+Enrolling secure boot keys from directory: \loader\keys\auto
+Custom Secure Boot keys successfully enrolled, rebooting the system now!
+[=3hBdsDxe: loading Boot0002 "UEFI QEMU DVD-ROM QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+                Kairos                  Reboot Into Firmware Interface                                                                             Boot in 5s.                                                                          ──────────────────────────────────────────                                                                          Boot in 4s.                                                                          ──────────────────────────────────────────                                                                          Boot in 3s.                                                                          ──────────────────────────────────────────                                                                          Boot in 2s.                                                                          ──────────────────────────────────────────                                                                          Boot in 1s.                                                                          ──────────────────────────────────────────[    0.000000] Linux version 7.0.0-44-generic (buildd@lcy02-amd64-109) (x86_64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #44~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 20:33:11 UTC 2 (Ubuntu 7.0.0-44.44~24.04.1-generic 7.0.14)
+[    0.000000] Command line: console=ttyS0 console=tty1 splash net.ifnames=1 rd.immucore.oemlabel=COS_OEM rd.immucore.oemtimeout=2 rd.immucore.uki selinux=0 panic=5 rd.shell=0 systemd.crash_reboot=yes console=ttyS0
+[    0.000000] KERNEL supported cpus:
+[    0.000000]   Intel GenuineIntel
+[    0.000000]   AMD AuthenticAMD
+[    0.000000]   Hygon HygonGenuine
+[    0.000000]   Centaur CentaurHauls
+[    0.000000]   zhaoxin   Shanghai  
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000002ffff]  System RAM
+[    0.000000] BIOS-e820: [mem 0x0000000000030000-0x000000000004ffff]  device reserved
+[    0.000000] BIOS-e820: [mem 0x0000000000050000-0x000000000009dfff]  System RAM
+[    0.000000] BIOS-e820: [mem 0x000000000009e000-0x000000000009ffff]  device reserved
+[    0.000000] BIOS-e820: [gap 0x00000000000a0000-0x00000000000fffff]
+[    0.000000] BIOS-e820: [mem 0x0000000000100000-0x0000000000806fff]  System RAM
+[    0.000000] BIOS-e820: [mem 0x0000000000807000-0x0000000000807fff]  ACPI NVS
+[    0.000000] BIOS-e820: [mem 0x0000000000808000-0x0000000000811fff]  System RAM
+[    0.000000] BIOS-e820: [mem 0x0000000000812000-0x0000000000812fff]  device reserved
+[    0.000000] BIOS-e820: [mem 0x0000000000813000-0x0000000000813fff]  System RAM
+[    0.000000] BIOS-e820: [mem 0x0000000000814000-0x000000000081ffff]  ACPI NVS
+[    0.000000] BIOS-e820: [mem 0x0000000000820000-0x000000000082ffff]  System RAM
+[    0.000000] BIOS-e820: [mem 0x0000000000830000-0x0000000001a0ffff]  ACPI NVS
+[    0.000000] BIOS-e820: [mem 0x0000000001a10000-0x0000000079b0cfff]  System RAM
+[    0.000000] BIOS-e820: [mem 0x0000000079b0d000-0x0000000079b13fff]  ACPI data
+[    0.000000] BIOS-e820: [mem 0x0000000079b14000-0x000000007bc45fff]  System RAM
+[    0.000000] BIOS-e820: [mem 0x000000007bc46000-0x000000007bec5fff]  device reserved
+[    0.000000] BIOS-e820: [mem 0x000000007bec6000-0x000000007bed7fff]  ACPI data
+[    0.000000] BIOS-e820: [mem 0x000000007bed8000-0x000000007bf57fff]  ACPI NVS
+[    0.000000] BIOS-e820: [mem 0x000000007bf58000-0x000000007bf5ffff]  System RAM
+[    0.000000] BIOS-e820: [mem 0x000000007bf60000-0x000000007bffffff]  ACPI NVS
+[    0.000000] BIOS-e820: [mem 0x000000007c000000-0x000000007fffffff]  device reserved
+[    0.000000] BIOS-e820: [gap 0x0000000080000000-0x00000000dfffffff]
+[    0.000000] BIOS-e820: [mem 0x00000000e0000000-0x00000000efffffff]  device reserved
+[    0.000000] BIOS-e820: [gap 0x00000000f0000000-0x00000000feffbfff]
+[    0.000000] BIOS-e820: [mem 0x00000000feffc000-0x00000000feffffff]  device reserved
+[    0.000000] BIOS-e820: [gap 0x00000000ff000000-0x00000000ffffffff]
+[    0.000000] BIOS-e820: [mem 0x0000000100000000-0x000000017fffffff]  System RAM
+[    0.000000] NX (Execute Disable) protection: active
+[    0.000000] APIC: Static calls initialized
+[    0.000000] efi: EFI v2.7 by EDK II
+[    0.000000] efi: ACPI=0x7bed7000 ACPI 2.0=0x7bed7014 SMBIOS=0x7bd2a000 TPMFinalLog=0x7bf20000 MEMATTR=0x7a31c518 INITRD=0x79b1b598 RNG=0x7beca018 TPMEventLog=0x79b0d018 
+[    0.000000] random: crng init done
+[    0.000000] SMBIOS 2.8 present.
+[    0.000000] DMI: QEMU Standard PC (Q35 + ICH9, 2009), BIOS unknown 02/02/2022
+[    0.000000] DMI: Memory slots populated: 1/1
+[    0.000000] secureboot: Secure boot enabled
+[    0.000000] Kernel is locked down from EFI Secure Boot mode; see man kernel_lockdown.7
+[    0.000000] Hypervisor detected: KVM
+[    0.000000] last_pfn = 0x7bf60 max_arch_pfn = 0x400000000
+[    0.000000] kvm-clock: Using msrs 4b564d01 and 4b564d00
+[    0.000001] kvm-clock: using sched offset of 44163356727 cycles
+[    0.000003] clocksource: kvm-clock: mask: 0xffffffffffffffff max_cycles: 0x1cd42e4dffb, max_idle_ns: 881590591483 ns
+[    0.000012] tsc: Detected 3187.200 MHz processor
+[    0.000113] last_pfn = 0x180000 max_arch_pfn = 0x400000000
+[    0.000145] MTRR map: 4 entries (2 fixed + 2 variable; max 18), built from 8 variable MTRRs
+[    0.000153] x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+[    0.000191] last_pfn = 0x7bf60 max_arch_pfn = 0x400000000
+[    0.011097] Using GB pages for direct mapping
+[    0.011591] secureboot: Secure boot enabled
+[    0.011592] RAMDISK: [mem 0x147ff9000-0x17fffffff]
+[    0.011603] ACPI: Early table checksum verification disabled
+[    0.011617] ACPI: RSDP 0x000000007BED7014 000024 (v02 BOCHS )
+[    0.011625] ACPI: XSDT 0x000000007BED60E8 000064 (v01 BOCHS  BXPC     00000001      01000013)
+[    0.011630] ACPI: FACP 0x000000007BED1000 0000F4 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.011638] ACPI: DSDT 0x000000007BED2000 00250E (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.011641] ACPI: FACS 0x000000007BEEE000 000040
+[    0.011643] ACPI: WSMT 0x000000007BED5000 000028 (v01 INTEL  EDK2     00000002      01000013)
+[    0.011646] ACPI: APIC 0x000000007BED0000 000090 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.011648] ACPI: HPET 0x000000007BECF000 000038 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.011650] ACPI: TPM2 0x000000007BECE000 00004C (v04 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.011653] ACPI: MCFG 0x000000007BECD000 00003C (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.011655] ACPI: WAET 0x000000007BECC000 000028 (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.011658] ACPI: BGRT 0x000000007BECB000 000038 (v01 INTEL  EDK2     00000002      01000013)
+[    0.011661] ACPI: Reserving FACP table memory at [mem 0x7bed1000-0x7bed10f3]
+[    0.011663] ACPI: Reserving DSDT table memory at [mem 0x7bed2000-0x7bed450d]
+[    0.011663] ACPI: Reserving FACS table memory at [mem 0x7beee000-0x7beee03f]
+[    0.011664] ACPI: Reserving WSMT table memory at [mem 0x7bed5000-0x7bed5027]
+[    0.011665] ACPI: Reserving APIC table memory at [mem 0x7bed0000-0x7bed008f]
+[    0.011667] ACPI: Reserving HPET table memory at [mem 0x7becf000-0x7becf037]
+[    0.011667] ACPI: Reserving TPM2 table memory at [mem 0x7bece000-0x7bece04b]
+[    0.011668] ACPI: Reserving MCFG table memory at [mem 0x7becd000-0x7becd03b]
+[    0.011669] ACPI: Reserving WAET table memory at [mem 0x7becc000-0x7becc027]
+[    0.011669] ACPI: Reserving BGRT table memory at [mem 0x7becb000-0x7becb037]
+[    0.012005] No NUMA configuration found
+[    0.012007] Faking a node at [mem 0x0000000000000000-0x000000017fffffff]
+[    0.012022] NODE_DATA(0) allocated [mem 0x147fce280-0x147ff8fff]
+[    0.012440] ACPI: PM-Timer IO Port: 0x608
+[    0.012455] ACPI: LAPIC_NMI (acpi_id[0xff] dfl dfl lint[0x1])
+[    0.012489] IOAPIC[0]: apic_id 0, version 17, address 0xfec00000, GSI 0-23
+[    0.012494] ACPI: INT_SRC_OVR (bus 0 bus_irq 0 global_irq 2 dfl dfl)
+[    0.012496] ACPI: INT_SRC_OVR (bus 0 bus_irq 5 global_irq 5 high level)
+[    0.012499] ACPI: INT_SRC_OVR (bus 0 bus_irq 9 global_irq 9 high level)
+[    0.012501] ACPI: INT_SRC_OVR (bus 0 bus_irq 10 global_irq 10 high level)
+[    0.012502] ACPI: INT_SRC_OVR (bus 0 bus_irq 11 global_irq 11 high level)
+[    0.012506] ACPI: Using ACPI (MADT) for SMP configuration information
+[    0.012507] ACPI: HPET id: 0x8086a201 base: 0xfed00000
+[    0.012532] TSC deadline timer available
+[    0.012535] CPU topo: Max. logical packages:   1
+[    0.012537] CPU topo: Max. logical nodes:      1
+[    0.012538] CPU topo: Num. nodes per package:  1
+[    0.012539] CPU topo: Max. logical dies:       1
+[    0.012540] CPU topo: Max. dies per package:   1
+[    0.012543] CPU topo: Max. threads per core:   1
+[    0.012543] CPU topo: Num. cores per package:     4
+[    0.012544] CPU topo: Num. threads per package:   4
+[    0.012544] CPU topo: Allowing 4 present CPUs plus 0 hotplug CPUs
+[    0.012562] kvm-guest: APIC: eoi() replaced with kvm_guest_apic_eoi_write()
+[    0.012638] kvm-guest: KVM setup pv remote TLB flush
+[    0.012641] kvm-guest: setup PV sched yield
+[    0.012664] PM: hibernation: Registered nosave memory: [mem 0x00000000-0x00000fff]
+[    0.012667] PM: hibernation: Registered nosave memory: [mem 0x00030000-0x0004ffff]
+[    0.012669] PM: hibernation: Registered nosave memory: [mem 0x0009e000-0x000fffff]
+[    0.012670] PM: hibernation: Registered nosave memory: [mem 0x00807000-0x00807fff]
+[    0.012673] PM: hibernation: Registered nosave memory: [mem 0x00812000-0x00812fff]
+[    0.012674] PM: hibernation: Registered nosave memory: [mem 0x00814000-0x0081ffff]
+[    0.012675] PM: hibernation: Registered nosave memory: [mem 0x00830000-0x01a0ffff]
+[    0.012676] PM: hibernation: Registered nosave memory: [mem 0x79b0d000-0x79b13fff]
+[    0.012678] PM: hibernation: Registered nosave memory: [mem 0x79b26000-0x79b2efff]
+[    0.012679] PM: hibernation: Registered nosave memory: [mem 0x7bc46000-0x7bf57fff]
+[    0.012680] PM: hibernation: Registered nosave memory: [mem 0x7bf60000-0xffffffff]
+[    0.012683] [gap 0x80000000-0xdfffffff] available for PCI devices
+[    0.012685] Booting paravirtualized kernel on KVM
+[    0.012687] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1910969940391419 ns
+[    0.012725] Zone ranges:
+[    0.012728]   DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+[    0.012731]   DMA32    [mem 0x0000000001000000-0x00000000ffffffff]
+[    0.012734]   Normal   [mem 0x0000000100000000-0x000000017fffffff]
+[    0.012737]   Device   empty
+[    0.012739] Movable zone start for each node
+[    0.012742] Early memory node ranges
+[    0.012742]   node   0: [mem 0x0000000000001000-0x000000000002ffff]
+[    0.012743]   node   0: [mem 0x0000000000050000-0x000000000009dfff]
+[    0.012744]   node   0: [mem 0x0000000000100000-0x0000000000806fff]
+[    0.012745]   node   0: [mem 0x0000000000808000-0x0000000000811fff]
+[    0.012745]   node   0: [mem 0x0000000000813000-0x0000000000813fff]
+[    0.012746]   node   0: [mem 0x0000000000820000-0x000000000082ffff]
+[    0.012747]   node   0: [mem 0x0000000001a10000-0x0000000079b0cfff]
+[    0.012747]   node   0: [mem 0x0000000079b14000-0x000000007bc45fff]
+[    0.012748]   node   0: [mem 0x000000007bf58000-0x000000007bf5ffff]
+[    0.012749]   node   0: [mem 0x0000000100000000-0x000000017fffffff]
+[    0.012750] Initmem setup node 0 [mem 0x0000000000001000-0x000000017fffffff]
+[    0.015131] On node 0, zone DMA: 1 pages in unavailable ranges
+[    0.015136] On node 0, zone DMA: 32 pages in unavailable ranges
+[    0.015143] On node 0, zone DMA: 98 pages in unavailable ranges
+[    0.015143] On node 0, zone DMA: 1 pages in unavailable ranges
+[    0.015144] On node 0, zone DMA: 1 pages in unavailable ranges
+[    0.015145] On node 0, zone DMA: 12 pages in unavailable ranges
+[    0.036012] On node 0, zone DMA32: 4576 pages in unavailable ranges
+[    0.036314] On node 0, zone DMA32: 7 pages in unavailable ranges
+[    0.036343] On node 0, zone DMA32: 786 pages in unavailable ranges
+[    0.062621] On node 0, zone Normal: 16544 pages in unavailable ranges
+[    0.062657] setup_percpu: NR_CPUS:8192 nr_cpumask_bits:4 nr_cpu_ids:4 nr_node_ids:1
+[    0.062978] percpu: Embedded 85 pages/cpu s225280 r8192 d114688 u524288
+[    0.063022] kvm-guest: PV spinlocks enabled
+[    0.063024] PV qspinlock hash table entries: 256 (order: 0, 4096 bytes, linear)
+[    0.063026] Kernel command line: console=ttyS0 console=tty1 splash net.ifnames=1 rd.immucore.oemlabel=COS_OEM rd.immucore.oemtimeout=2 rd.immucore.uki selinux=0 panic=5 rd.shell=0 systemd.crash_reboot=yes console=ttyS0
+[    0.063214] Unknown kernel command line parameters "splash", will be passed to user space.
+[    0.063226] printk: log buffer data + meta data: 262144 + 1114112 = 1376256 bytes
+[    0.063649] Dentry cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+[    0.063860] Inode-cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.063936] software IO TLB: area num 4.
+[    0.073655] Fallback order for Node 0: 0 
+[    0.073666] Built 1 zonelists, mobility grouping on.  Total pages: 1026518
+[    0.073668] Policy zone: Normal
+[    0.073676] mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+[    0.073687] KHO: Failed to reserve global scratch buffer
+[    0.073689] KHO: Failed to reserve scratch area, disabling kexec handover
+[    0.083042] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1
+[    0.091884] ftrace: allocating 64047 entries in 252 pages
+[    0.091889] ftrace: allocated 252 pages with 6 groups
+[    0.092532] Dynamic Preempt: lazy
+[    0.092728] rcu: Preemptible hierarchical RCU implementation.
+[    0.092732] rcu: 	RCU restricting CPUs from NR_CPUS=8192 to nr_cpu_ids=4.
+[    0.092735] 	Trampoline variant of Tasks RCU enabled.
+[    0.092736] 	Rude variant of Tasks RCU enabled.
+[    0.092736] 	Tracing variant of Tasks RCU enabled.
+[    0.092736] rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+[    0.092737] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4
+[    0.092748] RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+[    0.092750] RCU Tasks Rude: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+[    0.095081] NR_IRQS: 524544, nr_irqs: 456, preallocated irqs: 16
+[    0.095281] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.095287] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+[    0.095360] Console: colour dummy device 80x25
+[    0.095364] printk: legacy console [tty1] enabled
+[    0.095540] printk: console [ttyS0] enabled
+[    0.180184] ACPI: Core revision 20251212
+[    0.180595] clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 19112604467 ns
+[    0.181438] APIC: Switch to symmetric I/O mode setup
+[    0.182017] x2apic enabled
+[    0.182443] APIC: Switched APIC routing to: physical x2apic
+[    0.182908] kvm-guest: APIC: send_IPI_mask() replaced with kvm_send_ipi_mask()
+[    0.183541] kvm-guest: APIC: send_IPI_mask_allbutself() replaced with kvm_send_ipi_mask_allbutself()
+[    0.184298] kvm-guest: setup PV IPIs
+[    0.185333] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+[    0.185887] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x2df10e7656b, max_idle_ns: 440795364873 ns
+[    0.186790] Calibrating delay loop (skipped) preset value.. 6374.40 BogoMIPS (lpj=3187200)
+[    0.187902] x86/cpu: User Mode Instruction Prevention (UMIP) activated
+[    0.188530] Last level iTLB entries: 4KB 0, 2MB 0, 4MB 0
+[    0.188790] Last level dTLB entries: 4KB 0, 2MB 0, 4MB 0, 1GB 0
+[    0.189307] mitigations: Enabled attack vectors: user_kernel, user_user, guest_host, guest_guest, SMT mitigations: auto
+[    0.189792] Speculative Store Bypass: Mitigation: Speculative Store Bypass disabled via prctl
+[    0.190794] Spectre V2 : Mitigation: Enhanced / Automatic IBRS
+[    0.191790] Register File Data Sampling: Mitigation: Clear Register File
+[    0.192369] Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+[    0.192793] Spectre V2 : Spectre v2 / PBRSB-eIBRS: Retire a single CALL on VMEXIT
+[    0.193435] Spectre V2 : Enabling IBPB for BPF
+[    0.193792] Spectre V2 : mitigation: Enabling conditional Indirect Branch Prediction Barrier
+[    0.194827] x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+[    0.195578] x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+[    0.195790] x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+[    0.196796] x86/fpu: Supporting XSAVE feature 0x200: 'Protection Keys User registers'
+[    0.197480] x86/fpu: Supporting XSAVE feature 0x800: 'Control-flow User registers'
+[    0.197788] x86/fpu: Supporting XSAVE feature 0x1000: 'Control-flow Kernel registers (KVM only)'
+[    0.198288] x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+[    0.198788] x86/fpu: xstate_offset[9]:  832, xstate_sizes[9]:    8
+[    0.199123] x86/fpu: xstate_offset[11]:  840, xstate_sizes[11]:   16
+[    0.199473] x86/fpu: xstate_offset[12]:  856, xstate_sizes[12]:   24
+[    0.199788] x86/fpu: Enabled xstate features 0x1a07, context size is 880 bytes, using 'compacted' format.
+[    0.215882] Freeing SMP alternatives memory: 56K
+[    0.216167] pid_max: default: 32768 minimum: 301
+[    0.216555] landlock: Up and running.
+[    0.216764] Yama: becoming mindful.
+[    0.217071] AppArmor: AppArmor initialized
+[    0.217419] AppArmor: AppArmor secmark mediation reserved: ready to be enabled
+[    0.217928] LSM support for eBPF active
+[    0.218237] Mount-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.218793] Mountpoint-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.219294] VFS: Finished mounting rootfs on nullfs
+[    0.220027] smpboot: CPU0: 12th Gen Intel(R) Core(TM) i9-12900K (family: 0x6, model: 0x97, stepping: 0x2)
+[    0.220708] Performance Events: unsupported CPU family 6 model 151 no PMU driver, software events only.
+[    0.220841] signal: max sigframe size: 3632
+[    0.221104] rcu: Hierarchical SRCU implementation.
+[    0.221387] rcu: 	Max phase no-delay instances is 400.
+[    0.221696] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.222037] NMI watchdog: Perf NMI watchdog permanently disabled
+[    0.222547] smp: Bringing up secondary CPUs ...
+[    0.222873] smpboot: x86: Booting SMP configuration:
+[    0.223161] .... node  #0, CPUs:      #1 #2 #3
+[    0.223843] smp: Brought up 1 node, 4 CPUs
+[    0.224789] smpboot: Total of 4 processors activated (25497.60 BogoMIPS)
+[    0.225315] Memory: 2945920K/4106072K available (23281K kernel code, 4946K rwdata, 16652K rodata, 5444K init, 5712K bss, 1151220K reserved, 0K cma-reserved)
+[    0.225988] devtmpfs: initialized
+[    0.226030] x86/mm: Memory block size: 128MB
+[    0.226932] ACPI: PM: Registering ACPI NVS region [mem 0x00807000-0x00807fff] (4096 bytes)
+[    0.227279] ACPI: PM: Registering ACPI NVS region [mem 0x00814000-0x0081ffff] (49152 bytes)
+[    0.227789] ACPI: PM: Registering ACPI NVS region [mem 0x00830000-0x01a0ffff] (18743296 bytes)
+[    0.228326] ACPI: PM: Registering ACPI NVS region [mem 0x7bed8000-0x7bf57fff] (524288 bytes)
+[    0.228782] ACPI: PM: Registering ACPI NVS region [mem 0x7bf60000-0x7bffffff] (655360 bytes)
+[    0.228870] posixtimers hash table entries: 2048 (order: 3, 32768 bytes, linear)
+[    0.229208] futex hash table entries: 1024 (65536 bytes on 1 NUMA nodes, total 64 KiB, linear).
+[    0.229978] PM: RTC time: 13:03:29, date: 2026-12-21
+[    0.230689] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.230926] DMA: preallocated 512 KiB GFP_KERNEL pool for atomic allocations
+[    0.231480] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.231832] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.232300] audit: initializing netlink subsys (disabled)
+[    0.232634] audit: type=2000 audit(1797858209.967:1): state=initialized audit_enabled=0 res=1
+[    0.232803] thermal_sys: Registered thermal governor 'fair_share'
+[    0.232807] thermal_sys: Registered thermal governor 'bang_bang'
+[    0.232808] thermal_sys: Registered thermal governor 'step_wise'
+[    0.232809] thermal_sys: Registered thermal governor 'user_space'
+[    0.232810] thermal_sys: Registered thermal governor 'power_allocator'
+[    0.232819] cpuidle: using governor ladder
+[    0.235409] cpuidle: using governor menu
+[    0.236444] efi: Freeing EFI boot services memory: 33936K
+[    0.236769] acpiphp: ACPI Hot Plug PCI Controller Driver version: 0.5
+[    0.236906] PCI: ECAM [mem 0xe0000000-0xefffffff] (base 0xe0000000) for domain 0000 [bus 00-ff]
+[    0.237399] PCI: Using configuration type 1 for base access
+[    0.237879] kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+[    0.241866] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    0.241866] HugeTLB: 16380 KiB vmemmap can be freed for a 1.00 GiB page
+[    0.241866] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.241866] HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page
+[    0.244359] fbcon: Taking over console
+[    0.244399] ACPI: Added _OSI(Module Device)
+[    0.244402] ACPI: Added _OSI(Processor Device)
+[    0.244404] ACPI: Added _OSI(Processor Aggregator Device)
+[    0.245722] ACPI: 1 ACPI AML tables successfully acquired and loaded
+[    0.247795] ACPI: \_SB_: platform _OSC: OS support mask [006e7eff]
+[    0.247910] ACPI: Interpreter enabled
+[    0.247924] ACPI: PM: (supports S0 S3 S4 S5)
+[    0.247926] ACPI: Using IOAPIC for interrupt routing
+[    0.248006] PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+[    0.248010] PCI: Using E820 reservations for host bridge windows
+[    0.248078] ACPI: Enabled 2 GPEs in block 00 to 3F
+[    0.250248] ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00-ff])
+[    0.250261] acpi PNP0A08:00: _OSC: OS supports [ExtendedConfig ASPM ClockPM Segments MSI EDR HPX-Type3]
+[    0.250298] acpi PNP0A08:00: _OSC: platform does not support [PCIeHotplug LTR DPC]
+[    0.250351] acpi PNP0A08:00: _OSC: OS now controls [SHPCHotplug PME AER PCIeCapability]
+[    0.250506] PCI host bridge to bus 0000:00
+[    0.250509] pci_bus 0000:00: root bus resource [io  0x0000-0x0cf7 window]
+[    0.250512] pci_bus 0000:00: root bus resource [io  0x0d00-0xffff window]
+[    0.250514] pci_bus 0000:00: root bus resource [mem 0x000a0000-0x000bffff window]
+[    0.250518] pci_bus 0000:00: root bus resource [mem 0x80000000-0xdfffffff window]
+[    0.250521] pci_bus 0000:00: root bus resource [mem 0xf0000000-0xfebfffff window]
+[    0.250523] pci_bus 0000:00: root bus resource [mem 0x300000000000-0x3007ffffffff window]
+[    0.250525] pci_bus 0000:00: root bus resource [mem 0xfed40000-0xfed44fff]
+[    0.250528] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    0.250575] pci 0000:00:00.0: [8086:29c0] type 00 class 0x060000 conventional PCI endpoint
+[    0.250575] pci 0000:00:01.0: [1234:1111] type 00 class 0x030000 conventional PCI endpoint
+[    0.250785] pci 0000:00:01.0: BAR 0 [mem 0x80000000-0x80ffffff pref]
+[    0.250785] pci 0000:00:01.0: BAR 2 [mem 0x81040000-0x81040fff]
+[    0.250785] pci 0000:00:01.0: ROM [mem 0xffff0000-0xffffffff pref]
+[    0.250785] pci 0000:00:01.0: Video device with shadowed ROM at [mem 0x000c0000-0x000dffff]
+[    0.250785] pci 0000:00:02.0: [1af4:1000] type 00 class 0x020000 conventional PCI endpoint
+[    0.250785] pci 0000:00:02.0: BAR 0 [io  0x60c0-0x60df]
+[    0.250785] pci 0000:00:02.0: BAR 4 [mem 0x300000000000-0x300000003fff 64bit pref]
+[    0.250785] pci 0000:00:02.0: ROM [mem 0xfffc0000-0xffffffff pref]
+[    0.252955] pci 0000:00:03.0: [1af4:1001] type 00 class 0x010000 conventional PCI endpoint
+[    0.253416] pci 0000:00:03.0: BAR 0 [io  0x6000-0x607f]
+[    0.253434] pci 0000:00:03.0: BAR 1 [mem 0x81041000-0x81041fff]
+[    0.253483] pci 0000:00:03.0: BAR 4 [mem 0x300000004000-0x300000007fff 64bit pref]
+[    0.260672] pci 0000:00:1f.0: [8086:2918] type 00 class 0x060100 conventional PCI endpoint
+[    0.261202] pci 0000:00:1f.0: quirk: [io  0x0600-0x067f] claimed by ICH6 ACPI/GPIO/TCO
+[    0.261569] pci 0000:00:1f.2: [8086:2922] type 00 class 0x010601 conventional PCI endpoint
+[    0.264172] pci 0000:00:1f.2: BAR 4 [io  0x60e0-0x60ff]
+[    0.264182] pci 0000:00:1f.2: BAR 5 [mem 0x81042000-0x81042fff]
+[    0.264562] pci 0000:00:1f.3: [8086:2930] type 00 class 0x0c0500 conventional PCI endpoint
+[    0.264562] pci 0000:00:1f.3: BAR 4 [io  0x6080-0x60bf]
+[    0.264785] ACPI: PCI: Interrupt link LNKA configured for IRQ 10
+[    0.264785] ACPI: PCI: Interrupt link LNKB configured for IRQ 10
+[    0.264785] ACPI: PCI: Interrupt link LNKC configured for IRQ 11
+[    0.264785] ACPI: PCI: Interrupt link LNKD configured for IRQ 11
+[    0.264785] ACPI: PCI: Interrupt link LNKE configured for IRQ 10
+[    0.264785] ACPI: PCI: Interrupt link LNKF configured for IRQ 10
+[    0.264785] ACPI: PCI: Interrupt link LNKG configured for IRQ 11
+[    0.264785] ACPI: PCI: Interrupt link LNKH configured for IRQ 11
+[    0.264785] ACPI: PCI: Interrupt link GSIA configured for IRQ 16
+[    0.264785] ACPI: PCI: Interrupt link GSIB configured for IRQ 17
+[    0.264785] ACPI: PCI: Interrupt link GSIC configured for IRQ 18
+[    0.264785] ACPI: PCI: Interrupt link GSID configured for IRQ 19
+[    0.264785] ACPI: PCI: Interrupt link GSIE configured for IRQ 20
+[    0.264785] ACPI: PCI: Interrupt link GSIF configured for IRQ 21
+[    0.264785] ACPI: PCI: Interrupt link GSIG configured for IRQ 22
+[    0.264785] ACPI: PCI: Interrupt link GSIH configured for IRQ 23
+[    0.266098] iommu: Default domain type: Translated
+[    0.266098] iommu: DMA domain TLB invalidation policy: lazy mode
+[    0.267074] SCSI subsystem initialized
+[    0.267090] ACPI: bus type USB registered
+[    0.267090] usbcore: registered new interface driver usbfs
+[    0.267090] usbcore: registered new interface driver hub
+[    0.267090] usbcore: registered new device driver usb
+[    0.267090] pps_core: LinuxPPS API ver. 1 registered
+[    0.267090] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.267090] PTP clock support registered
+[    0.267090] EDAC MC: Ver: 3.0.0
+[    0.267090] efivars: Registered efivars operations
+[    0.267757] NetLabel: Initializing
+[    0.267762] NetLabel:  domain hash size = 128
+[    0.267765] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+[    0.267785] NetLabel:  unlabeled traffic allowed by default
+[    0.268003] mctp: management component transport protocol core
+[    0.268003] NET: Registered PF_MCTP protocol family
+[    0.268003] PCI: Using ACPI for IRQ routing
+[    0.348274] e820: register RAM buffer resource [mem 0x0009e000-0x0009ffff]
+[    0.348291] e820: register RAM buffer resource [mem 0x00807000-0x008fffff]
+[    0.348292] e820: register RAM buffer resource [mem 0x00812000-0x008fffff]
+[    0.348294] e820: register RAM buffer resource [mem 0x00814000-0x008fffff]
+[    0.348295] e820: register RAM buffer resource [mem 0x00830000-0x008fffff]
+[    0.348296] e820: register RAM buffer resource [mem 0x79b0d000-0x7bffffff]
+[    0.348298] e820: register RAM buffer resource [mem 0x79b26000-0x7bffffff]
+[    0.348299] e820: register RAM buffer resource [mem 0x7bc46000-0x7bffffff]
+[    0.348302] e820: register RAM buffer resource [mem 0x7bf60000-0x7bffffff]
+[    0.348370] pci 0000:00:01.0: vgaarb: setting as boot VGA device
+[    0.348370] pci 0000:00:01.0: vgaarb: bridge control possible
+[    0.348370] pci 0000:00:01.0: vgaarb: VGA device added: decodes=io+mem,owns=io+mem,locks=none
+[    0.348370] vgaarb: loaded
+[    0.348370] hpet0: at MMIO 0xfed00000, IRQs 2, 8, 0
+[    0.348370] hpet0: 3 comparators, 64-bit 100.000000 MHz counter
+[    0.350831] clocksource: Switched to clocksource kvm-clock
+[    0.351180] VFS: Disk quotas dquot_6.6.0
+[    0.351208] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    0.352173] AppArmor: AppArmor Filesystem Enabled
+[    0.352252] acpi PNP0C01:00: Reserved [mem 0xe0000000-0xefffffff]
+[    0.352285] pnp: PnP ACPI init
+[    0.352392] ACPI: IRQ 4 override to edge(!), high(!)
+[    0.352645] pnp: PnP ACPI: found 4 devices
+[    0.358664] clocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns
+[    0.358778] NET: Registered PF_INET protocol family
+[    0.358867] IP idents hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.376491] tcp_listen_portaddr_hash hash table entries: 2048 (order: 3, 32768 bytes, linear)
+[    0.376542] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.376575] TCP established hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.376689] TCP bind hash table entries: 32768 (order: 8, 1048576 bytes, linear)
+[    0.376733] TCP: Hash tables configured (established 32768 bind 32768)
+[    0.376824] MPTCP token hash table entries: 4096 (order: 5, 98304 bytes, linear)
+[    0.376858] UDP hash table entries: 2048 (order: 5, 131072 bytes, linear)
+[    0.376880] UDP-Lite hash table entries: 2048 (order: 5, 131072 bytes, linear)
+[    0.376940] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.376952] NET: Registered PF_XDP protocol family
+[    0.376962] pci 0000:00:02.0: ROM [mem 0xfffc0000-0xffffffff pref]: can't claim; no compatible bridge window
+[    0.376976] pci 0000:00:02.0: ROM [mem 0x81000000-0x8103ffff pref]: assigned
+[    0.376981] pci_bus 0000:00: resource 4 [io  0x0000-0x0cf7 window]
+[    0.376984] pci_bus 0000:00: resource 5 [io  0x0d00-0xffff window]
+[    0.376986] pci_bus 0000:00: resource 6 [mem 0x000a0000-0x000bffff window]
+[    0.376989] pci_bus 0000:00: resource 7 [mem 0x80000000-0xdfffffff window]
+[    0.376991] pci_bus 0000:00: resource 8 [mem 0xf0000000-0xfebfffff window]
+[    0.376993] pci_bus 0000:00: resource 9 [mem 0x300000000000-0x3007ffffffff window]
+[    0.376996] pci_bus 0000:00: resource 10 [mem 0xfed40000-0xfed44fff]
+[    0.377159] PCI: CLS 0 bytes, default 64
+[    0.377250] PCI-DMA: Using software bounce buffering for IO (SWIOTLB)
+[    0.377258] software IO TLB: mapped [mem 0x0000000073ebe000-0x0000000077ebe000] (64MB)
+[    0.377334] Trying to unpack rootfs image as initramfs...
+[    0.377363] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x2df10e7656b, max_idle_ns: 440795364873 ns
+[    0.381302] Initialise system trusted keyrings
+[    0.381339] Key type blacklist registered
+[    0.381545] workingset: timestamp_bits=36 max_order=20 bucket_order=0
+[    0.381857] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.381973] fuse: init (API version 7.45)
+[    0.387371] integrity: Platform Keyring initialized
+[    0.387386] integrity: Machine keyring initialized
+[    0.396296] Key type asymmetric registered
+[    0.396303] Asymmetric key parser 'x509' registered
+[    0.396359] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 242)
+[    0.396518] io scheduler mq-deadline registered
+[    0.399532] ledtrig-cpu: registered to indicate activity on CPUs
+[    0.399766] input: Power Button as /devices/platform/LNXPWRBN:00/input/input0
+[    0.399827] ACPI: button: Power Button [PWRF]
+[    0.400856] virtio-pci 0000:00:02.0: enabling device (0000 -> 0003)
+[    0.401535] ACPI: \_SB_.GSIG: Enabled at IRQ 22
+[    0.402845] ACPI: \_SB_.GSIH: Enabled at IRQ 23
+[    0.403747] Serial: 8250/16550 driver, 32 ports, IRQ sharing enabled
+[    0.425657] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+[    0.427959] Linux agpgart interface v0.103
+[    0.429239] tpm_tis MSFT0101:00: 2.0 TPM (device-id 0x1, rev-id 1)
+[    0.436225] loop: module loaded
+[    0.436351] virtio_blk virtio1: 4/0/0 default/read/poll queues
+[    0.437193] virtio_blk virtio1: [vda] 83886080 512-byte logical blocks (42.9 GB/40.0 GiB)
+[    0.437853] ACPI: bus type drm_connector registered
+[    0.437973] tun: Universal TUN/TAP device driver, 1.6
+[    0.439160] PPP generic driver version 2.4.2
+[    0.439309] i8042: PNP: PS/2 Controller [PNP0303:KBD,PNP0f13:MOU] at 0x60,0x64 irq 1,12
+[    0.440083] serio: i8042 KBD port at 0x60,0x64 irq 1
+[    0.440088] serio: i8042 AUX port at 0x60,0x64 irq 12
+[    0.440149] mousedev: PS/2 mouse device common for all mice
+[    0.440220] rtc_cmos PNP0B00:00: RTC can wake from S4
+[    0.440515] rtc_cmos PNP0B00:00: registered as rtc0
+[    0.440563] rtc_cmos PNP0B00:00: setting system clock to 2026-12-21T13:03:29 UTC (1797858209)
+[    0.440609] rtc_cmos PNP0B00:00: alarms up to one day, y3k, 242 bytes nvram
+[    0.440616] i2c_dev: i2c /dev entries driver
+[    0.440630] device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
+[    0.440650] device-mapper: uevent: version 1.0.3
+[    0.440681] device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+[    0.440692] intel_pstate: CPU model not supported
+[    0.440866] simple-framebuffer simple-framebuffer.0: [drm] Registered 1 planes with drm panic
+[    0.441065] [drm] Initialized simpledrm 1.0.0 for simple-framebuffer.0 on minor 0
+[    0.446579] input: AT Translated Set 2 keyboard as /devices/platform/i8042/serio0/input/input1
+[    0.448363] Console: switching to colour frame buffer device 160x50
+[    0.449151] simple-framebuffer simple-framebuffer.0: [drm] fb0: simpledrmdrmfb frame buffer device
+[    0.449245] drop_monitor: Initializing network drop monitor service
+[    0.449351] NET: Registered PF_INET6 protocol family
+[    0.450084] Segment Routing with IPv6
+[    0.450093] In-situ OAM (IOAM) with IPv6
+[    0.450108] NET: Registered PF_PACKET protocol family
+[    0.450149] Key type dns_resolver registered
+[    0.452795] IPI shorthand broadcast: enabled
+[    0.454219] sched_clock: Marking stable (367002072, 86498422)->(472283525, -18783031)
+[    0.455421] registered taskstats version 1
+[    0.457149] Loading compiled-in X.509 certificates
+[    0.457558] Loaded X.509 cert 'Build time autogenerated kernel key: 92e0121bd5be41a1f2b1e3f176a1aef31a45f10d'
+[    0.457775] Loaded X.509 cert 'Canonical Ltd. Live Patch Signing 2025 Kmod: d541cef61dc7e793b7eb7e899970a2eef0b5dc8c'
+[    0.457998] Loaded X.509 cert 'Canonical Ltd. Live Patch Signing: 14df34d1a87cf37625abec039ef2bf521249b969'
+[    0.458223] Loaded X.509 cert 'Canonical Ltd. Kernel Module Signing 2025 Kmod: 4627603d2357a2a3f81006370894c221175893e9'
+[    0.458442] Loaded X.509 cert 'Canonical Ltd. Kernel Module Signing: 88f752e560a1e0737e31163a466ad7b70a850c19'
+[    0.458452] blacklist: Loading compiled-in revocation X.509 certificates
+[    0.458465] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing: 61482aa2830d0ab2ad5af10b7250da9033ddcef0'
+[    0.458480] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2017): 242ade75ac4a15e50d50c84b0d45ff3eae707a03'
+[    0.458492] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (ESM 2018): 365188c1d374d6b07c3c8f240f8ef722433d6a8b'
+[    0.458697] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2019): c0746fd6c5da3ae827864651ad66ae47fe24b3e8'
+[    0.458709] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2021 v1): a8d54bbb3825cfb94fa13c9f8a594a195c107b8d'
+[    0.458721] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2021 v2): 4cf046892d6fd3c9a5b03f98d845f90851dc6a8c'
+[    0.458736] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2021 v3): 100437bb6de6e469b581e61cd66bce3ef4ed53af'
+[    0.458747] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (Ubuntu Core 2019): c1d57b8f6b743f23ee41f4f7ee292f06eecadfb9'
+[    0.463823] Demotion targets for Node 0: null
+[    0.464560] Key type .fscrypt registered
+[    0.464697] Key type fscrypt-provisioning registered
+[    0.464865] Key type big_key registered
+[    0.464971] Key type trusted registered
+[    1.926063] Freeing initrd memory: 917532K
+[    1.942472] Key type encrypted registered
+[    1.942689] AppArmor: AppArmor sha256 policy hashing enabled
+[    1.942836] Loading compiled-in module X.509 certificates
+[    1.943203] Loaded X.509 cert 'Build time autogenerated kernel key: 92e0121bd5be41a1f2b1e3f176a1aef31a45f10d'
+[    1.943316] ima: Allocated hash algorithm: sha256
+[    1.957491] audit: type=1807 audit(1797858211.015:2): action=measure func=KEXEC_KERNEL_CHECK res=1
+[    1.957495] evm: Initialising EVM extended attributes:
+[    1.957702] evm: security.selinux
+[    1.957703] evm: security.SMACK64
+[    1.957926] audit: type=1807 audit(1797858211.015:3): action=measure func=MODULE_CHECK res=1
+[    1.958044] evm: security.SMACK64EXEC
+[    1.958455] evm: security.SMACK64TRANSMUTE
+[    1.958966] evm: security.SMACK64MMAP
+[    1.959080] evm: security.apparmor
+[    1.959185] evm: security.ima
+[    1.959280] evm: security.capability
+[    1.959369] evm: HMAC attrs: 0x1
+[    1.960265] integrity: Loading X.509 certificate: UEFI:db
+[    1.960808] integrity: Loaded X.509 cert 'qa-db: 3a8be57f2de6d7b26035bbd7b69a5870e6207db4'
+[    1.960903] integrity: Loading X.509 certificate: UEFI:db
+[    1.961014] integrity: Loaded X.509 cert 'Microsoft Corporation UEFI CA 2011: 13adbf4309bd82709c8cd54f316ed522988a1bd4'
+[    1.961129] integrity: Loading X.509 certificate: UEFI:db
+[    1.961272] integrity: Loaded X.509 cert 'Microsoft Windows Production PCA 2011: a92902398e16c49778cd90f99e4f9ae17c55af53'
+[    1.961365] integrity: Loading X.509 certificate: UEFI:db
+[    1.961472] integrity: Loaded X.509 cert 'Microsoft Option ROM UEFI CA 2023: 514fbf937fa46fb57bf07af8bed84b3b864b1711'
+[    1.961853] integrity: Loading X.509 certificate: UEFI:db
+[    1.961966] integrity: Loaded X.509 cert 'Microsoft UEFI CA 2023: 81aa6b3244c935bce0d6628af39827421e32497d'
+[    1.962089] integrity: Loading X.509 certificate: UEFI:db
+[    1.962204] integrity: Loaded X.509 cert 'Microsoft Corporation: Windows UEFI CA 2023: aefc5fbbbe055d8f8daa585473499417ab5a5272'
+[    1.963153] PM:   Magic number: 6:507:79
+[    1.963765] RAS: Correctable Errors collector initialized.
+[    1.964051] Lockdown: swapper/0: hibernation is restricted; see man kernel_lockdown.7
+[    1.964253] clk: Disabling unused clocks
+[    1.964411] PM: genpd: Disabling unused power domains
+[    1.976089] Freeing unused decrypted memory: 2028K
+[    1.978770] Freeing unused kernel image (initmem) memory: 5444K
+[    1.979058] Write protecting the kernel read-only data: 43008k
+[    1.980136] Freeing unused kernel image (text/rodata gap) memory: 1292K
+[    1.981400] Freeing unused kernel image (rodata/data gap) memory: 1780K
+[    1.987655] x86/mm: Checked W+X mappings: passed, no W+X pages found.
+[    1.987835] Run /init as init process
+2026-12-21T13:03:31Z INF Immucore go=go1.27.4 version=v4.7.1-qa
+2026-12-21T13:03:31Z INF UKI booting!
+2026-12-21T13:03:31Z INF 1.
+ <init> (background: false) (weak: false) (run: false)
+2.
+ <uki-base-mounts> (background: false) (weak: false) (run: false)
+3.
+ <uki-tpm-modules> (background: false) (weak: false) (run: false)
+ <create-sentinel> (background: false) (weak: false) (run: false)
+4.
+ <uki-pivot-to-sysroot> (background: false) (weak: false) (run: false)
+5.
+ <uki-kernel-modules> (background: false) (weak: false) (run: false)
+6.
+ <uki-udev> (background: false) (weak: false) (run: false)
+7.
+ <mount-livecd> (background: false) (weak: false) (run: false)
+ <mount-esp> (background: false) (weak: false) (run: false)
+ <extract-certs> (background: false) (weak: false) (run: false)
+ <uki-network> (background: false) (weak: false) (run: false)
+8.
+ <uki-unlock> (background: false) (weak: false) (run: false)
+9.
+ <mount-oem> (background: false) (weak: true) (run: false)
+10.
+ <rootfs-hook> (background: false) (weak: false) (run: false)
+11.
+ <load-config> (background: false) (weak: false) (run: false)
+12.
+ <mount-base-overlay> (background: false) (weak: false) (run: false)
+ <custom-mount> (background: false) (weak: false) (run: false)
+13.
+ <overlay-mount> (background: false) (weak: false) (run: false)
+14.
+ <mount-bind> (background: false) (weak: false) (run: false)
+15.
+ <quarantine-stale-units> (background: false) (weak: false) (run: false)
+ <write-fstab> (background: false) (weak: false) (run: false)
+ <uki-transition-sysext> (background: false) (weak: false) (run: false)
+16.
+ <enable-sysext-confext> (background: false) (weak: false) (run: false)
+17.
+ <initramfs-hook> (background: false) (weak: true) (run: false)
+18.
+ <uki-init> (background: false) (weak: true) (run: false)
+
+2026-12-21T13:03:31Z INF Setting sentinel file to=live_mode
+2026-12-21T13:03:31Z INF Setting sentinel file to=uki_install_mode
+2026-12-21T13:03:31Z INF Setting install intent sentinel file to=install_mode_interactive
+[    5.468487] ACPI: \_SB_.GSIA: Enabled at IRQ 16
+[    5.469400] ahci 0000:00:1f.2: AHCI vers 0001.0000, 32 command slots, 1.5 Gbps, SATA mode
+[    5.471263] ahci 0000:00:1f.2: 6/6 ports implemented (port mask 0x3f)
+[    5.471476] ahci 0000:00:1f.2: flags: 64bit ncq only 
+[    5.473710] scsi host0: ahci
+[    5.475271] scsi host1: ahci
+[    5.477602] scsi host2: ahci
+[    5.478713] scsi host3: ahci
+[    5.479665] scsi host4: ahci
+[    5.480548] scsi host5: ahci
+[    5.480824] ata1: SATA max UDMA/133 abar m4096@0x81042000 port 0x81042100 irq 29 lpm-pol 1
+[    5.481023] ata2: SATA max UDMA/133 abar m4096@0x81042000 port 0x81042180 irq 29 lpm-pol 1
+[    5.481307] ata3: SATA max UDMA/133 abar m4096@0x81042000 port 0x81042200 irq 29 lpm-pol 1
+[    5.481490] ata4: SATA max UDMA/133 abar m4096@0x81042000 port 0x81042280 irq 29 lpm-pol 1
+[    5.481797] ata5: SATA max UDMA/133 abar m4096@0x81042000 port 0x81042300 irq 29 lpm-pol 1
+[    5.481974] ata6: SATA max UDMA/133 abar m4096@0x81042000 port 0x81042380 irq 29 lpm-pol 1
+[    5.795672] ata3: SATA link down (SStatus 0 SControl 300)
+[    5.795972] ata1: SATA link up 1.5 Gbps (SStatus 113 SControl 300)
+[    5.796187] ata1.00: ATAPI: QEMU DVD-ROM, 2.5+, max UDMA/100
+[    5.796303] ata1.00: applying bridge limits
+[    5.796492] ata1.00: configured for UDMA/100
+[    5.796941] scsi 0:0:0:0: CD-ROM            QEMU     QEMU DVD-ROM     2.5+ PQ: 0 ANSI: 5
+[    5.803831] ata4: SATA link down (SStatus 0 SControl 300)
+[    5.804183] ata2: SATA link down (SStatus 0 SControl 300)
+[    5.804493] ata6: SATA link down (SStatus 0 SControl 300)
+[    5.804865] ata5: SATA link down (SStatus 0 SControl 300)
+[    5.810053] sr 0:0:0:0: [sr0] scsi3-mmc drive: 4x/4x cd/rw xa/form2 tray
+[    5.830695] cdrom: Uniform CD-ROM driver Revision: 3.20
+[    5.845834] sr 0:0:0:0: Attached scsi generic sg0 type 5
+[    5.876806] e1000: Intel(R) PRO/1000 Network Driver
+[    5.876975] e1000: Copyright (c) 1999-2006 Intel Corporation.
+[    5.886621] e1000e: Intel(R) PRO/1000 Network Driver
+[    5.886754] e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
+[    5.904807] hid: raw HID events driver (C) Jiri Kosina
+[    5.947690] Key type psk registered
+[    5.997570] sdhci: Secure Digital Host Controller Interface driver
+[    5.997741] sdhci: Copyright(c) Pierre Ossman
+[    6.015670] usbcore: registered new interface driver usb-storage
+[    6.019713] usbcore: registered new interface driver uas
+[    6.031032] usbcore: registered new interface driver usbhid
+[    6.031208] usbhid: USB HID core driver
+2026-12-21T13:03:35Z WRN Image is not writable, attaching read-only [[    6.203116] loop0: detected capacity change from 0 to 1912832
+36mimage=/run/initramfs/live/efiboot.img writable="open /run/initramfs/live/efiboot.img: read-only file system"
+2026-12-21T13:03:35Z INF Running rootfs stage
+2026-12-21T13:03:35Z INF [1] Running stage: rootfs.before
+
+2026-12-21T13:03:35Z WRN [1] (conditional) Skip 'Skipping stage (if statement error: failed to run [ -d /oem/userdata ] && [ ! -d /oem/95_userdata ] && [ ! -f /run/cos/write_protected ]: exit status 1)' stage name: Datasource handling.Move old datasource to new location
+2026-12-21T13:03:35Z WRN [1] (conditional) Skip 'Skipping stage (if statement error: failed to run [ -d /oem/userdata ] && [ -d /oem/95_userdata ] && [ ! -f /run/cos/write_protected ]: exit status 1)' stage name: Datasource handling.Remove old userdata
+2026-12-21T13:03:35Z INF [1] Processing stage step 'Datasource handling.Pull data from provider'. ( commands: 0, files: 0, ... )
+2026-12-21T13:03:35Z ERR [1] Error on file /system/oem/00_datasource.yaml on stage Pull data from provider: no metadata/userdata found
+2026-12-21T13:03:35Z INF [1] Running layout plugin
+2026-12-21T13:03:35Z INF [1] Processing stage step 'Datasource handling.Sentinel file for userdata'. ( commands: 0, files: 1, ... )
+2026-12-21T13:03:35Z INF [1] Running layout plugin
+2026-12-21T13:03:35Z INF [1] Processing stage step 'Default network configuration.Enable systemd-network config files for DHCP'. ( commands: 0, files: 2, ... )
+2026-12-21T13:03:35Z INF [1] Running layout plugin
+2026-12-21T13:03:35Z INF [1] Done executing stage 'rootfs.before'
+
+2026-12-21T13:03:35Z INF [1] Running stage: rootfs
+
+2026-12-21T13:03:35Z WRN [1] (conditional) Skip 'Skipping stage (if statement error: failed to run [ ! -e "/run/cos/recovery_mode" ] && [ ! -e "/run/cos/autoreset_mode" ] && [ ! -e "/run/cos/uki_install_mode" ]: exit status 1)' stage name: Rootfs Layout Settings.Layout configuration for active/passive mode
+2026-12-21T13:03:35Z WRN [1] (conditional) Skip 'Skipping stage (if statement error: failed to run [ -e "/run/cos/recovery_mode" ] || [ -e "/run/cos/autoreset_mode" ]: exit status 1)' stage name: Rootfs Layout Settings.Layout configuration for recovery/autoreset mode
+2026-12-21T13:03:35Z INF [1] Processing stage step 'Rootfs Layout Settings.Layout configuration for UKI installer'. ( commands: 0, files: 0, ... )
+2026-12-21T13:03:35Z INF [1] Running layout plugin
+2026-12-21T13:03:35Z INF [1] Processing stage step 'Rootfs Layout Settings.Mask the commit service to avoid systemd messing with machine-id'. ( commands: 0, files: 0, ... )
+2026-12-21T13:03:35Z INF [1] Running layout plugin
+2026-12-21T13:03:35Z WRN [1] (conditional) Skip 'Skipping stage (if statement error: failed to run [ ! -f "/run/cos/recovery_mode" ] && [ ! -e "/run/cos/uki_install_mode" ] && [ ! -e "/run/cos/autoreset_mode" ]: exit status 1)' stage name: Extra binds for specific distros.Extra layout configuration for active/passive mode (Ubuntu/Debian)
+2026-12-21T13:03:35Z INF [1] Done executing stage 'rootfs'
+
+2026-12-21T13:03:35Z INF [1] Running stage: rootfs.after
+
+2026-12-21T13:03:35Z WRN [1] (conditional) Skip 'Skipping stage (if statement error: failed to run [ -r /run/cos/custom-layout.env ] && [ ! -f "/run/cos/recovery_mode" ] && [ ! -f /run/cos/live_mode ]: exit status 1)' stage name: Rootfs Layout Settings.add custom bind and ephemeral mounts to /run/cos/cos-layout.env
+2026-12-21T13:03:35Z WRN [1] (conditional) Skip 'Skipping stage (if statement error: failed to run [ ! -f /run/cos/recovery_mode ] && [ ! -f /run/cos/live_mode ] && [ ! -f /run/cos/write_protected ]: exit status 1)' stage name: Rootfs Layout Settings.Grow persistent
+2026-12-21T13:03:35Z INF [1] Done executing stage 'rootfs.after'
+
+2026-12-21T13:03:35Z INF [1] Running stage: rootfs.before
+
+2026-12-21T13:03:35Z INF [1] Done executing stage 'rootfs.before'
+
+2026-12-21T13:03:35Z INF [1] Running stage: rootfs
+
+2026-12-21T13:03:35Z INF [1] Done executing stage 'rootfs'
+
+2026-12-21T13:03:35Z INF [1] Running stage: rootfs.after
+
+2026-12-21T13:03:35Z INF [1] Done executing stage 'rootfs.after'
+
+2026-12-21T13:03:35Z WRN stage completed with errors error="1 error occurred:\n\t* no metadata/userdata found\n\n" stage=rootfs
+[    6.267173] overlayfs: "xino" feature enabled using 2 upper inode bits.
+[    6.268157] overlayfs: "xino" feature enabled using 2 upper inode bits.
+[    6.268832] overlayfs: "xino" feature enabled using 2 upper inode bits.
+[    6.269017] overlayfs: "xino" feature enabled using 2 upper inode bits.
+2026-12-21T13:03:35Z [[    6.314918] evm: overlay not supported
+32mINF Running initramfs stage
+2026-12-21T13:03:35Z INF [1] Running stage: initramfs.before
+
+2026-12-21T13:03:35Z WRN [1] (conditional) Skip 'Skipping stage (if statement error: failed to run [ -d /oem/userdata ] && [ ! -d /oem/95_userdata ] && [ ! -f /run/cos/write_protected ]: exit status 1)' stage name: Datasource handling.Move old datasource to new location
+2026-12-21T13:03:35Z WRN [1] (conditional) Skip 'Skipping stage (if statement error: failed to run [ -d /oem/userdata ] && [ -d /oem/95_userdata ] && [ ! -f /run/cos/write_protected ]: exit status 1)' stage name: Datasource handling.Remove old userdata
+2026-12-21T13:03:35Z INF [1] Processing stage step 'Datasource handling.Pull data from provider'. ( commands: 0, files: 0, ... )
+2026-12-21T13:03:35Z ERR [1] Error on file /system/oem/00_datasource.yaml on stage Pull data from provider: no metadata/userdata found
+2026-12-21T13:03:35Z INF [1] Running layout plugin
+2026-12-21T13:03:35Z INF [1] Processing stage step 'Datasource handling.3'. ( commands: 0, files: 1, ... )
+2026-12-21T13:03:35Z INF [1] Running layout plugin
+2026-12-21T13:03:35Z WRN [1] (conditional) Skip 'Skipping stage (if statement error: failed to run [ -f "/proc/device-tree/model" ] && grep -i "Raspberry Pi" "/proc/device-tree/model": exit status 1)' stage name: RPI configs.Set a safe date before user creation for RPI without hardware clocks
+2026-12-21T13:03:35Z WRN [1] (conditional) Skip 'service manager doesn't match openrc' stage name: /system/oem/29_blacklist.yaml.Blacklist bpfilter on Alpine ( bug: https://github.com/kairos-io/kairos/issues/277 )
+2026-12-21T13:03:35Z WRN [1] (conditional) Skip 'Skipping stage (if statement error: failed to run [ -f "/proc/device-tree/model" ] && grep -i "Orin NX" "/proc/device-tree/model": exit status 1)' stage name: L4T RootFS Prep for Orin NX.Apply NVIDIA binaries
+2026-12-21T13:03:35Z INF [1] Done executing stage 'initramfs.before'
+
+2026-12-21T13:03:35Z INF [1] Running stage: initramfs
+
+2026-12-21T13:03:35Z INF [1] Processing stage step 'Rootfs Layout Settings.Create journalctl /var/log/journal dir'. ( commands: 0, files: 0, ... )
+2026-12-21T13:03:35Z INF [1] Running layout plugin
+2026-12-21T13:03:35Z WRN [1] (conditional) Skip 'Skipping stage (if statement error: failed to run [ ! -f "/run/cos/recovery_mode" ] && [ -s /usr/local/etc/machine-id ]: exit status 1)' stage name: Rootfs Layout Settings.Restore /etc/machine-id for systemd systems
+2026-12-21T13:03:35Z INF [1] Processing stage step 'Rootfs Layout Settings.Ensure /etc/machine-id for systemd systems'. ( commands: 1, files: 0, ... )
+2026-12-21T13:03:35Z INF [1] Running layout plugin
+2026-12-21T13:03:35Z WRN [1] (conditional) Skip 'service manager doesn't match openrc' stage name: Rootfs Layout Settings.Ensure /etc/machine-id for openrc systems
+2026-12-21T13:03:35Z WRN [1] (conditional) Skip 'Skipping stage (if statement error: failed to run [ -x /usr/bin/update-ca-trust ] && [ -n "$(ls -A /etc/pki/ca-trust/source/anchors 2>/dev/null)" ]: exit status 1)' stage name: Re-extract the CA trust store from the persisted anchors.Re-extract the Red Hat CA trust store
+2026-12-21T13:03:35Z WRN [1] (conditional) Skip 'Skipping stage (if statement error: failed to run [ -x /usr/sbin/update-ca-certificates ] && [ -n "$(ls -A /etc/pki/trust/anchors 2>/dev/null)" ]: exit status 1)' stage name: Re-extract the CA trust store from the persisted anchors.Re-extract the SUSE CA trust store
+2026-12-21T13:03:35Z INF [1] Processing stage step 'Restrict /etc/ssl/private.Restrict /etc/ssl/private to root'. ( commands: 1, files: 0, ... )
+2026-12-21T13:03:35Z INF [1] Running layout plugin
+2026-12-21T13:03:35Z INF [1] Processing stage step 'Start agent.0'. ( commands: 1, files: 1, ... )
+2026-12-21T13:03:35Z INF [1] Running layout plugin
+2026-12-21T13:03:35Z WRN [1] (conditional) Skip 'Skipping stage (if statement error: failed to run [ ! -f "/run/cos/recovery_mode" ] && [ ! -f "/run/cos/live_mode" ]: exit status 1)' stage name: Notify Kairos Plugins of Elemental Events.0
+2026-12-21T13:03:35Z INF [1] Processing stage step 'Default network configuration.Enable systemd-network config files for DHCP'. ( commands: 1, files: 2, ... )
+2026-12-21T13:03:35Z ERR [1] Error on file /system/oem/05_network.yaml on stage Enable systemd-network config files for DHCP: 1 error occurred:
+	* failed to run networkctl reload: exit status 1
+command output:
+Failed to connect to system bus: No such file or directory
+
+
+
+2026-12-21T13:03:35Z INF [1] Running layout plugin
+2026-12-21T13:03:35Z WRN [1] (conditional) Skip 'OnlyIfOs regex ([Oo]penSUSE.*|SUSE.*) doesn't match os name Ubuntu 24.04.5 LTS' stage name: Default network configuration.Disable NetworkManager and wicked
+2026-12-21T13:03:35Z INF [1] Processing stage step 'Default network configuration.Link /etc/resolv.conf to systemd resolv.conf'. ( commands: 1, files: 0, ... )
+2026-12-21T13:03:35Z INF [1] Running layout plugin
+2026-12-21T13:03:35Z WRN [1] (conditional) Skip 'OnlyIfOs regex (Fedora.*|CentOS.*|Rocky.*|AlmaLinux.*|Oracle.*Linux.*|Red.*Hat.*) doesn't match os name Ubuntu 24.04.5 LTS' stage name: Default network configuration.Enable systemd-networkd on the Red Hat family if available
+2026-12-21T13:03:35Z WRN [1] (conditional) Skip 'OnlyIfOs regex (Fedora.*|CentOS.*|Rocky.*|AlmaLinux.*|Oracle.*Linux.*|Red.*Hat.*) doesn't match os name Ubuntu 24.04.5 LTS' stage name: Default network configuration.Enable systemd-resolved on the Red Hat family if available
+2026-12-21T13:03:35Z WRN [1] (conditional) Skip 'Skipping stage (if statement error: failed to run [ -e "/run/cos/uki_boot_mode" ]: exit status 1)' stage name: Enable EFI assessment.Override systemd-boot services to enable RW on /efi partition
+2026-12-21T13:03:35Z WRN [1] (conditional) Skip 'Skipping stage (if statement error: failed to run [ -e "/run/cos/uki_boot_mode" ]: exit status 1)' stage name: Enable EFI assessment.Enable boot assessment
+2026-12-21T13:03:35Z INF [1] Processing stage step 'Default config.Generate host keys'. ( commands: 2, files: 0, ... )
+2026-12-21T13:03:36Z INF [1] Running layout plugin
+2026-12-21T13:03:36Z WRN [1] (conditional) Skip 'service manager doesn't match openrc' stage name: Create openrc services.Create OpenRC services
+2026-12-21T13:03:36Z WRN [1] (conditional) Skip 'service manager doesn't match openrc' stage name: Create openrc services.Enable OpenRC services
+2026-12-21T13:03:36Z WRN [1] (conditional) Skip 'service manager doesn't match openrc' stage name: Create openrc services.Create the OpenRC kairos-agent service
+2026-12-21T13:03:36Z WRN [1] (conditional) Skip 'service manager doesn't match openrc' stage name: Create openrc services.Enable the OpenRC kairos-agent service
+2026-12-21T13:03:36Z INF [1] Processing stage step 'Default config.Default systemd config'. ( commands: 1, files: 0, ... )
+2026-12-21T13:03:36Z INF [1] Running layout plugin
+2026-12-21T13:03:36Z INF [1] Processing stage step 'Default config.Enable logrotate timer where the unit exists'. ( commands: 0, files: 0, ... )
+2026-12-21T13:03:36Z INF [1] Running layout plugin
+2026-12-21T13:03:36Z INF [1] Processing stage step 'Default config.Create systemd services'. ( commands: 0, files: 5, ... )
+2026-12-21T13:03:36Z INF [1] Running layout plugin
+2026-12-21T13:03:36Z WRN [1] (conditional) Skip 'Skipping stage (if statement error: failed to run [ -e "/run/cos/uki_boot_mode" ]: exit status 1)' stage name: Default config.Override systemd-tpm2-setup/systemd-pcrproduct with temporary RW under /efi
+2026-12-21T13:03:36Z INF [1] Processing stage step 'Default config.Enable systemd services'. ( commands: 4, files: 0, ... )
+2026-12-21T13:03:36Z INF [1] Running layout plugin
+2026-12-21T13:03:36Z INF [1] Processing stage step 'Default user, permissions and serial login.Setup groups.0'. ( commands: 0, files: 0, ... )
+2026-12-21T13:03:36Z INF [1] Running layout plugin
+2026-12-21T13:03:36Z INF [1] Processing stage step 'Default user, permissions and serial login.Setup users.1'. ( commands: 0, files: 0, ... )
+2026-12-21T13:03:36Z INF [1] Running layout plugin
+2026-12-21T13:03:36Z INF [1] Processing stage step 'Default user, permissions and serial login.Set user password if running in live or uki.2'. ( commands: 0, files: 0, ... )
+2026-12-21T13:03:36Z INF [1] Running layout plugin
+2026-12-21T13:03:36Z INF [1] Processing stage step 'Default user, permissions and serial login.Setup sudo.3'. ( commands: 1, files: 1, ... )
+2026-12-21T13:03:36Z INF [1] Running layout plugin
+2026-12-21T13:03:36Z INF [1] Processing stage step 'Default user, permissions and serial login.Ensure runtime permission.4'. ( commands: 2, files: 0, ... )
+2026-12-21T13:03:36Z INF [1] Running layout plugin
+2026-12-21T13:03:36Z INF [1] Processing stage step 'Default user, permissions and serial login.Ensure runtime permission.5'. ( commands: 2, files: 0, ... )
+2026-12-21T13:03:36Z INF [1] Running layout plugin
+2026-12-21T13:03:36Z WRN [1] (conditional) Skip 'Skipping stage (if statement error: failed to run [ -f "/sys/firmware/devicetree/base/model" ] && grep -i jetson "/sys/firmware/devicetree/base/model"
+: exit status 1)' stage name: Nvidia jetson specific files.Create files
+2026-12-21T13:03:36Z INF [1] Processing stage step 'Root autologin.0'. ( commands: 0, files: 2, ... )
+2026-12-21T13:03:36Z INF [1] Running layout plugin
+2026-12-21T13:03:36Z WRN [1] (conditional) Skip 'service manager doesn't match openrc' stage name: Root autologin.Autologin on livecd for OpenRC
+2026-12-21T13:03:36Z WRN [1] (conditional) Skip 'Skipping stage (if statement error: failed to run [ ! -f "/run/cos/recovery_mode" ] && [ ! -f "/run/cos/autoreset_mode" ] && grep -q "selinux=1" /proc/cmdline: exit status 1)' stage name: SELinux.SELinux relabel unit
+2026-12-21T13:03:36Z WRN [1] (conditional) Skip 'Skipping stage (if statement error: failed to run [ ! -f "/run/cos/recovery_mode" ] && [ ! -f "/run/cos/autoreset_mode" ] && grep -q "selinux=1" /proc/cmdline: exit status 1)' stage name: SELinux.file_contexts.subs from state bind mounts
+2026-12-21T13:03:36Z INF [1] Processing stage step 'SELinux.Align /etc/selinux/config with active SELinux state'. ( commands: 1, files: 1, ... )
+2026-12-21T13:03:36Z INF [1] Running layout plugin
+2026-12-21T13:03:36Z INF [1] Processing stage step '/system/oem/31_hosts.yaml.Ensure persistent /etc/ directory'. ( commands: 0, files: 0, ... )
+2026-12-21T13:03:36Z INF [1] Running layout plugin
+2026-12-21T13:03:36Z INF [1] Processing stage step '/system/oem/31_hosts.yaml.Seed the persistent hosts file'. ( commands: 0, files: 1, ... )
+2026-12-21T13:03:36Z INF [1] Running layout plugin
+2026-12-21T13:03:36Z INF [1] Processing stage step '/system/oem/31_hosts.yaml.Ensure persistent hosts file'. ( commands: 2, files: 0, ... )
+2026-12-21T13:03:36Z INF [1] Running layout plugin
+2026-12-21T13:03:36Z WRN [1] (conditional) Skip 'Skipping stage (if statement error: failed to run [ ! -f "/run/cos/recovery_mode" ] && [ -s "/usr/local/etc/hostname" ]: exit status 1)' stage name: /system/oem/31_hosts.yaml.Restore the saved hostname
+2026-12-21T13:03:36Z INF [1] Processing stage step '/system/oem/31_hosts.yaml.Seed a generated hostname'. ( commands: 0, files: 0, ... )
+2026-12-21T13:03:36Z INF [1] Running layout plugin
+2026-12-21T13:03:36Z INF [1] Processing stage step '/system/oem/31_hosts.yaml.Install the hostname save script'. ( commands: 0, files: 1, ... )
+2026-12-21T13:03:36Z INF [1] Running layout plugin
+2026-12-21T13:03:36Z INF [1] Processing stage step '/system/oem/31_hosts.yaml.Save the hostname on the persistent partition'. ( commands: 1, files: 0, ... )
+2026-12-21T13:03:36Z INF [1] Running layout plugin
+2026-12-21T13:03:36Z INF [1] Processing stage step '/system/oem/31_hosts.yaml.Create the hostname persistence units'. ( commands: 2, files: 2, ... )
+2026-12-21T13:03:36Z INF [1] Running layout plugin
+2026-12-21T13:03:36Z WRN [1] (conditional) Skip 'service manager doesn't match openrc' stage name: /system/oem/31_hosts.yaml.Create the OpenRC hostname persistence service
+2026-12-21T13:03:36Z INF [1] Processing stage step 'Profile extensions.Set KUBECONFIG to access k9s and kubectl'. ( commands: 0, files: 1, ... )
+2026-12-21T13:03:36Z INF [1] Running layout plugin
+2026-12-21T13:03:36Z INF [1] Processing stage step '/system/oem/34_cis_faillock_reset.yaml.0'. ( commands: 0, files: 0, ... )
+2026-12-21T13:03:36Z INF [1] Running layout plugin
+2026-12-21T13:03:36Z INF [1] Processing stage step '/system/oem/35_cis_boot.yaml.0'. ( commands: 0, files: 0, ... )
+2026-12-21T13:03:36Z INF [1] Running layout plugin
+2026-12-21T13:03:36Z WRN [1] (conditional) Skip 'Skipping stage (if statement error: failed to run grep -q "kairos.remote_recovery_mode" /proc/cmdline
+: exit status 1)' stage name: Start recovery on tty1.Starts kairos-recovery and generate a temporary pass
+2026-12-21T13:03:36Z WRN [1] (conditional) Skip 'Skipping stage (if statement error: failed to run grep -q "kairos.remote_recovery_mode" /proc/cmdline: exit status 1)' stage name: Start recovery on tty1.Starts kairos-recovery for openRC based systems
+2026-12-21T13:03:36Z WRN [1] (conditional) Skip 'Skipping stage (if statement error: failed to run (grep -q "kairos.reset" /proc/cmdline || [ -f /run/cos/autoreset_mode ])
+: exit status 1)' stage name: Start reset on tty1.Starts kairos-reset for systemd based systems
+2026-12-21T13:03:36Z WRN [1] (conditional) Skip 'Skipping stage (if statement error: failed to run grep -q "kairos.reset" /proc/cmdline: exit status 1)' stage name: Start reset on tty1.Starts kairos-reset for openRC-based systems
+2026-12-21T13:03:36Z WRN [1] (conditional) Skip 'Skipping stage (if statement error: failed to run [ -f /run/cos/install_mode ]
+: exit status 1)' stage name: Start installer on tty1..0
+2026-12-21T13:03:36Z WRN [1] (conditional) Skip 'Skipping stage (if statement error: failed to run [ -f /run/cos/install_mode ]
+: exit status 1)' stage name: Start installer on tty1..1
+2026-12-21T13:03:36Z INF [1] Processing stage step 'Start installer on tty1..2'. ( commands: 6, files: 1, ... )
+2026-12-21T13:03:36Z ERR [1] Error on file /system/oem/52_installer.yaml on stage : 1 error occurred:
+	* failed to run systemctl stop getty@tty1: exit status 1
+command output:
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to bus: Host is down
+
+
+
+2026-12-21T13:03:36Z INF [1] Running layout plugin
+2026-12-21T13:03:36Z WRN [1] (conditional) Skip 'service manager doesn't match openrc' stage name: Start installer on tty1..3
+2026-12-21T13:03:36Z WRN [1] (conditional) Skip 'Skipping stage (if statement error: failed to run [ -e "/run/cos/uki_boot_mode" ] && [ ! -e "/run/cos/recovery_mode" ] && [ ! -e "/run/cos/autoreset_mode" ]: exit status 1)' stage name: sysext and confext configuration.systemd-sysext/confext uki config
+2026-12-21T13:03:36Z INF [1] Processing stage step 'sysext and confext configuration.systemd-sysext/confext config'. ( commands: 0, files: 2, ... )
+2026-12-21T13:03:36Z INF [1] Running layout plugin
+2026-12-21T13:03:36Z INF [1] Processing stage step 'sysext and confext configuration.systemd-sysext set hierarchy system-wide'. ( commands: 0, files: 1, ... )
+2026-12-21T13:03:36Z INF [1] Running layout plugin
+2026-12-21T13:03:36Z INF [1] Processing stage step 'sysext and confext configuration.systemd-sysext initramfs settings'. ( commands: 0, files: 0, ... )
+2026-12-21T13:03:36Z INF [1] Running layout plugin
+2026-12-21T13:03:36Z INF [1] Processing stage step 'sysext and confext configuration.systemd-confext initramfs settings'. ( commands: 0, files: 0, ... )
+2026-12-21T13:03:36Z INF [1] Running layout plugin
+2026-12-21T13:03:36Z INF [1] Done executing stage 'initramfs'
+
+2026-12-21T13:03:36Z INF [1] Running stage: initramfs.after
+
+2026-12-21T13:03:36Z INF [1] Processing stage step 'Fonts fix for ubuntu QR code display.setup console fonts'. ( commands: 1, files: 1, ... )
+2026-12-21T13:03:36Z INF [1] Running layout plugin
+2026-12-21T13:03:36Z WRN [1] (conditional) Skip 'Skipping stage (if statement error: failed to run [ ! -f /run/cos/live_mode ]: exit status 1)' stage name: Default user, permissions and serial login.Enable serial login for alpine
+2026-12-21T13:03:36Z INF [1] Done executing stage 'initramfs.after'
+
+2026-12-21T13:03:36Z INF [1] Running stage: initramfs.before
+
+2026-12-21T13:03:36Z INF [1] Done executing stage 'initramfs.before'
+
+2026-12-21T13:03:36Z INF [1] Running stage: initramfs
+
+2026-12-21T13:03:36Z INF [1] Done executing stage 'initramfs'
+
+2026-12-21T13:03:36Z INF [1] Running stage: initramfs.after
+
+2026-12-21T13:03:36Z INF [1] Done executing stage 'initramfs.after'
+
+2026-12-21T13:03:36Z WRN stage completed with errors error="3 errors occurred:\n\t* no metadata/userdata found\n\t* failed to run networkctl reload: exit status 1\ncommand output:\nFailed to connect to system bus: No such file or directory\n\n\t* failed to run systemctl stop getty@tty1: exit status 1\ncommand output:\nSystem has not been booted with systemd as init system (PID 1). Can't operate.\nFailed to connect to bus: Host is down\n\n\n" stage=initramfs
+2026-12-21T13:03:36Z INF 1.
+ <init> (background: false) (weak: false) (run: false)
+2.
+ <uki-base-mounts> (background: false) (weak: false) (run: true)
+3.
+ <create-sentinel> (background: false) (weak: false) (run: true)
+ <uki-tpm-modules> (background: false) (weak: false) (run: true)
+4.
+ <uki-pivot-to-sysroot> (background: false) (weak: false) (run: true)
+5.
+ <uki-kernel-modules> (background: false) (weak: false) (run: true)
+6.
+ <uki-udev> (background: false) (weak: false) (run: true)
+7.
+ <uki-network> (background: false) (weak: false) (run: true)
+ <mount-esp> (background: false) (weak: false) (run: true)
+ <extract-certs> (background: false) (weak: false) (run: true)
+ <mount-livecd> (background: false) (weak: false) (run: true)
+8.
+ <uki-unlock> (background: false) (weak: false) (run: true)
+9.
+ <mount-oem> (background: false) (weak: true) (run: true)
+10.
+ <rootfs-hook> (background: false) (weak: false) (run: true)
+11.
+ <load-config> (background: false) (weak: false) (run: true)
+12.
+ <mount-base-overlay> (background: false) (weak: false) (run: true)
+ <custom-mount> (background: false) (weak: false) (run: true)
+13.
+ <overlay-mount> (background: false) (weak: false) (run: true)
+14.
+ <mount-bind> (background: false) (weak: false) (run: true)
+15.
+ <uki-transition-sysext> (background: false) (weak: false) (run: true)
+ <quarantine-stale-units> (background: false) (weak: false) (run: true)
+ <write-fstab> (background: false) (weak: false) (run: true)
+16.
+ <enable-sysext-confext> (background: false) (weak: false) (run: true)
+17.
+ <initramfs-hook> (background: false) (weak: true) (run: true)
+18.
+ <uki-init> (background: false) (weak: true) (run: false)
+
+[    7.847661] systemd[1]: Inserted module 'autofs4'
+[    7.874994] systemd[1]: systemd 255.4-1ubuntu8.19 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBFDISK +PCRE2 -PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD -BPF_FRAMEWORK -XKBCOMMON +UTMP +SYSVINIT default-hierarchy=unified)
+[    7.875829] systemd[1]: Detected virtualization kvm.
+[    7.875928] systemd[1]: Detected architecture x86-64.
+
+Welcome to Ubuntu 24.04.5 LTS!
+
+[    7.934759] systemd[1]: Queued start job for default target multi-user.target.
+[    7.946074] systemd[1]: Created slice system-modprobe.slice - Slice /system/modprobe.
+[  OK  ] Created slice system-modprobe.slice - Slice /system/modprobe.
+[    7.947427] systemd[1]: Created slice system-serial\x2dgetty.slice - Slice /system/serial-getty.
+[  OK  ] Created slice system-serial\x2dget…slice - Slice /system/serial-getty.
+[    7.948415] systemd[1]: Created slice user.slice - User and Session Slice.
+[  OK  ] Created slice user.slice - User and Session Slice.
+[  OK  ] Started systemd-ask-password-conso…equests to Console Directory Watch.[    7.949192] systemd[1]: Started systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch.
+
+[  OK  ] Started systemd-ask-password-wall.…d Requests to Wall Directory Watch.[    7.950233] systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+
+[  OK  ] Set up automount proc-sys-fs-binfm…ormats File System Automount Point.[    7.951745] systemd[1]: Set up automount proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point.
+
+[    7.953123] systemd[1]: Reached target cryptsetup.target - Local Encrypted Volumes.
+[  OK  ] Reached target cryptsetup.target - Local Encrypted Volumes.
+[    7.954214] systemd[1]: Reached target integritysetup.target - Local Integrity Protected Volumes.
+[  OK  ] Reached target integritysetup.targ… Local Integrity Protected Volumes.
+[    7.955442] systemd[1]: Reached target slices.target - Slice Units.
+[  OK  ] Reached target slices.target - Slice Units.
+[    7.956390] systemd[1]: Reached target swap.target - Swaps.
+[  OK  ] Reached target swap.target - Swaps.
+[    7.957222] systemd[1]: Reached target veritysetup.target - Local Verity Protected Volumes.
+[  OK  ] Reached target veritysetup.target - Local Verity Protected Volumes.
+[  OK  ] Listening on dm-event.socket - Device-mapper event daemon FIFOs.[    7.958614] systemd[1]: Listening on dm-event.socket - Device-mapper event daemon FIFOs.
+
+[    7.960321] systemd[1]: Listening on lvm2-lvmpolld.socket - LVM2 poll daemon socket.
+[  OK  ] Listening on lvm2-lvmpolld.socket - LVM2 poll daemon socket.
+[  OK  ] Listening on multipathd.socket - multipathd control socket.[    7.961746] systemd[1]: Listening on multipathd.socket - multipathd control socket.
+
+[    7.966353] systemd[1]: Listening on rpcbind.socket - RPCbind Server Activation Socket.
+[  OK  ] Listening on rpcbind.socket - RPCbind Server Activation Socket.
+[  OK  ] Listening on systemd-initctl.socke…- initctl Compatibility Named Pipe.
+[    7.967588] systemd[1]: Listening on systemd-initctl.socket - initctl Compatibility Named Pipe.
+[    7.968607] systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
+[  OK  ] Listening on systemd-journald-dev-…socket - Journal Socket (/dev/log).
+[  OK  ] Listening on systemd-journald.socket - Journal Socket.[    7.970124] systemd[1]: Listening on systemd-journald.socket - Journal Socket.
+
+[    7.971379] systemd[1]: Listening on systemd-networkd.socket - Network Service Netlink Socket.
+[  OK  ] Listening on systemd-networkd.socket - Network Service Netlink Socket.
+[  OK  ] Listening on systemd-pcrextend.socket - TPM2 PCR Extension (Varlink).
+[    7.973556] systemd[1]: Listening on systemd-pcrextend.socket - TPM2 PCR Extension (Varlink).
+[    7.975202] systemd[1]: Listening on systemd-udevd-control.socket - udev Control Socket.
+[  OK  ] Listening on systemd-udevd-control.socket - udev Control Socket.
+[  OK  ] Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+[    7.976538] systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+         Mounting dev-hugepages.mount - Huge Pages File System...
+[    7.983632] systemd[1]: Mounting dev-hugepages.mount - Huge Pages File System...
+         Mounting dev-mqueue.mount - POSIX Message Queue File System...
+[    7.985734] systemd[1]: Mounting dev-mqueue.mount - POSIX Message Queue File System...
+         Mountin[    7.987802] systemd[1]: Mounting sys-kernel-tracing.mount - Kernel Trace File System...
+g sys-kernel-tracing.mount - Kernel Trace File System...
+[    7.990414] systemd[1]: Starting systemd-journald.service - Journal Service...
+         Starting systemd-journald.service - Journal Service...
+[    7.991536] systemd[1]: auth-rpcgss-module.service - Kernel Module supporting RPCSEC_GSS was skipped because of an unmet condition check (ConditionPathExists=/etc/krb5.keytab).
+[    7.992685] systemd[1]: Starting keyboard-setup.service - Set the console keyboard layout...
+         Starting keyboard-setup.service - Set the console keyboard layout...
+         Starting kmod-static-nodes.service…eate List of Static Device Nodes...
+[    7.994992] systemd[1]: Starting kmod-static-nodes.service - Create List of Static Device Nodes...
+[    7.996678] systemd[1]: Starting lvm2-monitor.service - Monitoring of LVM2 mirrors, snapshots etc. using dmeventd or progress polling...
+         Starting lvm2-monitor.service - Mo…ing dmeventd or progress polling...
+[    7.999541] systemd[1]: Starting modprobe@configfs.service - Load Kernel Module configfs...
+         Starting modprobe@configfs.service - Load Kernel Module configfs...
+[    8.002661] systemd[1]: Starting modprobe@dm_mod.service - Load Kernel Module dm_mod...
+[    8.003876] systemd-journald[633]: Collecting audit messages is disabled.
+         Starting modprobe@dm_mod.service - Load Kernel Module dm_mod...
+[    8.007184] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+         Starting modprobe@drm.service - Load Kernel Module drm...
+[    8.011079] systemd[1]: Starting modprobe@efi_pstore.service - Load Kernel Module efi_pstore...
+         Starting modprobe@efi_pstore.servi… - Load Kernel Module efi_pstore...
+[    8.012984] systemd[1]: Starting modprobe@fuse.service - Load Kernel Module fuse...
+         Starting modprobe@fuse.service - Load Kernel Module fuse...
+         Starting modprobe@loop.service - Load Kernel Module loop...
+[    8.015566] pstore: Using crash dump compression: deflate
+[    8.015716] systemd[1]: Starting modprobe@loop.service - Load Kernel Module loop...
+[    8.019237] systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+         Starting systemd-modules-load.service - Load Kernel Modules...
+[    8.024049] pstore: Registered efi_pstore as persistent store backend
+[    8.026231] systemd[1]: Starting systemd-network-generator.service - Generate network units from Kernel command line...
+         Starting systemd-network-generator…k units from Kernel command line...
+         Starting systemd-pcrmachine.servic… TPM2 PCR Machine ID Measurement...[    8.028812] systemd[1]: Starting systemd-pcrmachine.service - TPM2 PCR Machine ID Measurement...
+
+[    8.030927] systemd[1]: Starting systemd-remount-fs.service - Remount Root and Kernel File Systems...
+         Starting systemd-remount-fs.servic…unt Root and Kernel File Systems...
+[    8.034451] systemd[1]: Starting systemd-tpm2-setup-early.service - TPM2 SRK Setup (Early)...
+         Starting systemd-tpm2-setup-early.service - TPM2 SRK Setup (Early)...
+[    8.036157] systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+         Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+[    8.038204] systemd[1]: Started systemd-journald.service - Journal Service.
+[  OK  ] Started systemd-journald.service - Journal Service.
+[  OK  ] Mounted dev-hugepages.mount - Huge Pages File System.
+[  OK  ] Mounted dev-mqueue.mount - POSIX Message Queue File System.
+[  OK  ] Mounted sys-kernel-tracing.mount - Kernel Trace File System.
+[  OK  ] Finished keyboard-setup.service - Set the console keyboard layout.
+[  OK  ] Finished kmod-static-nodes.service…Create List of Static Device Nodes.
+[  OK  ] Finished lvm2-monitor.service - Mo…using dmeventd or progress polling.
+[  OK  ] Finished modprobe@configfs.service - Load Kernel Module configfs.
+[  OK  ] Finished modprobe@dm_mod.service - Load Kernel Module dm_mod.
+[  OK  ] Finished modprobe@drm.service - Load Kernel Module drm.
+[  OK  ] Finished modprobe@efi_pstore.service - Load Kernel Module efi_pstore.
+[  OK  ] Finished modprobe@fuse.service - Load Kernel Module fuse.
+[  OK  ] Finished modprobe@loop.service - Load Kernel Module loop.
+[  OK  ] Finished systemd-modules-load.service - Load Kernel Modules.
+[  OK  ] Finished systemd-network-generator…ork units from Kernel command line.
+[  OK  ] Finished systemd-remount-fs.servic…mount Root and Kernel File Systems.
+[  OK  ] Reached target network-pre.target - Preparation for Network.
+         Mounting sys-fs-fuse-connections.mount - FUSE Control File System...
+         Mounting sys-kernel-config.mount - Kernel Configuration File System...
+         Starting multipathd.service - Devi…pper Multipath Device Controller...
+         Starting systemd-journal-flush.ser…sh Journal to Persistent Storage...
+         Starting systemd-random-seed.service - Load/Save OS Random Seed...
+         Startin[    8.066095] systemd-journald[633]: Received client request to flush runtime journal.
+g systemd-sysctl.service - Apply Kernel Variables...
+         Starting systemd-tmpfiles-setup-de… Device Nodes in /dev gracefully...
+[  OK  ] Finished systemd-udev-trigger.service - Coldplug All udev Devices.
+[  OK  ] Mounted sys-fs-fuse-connections.mount - FUSE Control File System.
+[  OK  ] Mounted sys-kernel-config.mount - Kernel Configuration File System.
+[  OK  ] Finished systemd-journal-flush.ser…lush Journal to Persistent Storage.
+[  OK  ] Finished systemd-pcrmachine.service - TPM2 PCR Machine ID Measurement.
+[  OK  ] Finished systemd-random-seed.service - Load/Save OS Random Seed.
+[  OK  ] Finished systemd-sysctl.service - Apply Kernel Variables.
+[  OK  ] Finished systemd-tmpfiles-setup-de…ic Device Nodes in /dev gracefully.
+[  OK  ] Started multipathd.service - Devic…Mapper Multipath Device Controller.
+         Starting systemd-sysusers.service - Create System Users...
+         Starting systemd-udev-settle.servi…o Complete Device Initialization...
+[  OK  ] Finished systemd-sysusers.service - Create System Users.
+         Starting systemd-tmpfiles-setup-de…eate Static Device Nodes in /dev...
+[  OK  ] Finished systemd-tmpfiles-setup-de…Create Static Device Nodes in /dev.
+[  OK  ] Reached target local-fs-pre.target…Preparation for Local File Systems.
+[  OK  ] Reached target machines.target - Containers.
+         Starting systemd-udevd.service - R…ager for Device Events and Files...
+[  OK  ] Finished systemd-tpm2-setup-early.service - TPM2 SRK Setup (Early).
+         Starting systemd-tpm2-setup.service - TPM2 SRK Setup...
+[  OK  ] Finished systemd-tpm2-setup.service - TPM2 SRK Setup.
+[  OK  ] Started systemd-udevd.service - Ru…anager for Device Events and Files.
+         Starting systemd-networkd.service - Network Configuration...
+[  OK  ] Started systemd-networkd.service - Network Configuration.
+         Starting systemd-networkd-wait-onl…ait for Network to be Configured...
+[  OK  ] Listening on systemd-rfkill.socket…ll Switch Status /dev/rfkill Watch.
+[  OK  ] Finished systemd-udev-settle.servi… To Complete Device Initialization.
+         Starting zfs-load-module.service - Install ZFS kernel module...
+[  OK  ] Finished zfs-load-module.service - Install ZFS kernel module.
+[  OK  ] Reached target zfs-import.target - ZFS pool import target.
+         Starting zfs-mount.service - Mount ZFS filesystems...
+         Starting zfs-volume-wait.service -… ZFS Volume (zvol) links in /dev...
+[  OK  ] Finished zfs-mount.service - Mount ZFS filesystems.
+[  OK  ] Reached target local-fs.target - Local File Systems.
+[  OK  ] Listening on systemd-sysext.socket…tension Image Management (Varlink).
+         Starting console-setup.service - Set console font and keymap...
+         Starting cos-setup-fs.service - cOS system after FS setup...
+         Starting ldconfig.service - Rebuild Dynamic Linker Cache...
+         Starting systemd-binfmt.service - Set Up Additional Binary Formats...
+         Starting systemd-boot-random-seed.…- Update Boot Loader Random Seed...
+         Starting systemd-tmpfiles-setup.se…e Volatile Files and Directories...
+[  OK  ] Finished zfs-volume-wait.service -…or ZFS Volume (zvol) links in /dev.
+[  OK  ] Reached target zfs-volumes.target - ZFS volumes are ready.
+[  OK  ] Finished ldconfig.service - Rebuild Dynamic Linker Cache.
+         Mounting proc-sys-fs-binfmt_misc.m…cutable File Formats File System...
+[  OK  ] Finished systemd-boot-random-seed.…e - Update Boot Loader Random Seed.
+[  OK  ] Finished systemd-tmpfiles-setup.se…ate Volatile Files and Directories.
+[  OK  ] Mounted proc-sys-fs-binfmt_misc.mo…xecutable File Formats File System.
+         Mounting run-rpc_pipefs.mount - RPC Pipe File System...
+         Starting auditd.service - Security Auditing Service...
+[  OK  ] Started haveged.service - Entropy …emon based on the HAVEGE algorithm.
+         Starting rpcbind.service - RPC bind portmap service...
+         Starting systemd-journal-catalog-u…ervice - Rebuild Journal Catalog...
+         Starting systemd-resolved.service - Network Name Resolution...
+         Starting systemd-timesyncd.service - Network Time Synchronization...
+[  OK  ] Started rpcbind.service - RPC bind portmap service.
+[  OK  ] Finished systemd-binfmt.service - Set Up Additional Binary Formats.
+[FAILED] Failed to start auditd.service - Security Auditing Service.
+See 'systemctl status auditd.service' for details.
+[  OK  ] Finished systemd-journal-catalog-u….service - Rebuild Journal Catalog.
+[  OK  ] Reached target rpcbind.target - RPC Port Mapper.
+         Starting systemd-update-done.service - Update is Completed...
+         Starting systemd-update-utmp.servi…ord System Boot/Shutdown in UTMP...
+[  OK  ] Mounted run-rpc_pipefs.mount - RPC Pipe File System.
+[  OK  ] Finished systemd-update-done.service - Update is Completed.
+[  OK  ] Reached target rpc_pipefs.target.
+[  OK  ] Reached target nfs-client.target - NFS client services.
+[  OK  ] Finished systemd-update-utmp.servi…ecord System Boot/Shutdown in UTMP.
+[  OK  ] Finished cos-setup-fs.service - cOS system after FS setup.
+[  OK  ] Started systemd-timesyncd.service - Network Time Synchronization.
+[  OK  ] Reached target time-set.target - System Time Set.
+[  OK  ] Started systemd-resolved.service - Network Name Resolution.
+[  OK  ] Reached target network.target - Network.
+[  OK  ] Reached target nss-lookup.target - Host and Network Name Lookups.
+[  OK  ] Reached target sysinit.target - System Initialization.
+[  OK  ] Started kairos-persist-hostname.pa…hostname for a name set at runtime.
+[  OK  ] Started apt-daily.timer - Daily apt download activities.
+[  OK  ] Started apt-daily-upgrade.timer - …y apt upgrade and clean activities.
+[  OK  ] Started cos-setup-reconcile.timer - cOS setup reconciler.
+[  OK  ] Started dpkg-db-backup.timer - Daily dpkg database backup timer.
+[  OK  ] Started e2scrub_all.timer - Period…Metadata Check for All Filesystems.
+[  OK  ] Started fstrim.timer - Discard unused filesystem blocks once a week.
+[  OK  ] Started logrotate.timer - Daily rotation of log files.
+[  OK  ] Started motd-news.timer - Message of the Day.
+[  OK  ] Started systemd-tmpfiles-clean.tim…y Cleanup of Temporary Directories.
+[  OK  ] Reached target paths.target - Path Units.
+[  OK  ] Reached target timers.target - Timer Units.
+[  OK  ] Listening on dbus.socket - D-Bus System Message Bus Socket.
+[  OK  ] Listening on iscsid.socket - Open-iSCSI iscsid Socket.
+[  OK  ] Listening on ssh.socket - OpenBSD Secure Shell server socket.
+[  OK  ] Reached target sockets.target - Socket Units.
+         Starting systemd-pcrphase-sysinit.…PM2 PCR Barrier (Initialization)...
+         Starting auditd.service - Security Auditing Service...
+[FAILED] Failed to start auditd.service - Security Auditing Service.
+See 'systemctl status auditd.service' for details.
+[  OK  ] Finished systemd-pcrphase-sysinit.… TPM2 PCR Barrier (Initialization).
+[  OK  ] Reached target basic.target - Basic System.
+         Starting cos-setup-boot.service - cOS system configuration...
+         Starting dbus.service - D-Bus System Message Bus...
+         Starting e2scrub_reap.service - Re…ne ext4 Metadata Check Snapshots...
+[  OK  ] Started fail2ban.service - Fail2Ban Service.
+         Starting ssh.service - OpenBSD Secure Shell server...
+         Starting systemd-logind.service - User Login Management...
+         Starting zfs-share.service - ZFS file system shares...
+[  OK  ] Started dbus.service - D-Bus System Message Bus.
+[  OK  ] Finished zfs-share.service - ZFS file system shares.
+[  OK  ] Reached target zfs.target - ZFS startup target.
+         Starting auditd.service - Security Auditing Service...
+[  OK  ] Finished e2scrub_reap.service - Re…line ext4 Metadata Check Snapshots.
+[FAILED] Failed to start auditd.service - Security Auditing Service.
+See 'systemctl status auditd.service' for details.
+[  OK  ] Started ssh.service - OpenBSD Secure Shell server.
+[  OK  ] Started systemd-logind.service - User Login Management.
+[  OK  ] Finished console-setup.service - Set console font and keymap.
+         Starting auditd.service - Security Auditing Service...
+[FAILED] Failed to start auditd.service - Security Auditing Service.
+See 'systemctl status auditd.service' for details.
+[  OK  ] Finished cos-setup-boot.service - cOS system configuration.
+[  OK  ] Finished systemd-networkd-wait-onl… Wait for Network to be Configured.
+[  OK  ] Reached target network-online.target - Network is Online.
+         Starting cos-setup-network.service - cOS setup after network...
+         Starting iscsid.service - iSCSI initiator daemon (iscsid)...
+         Starting rpc-statd-notify.service - Notify NFS peers of a restart...
+[  OK  ] Started iscsid.service - iSCSI initiator daemon (iscsid).
+[  OK  ] Started rpc-statd-notify.service - Notify NFS peers of a restart.
+[  OK  ] Reached target remote-fs-pre.targe…reparation for Remote File Systems.
+[  OK  ] Reached target remote-fs.target - Remote File Systems.
+[  OK  ] Finished blk-availability.service - Availability of block devices.
+         Starting systemd-pcrphase.service - TPM2 PCR Barrier (User)...
+         Starting auditd.service - Security Auditing Service...
+[  OK  ] Finished systemd-pcrphase.service - TPM2 PCR Barrier (User).
+         Starting systemd-user-sessions.service - Permit User Sessions...
+[FAILED] Failed to start auditd.service - Security Auditing Service.
+See 'systemctl status auditd.service' for details.
+[  OK  ] Finished systemd-user-sessions.service - Permit User Sessions.
+[  OK  ] Started serial-getty@ttyS0.service - Serial Getty on ttyS0.
+[  OK  ] Reached target getty.target - Login Prompts.
+         Starting setvtrgb.service - Set console scheme...
+[  OK  ] Finished setvtrgb.service - Set console scheme.
+[FAILED] Failed to start auditd.service - Security Auditing Service.
+See 'systemctl status auditd.service' for details.
+[  OK  ] Finished cos-setup-network.service - cOS setup after network.
+[  OK  ] Started kairos-agent.service - kairos agent.
+[  OK  ] Reached target multi-user.target - Multi-User System.
+         Starting kairos-interactive.service - kairos interactive-installer...
+         Starting systemd-update-utmp-runle…- Record Runlevel Change in UTMP...
+[  OK  ] Finished systemd-update-utmp-runle…e - Record Runlevel Change in UTMP.
+
+Ubuntu 24.04.5 LTS kairos-334b ttyS0
+
+kairos-334b login: root (automatic login)
+
+Welcome to Ubuntu 24.04.5 LTS (GNU/Linux 7.0.0-44-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+This system has been minimized by removing packages and content that are
+not required on a system that users do not log into.
+
+To restore this content, you can run the 'unminimize' command.
+
+The programs included with the Ubuntu system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Ubuntu comes with ABSOLUTELY NO WARRANTY, to the extent permitted by
+applicable law.
+
+Welcome to Kairos!
+
+Refer to https://kairos.io for documentation.
+
+The programs included with the Ubuntu system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Ubuntu comes with ABSOLUTELY NO WARRANTY, to the extent permitted by
+applicable law.
+
+root@kairos-334b:~# 
+root@kairos-334b:~# echo BEG""_71bc8e46; true
+BEG_71bc8e46
+root@kairos-334b:~# echo END""_71bc8e46:$?
+END_71bc8e46:0
+root@kairos-334b:~# echo BEG""_cc47e0a1; mkdir -p /run/qa
+BEG_cc47e0a1
+root@kairos-334b:~# echo END""_cc47e0a1:$?
+END_cc47e0a1:0
+root@kairos-334b:~# 
+root@kairos-334b:~# echo BEG""_a8a5c1c0; cat > /run/qa/user.yaml <<'EOF'
+> #cloud-config
+> install:
+>   device: /dev/vda
+>   reboot: false
+>   poweroff: false
+> users:
+>   - name: kairos
+>     groups: [admin]
+> EOF
+BEG_a8a5c1c0
+root@kairos-334b:~# echo END""_a8a5c1c0:$?
+END_a8a5c1c0:0
+root@kairos-334b:~# echo BEG""_e57661a7; : > /var/log/qa-provider.log; 
+BEG_e57661a7
+root@kairos-334b:~# echo END""_e57661a7:$?
+END_e57661a7:0
+root@kairos-334b:~# echo BEG""_d10ac1c1; umount /run/qa/oem 2>/dev/null;  kairos-agent manual-install /run/qa/user.yaml > /run/qa/mi-plain.log 2>&1; echo install-rc=$?; tail -n 12 /run/qa/mi-plain.log
+BEG_d10ac1c1
+install-rc=0
+
+2026-12-21T13:04:12Z INF Done executing stage 'kairos-uki-install.after.before'
+
+2026-12-21T13:04:12Z INF Running stage: kairos-uki-install.after
+
+2026-12-21T13:04:12Z INF Done executing stage 'kairos-uki-install.after'
+
+2026-12-21T13:04:12Z INF Running stage: kairos-uki-install.after.after
+
+2026-12-21T13:04:12Z INF Done executing stage 'kairos-uki-install.after.after'
+
+2026-12-21T13:04:12Z INF Unmounting disk partitions
+root@kairos-334b:~# echo END""_d10ac1c1:$?
+END_d10ac1c1:0
+root@kairos-334b:~# echo BEG""_306fcf67; cat /var/log/qa-provider.log | cut -c1-600
+BEG_306fcf67
+13:03:50 EVENT=agent.install PAYLOAD={"name":"agent.install","data":"{\"token\":\"\",\"config\":\"#cloud-config\n\n# Sources:\n# - reader\n# - reader\n# - reader\n# - cmdline\n\ninstall:\n    device: /dev/vda\n    poweroff: false\n    reboot: false\nusers:\n    - groups:\n        - admin\n      name: kairos\n\",\"type\":\"manual\"}","file":""}
+13:03:50 EVENT=agent.install TYPE=manual MODE=ok
+root@kairos-334b:~# echo END""_306fcf67:$?
+END_306fcf67:0
+root@kairos-334b:~# echo BEG""_a640dd7f; mkdir -p /run/qa/oem; umount /run/qa/oem 2>/dev/null; D=$(lsblk -rno PATH,LABEL /dev/vda | awk '$2=="COS_OEM_LUKS"{print $1}'); if [ -n "$D" ]; then echo luks-oem-unlocked-with-tpm; /usr/lib/systemd/systemd-cryptsetup attach qaoem $D - tpm2-device=auto >/dev/null 2>&1; mount /dev/mapper/qaoem /run/qa/oem; else mount /dev/disk/by-label/COS_OEM /run/qa/oem; fi; ls /run/qa/oem && grep -n -E 'qa|hostname|provider|answer' /run/qa/oem/*.yaml; echo ---; cat /run/qa/oem/90_custom.yaml; umount /run/qa/oem; /usr/lib/systemd/systemd-cryptsetup detach qaoem >/dev/null 2>&1; true
+BEG_a640dd7f
+luks-oem-unlocked-with-tpm
+90_custom.yaml	lost+found
+13:qa_provider:
+17:        - hostname: qa-from-provider-manual
+18:          name: qa-provider-cc
+---
+#cloud-config
+
+# Sources:
+# - reader
+# - reader
+# - reader
+# - cmdline
+
+install:
+    device: /dev/vda
+    poweroff: false
+    reboot: false
+qa_provider:
+    type: manual
+stages:
+    initramfs:
+        - hostname: qa-from-provider-manual
+          name: qa-provider-cc
+users:
+    - groups:
+        - admin
+      name: kairos
+root@kairos-334b:~# echo END""_a640dd7f:$?
+END_a640dd7f:0
+root@kairos-334b:~# echo BEG""_aa558155; cat /run/qa/mi-plain.log | sed 's/\x1b\[[0-9;]*m//g'
+BEG_aa558155
+2026-12-21T13:03:50Z INF Kairos Agent version=v4.7.1-qa
+2026-12-21T13:03:50Z INF Kairos System version=v4.7.1-qa
+2026-12-21T13:03:50Z INF Boot Mode boot_mode=livecd_boot
+2026-12-21T13:03:50Z INF Boot in uki mode result=true
+2026-12-21T13:03:50Z INF Kairos Agent version=v4.7.1-qa
+2026-12-21T13:03:50Z INF Kairos System version=v4.7.1-qa
+2026-12-21T13:03:50Z INF Boot Mode boot_mode=livecd_boot
+2026-12-21T13:03:50Z INF Boot in uki mode result=true
+2026-12-21T13:03:50Z INF Setting image size to 15360MiB
+2026-12-21T13:03:50Z INF Running stage: kairos-uki-install.pre.before
+
+2026-12-21T13:03:50Z INF Done executing stage 'kairos-uki-install.pre.before'
+
+2026-12-21T13:03:50Z INF Running stage: kairos-uki-install.pre
+
+2026-12-21T13:03:50Z INF Done executing stage 'kairos-uki-install.pre'
+
+2026-12-21T13:03:50Z INF Running stage: kairos-uki-install.pre.after
+
+2026-12-21T13:03:50Z INF Done executing stage 'kairos-uki-install.pre.after'
+
+2026-12-21T13:03:50Z INF Running stage: kairos-uki-install.pre.before
+
+2026-12-21T13:03:50Z INF Done executing stage 'kairos-uki-install.pre.before'
+
+2026-12-21T13:03:50Z INF Running stage: kairos-uki-install.pre
+
+2026-12-21T13:03:50Z INF Done executing stage 'kairos-uki-install.pre'
+
+2026-12-21T13:03:50Z INF Running stage: kairos-uki-install.pre.after
+
+2026-12-21T13:03:50Z INF Done executing stage 'kairos-uki-install.pre.after'
+
+2026-12-21T13:03:50Z INF Partitioning device...
+2026-12-21T13:03:50Z INF Creating partition table for partition type gpt
+2026-12-21T13:03:50Z INF Created partition table for partition type gpt
+2026-12-21T13:03:51Z INF Mounting disk partitions
+2026-12-21T13:03:51Z INF Running before-install hook
+2026-12-21T13:03:51Z INF Running stage: before-install.before
+
+2026-12-21T13:03:51Z INF Done executing stage 'before-install.before'
+
+2026-12-21T13:03:51Z INF Running stage: before-install
+
+2026-12-21T13:03:51Z INF Done executing stage 'before-install'
+
+2026-12-21T13:03:51Z INF Running stage: before-install.after
+
+2026-12-21T13:03:51Z INF Done executing stage 'before-install.after'
+
+2026-12-21T13:03:51Z INF Running stage: before-install.before
+
+2026-12-21T13:03:51Z INF Done executing stage 'before-install.before'
+
+2026-12-21T13:03:51Z INF Running stage: before-install
+
+2026-12-21T13:03:51Z INF Done executing stage 'before-install'
+
+2026-12-21T13:03:51Z INF Running stage: before-install.after
+
+2026-12-21T13:03:51Z INF Done executing stage 'before-install.after'
+
+2026-12-21T13:03:51Z INF List of cloud inits to copy: [/tmp/kairos-install-config-xxx.yaml118396257]
+
+2026-12-21T13:03:51Z INF Starting copying cloud config file /tmp/kairos-install-config-xxx.yaml118396257 to /run/cos/oem/90_custom.yaml
+2026-12-21T13:03:51Z INF Finished copying cloud config file /tmp/kairos-install-config-xxx.yaml118396257 to /run/cos/oem/90_custom.yaml
+2026-12-21T13:03:51Z INF Copying /run/rootfsbase source to /run/cos/efi
+2026-12-21T13:03:51Z INF Starting rsync...
+2026-12-21T13:03:53Z INF Finished syncing
+2026-12-21T13:03:53Z INF Finished copying /run/rootfsbase into /run/cos/efi
+2026-12-21T13:03:56Z INF Setting default boot entry to cos
+2026-12-21T13:03:56Z INF Default boot entry set to cos
+2026-12-21T13:03:56Z INF Starting unified encryption flow
+2026-12-21T13:03:56Z INF Partitions to encrypt partitions=["COS_OEM","COS_PERSISTENT"]
+2026-12-21T13:03:56Z INF Using TPM with PCR policy for encryption (UKI mode)
+2026-12-21T13:03:56Z INF Systemd version check passed required=252 version=255
+2026-12-21T13:03:56Z INF TPM 2.0 device found at /dev/tpmrm0
+2026-12-21T13:03:56Z INF Using encryption method method="TPM with PCR policy"
+2026-12-21T13:03:56Z INF Backing up OEM partition before encryption
+2026-12-21T13:03:56Z INF OEM already mounted, using existing mount
+2026-12-21T13:03:56Z INF Starting rsync...
+2026-12-21T13:03:56Z INF Finished syncing
+2026-12-21T13:03:57Z INF OEM backup completed backup_path=/tmp/oem-backup-xxxx177744716
+2026-12-21T13:03:57Z INF Preparing to encrypt partition partition=COS_OEM
+2026-12-21T13:03:57Z INF Found device for label device=/dev/vda2 label=COS_OEM
+2026-12-21T13:03:57Z INF Preparing to encrypt partition partition=COS_PERSISTENT
+2026-12-21T13:03:57Z INF Found device for label device=/dev/vda3 label=COS_PERSISTENT
+2026-12-21T13:03:57Z INF Unmounting partition device=/dev/vda3 mountpoint=/run/cos/persistent
+2026-12-21T13:03:57Z INF Encrypting partitions method="TPM with PCR policy" partitions=["COS_OEM","COS_PERSISTENT"]
+2026-12-21T13:03:57Z INF Encrypting partition partition=COS_OEM
+2026-12-21T13:03:57Z INF Flushing filesystem buffers (sync)
+2026-12-21T13:03:57Z INF Waiting for udev to settle timeout=30000
+2026-12-21T13:03:57Z INF udevadm settle completed successfully
+2026-12-21T13:04:00Z INF Triggering udev events
+2026-12-21T13:04:00Z INF Flushing filesystem buffers (sync)
+2026-12-21T13:04:00Z INF Waiting for udev to settle timeout=30000
+2026-12-21T13:04:00Z INF udevadm settle completed successfully
+2026-12-21T13:04:01Z INF Successfully encrypted partition partition=COS_OEM
+2026-12-21T13:04:01Z INF Encrypting partition partition=COS_PERSISTENT
+2026-12-21T13:04:01Z INF Flushing filesystem buffers (sync)
+2026-12-21T13:04:01Z INF Waiting for udev to settle timeout=30000
+2026-12-21T13:04:01Z INF udevadm settle completed successfully
+2026-12-21T13:04:04Z INF Triggering udev events
+2026-12-21T13:04:04Z INF Flushing filesystem buffers (sync)
+2026-12-21T13:04:04Z INF Waiting for udev to settle timeout=30000
+2026-12-21T13:04:05Z INF udevadm settle completed successfully
+2026-12-21T13:04:06Z INF Successfully encrypted partition partition=COS_PERSISTENT
+2026-12-21T13:04:06Z INF Unlocking encrypted partitions method="TPM with PCR policy" partitions=["COS_OEM","COS_PERSISTENT"]
+2026-12-21T13:04:06Z INF Partition unlocked and verified partition=COS_OEM
+2026-12-21T13:04:07Z INF Partition unlocked and verified partition=COS_PERSISTENT
+2026-12-21T13:04:07Z INF All partitions unlocked successfully
+2026-12-21T13:04:07Z INF Restoring OEM partition from backup backup_path=/tmp/oem-backup-xxxx177744716
+2026-12-21T13:04:07Z INF Checking dmsetup for mapper device dmsetup_output="vda2\t(252, 0)\nvda3\t(252, 1)" label=COS_OEM looking_for=vda2 partition_path=/dev/mapper/vda2
+2026-12-21T13:04:07Z INF Comparing mapper names line="vda2\t(252, 0)" looking_for=vda2 mapper_name=vda2 matches=true
+2026-12-21T13:04:07Z INF Found unlocked mapper device mapper=/dev/mapper/vda2 partition=vda2
+2026-12-21T13:04:07Z INF Found unlocked OEM mapper device device=/dev/mapper/vda2
+2026-12-21T13:04:07Z INF Waiting for udev to create device node device=/dev/mapper/vda2
+2026-12-21T13:04:07Z INF Flushing filesystem buffers (sync)
+2026-12-21T13:04:07Z INF Waiting for udev to settle timeout=15000
+2026-12-21T13:04:07Z INF udevadm settle completed successfully
+2026-12-21T13:04:07Z INF Mounting OEM partition device=/dev/mapper/vda2 mountpoint=/run/cos/oem
+2026-12-21T13:04:07Z INF Filesystem type on mapper device device=/dev/mapper/vda2 fs_type=ext4
+2026-12-21T13:04:08Z INF Starting rsync...
+2026-12-21T13:04:08Z INF Finished syncing
+2026-12-21T13:04:09Z INF OEM partition restored successfully
+2026-12-21T13:04:09Z INF Finished unified encryption flow
+2026-12-21T13:04:09Z INF Cleaning up OEM backup path=/tmp/oem-backup-xxxx177744716
+2026-12-21T13:04:09Z INF Skipping GrubPostInstallOptions hook in uki mode
+2026-12-21T13:04:09Z INF No bundles to run in BundlePostInstall hook
+2026-12-21T13:04:09Z INF Running CopyLogs hook
+2026-12-21T13:04:09Z INF Starting rsync...
+2026-12-21T13:04:09Z INF Finished syncing
+2026-12-21T13:04:11Z INF Finish CopyLogs hook
+2026-12-21T13:04:11Z INF Running after-install hook
+2026-12-21T13:04:11Z INF Running stage: after-install.before
+
+2026-12-21T13:04:11Z INF Done executing stage 'after-install.before'
+
+2026-12-21T13:04:11Z INF Running stage: after-install
+
+2026-12-21T13:04:11Z WRN (conditional) Skip 'Skipping stage (if statement error: failed to run grep -vq "rd.immucore.uki" /proc/cmdline: exit status 1)' stage name: Boot assessment and branding.Mount state
+2026-12-21T13:04:11Z WRN (conditional) Skip 'Skipping stage (if statement error: failed to run ! grep -q "grub_boot_assessment" /tmp/mnt/STATE/grubcustom && grep -vq "rd.immucore.uki" /proc/cmdline
+: exit status 1)' stage name: Boot assessment and branding.Hook boot assessment grub configuration
+2026-12-21T13:04:12Z WRN (conditional) Skip 'Skipping stage (if statement error: failed to run grep -vq "rd.immucore.uki" /proc/cmdline: exit status 1)' stage name: Boot assessment and branding.Add boot assessment grub configuration
+2026-12-21T13:04:12Z WRN (conditional) Skip 'Skipping stage (if statement error: failed to run [ -e "/etc/kairos/branding/grubmenu.cfg" ] && grep -vq "rd.immucore.uki" /proc/cmdline: exit status 1)' stage name: Boot assessment and branding.Grub branding
+2026-12-21T13:04:12Z WRN (conditional) Skip 'Skipping stage (if statement error: failed to run grep -vq "rd.immucore.uki" /proc/cmdline: exit status 1)' stage name: Boot assessment and branding.umount state
+2026-12-21T13:04:12Z INF Done executing stage 'after-install'
+
+2026-12-21T13:04:12Z INF Running stage: after-install.after
+
+2026-12-21T13:04:12Z INF Done executing stage 'after-install.after'
+
+2026-12-21T13:04:12Z INF Running stage: after-install.before
+
+2026-12-21T13:04:12Z INF Done executing stage 'after-install.before'
+
+2026-12-21T13:04:12Z INF Running stage: after-install
+
+2026-12-21T13:04:12Z INF Done executing stage 'after-install'
+
+2026-12-21T13:04:12Z INF Running stage: after-install.after
+
+2026-12-21T13:04:12Z INF Done executing stage 'after-install.after'
+
+2026-12-21T13:04:12Z INF Running stage: kairos-uki-install.after.before
+
+2026-12-21T13:04:12Z INF Done executing stage 'kairos-uki-install.after.before'
+
+2026-12-21T13:04:12Z INF Running stage: kairos-uki-install.after
+
+2026-12-21T13:04:12Z INF Done executing stage 'kairos-uki-install.after'
+
+2026-12-21T13:04:12Z INF Running stage: kairos-uki-install.after.after
+
+2026-12-21T13:04:12Z INF Done executing stage 'kairos-uki-install.after.after'
+
+2026-12-21T13:04:12Z INF Running stage: kairos-uki-install.after.before
+
+2026-12-21T13:04:12Z INF Done executing stage 'kairos-uki-install.after.before'
+
+2026-12-21T13:04:12Z INF Running stage: kairos-uki-install.after
+
+2026-12-21T13:04:12Z INF Done executing stage 'kairos-uki-install.after'
+
+2026-12-21T13:04:12Z INF Running stage: kairos-uki-install.after.after
+
+2026-12-21T13:04:12Z INF Done executing stage 'kairos-uki-install.after.after'
+
+2026-12-21T13:04:12Z INF Unmounting disk partitions
+root@kairos-334b:~# echo END""_aa558155:$?
+END_aa558155:0
+root@kairos-334b:~# echo BEG""_4fe3e851; : > /var/log/qa-provider.log; 
+BEG_4fe3e851
+root@kairos-334b:~# echo END""_4fe3e851:$?
+END_4fe3e851:0
+root@kairos-334b:~# echo BEG""_8e2590c3; umount /run/qa/oem 2>/dev/null; KAIROS_AGENT_INSTALL_TYPE=interactive kairos-agent manual-install /run/qa/user.yaml > /run/qa/mi-env-interactive.log 2>&1; echo install-rc=$?; tail -n 12 /run/qa/mi-env-interactive.log
+BEG_8e2590c3
+install-rc=0
+
+2026-12-21T13:04:33Z INF Done executing stage 'kairos-uki-install.after.before'
+
+2026-12-21T13:04:33Z INF Running stage: kairos-uki-install.after
+
+2026-12-21T13:04:33Z INF Done executing stage 'kairos-uki-install.after'
+
+2026-12-21T13:04:33Z INF Running stage: kairos-uki-install.after.after
+
+2026-12-21T13:04:33Z INF Done executing stage 'kairos-uki-install.after.after'
+
+2026-12-21T13:04:33Z INF Unmounting disk partitions
+root@kairos-334b:~# echo END""_8e2590c3:$?
+END_8e2590c3:0
+root@kairos-334b:~# echo BEG""_79dea6eb; cat /var/log/qa-provider.log | cut -c1-600
+BEG_79dea6eb
+13:04:15 EVENT=agent.install PAYLOAD={"name":"agent.install","data":"{\"token\":\"\",\"config\":\"#cloud-config\n\n# Sources:\n# - reader\n# - reader\n# - reader\n# - cmdline\n\ninstall:\n    device: /dev/vda\n    poweroff: false\n    reboot: false\nusers:\n    - groups:\n        - admin\n      name: kairos\n\",\"type\":\"interactive\"}","file":""}
+13:04:15 EVENT=agent.install TYPE=interactive MODE=ok
+root@kairos-334b:~# echo END""_79dea6eb:$?
+END_79dea6eb:0
+root@kairos-334b:~# echo BEG""_342f1b69; mkdir -p /run/qa/oem; umount /run/qa/oem 2>/dev/null; D=$(lsblk -rno PATH,LABEL /dev/vda | awk '$2=="COS_OEM_LUKS"{print $1}'); if [ -n "$D" ]; then echo luks-oem-unlocked-with-tpm; /usr/lib/systemd/systemd-cryptsetup attach qaoem $D - tpm2-device=auto >/dev/null 2>&1; mount /dev/mapper/qaoem /run/qa/oem; else mount /dev/disk/by-label/COS_OEM /run/qa/oem; fi; ls /run/qa/oem && grep -n -E 'qa|hostname|provider|answer' /run/qa/oem/*.yaml; echo ---; cat /run/qa/oem/90_custom.yaml; umount /run/qa/oem; /usr/lib/systemd/systemd-cryptsetup detach qaoem >/dev/null 2>&1; true
+BEG_342f1b69
+luks-oem-unlocked-with-tpm
+90_custom.yaml	lost+found
+13:qa_provider:
+17:        - hostname: qa-from-provider-interactive
+18:          name: qa-provider-cc
+---
+#cloud-config
+
+# Sources:
+# - reader
+# - reader
+# - reader
+# - cmdline
+
+install:
+    device: /dev/vda
+    poweroff: false
+    reboot: false
+qa_provider:
+    type: interactive
+stages:
+    initramfs:
+        - hostname: qa-from-provider-interactive
+          name: qa-provider-cc
+users:
+    - groups:
+        - admin
+      name: kairos
+root@kairos-334b:~# echo END""_342f1b69:$?
+END_342f1b69:0
+root@kairos-334b:~# echo BEG""_1678b959; cat /run/qa/mi-env-interactive.log | sed 's/\x1b\[[0-9;]*m//g'
+BEG_1678b959
+2026-12-21T13:04:15Z INF Kairos Agent version=v4.7.1-qa
+2026-12-21T13:04:15Z INF Kairos System version=v4.7.1-qa
+2026-12-21T13:04:15Z INF Boot Mode boot_mode=livecd_boot
+2026-12-21T13:04:15Z INF Boot in uki mode result=true
+2026-12-21T13:04:15Z INF Kairos Agent version=v4.7.1-qa
+2026-12-21T13:04:15Z INF Kairos System version=v4.7.1-qa
+2026-12-21T13:04:15Z INF Boot Mode boot_mode=livecd_boot
+2026-12-21T13:04:15Z INF Boot in uki mode result=true
+2026-12-21T13:04:15Z INF Setting image size to 15360MiB
+2026-12-21T13:04:15Z INF Running stage: kairos-uki-install.pre.before
+
+2026-12-21T13:04:15Z INF Done executing stage 'kairos-uki-install.pre.before'
+
+2026-12-21T13:04:15Z INF Running stage: kairos-uki-install.pre
+
+2026-12-21T13:04:15Z INF Done executing stage 'kairos-uki-install.pre'
+
+2026-12-21T13:04:15Z INF Running stage: kairos-uki-install.pre.after
+
+2026-12-21T13:04:15Z INF Done executing stage 'kairos-uki-install.pre.after'
+
+2026-12-21T13:04:15Z INF Running stage: kairos-uki-install.pre.before
+
+2026-12-21T13:04:15Z INF Done executing stage 'kairos-uki-install.pre.before'
+
+2026-12-21T13:04:15Z INF Running stage: kairos-uki-install.pre
+
+2026-12-21T13:04:15Z INF Done executing stage 'kairos-uki-install.pre'
+
+2026-12-21T13:04:15Z INF Running stage: kairos-uki-install.pre.after
+
+2026-12-21T13:04:15Z INF Done executing stage 'kairos-uki-install.pre.after'
+
+2026-12-21T13:04:15Z INF Partitioning device...
+2026-12-21T13:04:15Z INF Creating partition table for partition type gpt
+2026-12-21T13:04:15Z INF Created partition table for partition type gpt
+2026-12-21T13:04:15Z INF Mounting disk partitions
+2026-12-21T13:04:16Z INF Running before-install hook
+2026-12-21T13:04:16Z INF Running stage: before-install.before
+
+2026-12-21T13:04:16Z INF Done executing stage 'before-install.before'
+
+2026-12-21T13:04:16Z INF Running stage: before-install
+
+2026-12-21T13:04:16Z INF Done executing stage 'before-install'
+
+2026-12-21T13:04:16Z INF Running stage: before-install.after
+
+2026-12-21T13:04:16Z INF Done executing stage 'before-install.after'
+
+2026-12-21T13:04:16Z INF Running stage: before-install.before
+
+2026-12-21T13:04:16Z INF Done executing stage 'before-install.before'
+
+2026-12-21T13:04:16Z INF Running stage: before-install
+
+2026-12-21T13:04:16Z INF Done executing stage 'before-install'
+
+2026-12-21T13:04:16Z INF Running stage: before-install.after
+
+2026-12-21T13:04:16Z INF Done executing stage 'before-install.after'
+
+2026-12-21T13:04:16Z INF List of cloud inits to copy: [/tmp/kairos-install-config-xxx.yaml531845166]
+
+2026-12-21T13:04:16Z INF Starting copying cloud config file /tmp/kairos-install-config-xxx.yaml531845166 to /run/cos/oem/90_custom.yaml
+2026-12-21T13:04:16Z INF Finished copying cloud config file /tmp/kairos-install-config-xxx.yaml531845166 to /run/cos/oem/90_custom.yaml
+2026-12-21T13:04:16Z INF Copying /run/rootfsbase source to /run/cos/efi
+2026-12-21T13:04:16Z INF Starting rsync...
+2026-12-21T13:04:18Z INF Finished syncing
+2026-12-21T13:04:18Z INF Finished copying /run/rootfsbase into /run/cos/efi
+2026-12-21T13:04:21Z INF Setting default boot entry to cos
+2026-12-21T13:04:21Z INF Default boot entry set to cos
+2026-12-21T13:04:21Z INF Starting unified encryption flow
+2026-12-21T13:04:21Z INF Partitions to encrypt partitions=["COS_OEM","COS_PERSISTENT"]
+2026-12-21T13:04:21Z INF Using TPM with PCR policy for encryption (UKI mode)
+2026-12-21T13:04:21Z INF Systemd version check passed required=252 version=255
+2026-12-21T13:04:21Z INF TPM 2.0 device found at /dev/tpmrm0
+2026-12-21T13:04:21Z INF Using encryption method method="TPM with PCR policy"
+2026-12-21T13:04:21Z INF Backing up OEM partition before encryption
+2026-12-21T13:04:21Z INF OEM already mounted, using existing mount
+2026-12-21T13:04:21Z INF Starting rsync...
+2026-12-21T13:04:21Z INF Finished syncing
+2026-12-21T13:04:24Z INF OEM backup completed backup_path=/tmp/oem-backup-xxxx354224053
+2026-12-21T13:04:24Z INF Preparing to encrypt partition partition=COS_OEM
+2026-12-21T13:04:24Z INF Found device for label device=/dev/vda2 label=COS_OEM
+2026-12-21T13:04:24Z INF Preparing to encrypt partition partition=COS_PERSISTENT
+2026-12-21T13:04:24Z INF Found device for label device=/dev/vda3 label=COS_PERSISTENT
+2026-12-21T13:04:24Z INF Unmounting partition device=/dev/vda3 mountpoint=/run/cos/persistent
+2026-12-21T13:04:24Z INF Encrypting partitions method="TPM with PCR policy" partitions=["COS_OEM","COS_PERSISTENT"]
+2026-12-21T13:04:24Z INF Encrypting partition partition=COS_OEM
+2026-12-21T13:04:24Z INF Flushing filesystem buffers (sync)
+2026-12-21T13:04:24Z INF Waiting for udev to settle timeout=30000
+2026-12-21T13:04:24Z INF udevadm settle completed successfully
+2026-12-21T13:04:27Z INF Triggering udev events
+2026-12-21T13:04:27Z INF Flushing filesystem buffers (sync)
+2026-12-21T13:04:27Z INF Waiting for udev to settle timeout=30000
+2026-12-21T13:04:28Z INF udevadm settle completed successfully
+2026-12-21T13:04:28Z INF Successfully encrypted partition partition=COS_OEM
+2026-12-21T13:04:28Z INF Encrypting partition partition=COS_PERSISTENT
+2026-12-21T13:04:28Z INF Flushing filesystem buffers (sync)
+2026-12-21T13:04:28Z INF Waiting for udev to settle timeout=30000
+2026-12-21T13:04:28Z INF udevadm settle completed successfully
+2026-12-21T13:04:31Z INF Triggering udev events
+2026-12-21T13:04:31Z INF Flushing filesystem buffers (sync)
+2026-12-21T13:04:31Z INF Waiting for udev to settle timeout=30000
+2026-12-21T13:04:31Z INF udevadm settle completed successfully
+2026-12-21T13:04:32Z INF Successfully encrypted partition partition=COS_PERSISTENT
+2026-12-21T13:04:32Z INF Unlocking encrypted partitions method="TPM with PCR policy" partitions=["COS_OEM","COS_PERSISTENT"]
+2026-12-21T13:04:32Z INF Partition unlocked and verified partition=COS_OEM
+2026-12-21T13:04:33Z INF Partition unlocked and verified partition=COS_PERSISTENT
+2026-12-21T13:04:33Z INF All partitions unlocked successfully
+2026-12-21T13:04:33Z INF Restoring OEM partition from backup backup_path=/tmp/oem-backup-xxxx354224053
+2026-12-21T13:04:33Z INF Checking dmsetup for mapper device dmsetup_output="vda2\t(252, 0)\nvda3\t(252, 1)" label=COS_OEM looking_for=vda2 partition_path=/dev/mapper/vda2
+2026-12-21T13:04:33Z INF Comparing mapper names line="vda2\t(252, 0)" looking_for=vda2 mapper_name=vda2 matches=true
+2026-12-21T13:04:33Z INF Found unlocked mapper device mapper=/dev/mapper/vda2 partition=vda2
+2026-12-21T13:04:33Z INF Found unlocked OEM mapper device device=/dev/mapper/vda2
+2026-12-21T13:04:33Z INF Waiting for udev to create device node device=/dev/mapper/vda2
+2026-12-21T13:04:33Z INF Flushing filesystem buffers (sync)
+2026-12-21T13:04:33Z INF Waiting for udev to settle timeout=15000
+2026-12-21T13:04:33Z INF udevadm settle completed successfully
+2026-12-21T13:04:33Z INF Mounting OEM partition device=/dev/mapper/vda2 mountpoint=/run/cos/oem
+2026-12-21T13:04:33Z INF Filesystem type on mapper device device=/dev/mapper/vda2 fs_type=ext4
+2026-12-21T13:04:33Z INF Starting rsync...
+2026-12-21T13:04:33Z INF Finished syncing
+2026-12-21T13:04:33Z INF OEM partition restored successfully
+2026-12-21T13:04:33Z INF Finished unified encryption flow
+2026-12-21T13:04:33Z INF Cleaning up OEM backup path=/tmp/oem-backup-xxxx354224053
+2026-12-21T13:04:33Z INF Skipping GrubPostInstallOptions hook in uki mode
+2026-12-21T13:04:33Z INF No bundles to run in BundlePostInstall hook
+2026-12-21T13:04:33Z INF Running CopyLogs hook
+2026-12-21T13:04:33Z INF Starting rsync...
+2026-12-21T13:04:33Z INF Finished syncing
+2026-12-21T13:04:33Z INF Finish CopyLogs hook
+2026-12-21T13:04:33Z INF Running after-install hook
+2026-12-21T13:04:33Z INF Running stage: after-install.before
+
+2026-12-21T13:04:33Z INF Done executing stage 'after-install.before'
+
+2026-12-21T13:04:33Z INF Running stage: after-install
+
+2026-12-21T13:04:33Z WRN (conditional) Skip 'Skipping stage (if statement error: failed to run grep -vq "rd.immucore.uki" /proc/cmdline: exit status 1)' stage name: Boot assessment and branding.Mount state
+2026-12-21T13:04:33Z WRN (conditional) Skip 'Skipping stage (if statement error: failed to run ! grep -q "grub_boot_assessment" /tmp/mnt/STATE/grubcustom && grep -vq "rd.immucore.uki" /proc/cmdline
+: exit status 1)' stage name: Boot assessment and branding.Hook boot assessment grub configuration
+2026-12-21T13:04:33Z WRN (conditional) Skip 'Skipping stage (if statement error: failed to run grep -vq "rd.immucore.uki" /proc/cmdline: exit status 1)' stage name: Boot assessment and branding.Add boot assessment grub configuration
+2026-12-21T13:04:33Z WRN (conditional) Skip 'Skipping stage (if statement error: failed to run [ -e "/etc/kairos/branding/grubmenu.cfg" ] && grep -vq "rd.immucore.uki" /proc/cmdline: exit status 1)' stage name: Boot assessment and branding.Grub branding
+2026-12-21T13:04:33Z WRN (conditional) Skip 'Skipping stage (if statement error: failed to run grep -vq "rd.immucore.uki" /proc/cmdline: exit status 1)' stage name: Boot assessment and branding.umount state
+2026-12-21T13:04:33Z INF Done executing stage 'after-install'
+
+2026-12-21T13:04:33Z INF Running stage: after-install.after
+
+2026-12-21T13:04:33Z INF Done executing stage 'after-install.after'
+
+2026-12-21T13:04:33Z INF Running stage: after-install.before
+
+2026-12-21T13:04:33Z INF Done executing stage 'after-install.before'
+
+2026-12-21T13:04:33Z INF Running stage: after-install
+
+2026-12-21T13:04:33Z INF Done executing stage 'after-install'
+
+2026-12-21T13:04:33Z INF Running stage: after-install.after
+
+2026-12-21T13:04:33Z INF Done executing stage 'after-install.after'
+
+2026-12-21T13:04:33Z INF Running stage: kairos-uki-install.after.before
+
+2026-12-21T13:04:33Z INF Done executing stage 'kairos-uki-install.after.before'
+
+2026-12-21T13:04:33Z INF Running stage: kairos-uki-install.after
+
+2026-12-21T13:04:33Z INF Done executing stage 'kairos-uki-install.after'
+
+2026-12-21T13:04:33Z INF Running stage: kairos-uki-install.after.after
+
+2026-12-21T13:04:33Z INF Done executing stage 'kairos-uki-install.after.after'
+
+2026-12-21T13:04:33Z INF Running stage: kairos-uki-install.after.before
+
+2026-12-21T13:04:33Z INF Done executing stage 'kairos-uki-install.after.before'
+
+2026-12-21T13:04:33Z INF Running stage: kairos-uki-install.after
+
+2026-12-21T13:04:33Z INF Done executing stage 'kairos-uki-install.after'
+
+2026-12-21T13:04:33Z INF Running stage: kairos-uki-install.after.after
+
+2026-12-21T13:04:33Z INF Done executing stage 'kairos-uki-install.after.after'
+
+2026-12-21T13:04:33Z INF Unmounting disk partitions
+root@kairos-334b:~# echo END""_1678b959:$?
+END_1678b959:0
+root@kairos-334b:~# echo BEG""_8cebd1da; : > /var/log/qa-provider.log; 
+BEG_8cebd1da
+root@kairos-334b:~# echo END""_8cebd1da:$?
+END_8cebd1da:0
+root@kairos-334b:~# echo BEG""_df35e0f8; umount /run/qa/oem 2>/dev/null; KAIROS_AGENT_INSTALL_TYPE=whatever kairos-agent manual-install /run/qa/user.yaml > /run/qa/mi-env-bogus.log 2>&1; echo install-rc=$?; tail -n 12 /run/qa/mi-env-bogus.log
+BEG_df35e0f8
+install-rc=0
+
+2026-12-21T13:04:54Z INF Done executing stage 'kairos-uki-install.after.before'
+
+2026-12-21T13:04:54Z INF Running stage: kairos-uki-install.after
+
+2026-12-21T13:04:54Z INF Done executing stage 'kairos-uki-install.after'
+
+2026-12-21T13:04:54Z INF Running stage: kairos-uki-install.after.after
+
+2026-12-21T13:04:54Z INF Done executing stage 'kairos-uki-install.after.after'
+
+2026-12-21T13:04:55Z INF Unmounting disk partitions
+root@kairos-334b:~# echo END""_df35e0f8:$?
+END_df35e0f8:0
+root@kairos-334b:~# echo BEG""_3bce2502; cat /var/log/qa-provider.log | cut -c1-600
+BEG_3bce2502
+13:04:36 EVENT=agent.install PAYLOAD={"name":"agent.install","data":"{\"token\":\"\",\"config\":\"#cloud-config\n\n# Sources:\n# - reader\n# - reader\n# - reader\n# - cmdline\n\ninstall:\n    device: /dev/vda\n    poweroff: false\n    reboot: false\nusers:\n    - groups:\n        - admin\n      name: kairos\n\",\"type\":\"manual\"}","file":""}
+13:04:36 EVENT=agent.install TYPE=manual MODE=ok
+root@kairos-334b:~# echo END""_3bce2502:$?
+END_3bce2502:0
+root@kairos-334b:~# echo BEG""_c9a8e3a5; mkdir -p /run/qa/oem; umount /run/qa/oem 2>/dev/null; D=$(lsblk -rno PATH,LABEL /dev/vda | awk '$2=="COS_OEM_LUKS"{print $1}'); if [ -n "$D" ]; then echo luks-oem-unlocked-with-tpm; /usr/lib/systemd/systemd-cryptsetup attach qaoem $D - tpm2-device=auto >/dev/null 2>&1; mount /dev/mapper/qaoem /run/qa/oem; else mount /dev/disk/by-label/COS_OEM /run/qa/oem; fi; ls /run/qa/oem && grep -n -E 'qa|hostname|provider|answer' /run/qa/oem/*.yaml; echo ---; cat /run/qa/oem/90_custom.yaml; umount /run/qa/oem; /usr/lib/systemd/systemd-cryptsetup detach qaoem >/dev/null 2>&1; true
+BEG_c9a8e3a5
+luks-oem-unlocked-with-tpm
+90_custom.yaml	lost+found
+13:qa_provider:
+17:        - hostname: qa-from-provider-manual
+18:          name: qa-provider-cc
+---
+#cloud-config
+
+# Sources:
+# - reader
+# - reader
+# - reader
+# - cmdline
+
+install:
+    device: /dev/vda
+    poweroff: false
+    reboot: false
+qa_provider:
+    type: manual
+stages:
+    initramfs:
+        - hostname: qa-from-provider-manual
+          name: qa-provider-cc
+users:
+    - groups:
+        - admin
+      name: kairos
+root@kairos-334b:~# echo END""_c9a8e3a5:$?
+END_c9a8e3a5:0
+root@kairos-334b:~# echo BEG""_24b9e182; cat /run/qa/mi-env-bogus.log | sed 's/\x1b\[[0-9;]*m//g'
+BEG_24b9e182
+2026-12-21T13:04:36Z INF Kairos Agent version=v4.7.1-qa
+2026-12-21T13:04:36Z INF Kairos System version=v4.7.1-qa
+2026-12-21T13:04:36Z INF Boot Mode boot_mode=livecd_boot
+2026-12-21T13:04:36Z INF Boot in uki mode result=true
+2026-12-21T13:04:36Z INF Kairos Agent version=v4.7.1-qa
+2026-12-21T13:04:36Z INF Kairos System version=v4.7.1-qa
+2026-12-21T13:04:36Z INF Boot Mode boot_mode=livecd_boot
+2026-12-21T13:04:36Z INF Boot in uki mode result=true
+2026-12-21T13:04:36Z INF Setting image size to 15360MiB
+2026-12-21T13:04:36Z INF Running stage: kairos-uki-install.pre.before
+
+2026-12-21T13:04:36Z INF Done executing stage 'kairos-uki-install.pre.before'
+
+2026-12-21T13:04:36Z INF Running stage: kairos-uki-install.pre
+
+2026-12-21T13:04:36Z INF Done executing stage 'kairos-uki-install.pre'
+
+2026-12-21T13:04:36Z INF Running stage: kairos-uki-install.pre.after
+
+2026-12-21T13:04:36Z INF Done executing stage 'kairos-uki-install.pre.after'
+
+2026-12-21T13:04:36Z INF Running stage: kairos-uki-install.pre.before
+
+2026-12-21T13:04:36Z INF Done executing stage 'kairos-uki-install.pre.before'
+
+2026-12-21T13:04:36Z INF Running stage: kairos-uki-install.pre
+
+2026-12-21T13:04:36Z INF Done executing stage 'kairos-uki-install.pre'
+
+2026-12-21T13:04:36Z INF Running stage: kairos-uki-install.pre.after
+
+2026-12-21T13:04:36Z INF Done executing stage 'kairos-uki-install.pre.after'
+
+2026-12-21T13:04:36Z INF Partitioning device...
+2026-12-21T13:04:36Z INF Creating partition table for partition type gpt
+2026-12-21T13:04:36Z INF Created partition table for partition type gpt
+2026-12-21T13:04:37Z INF Mounting disk partitions
+2026-12-21T13:04:37Z INF Running before-install hook
+2026-12-21T13:04:37Z INF Running stage: before-install.before
+
+2026-12-21T13:04:37Z INF Done executing stage 'before-install.before'
+
+2026-12-21T13:04:37Z INF Running stage: before-install
+
+2026-12-21T13:04:37Z INF Done executing stage 'before-install'
+
+2026-12-21T13:04:37Z INF Running stage: before-install.after
+
+2026-12-21T13:04:37Z INF Done executing stage 'before-install.after'
+
+2026-12-21T13:04:37Z INF Running stage: before-install.before
+
+2026-12-21T13:04:37Z INF Done executing stage 'before-install.before'
+
+2026-12-21T13:04:37Z INF Running stage: before-install
+
+2026-12-21T13:04:37Z INF Done executing stage 'before-install'
+
+2026-12-21T13:04:37Z INF Running stage: before-install.after
+
+2026-12-21T13:04:37Z INF Done executing stage 'before-install.after'
+
+2026-12-21T13:04:37Z INF List of cloud inits to copy: [/tmp/kairos-install-config-xxx.yaml227759922]
+
+2026-12-21T13:04:37Z INF Starting copying cloud config file /tmp/kairos-install-config-xxx.yaml227759922 to /run/cos/oem/90_custom.yaml
+2026-12-21T13:04:37Z INF Finished copying cloud config file /tmp/kairos-install-config-xxx.yaml227759922 to /run/cos/oem/90_custom.yaml
+2026-12-21T13:04:37Z INF Copying /run/rootfsbase source to /run/cos/efi
+2026-12-21T13:04:37Z INF Starting rsync...
+2026-12-21T13:04:38Z INF Finished syncing
+2026-12-21T13:04:38Z INF Finished copying /run/rootfsbase into /run/cos/efi
+2026-12-21T13:04:41Z INF Setting default boot entry to cos
+2026-12-21T13:04:41Z INF Default boot entry set to cos
+2026-12-21T13:04:41Z INF Starting unified encryption flow
+2026-12-21T13:04:41Z INF Partitions to encrypt partitions=["COS_OEM","COS_PERSISTENT"]
+2026-12-21T13:04:41Z INF Using TPM with PCR policy for encryption (UKI mode)
+2026-12-21T13:04:41Z INF Systemd version check passed required=252 version=255
+2026-12-21T13:04:41Z INF TPM 2.0 device found at /dev/tpmrm0
+2026-12-21T13:04:41Z INF Using encryption method method="TPM with PCR policy"
+2026-12-21T13:04:41Z INF Backing up OEM partition before encryption
+2026-12-21T13:04:41Z INF OEM already mounted, using existing mount
+2026-12-21T13:04:41Z INF Starting rsync...
+2026-12-21T13:04:41Z INF Finished syncing
+2026-12-21T13:04:41Z INF OEM backup completed backup_path=/tmp/oem-backup-xxxx003854569
+2026-12-21T13:04:41Z INF Preparing to encrypt partition partition=COS_OEM
+2026-12-21T13:04:41Z INF Found device for label device=/dev/vda2 label=COS_OEM
+2026-12-21T13:04:41Z INF Preparing to encrypt partition partition=COS_PERSISTENT
+2026-12-21T13:04:41Z INF Found device for label device=/dev/vda3 label=COS_PERSISTENT
+2026-12-21T13:04:41Z INF Unmounting partition device=/dev/vda3 mountpoint=/run/cos/persistent
+2026-12-21T13:04:41Z INF Encrypting partitions method="TPM with PCR policy" partitions=["COS_OEM","COS_PERSISTENT"]
+2026-12-21T13:04:41Z INF Encrypting partition partition=COS_OEM
+2026-12-21T13:04:41Z INF Flushing filesystem buffers (sync)
+2026-12-21T13:04:41Z INF Waiting for udev to settle timeout=30000
+2026-12-21T13:04:41Z INF udevadm settle completed successfully
+2026-12-21T13:04:46Z INF Triggering udev events
+2026-12-21T13:04:46Z INF Flushing filesystem buffers (sync)
+2026-12-21T13:04:46Z INF Waiting for udev to settle timeout=30000
+2026-12-21T13:04:46Z INF udevadm settle completed successfully
+2026-12-21T13:04:47Z INF Successfully encrypted partition partition=COS_OEM
+2026-12-21T13:04:47Z INF Encrypting partition partition=COS_PERSISTENT
+2026-12-21T13:04:47Z INF Flushing filesystem buffers (sync)
+2026-12-21T13:04:47Z INF Waiting for udev to settle timeout=30000
+2026-12-21T13:04:47Z INF udevadm settle completed successfully
+2026-12-21T13:04:52Z INF Triggering udev events
+2026-12-21T13:04:52Z INF Flushing filesystem buffers (sync)
+2026-12-21T13:04:52Z INF Waiting for udev to settle timeout=30000
+2026-12-21T13:04:52Z INF udevadm settle completed successfully
+2026-12-21T13:04:53Z INF Successfully encrypted partition partition=COS_PERSISTENT
+2026-12-21T13:04:53Z INF Unlocking encrypted partitions method="TPM with PCR policy" partitions=["COS_OEM","COS_PERSISTENT"]
+2026-12-21T13:04:54Z INF Partition unlocked and verified partition=COS_OEM
+2026-12-21T13:04:54Z INF Partition unlocked and verified partition=COS_PERSISTENT
+2026-12-21T13:04:54Z INF All partitions unlocked successfully
+2026-12-21T13:04:54Z INF Restoring OEM partition from backup backup_path=/tmp/oem-backup-xxxx003854569
+2026-12-21T13:04:54Z INF Checking dmsetup for mapper device dmsetup_output="vda2\t(252, 0)\nvda3\t(252, 1)" label=COS_OEM looking_for=vda2 partition_path=/dev/mapper/vda2
+2026-12-21T13:04:54Z INF Comparing mapper names line="vda2\t(252, 0)" looking_for=vda2 mapper_name=vda2 matches=true
+2026-12-21T13:04:54Z INF Found unlocked mapper device mapper=/dev/mapper/vda2 partition=vda2
+2026-12-21T13:04:54Z INF Found unlocked OEM mapper device device=/dev/mapper/vda2
+2026-12-21T13:04:54Z INF Waiting for udev to create device node device=/dev/mapper/vda2
+2026-12-21T13:04:54Z INF Flushing filesystem buffers (sync)
+2026-12-21T13:04:54Z INF Waiting for udev to settle timeout=15000
+2026-12-21T13:04:54Z INF udevadm settle completed successfully
+2026-12-21T13:04:54Z INF Mounting OEM partition device=/dev/mapper/vda2 mountpoint=/run/cos/oem
+2026-12-21T13:04:54Z INF Filesystem type on mapper device device=/dev/mapper/vda2 fs_type=ext4
+2026-12-21T13:04:54Z INF Starting rsync...
+2026-12-21T13:04:54Z INF Finished syncing
+2026-12-21T13:04:54Z INF OEM partition restored successfully
+2026-12-21T13:04:54Z INF Finished unified encryption flow
+2026-12-21T13:04:54Z INF Cleaning up OEM backup path=/tmp/oem-backup-xxxx003854569
+2026-12-21T13:04:54Z INF Skipping GrubPostInstallOptions hook in uki mode
+2026-12-21T13:04:54Z INF No bundles to run in BundlePostInstall hook
+2026-12-21T13:04:54Z INF Running CopyLogs hook
+2026-12-21T13:04:54Z INF Starting rsync...
+2026-12-21T13:04:54Z INF Finished syncing
+2026-12-21T13:04:54Z INF Finish CopyLogs hook
+2026-12-21T13:04:54Z INF Running after-install hook
+2026-12-21T13:04:54Z INF Running stage: after-install.before
+
+2026-12-21T13:04:54Z INF Done executing stage 'after-install.before'
+
+2026-12-21T13:04:54Z INF Running stage: after-install
+
+2026-12-21T13:04:54Z WRN (conditional) Skip 'Skipping stage (if statement error: failed to run grep -vq "rd.immucore.uki" /proc/cmdline: exit status 1)' stage name: Boot assessment and branding.Mount state
+2026-12-21T13:04:54Z WRN (conditional) Skip 'Skipping stage (if statement error: failed to run ! grep -q "grub_boot_assessment" /tmp/mnt/STATE/grubcustom && grep -vq "rd.immucore.uki" /proc/cmdline
+: exit status 1)' stage name: Boot assessment and branding.Hook boot assessment grub configuration
+2026-12-21T13:04:54Z WRN (conditional) Skip 'Skipping stage (if statement error: failed to run grep -vq "rd.immucore.uki" /proc/cmdline: exit status 1)' stage name: Boot assessment and branding.Add boot assessment grub configuration
+2026-12-21T13:04:54Z WRN (conditional) Skip 'Skipping stage (if statement error: failed to run [ -e "/etc/kairos/branding/grubmenu.cfg" ] && grep -vq "rd.immucore.uki" /proc/cmdline: exit status 1)' stage name: Boot assessment and branding.Grub branding
+2026-12-21T13:04:54Z WRN (conditional) Skip 'Skipping stage (if statement error: failed to run grep -vq "rd.immucore.uki" /proc/cmdline: exit status 1)' stage name: Boot assessment and branding.umount state
+2026-12-21T13:04:54Z INF Done executing stage 'after-install'
+
+2026-12-21T13:04:54Z INF Running stage: after-install.after
+
+2026-12-21T13:04:54Z INF Done executing stage 'after-install.after'
+
+2026-12-21T13:04:54Z INF Running stage: after-install.before
+
+2026-12-21T13:04:54Z INF Done executing stage 'after-install.before'
+
+2026-12-21T13:04:54Z INF Running stage: after-install
+
+2026-12-21T13:04:54Z INF Done executing stage 'after-install'
+
+2026-12-21T13:04:54Z INF Running stage: after-install.after
+
+2026-12-21T13:04:54Z INF Done executing stage 'after-install.after'
+
+2026-12-21T13:04:54Z INF Running stage: kairos-uki-install.after.before
+
+2026-12-21T13:04:54Z INF Done executing stage 'kairos-uki-install.after.before'
+
+2026-12-21T13:04:54Z INF Running stage: kairos-uki-install.after
+
+2026-12-21T13:04:54Z INF Done executing stage 'kairos-uki-install.after'
+
+2026-12-21T13:04:54Z INF Running stage: kairos-uki-install.after.after
+
+2026-12-21T13:04:54Z INF Done executing stage 'kairos-uki-install.after.after'
+
+2026-12-21T13:04:54Z INF Running stage: kairos-uki-install.after.before
+
+2026-12-21T13:04:54Z INF Done executing stage 'kairos-uki-install.after.before'
+
+2026-12-21T13:04:54Z INF Running stage: kairos-uki-install.after
+
+2026-12-21T13:04:54Z INF Done executing stage 'kairos-uki-install.after'
+
+2026-12-21T13:04:54Z INF Running stage: kairos-uki-install.after.after
+
+2026-12-21T13:04:54Z INF Done executing stage 'kairos-uki-install.after.after'
+
+2026-12-21T13:04:55Z INF Unmounting disk partitions
+root@kairos-334b:~# echo END""_24b9e182:$?
+END_24b9e182:0
+root@kairos-334b:~# echo BEG""_701fa904; echo error > /run/qa-provider-mode
+BEG_701fa904
+root@kairos-334b:~# echo END""_701fa904:$?
+END_701fa904:0
+root@kairos-334b:~# echo BEG""_e4169743; : > /var/log/qa-provider.log; 
+BEG_e4169743
+root@kairos-334b:~# echo END""_e4169743:$?
+END_e4169743:0
+root@kairos-334b:~# echo BEG""_96e6d7a9; umount /run/qa/oem 2>/dev/null;  kairos-agent manual-install /run/qa/user.yaml > /run/qa/mi-provider-error.log 2>&1; echo install-rc=$?; tail -n 12 /run/qa/mi-provider-error.log
+BEG_96e6d7a9
+install-rc=0
+
+2026-12-21T13:05:15Z INF Done executing stage 'kairos-uki-install.after.before'
+
+2026-12-21T13:05:15Z INF Running stage: kairos-uki-install.after
+
+2026-12-21T13:05:15Z INF Done executing stage 'kairos-uki-install.after'
+
+2026-12-21T13:05:15Z INF Running stage: kairos-uki-install.after.after
+
+2026-12-21T13:05:15Z INF Done executing stage 'kairos-uki-install.after.after'
+
+2026-12-21T13:05:15Z INF Unmounting disk partitions
+root@kairos-334b:~# echo END""_96e6d7a9:$?
+END_96e6d7a9:0
+root@kairos-334b:~# echo BEG""_2676c1c5; cat /var/log/qa-provider.log | cut -c1-600
+BEG_2676c1c5
+13:04:57 EVENT=agent.install PAYLOAD={"name":"agent.install","data":"{\"token\":\"\",\"config\":\"#cloud-config\n\n# Sources:\n# - reader\n# - reader\n# - reader\n# - cmdline\n\ninstall:\n    device: /dev/vda\n    poweroff: false\n    reboot: false\nusers:\n    - groups:\n        - admin\n      name: kairos\n\",\"type\":\"manual\"}","file":""}
+13:04:57 EVENT=agent.install TYPE=manual MODE=error
+root@kairos-334b:~# echo END""_2676c1c5:$?
+END_2676c1c5:0
+root@kairos-334b:~# echo BEG""_f37468af; mkdir -p /run/qa/oem; umount /run/qa/oem 2>/dev/null; D=$(lsblk -rno PATH,LABEL /dev/vda | awk '$2=="COS_OEM_LUKS"{print $1}'); if [ -n "$D" ]; then echo luks-oem-unlocked-with-tpm; /usr/lib/systemd/systemd-cryptsetup attach qaoem $D - tpm2-device=auto >/dev/null 2>&1; mount /dev/mapper/qaoem /run/qa/oem; else mount /dev/disk/by-label/COS_OEM /run/qa/oem; fi; ls /run/qa/oem && grep -n -E 'qa|hostname|provider|answer' /run/qa/oem/*.yaml; echo ---; cat /run/qa/oem/90_custom.yaml; umount /run/qa/oem; /usr/lib/systemd/systemd-cryptsetup detach qaoem >/dev/null 2>&1; true
+BEG_f37468af
+luks-oem-unlocked-with-tpm
+90_custom.yaml	lost+found
+---
+#cloud-config
+
+# Sources:
+# - reader
+# - reader
+# - reader
+# - cmdline
+
+install:
+    device: /dev/vda
+    poweroff: false
+    reboot: false
+users:
+    - groups:
+        - admin
+      name: kairos
+root@kairos-334b:~# echo END""_f37468af:$?
+END_f37468af:0
+root@kairos-334b:~# echo BEG""_a42391ee; cat /run/qa/mi-provider-error.log | sed 's/\x1b\[[0-9;]*m//g'
+BEG_a42391ee
+2026-12-21T13:04:57Z INF Kairos Agent version=v4.7.1-qa
+2026-12-21T13:04:57Z INF Kairos System version=v4.7.1-qa
+2026-12-21T13:04:57Z INF Boot Mode boot_mode=livecd_boot
+2026-12-21T13:04:57Z INF Boot in uki mode result=true
+WARNING: ignoring the error from the install event: Provider qastub.sh at /system/providers/agent-provider-qastub.sh had an error: qa stub: forced failure on agent.install
+2026-12-21T13:04:57Z INF Setting image size to 15360MiB
+2026-12-21T13:04:57Z INF Running stage: kairos-uki-install.pre.before
+
+2026-12-21T13:04:57Z INF Done executing stage 'kairos-uki-install.pre.before'
+
+2026-12-21T13:04:57Z INF Running stage: kairos-uki-install.pre
+
+2026-12-21T13:04:57Z INF Done executing stage 'kairos-uki-install.pre'
+
+2026-12-21T13:04:57Z INF Running stage: kairos-uki-install.pre.after
+
+2026-12-21T13:04:57Z INF Done executing stage 'kairos-uki-install.pre.after'
+
+2026-12-21T13:04:57Z INF Running stage: kairos-uki-install.pre.before
+
+2026-12-21T13:04:57Z INF Done executing stage 'kairos-uki-install.pre.before'
+
+2026-12-21T13:04:57Z INF Running stage: kairos-uki-install.pre
+
+2026-12-21T13:04:57Z INF Done executing stage 'kairos-uki-install.pre'
+
+2026-12-21T13:04:57Z INF Running stage: kairos-uki-install.pre.after
+
+2026-12-21T13:04:57Z INF Done executing stage 'kairos-uki-install.pre.after'
+
+2026-12-21T13:04:57Z INF Partitioning device...
+2026-12-21T13:04:57Z INF Creating partition table for partition type gpt
+2026-12-21T13:04:57Z INF Created partition table for partition type gpt
+2026-12-21T13:04:58Z INF Mounting disk partitions
+2026-12-21T13:04:58Z INF Running before-install hook
+2026-12-21T13:04:58Z INF Running stage: before-install.before
+
+2026-12-21T13:04:58Z INF Done executing stage 'before-install.before'
+
+2026-12-21T13:04:58Z INF Running stage: before-install
+
+2026-12-21T13:04:58Z INF Done executing stage 'before-install'
+
+2026-12-21T13:04:58Z INF Running stage: before-install.after
+
+2026-12-21T13:04:58Z INF Done executing stage 'before-install.after'
+
+2026-12-21T13:04:58Z INF Running stage: before-install.before
+
+2026-12-21T13:04:58Z INF Done executing stage 'before-install.before'
+
+2026-12-21T13:04:58Z INF Running stage: before-install
+
+2026-12-21T13:04:58Z INF Done executing stage 'before-install'
+
+2026-12-21T13:04:58Z INF Running stage: before-install.after
+
+2026-12-21T13:04:58Z INF Done executing stage 'before-install.after'
+
+2026-12-21T13:04:58Z INF List of cloud inits to copy: [/tmp/kairos-install-config-xxx.yaml089010568]
+
+2026-12-21T13:04:58Z INF Starting copying cloud config file /tmp/kairos-install-config-xxx.yaml089010568 to /run/cos/oem/90_custom.yaml
+2026-12-21T13:04:58Z INF Finished copying cloud config file /tmp/kairos-install-config-xxx.yaml089010568 to /run/cos/oem/90_custom.yaml
+2026-12-21T13:04:58Z INF Copying /run/rootfsbase source to /run/cos/efi
+2026-12-21T13:04:58Z INF Starting rsync...
+2026-12-21T13:05:00Z INF Finished syncing
+2026-12-21T13:05:00Z INF Finished copying /run/rootfsbase into /run/cos/efi
+2026-12-21T13:05:02Z INF Setting default boot entry to cos
+2026-12-21T13:05:02Z INF Default boot entry set to cos
+2026-12-21T13:05:02Z INF Starting unified encryption flow
+2026-12-21T13:05:02Z INF Partitions to encrypt partitions=["COS_OEM","COS_PERSISTENT"]
+2026-12-21T13:05:02Z INF Using TPM with PCR policy for encryption (UKI mode)
+2026-12-21T13:05:02Z INF Systemd version check passed required=252 version=255
+2026-12-21T13:05:02Z INF TPM 2.0 device found at /dev/tpmrm0
+2026-12-21T13:05:02Z INF Using encryption method method="TPM with PCR policy"
+2026-12-21T13:05:02Z INF Backing up OEM partition before encryption
+2026-12-21T13:05:02Z INF OEM already mounted, using existing mount
+2026-12-21T13:05:02Z INF Starting rsync...
+2026-12-21T13:05:02Z INF Finished syncing
+2026-12-21T13:05:04Z INF OEM backup completed backup_path=/tmp/oem-backup-xxxx885829447
+2026-12-21T13:05:04Z INF Preparing to encrypt partition partition=COS_OEM
+2026-12-21T13:05:04Z INF Found device for label device=/dev/vda2 label=COS_OEM
+2026-12-21T13:05:04Z INF Preparing to encrypt partition partition=COS_PERSISTENT
+2026-12-21T13:05:04Z INF Found device for label device=/dev/vda3 label=COS_PERSISTENT
+2026-12-21T13:05:04Z INF Unmounting partition device=/dev/vda3 mountpoint=/run/cos/persistent
+2026-12-21T13:05:04Z INF Encrypting partitions method="TPM with PCR policy" partitions=["COS_OEM","COS_PERSISTENT"]
+2026-12-21T13:05:04Z INF Encrypting partition partition=COS_OEM
+2026-12-21T13:05:04Z INF Flushing filesystem buffers (sync)
+2026-12-21T13:05:04Z INF Waiting for udev to settle timeout=30000
+2026-12-21T13:05:04Z INF udevadm settle completed successfully
+2026-12-21T13:05:09Z INF Triggering udev events
+2026-12-21T13:05:09Z INF Flushing filesystem buffers (sync)
+2026-12-21T13:05:09Z INF Waiting for udev to settle timeout=30000
+2026-12-21T13:05:09Z INF udevadm settle completed successfully
+2026-12-21T13:05:10Z INF Successfully encrypted partition partition=COS_OEM
+2026-12-21T13:05:10Z INF Encrypting partition partition=COS_PERSISTENT
+2026-12-21T13:05:10Z INF Flushing filesystem buffers (sync)
+2026-12-21T13:05:10Z INF Waiting for udev to settle timeout=30000
+2026-12-21T13:05:10Z INF udevadm settle completed successfully
+2026-12-21T13:05:12Z INF Triggering udev events
+2026-12-21T13:05:12Z INF Flushing filesystem buffers (sync)
+2026-12-21T13:05:12Z INF Waiting for udev to settle timeout=30000
+2026-12-21T13:05:13Z INF udevadm settle completed successfully
+2026-12-21T13:05:13Z INF Successfully encrypted partition partition=COS_PERSISTENT
+2026-12-21T13:05:13Z INF Unlocking encrypted partitions method="TPM with PCR policy" partitions=["COS_OEM","COS_PERSISTENT"]
+2026-12-21T13:05:14Z INF Partition unlocked and verified partition=COS_OEM
+2026-12-21T13:05:14Z INF Partition unlocked and verified partition=COS_PERSISTENT
+2026-12-21T13:05:14Z INF All partitions unlocked successfully
+2026-12-21T13:05:14Z INF Restoring OEM partition from backup backup_path=/tmp/oem-backup-xxxx885829447
+2026-12-21T13:05:14Z INF Checking dmsetup for mapper device dmsetup_output="vda2\t(252, 0)\nvda3\t(252, 1)" label=COS_OEM looking_for=vda2 partition_path=/dev/mapper/vda2
+2026-12-21T13:05:14Z INF Comparing mapper names line="vda2\t(252, 0)" looking_for=vda2 mapper_name=vda2 matches=true
+2026-12-21T13:05:14Z INF Found unlocked mapper device mapper=/dev/mapper/vda2 partition=vda2
+2026-12-21T13:05:14Z INF Found unlocked OEM mapper device device=/dev/mapper/vda2
+2026-12-21T13:05:14Z INF Waiting for udev to create device node device=/dev/mapper/vda2
+2026-12-21T13:05:14Z INF Flushing filesystem buffers (sync)
+2026-12-21T13:05:14Z INF Waiting for udev to settle timeout=15000
+2026-12-21T13:05:14Z INF udevadm settle completed successfully
+2026-12-21T13:05:14Z INF Mounting OEM partition device=/dev/mapper/vda2 mountpoint=/run/cos/oem
+2026-12-21T13:05:14Z INF Filesystem type on mapper device device=/dev/mapper/vda2 fs_type=ext4
+2026-12-21T13:05:14Z INF Starting rsync...
+2026-12-21T13:05:14Z INF Finished syncing
+2026-12-21T13:05:14Z INF OEM partition restored successfully
+2026-12-21T13:05:14Z INF Finished unified encryption flow
+2026-12-21T13:05:14Z INF Cleaning up OEM backup path=/tmp/oem-backup-xxxx885829447
+2026-12-21T13:05:14Z INF Skipping GrubPostInstallOptions hook in uki mode
+2026-12-21T13:05:14Z INF No bundles to run in BundlePostInstall hook
+2026-12-21T13:05:14Z INF Running CopyLogs hook
+2026-12-21T13:05:14Z INF Starting rsync...
+2026-12-21T13:05:14Z INF Finished syncing
+2026-12-21T13:05:14Z INF Finish CopyLogs hook
+2026-12-21T13:05:15Z INF Running after-install hook
+2026-12-21T13:05:15Z INF Running stage: after-install.before
+
+2026-12-21T13:05:15Z INF Done executing stage 'after-install.before'
+
+2026-12-21T13:05:15Z INF Running stage: after-install
+
+2026-12-21T13:05:15Z WRN (conditional) Skip 'Skipping stage (if statement error: failed to run grep -vq "rd.immucore.uki" /proc/cmdline: exit status 1)' stage name: Boot assessment and branding.Mount state
+2026-12-21T13:05:15Z WRN (conditional) Skip 'Skipping stage (if statement error: failed to run ! grep -q "grub_boot_assessment" /tmp/mnt/STATE/grubcustom && grep -vq "rd.immucore.uki" /proc/cmdline
+: exit status 1)' stage name: Boot assessment and branding.Hook boot assessment grub configuration
+2026-12-21T13:05:15Z WRN (conditional) Skip 'Skipping stage (if statement error: failed to run grep -vq "rd.immucore.uki" /proc/cmdline: exit status 1)' stage name: Boot assessment and branding.Add boot assessment grub configuration
+2026-12-21T13:05:15Z WRN (conditional) Skip 'Skipping stage (if statement error: failed to run [ -e "/etc/kairos/branding/grubmenu.cfg" ] && grep -vq "rd.immucore.uki" /proc/cmdline: exit status 1)' stage name: Boot assessment and branding.Grub branding
+2026-12-21T13:05:15Z WRN (conditional) Skip 'Skipping stage (if statement error: failed to run grep -vq "rd.immucore.uki" /proc/cmdline: exit status 1)' stage name: Boot assessment and branding.umount state
+2026-12-21T13:05:15Z INF Done executing stage 'after-install'
+
+2026-12-21T13:05:15Z INF Running stage: after-install.after
+
+2026-12-21T13:05:15Z INF Done executing stage 'after-install.after'
+
+2026-12-21T13:05:15Z INF Running stage: after-install.before
+
+2026-12-21T13:05:15Z INF Done executing stage 'after-install.before'
+
+2026-12-21T13:05:15Z INF Running stage: after-install
+
+2026-12-21T13:05:15Z INF Done executing stage 'after-install'
+
+2026-12-21T13:05:15Z INF Running stage: after-install.after
+
+2026-12-21T13:05:15Z INF Done executing stage 'after-install.after'
+
+2026-12-21T13:05:15Z INF Running stage: kairos-uki-install.after.before
+
+2026-12-21T13:05:15Z INF Done executing stage 'kairos-uki-install.after.before'
+
+2026-12-21T13:05:15Z INF Running stage: kairos-uki-install.after
+
+2026-12-21T13:05:15Z INF Done executing stage 'kairos-uki-install.after'
+
+2026-12-21T13:05:15Z INF Running stage: kairos-uki-install.after.after
+
+2026-12-21T13:05:15Z INF Done executing stage 'kairos-uki-install.after.after'
+
+2026-12-21T13:05:15Z INF Running stage: kairos-uki-install.after.before
+
+2026-12-21T13:05:15Z INF Done executing stage 'kairos-uki-install.after.before'
+
+2026-12-21T13:05:15Z INF Running stage: kairos-uki-install.after
+
+2026-12-21T13:05:15Z INF Done executing stage 'kairos-uki-install.after'
+
+2026-12-21T13:05:15Z INF Running stage: kairos-uki-install.after.after
+
+2026-12-21T13:05:15Z INF Done executing stage 'kairos-uki-install.after.after'
+
+2026-12-21T13:05:15Z INF Unmounting disk partitions
+root@kairos-334b:~# echo END""_a42391ee:$?
+END_a42391ee:0
+root@kairos-334b:~# echo BEG""_a3f335a9; rm -f /run/qa-provider-mode; ls -la /system/providers
+BEG_a3f335a9
+total 4
+drwxr-xr-x 2 root root   60 Jan  1  1970 .
+drwxr-xr-x 6 root root  120 Jan  1  1970 ..
+-rwxr-xr-x 1 root root 1208 Jan  1  1970 agent-provider-qastub.sh
+root@kairos-334b:~# echo END""_a3f335a9:$?
+END_a3f335a9:0
+root@kairos-334b:~# echo BEG""_7bdf2890; mkdir -p /run/qa/empty && mount --bind /run/qa/empty /system/providers && ls -la /system/providers && echo bound-empty
+BEG_7bdf2890
+total 0
+drwxr-x--- 2 root root  40 Dec 21 13:05 .
+drwxr-xr-x 6 root root 120 Jan  1  1970 ..
+bound-empty
+root@kairos-334b:~# echo END""_7bdf2890:$?
+END_7bdf2890:0
+root@kairos-334b:~# echo BEG""_bfea77c7; : > /var/log/qa-provider.log; 
+BEG_bfea77c7
+root@kairos-334b:~# echo END""_bfea77c7:$?
+END_bfea77c7:0
+root@kairos-334b:~# echo BEG""_48fdaeee; umount /run/qa/oem 2>/dev/null;  kairos-agent manual-install /run/qa/user.yaml > /run/qa/mi-no-provider.log 2>&1; echo install-rc=$?; tail -n 12 /run/qa/mi-no-provider.log
+BEG_48fdaeee
+install-rc=0
+
+2026-12-21T13:05:36Z INF Done executing stage 'kairos-uki-install.after.before'
+
+2026-12-21T13:05:36Z INF Running stage: kairos-uki-install.after
+
+2026-12-21T13:05:36Z INF Done executing stage 'kairos-uki-install.after'
+
+2026-12-21T13:05:36Z INF Running stage: kairos-uki-install.after.after
+
+2026-12-21T13:05:36Z INF Done executing stage 'kairos-uki-install.after.after'
+
+2026-12-21T13:05:36Z INF Unmounting disk partitions
+root@kairos-334b:~# echo END""_48fdaeee:$?
+END_48fdaeee:0
+root@kairos-334b:~# echo BEG""_6ffc55c3; cat /var/log/qa-provider.log | cut -c1-600
+BEG_6ffc55c3
+root@kairos-334b:~# echo END""_6ffc55c3:$?
+END_6ffc55c3:0
+root@kairos-334b:~# echo BEG""_490590bb; mkdir -p /run/qa/oem; umount /run/qa/oem 2>/dev/null; D=$(lsblk -rno PATH,LABEL /dev/vda | awk '$2=="COS_OEM_LUKS"{print $1}'); if [ -n "$D" ]; then echo luks-oem-unlocked-with-tpm; /usr/lib/systemd/systemd-cryptsetup attach qaoem $D - tpm2-device=auto >/dev/null 2>&1; mount /dev/mapper/qaoem /run/qa/oem; else mount /dev/disk/by-label/COS_OEM /run/qa/oem; fi; ls /run/qa/oem && grep -n -E 'qa|hostname|provider|answer' /run/qa/oem/*.yaml; echo ---; cat /run/qa/oem/90_custom.yaml; umount /run/qa/oem; /usr/lib/systemd/systemd-cryptsetup detach qaoem >/dev/null 2>&1; true
+BEG_490590bb
+luks-oem-unlocked-with-tpm
+90_custom.yaml	lost+found
+---
+#cloud-config
+
+# Sources:
+# - reader
+# - reader
+# - reader
+# - cmdline
+
+install:
+    device: /dev/vda
+    poweroff: false
+    reboot: false
+users:
+    - groups:
+        - admin
+      name: kairos
+root@kairos-334b:~# echo END""_490590bb:$?
+END_490590bb:0
+root@kairos-334b:~# echo BEG""_b45b2f74; cat /run/qa/mi-no-provider.log | sed 's/\x1b\[[0-9;]*m//g'
+BEG_b45b2f74
+2026-12-21T13:05:18Z INF Kairos Agent version=v4.7.1-qa
+2026-12-21T13:05:18Z INF Kairos System version=v4.7.1-qa
+2026-12-21T13:05:18Z INF Boot Mode boot_mode=livecd_boot
+2026-12-21T13:05:18Z INF Boot in uki mode result=true
+2026-12-21T13:05:18Z INF Setting image size to 15360MiB
+2026-12-21T13:05:18Z INF Running stage: kairos-uki-install.pre.before
+
+2026-12-21T13:05:18Z INF Done executing stage 'kairos-uki-install.pre.before'
+
+2026-12-21T13:05:18Z INF Running stage: kairos-uki-install.pre
+
+2026-12-21T13:05:18Z INF Done executing stage 'kairos-uki-install.pre'
+
+2026-12-21T13:05:18Z INF Running stage: kairos-uki-install.pre.after
+
+2026-12-21T13:05:18Z INF Done executing stage 'kairos-uki-install.pre.after'
+
+2026-12-21T13:05:18Z INF Running stage: kairos-uki-install.pre.before
+
+2026-12-21T13:05:18Z INF Done executing stage 'kairos-uki-install.pre.before'
+
+2026-12-21T13:05:18Z INF Running stage: kairos-uki-install.pre
+
+2026-12-21T13:05:18Z INF Done executing stage 'kairos-uki-install.pre'
+
+2026-12-21T13:05:18Z INF Running stage: kairos-uki-install.pre.after
+
+2026-12-21T13:05:18Z INF Done executing stage 'kairos-uki-install.pre.after'
+
+2026-12-21T13:05:18Z INF Partitioning device...
+2026-12-21T13:05:18Z INF Creating partition table for partition type gpt
+2026-12-21T13:05:18Z INF Created partition table for partition type gpt
+2026-12-21T13:05:19Z INF Mounting disk partitions
+2026-12-21T13:05:19Z INF Running before-install hook
+2026-12-21T13:05:19Z INF Running stage: before-install.before
+
+2026-12-21T13:05:19Z INF Done executing stage 'before-install.before'
+
+2026-12-21T13:05:19Z INF Running stage: before-install
+
+2026-12-21T13:05:19Z INF Done executing stage 'before-install'
+
+2026-12-21T13:05:19Z INF Running stage: before-install.after
+
+2026-12-21T13:05:19Z INF Done executing stage 'before-install.after'
+
+2026-12-21T13:05:19Z INF Running stage: before-install.before
+
+2026-12-21T13:05:19Z INF Done executing stage 'before-install.before'
+
+2026-12-21T13:05:19Z INF Running stage: before-install
+
+2026-12-21T13:05:19Z INF Done executing stage 'before-install'
+
+2026-12-21T13:05:19Z INF Running stage: before-install.after
+
+2026-12-21T13:05:19Z INF Done executing stage 'before-install.after'
+
+2026-12-21T13:05:19Z INF List of cloud inits to copy: [/tmp/kairos-install-config-xxx.yaml500406291]
+
+2026-12-21T13:05:19Z INF Starting copying cloud config file /tmp/kairos-install-config-xxx.yaml500406291 to /run/cos/oem/90_custom.yaml
+2026-12-21T13:05:19Z INF Finished copying cloud config file /tmp/kairos-install-config-xxx.yaml500406291 to /run/cos/oem/90_custom.yaml
+2026-12-21T13:05:19Z INF Copying /run/rootfsbase source to /run/cos/efi
+2026-12-21T13:05:19Z INF Starting rsync...
+2026-12-21T13:05:20Z INF Finished syncing
+2026-12-21T13:05:20Z INF Finished copying /run/rootfsbase into /run/cos/efi
+2026-12-21T13:05:23Z INF Setting default boot entry to cos
+2026-12-21T13:05:23Z INF Default boot entry set to cos
+2026-12-21T13:05:23Z INF Starting unified encryption flow
+2026-12-21T13:05:23Z INF Partitions to encrypt partitions=["COS_OEM","COS_PERSISTENT"]
+2026-12-21T13:05:23Z INF Using TPM with PCR policy for encryption (UKI mode)
+2026-12-21T13:05:23Z INF Systemd version check passed required=252 version=255
+2026-12-21T13:05:23Z INF TPM 2.0 device found at /dev/tpmrm0
+2026-12-21T13:05:23Z INF Using encryption method method="TPM with PCR policy"
+2026-12-21T13:05:23Z INF Backing up OEM partition before encryption
+2026-12-21T13:05:23Z INF OEM already mounted, using existing mount
+2026-12-21T13:05:23Z INF Starting rsync...
+2026-12-21T13:05:23Z INF Finished syncing
+2026-12-21T13:05:26Z INF OEM backup completed backup_path=/tmp/oem-backup-xxxx442349142
+2026-12-21T13:05:26Z INF Preparing to encrypt partition partition=COS_OEM
+2026-12-21T13:05:26Z INF Found device for label device=/dev/vda2 label=COS_OEM
+2026-12-21T13:05:26Z INF Preparing to encrypt partition partition=COS_PERSISTENT
+2026-12-21T13:05:26Z INF Found device for label device=/dev/vda3 label=COS_PERSISTENT
+2026-12-21T13:05:26Z INF Unmounting partition device=/dev/vda3 mountpoint=/run/cos/persistent
+2026-12-21T13:05:26Z INF Encrypting partitions method="TPM with PCR policy" partitions=["COS_OEM","COS_PERSISTENT"]
+2026-12-21T13:05:26Z INF Encrypting partition partition=COS_OEM
+2026-12-21T13:05:26Z INF Flushing filesystem buffers (sync)
+2026-12-21T13:05:26Z INF Waiting for udev to settle timeout=30000
+2026-12-21T13:05:26Z INF udevadm settle completed successfully
+2026-12-21T13:05:29Z INF Triggering udev events
+2026-12-21T13:05:29Z INF Flushing filesystem buffers (sync)
+2026-12-21T13:05:29Z INF Waiting for udev to settle timeout=30000
+2026-12-21T13:05:30Z INF udevadm settle completed successfully
+2026-12-21T13:05:31Z INF Successfully encrypted partition partition=COS_OEM
+2026-12-21T13:05:31Z INF Encrypting partition partition=COS_PERSISTENT
+2026-12-21T13:05:31Z INF Flushing filesystem buffers (sync)
+2026-12-21T13:05:31Z INF Waiting for udev to settle timeout=30000
+2026-12-21T13:05:31Z INF udevadm settle completed successfully
+2026-12-21T13:05:33Z INF Triggering udev events
+2026-12-21T13:05:33Z INF Flushing filesystem buffers (sync)
+2026-12-21T13:05:33Z INF Waiting for udev to settle timeout=30000
+2026-12-21T13:05:34Z INF udevadm settle completed successfully
+2026-12-21T13:05:35Z INF Successfully encrypted partition partition=COS_PERSISTENT
+2026-12-21T13:05:35Z INF Unlocking encrypted partitions method="TPM with PCR policy" partitions=["COS_OEM","COS_PERSISTENT"]
+2026-12-21T13:05:35Z INF Partition unlocked and verified partition=COS_OEM
+2026-12-21T13:05:35Z INF Partition unlocked and verified partition=COS_PERSISTENT
+2026-12-21T13:05:35Z INF All partitions unlocked successfully
+2026-12-21T13:05:35Z INF Restoring OEM partition from backup backup_path=/tmp/oem-backup-xxxx442349142
+2026-12-21T13:05:35Z INF Checking dmsetup for mapper device dmsetup_output="vda2\t(252, 0)\nvda3\t(252, 1)" label=COS_OEM looking_for=vda2 partition_path=/dev/mapper/vda2
+2026-12-21T13:05:35Z INF Comparing mapper names line="vda2\t(252, 0)" looking_for=vda2 mapper_name=vda2 matches=true
+2026-12-21T13:05:35Z INF Found unlocked mapper device mapper=/dev/mapper/vda2 partition=vda2
+2026-12-21T13:05:35Z INF Found unlocked OEM mapper device device=/dev/mapper/vda2
+2026-12-21T13:05:35Z INF Waiting for udev to create device node device=/dev/mapper/vda2
+2026-12-21T13:05:35Z INF Flushing filesystem buffers (sync)
+2026-12-21T13:05:35Z INF Waiting for udev to settle timeout=15000
+2026-12-21T13:05:35Z INF udevadm settle completed successfully
+2026-12-21T13:05:35Z INF Mounting OEM partition device=/dev/mapper/vda2 mountpoint=/run/cos/oem
+2026-12-21T13:05:35Z INF Filesystem type on mapper device device=/dev/mapper/vda2 fs_type=ext4
+2026-12-21T13:05:35Z INF Starting rsync...
+2026-12-21T13:05:35Z INF Finished syncing
+2026-12-21T13:05:35Z INF OEM partition restored successfully
+2026-12-21T13:05:35Z INF Finished unified encryption flow
+2026-12-21T13:05:35Z INF Cleaning up OEM backup path=/tmp/oem-backup-xxxx442349142
+2026-12-21T13:05:35Z INF Skipping GrubPostInstallOptions hook in uki mode
+2026-12-21T13:05:35Z INF No bundles to run in BundlePostInstall hook
+2026-12-21T13:05:35Z INF Running CopyLogs hook
+2026-12-21T13:05:36Z INF Starting rsync...
+2026-12-21T13:05:36Z INF Finished syncing
+2026-12-21T13:05:36Z INF Finish CopyLogs hook
+2026-12-21T13:05:36Z INF Running after-install hook
+2026-12-21T13:05:36Z INF Running stage: after-install.before
+
+2026-12-21T13:05:36Z INF Done executing stage 'after-install.before'
+
+2026-12-21T13:05:36Z INF Running stage: after-install
+
+2026-12-21T13:05:36Z WRN (conditional) Skip 'Skipping stage (if statement error: failed to run grep -vq "rd.immucore.uki" /proc/cmdline: exit status 1)' stage name: Boot assessment and branding.Mount state
+2026-12-21T13:05:36Z WRN (conditional) Skip 'Skipping stage (if statement error: failed to run ! grep -q "grub_boot_assessment" /tmp/mnt/STATE/grubcustom && grep -vq "rd.immucore.uki" /proc/cmdline
+: exit status 1)' stage name: Boot assessment and branding.Hook boot assessment grub configuration
+2026-12-21T13:05:36Z WRN (conditional) Skip 'Skipping stage (if statement error: failed to run grep -vq "rd.immucore.uki" /proc/cmdline: exit status 1)' stage name: Boot assessment and branding.Add boot assessment grub configuration
+2026-12-21T13:05:36Z WRN (conditional) Skip 'Skipping stage (if statement error: failed to run [ -e "/etc/kairos/branding/grubmenu.cfg" ] && grep -vq "rd.immucore.uki" /proc/cmdline: exit status 1)' stage name: Boot assessment and branding.Grub branding
+2026-12-21T13:05:36Z WRN (conditional) Skip 'Skipping stage (if statement error: failed to run grep -vq "rd.immucore.uki" /proc/cmdline: exit status 1)' stage name: Boot assessment and branding.umount state
+2026-12-21T13:05:36Z INF Done executing stage 'after-install'
+
+2026-12-21T13:05:36Z INF Running stage: after-install.after
+
+2026-12-21T13:05:36Z INF Done executing stage 'after-install.after'
+
+2026-12-21T13:05:36Z INF Running stage: after-install.before
+
+2026-12-21T13:05:36Z INF Done executing stage 'after-install.before'
+
+2026-12-21T13:05:36Z INF Running stage: after-install
+
+2026-12-21T13:05:36Z INF Done executing stage 'after-install'
+
+2026-12-21T13:05:36Z INF Running stage: after-install.after
+
+2026-12-21T13:05:36Z INF Done executing stage 'after-install.after'
+
+2026-12-21T13:05:36Z INF Running stage: kairos-uki-install.after.before
+
+2026-12-21T13:05:36Z INF Done executing stage 'kairos-uki-install.after.before'
+
+2026-12-21T13:05:36Z INF Running stage: kairos-uki-install.after
+
+2026-12-21T13:05:36Z INF Done executing stage 'kairos-uki-install.after'
+
+2026-12-21T13:05:36Z INF Running stage: kairos-uki-install.after.after
+
+2026-12-21T13:05:36Z INF Done executing stage 'kairos-uki-install.after.after'
+
+2026-12-21T13:05:36Z INF Running stage: kairos-uki-install.after.before
+
+2026-12-21T13:05:36Z INF Done executing stage 'kairos-uki-install.after.before'
+
+2026-12-21T13:05:36Z INF Running stage: kairos-uki-install.after
+
+2026-12-21T13:05:36Z INF Done executing stage 'kairos-uki-install.after'
+
+2026-12-21T13:05:36Z INF Running stage: kairos-uki-install.after.after
+
+2026-12-21T13:05:36Z INF Done executing stage 'kairos-uki-install.after.after'
+
+2026-12-21T13:05:36Z INF Unmounting disk partitions
+root@kairos-334b:~# echo END""_b45b2f74:$?
+END_b45b2f74:0
+root@kairos-334b:~# echo BEG""_1c146f13; umount /system/providers && echo unbound; ls /system/providers
+BEG_1c146f13
+unbound
+agent-provider-qastub.sh
+root@kairos-334b:~# echo END""_1c146f13:$?
+END_1c146f13:0
+root@kairos-334b:~# echo BEG""_219c55e5; : > /var/log/qa-provider.log
+BEG_219c55e5
+root@kairos-334b:~# echo END""_219c55e5:$?
+END_219c55e5:0
+root@kairos-334b:~# echo BEG""_29de4043; timeout 90 kairos-agent install > /run/qa/pair.log 2>&1; echo rc=$?; tail -n 8 /run/qa/pair.log
+BEG_29de4043
+rc=1
+╰─────────────────────────────────────────────────────────────── Installation ─╯
+2026-12-21T13:05:45Z INF Kairos Agent version=v4.7.1-qa
+2026-12-21T13:05:45Z INF Kairos System version=v4.7.1-qa
+2026-12-21T13:05:45Z INF Boot Mode boot_mode=livecd_boot
+2026-12-21T13:05:45Z INF Boot in uki mode result=true
+  INFO    Starting installation
+no users found in any stage that are part of the 'admin' group.
+In Kairos 3.3.x we no longer ship a default hardcoded user with the system configs and require users to provide their own user. Please provide at least 1 user that is part of the 'admin' group (for sudo) with your cloud configs. If you still want to continue without creating any users in the system, set 'install.nousers: true' to be in the config in order to allow a system with no users
+root@kairos-334b:~# echo END""_29de4043:$?
+END_29de4043:0
+root@kairos-334b:~# echo BEG""_99a506da; cat /var/log/qa-provider.log | cut -c1-500
+BEG_99a506da
+13:05:40 EVENT=agent.install.challenge PAYLOAD={"name":"agent.install.challenge","data":"{\"config\":\"#cloud-config\n\n# Sources:\n# - reader\n# - cmdline\n\n{}\n\"}","file":""}
+13:05:45 EVENT=agent.install PAYLOAD={"name":"agent.install","data":"{\"token\":\"\",\"config\":\"#cloud-config\n\n# Sources:\n# - reader\n# - cmdline\n\n{}\n\"}","file":""}
+13:05:45 EVENT=agent.install TYPE=none MODE=ok
+root@kairos-334b:~# echo END""_99a506da:$?
+END_99a506da:0
+root@kairos-334b:~# 

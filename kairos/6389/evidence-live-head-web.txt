@@ -1,0 +1,132 @@
+===== oem-web.txt =====
+
+90_custom.yaml	lost+found
+13:qa:
+14:    provider_prompt: answer-web-5
+15:qa_provider:
+19:        - hostname: qa-from-provider-interactive
+20:          name: qa-provider-cc
+---
+#cloud-config
+
+# Sources:
+# - reader
+# - reader
+# - reader
+# - cmdline
+
+install:
+    device: /dev/vda
+    poweroff: false
+    reboot: false
+qa:
+    provider_prompt: answer-web-5
+qa_provider:
+    type: interactive
+stages:
+    initramfs:
+        - hostname: qa-from-provider-interactive
+          name: qa-provider-cc
+users:
+    - groups:
+        - admin
+      name: kairos
+root@kairos-9275:~# echo END""_1eac9ad1:$?
+
+===== provider-web.txt =====
+
+12:46:58 EVENT=agent.bootstrap PAYLOAD={"name":"agent.bootstrap","data":"{\"api\":\"\",\"config\":\"#cloud-config\n\n{}\n\",\"logfile\":\"/var/log/kairos/agent-provider.log\"}","file":""}
+12:46:59 EVENT=agent.interactive-install PAYLOAD={"name":"agent.interactive-install","data":"{\"config\":\"\"}","file":""}
+12:47:16 EVENT=agent.interactive-install PAYLOAD={"name":"agent.interactive-install","data":"{\"config\":\"\"}","file":""}
+12:47:16 EVENT=agent.interactive-install PAYLOAD={"name":"agent.interactive-install","data":"{\"config\":\"\"}","file":""}
+12:47:17 EVENT=agent.install PAYLOAD={"name":"agent.install","data":"{\"token\":\"\",\"config\":\"#cloud-config\n\n# Sources:\n# - reader\n# - reader\n# - reader\n# - cmdline\n\ninstall:\n    device: /dev/vda\n    poweroff: false\n    reboot: false\nqa:\n    provider_prompt: answer-web-5\nusers:\n    - groups:\n        - admin\n      name: kairos\n\",\"type\":\"interactive\"}","file":""}
+12:47:17 EVENT=agent.install TYPE=interactive MODE=ok
+root@kairos-9275:~# echo END""_c2562184:$?
+
+===== web-agent-log-tail.txt =====
+
+2026-12-21T12:27:11Z DBG [16985] running command `for f in /etc/profile /etc/bash.bashrc /etc/bashrc; do [ -f "$f" ] || continue; grep -qE '^[[:space:]]*umask[[:space:]]+[0-7][2367]7[[:space:]]*$' "$f" && continue; [ -n "$(tail -c1 "$f")" ] && printf '\n' >> "$f"; printf 'umask 027\n' >> "$f"; done`
+2026-12-21T12:27:11Z DBG [16985] Empty command output
+2026-12-21T12:27:11Z INF [16985] Running layout plugin
+2026-12-21T12:27:11Z DBG [16985] Device field empty, skipping layout plugin
+2026-12-21T12:27:11Z DBG [16985] Reading '<STDIN>'
+2026-12-21T12:27:11Z DBG [16985] Executing stage '<STDIN>.Restrict su to the wheel group.103'
+2026-12-21T12:27:11Z DBG [16985] running command `test -f /etc/pam.d/su`
+2026-12-21T12:27:11Z DBG [16985] If statement result 
+2026-12-21T12:27:11Z INF [16985] Processing stage step '<STDIN>.Restrict su to the wheel group.103'. ( commands: 1, files: 0, ... )
+2026-12-21T12:27:11Z DBG [16985] Stage: schema.Stage{
+  Commands: []string{
+    "if grep -qE '^auth[[:space:]]+required[[:space:]]+pam_wheel\\.so use_uid$' /etc/pam.d/su; then :; elif grep -qE '^#[[:space:]]*auth[[:space:]]+required[[:space:]]+pam_wheel\\.so[[:space:]]+use_uid' /etc/pam.d/su; then sed -i -E 's/^#[[:space:]]*auth[[:space:]]+required[[:space:]]+pam_wheel\\.so[[:space:]]+use_uid.*$/auth required pam_wheel.so use_uid/' /etc/pam.d/su; else sed -i '/pam_rootok\\.so/a auth required pam_wheel.so use_uid' /etc/pam.d/su; fi",
+  },
+  If: "test -f /etc/pam.d/su",
+  Name: "Restrict su to the wheel group",
+}
+2026-12-21T12:27:11Z DBG [16985] running command `if grep -qE '^auth[[:space:]]+required[[:space:]]+pam_wheel\.so use_uid$' /etc/pam.d/su; then :; elif grep -qE '^#[[:space:]]*auth[[:space:]]+required[[:space:]]+pam_wheel\.so[[:space:]]+use_uid' /etc/pam.d/su; then sed -i -E 's/^#[[:space:]]*auth[[:space:]]+required[[:space:]]+pam_wheel\.so[[:space:]]+use_uid.*$/auth required pam_wheel.so use_uid/' /etc/pam.d/su; else sed -i '/pam_rootok\.so/a auth required pam_wheel.so use_uid' /etc/pam.d/su; fi`
+2026-12-21T12:27:11Z DBG [16985] Empty command output
+2026-12-21T12:27:11Z INF [16985] Running layout plugin
+2026-12-21T12:27:11Z DBG [16985] Device field empty, skipping layout plugin
+2026-12-21T12:27:11Z DBG [16985] Reading '<STDIN>'
+2026-12-21T12:27:11Z DBG [16985] Executing stage '<STDIN>.Give the dbus launch helper its messagebus group.104'
+2026-12-21T12:27:11Z DBG [16985] running command `command -v getent >/dev/null && getent group messagebus >/dev/null`
+2026-12-21T12:27:11Z DBG [16985] If statement result 
+2026-12-21T12:27:11Z INF [16985] Processing stage step '<STDIN>.Give the dbus launch helper its messagebus group.104'. ( commands: 1, files: 0, ... )
+2026-12-21T12:27:11Z DBG [16985] Stage: schema.Stage{
+  Commands: []string{
+    "for f in /usr/libexec/dbus-daemon-launch-helper /usr/lib/dbus-1.0/dbus-daemon-launch-helper; do [ -e \"$f\" ] || continue; getent group \"$(stat -c %g \"$f\")\" >/dev/null && continue; m=$(stat -c %a \"$f\"); chgrp messagebus \"$f\"; chmod \"$m\" \"$f\"; done",
+  },
+  If: "command -v getent >/dev/null && getent group messagebus >/dev/null",
+  Name: "Give the dbus launch helper its messagebus group",
+}
+2026-12-21T12:27:11Z DBG [16985] running command `for f in /usr/libexec/dbus-daemon-launch-helper /usr/lib/dbus-1.0/dbus-daemon-launch-helper; do [ -e "$f" ] || continue; getent group "$(stat -c %g "$f")" >/dev/null && continue; m=$(stat -c %a "$f"); chgrp messagebus "$f"; chmod "$m" "$f"; done`
+2026-12-21T12:27:11Z DBG [16985] Empty command output
+2026-12-21T12:27:11Z INF [16985] Running layout plugin
+2026-12-21T12:27:11Z DBG [16985] Device field empty, skipping layout plugin
+2026-12-21T12:27:11Z DBG [16985] Reading '<STDIN>'
+2026-12-21T12:27:11Z DBG [16985] Executing stage '<STDIN>.Install the CIS boot-time hardening config.105'
+2026-12-21T12:27:11Z INF [16985] Processing stage step '<STDIN>.Install the CIS boot-time hardening config.105'. ( commands: 0, files: 1, ... )
+2026-12-21T12:27:11Z DBG [16985] Stage: schema.Stage{
+  Files: []schema.File{
+    schema.File{
+      Path: "/system/oem/35_cis_boot.yaml",
+      Permissions: 420,
+      Content: "#cloud-config\n# Managed by kairos-init. See CISBootCloudConfigPath in\n# kairos-init/pkg/bundled/cis.go for why this runs at boot.after.\nname: \"CIS boot-time hardening\"\nstages:\n  boot.after:\n    - name: \"Create /usr/local/sbin\"\n      if: '[ ! -e /usr/local/sbin ]'\n      commands:\n        - mkdir -p -m 0755 /usr/local/sbin\n    - name: \"Close home directories to other users\"\n      if: '[ -d /home ]'\n      commands:\n        - find /home -mindepth 1 -maxdepth 1 -type d -exec chmod g-w,o-rwx {} +\n",
+    },
+  },
+  Name: "Install the CIS boot-time hardening config",
+}
+2026-12-21T12:27:11Z DBG [16985] Creating file /system/oem/35_cis_boot.yaml
+2026-12-21T12:27:11Z INF [16985] Running layout plugin
+2026-12-21T12:27:11Z DBG [16985] Device field empty, skipping layout plugin
+2026-12-21T12:27:11Z INF [16985] Done executing stage 'init'
+
+2026-12-21T12:27:11Z INF [16985] Running stage: after-init
+
+2026-12-21T12:27:11Z INF [16985] Done executing stage 'after-init'
+
+{"time":"2026-12-21T12:46:58.998280749Z","level":"INFO","msg":"Echo (v5.4.4). High performance, minimalist Go web framework https://echo.labstack.com","version":"5.4.4"}
+{"time":"2026-12-21T12:46:58.998320506Z","level":"INFO","msg":"http(s) server started","address":"[::]:8080"}
+root@kairos-9275:~# echo END""_f184521b:$?
+
+===== web-post-install.txt =====
+
+HTTP/1.1 303 See Other
+Location: progress.html
+Date: Mon, 21 Dec 2026 12:47:17 GMT
+Content-Length: 0
+
+root@kairos-9275:~# echo END""_ffb4b071:$?
+
+===== web-wizard-steps.txt =====
+
+[{"id":"disk","fields":["Target disk"]},{"id":"user","fields":["Username","Password"]},{"id":"ssh_keys","fields":["Keys"]},{"id":"hostname","fields":["Hostname"]},{"id":"locale","fields":["Timezone","Keyboard layout"]},{"id":"extensions","fields":["Extensions"]},{"id":"provider","fields":["QA provider prompt: type anything"]},{"id":"finish","fields":["Action"]}]
+root@kairos-9275:~# echo END""_4b02cbbd:$?
+
+===== results.json =====
+{"path": "web", "agent.install": 1, "types": ["interactive"], "modes": ["ok"], "interactive-install": 3, "challenge": 0, "finished": true, "oem_has_provider_cc": true, "oem_has_answer": true}
+
+===== steps.log =====
+13:47:07 serial shell up
+13:47:18 wizard steps: disk user ssh_keys hostname locale extensions provider finish root@kairos-9275:~# echo END""_0577e862:$?
+13:47:50 web install finished ok=True
+13:47:51 web: {'agent.install': 1, 'types': ['interactive'], 'modes': ['ok'], 'interactive-install': 3, 'challenge': 0}
+13:47:52 DONE

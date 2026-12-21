@@ -1,0 +1,6 @@
+head-auto: login prompt hostname: ['qa-from-provider-auto']
+head-tui: login prompt hostname: ['qa-from-provider-interactive']
+head-web: login prompt hostname: ['qa-from-provider-interactive']
+head-mcp: login prompt hostname: ['qa-from-provider-interactive']
+base-auto: login prompt hostname: ['kairos-a225']
+base-tui: login prompt hostname: ['kairos-c32f']

@@ -1,0 +1,263 @@
+===== manual-env-bogus-output.txt =====
+
+install-rc=0
+
+2026-12-21T13:04:57Z INF Done executing stage 'kairos-uki-install.after.before'
+
+2026-12-21T13:04:57Z INF Running stage: kairos-uki-install.after
+
+2026-12-21T13:04:57Z INF Done executing stage 'kairos-uki-install.after'
+
+2026-12-21T13:04:57Z INF Running stage: kairos-uki-install.after.after
+
+2026-12-21T13:04:57Z INF Done executing stage 'kairos-uki-install.after.after'
+
+2026-12-21T13:04:57Z INF Unmounting disk partitions
+root@kairos-d3c5:~# echo END""_694b9a47:$?
+
+===== manual-env-interactive-output.txt =====
+
+install-rc=0
+
+2026-12-21T13:04:34Z INF Done executing stage 'kairos-uki-install.after.before'
+
+2026-12-21T13:04:34Z INF Running stage: kairos-uki-install.after
+
+2026-12-21T13:04:34Z INF Done executing stage 'kairos-uki-install.after'
+
+2026-12-21T13:04:34Z INF Running stage: kairos-uki-install.after.after
+
+2026-12-21T13:04:34Z INF Done executing stage 'kairos-uki-install.after.after'
+
+2026-12-21T13:04:35Z INF Unmounting disk partitions
+root@kairos-d3c5:~# echo END""_8461ace3:$?
+
+===== manual-no-provider-output.txt =====
+
+install-rc=0
+
+2026-12-21T13:05:38Z INF Done executing stage 'kairos-uki-install.after.before'
+
+2026-12-21T13:05:38Z INF Running stage: kairos-uki-install.after
+
+2026-12-21T13:05:38Z INF Done executing stage 'kairos-uki-install.after'
+
+2026-12-21T13:05:38Z INF Running stage: kairos-uki-install.after.after
+
+2026-12-21T13:05:38Z INF Done executing stage 'kairos-uki-install.after.after'
+
+2026-12-21T13:05:38Z INF Unmounting disk partitions
+root@kairos-d3c5:~# echo END""_ad8394ae:$?
+
+===== manual-plain-output.txt =====
+
+install-rc=0
+
+2026-12-21T13:04:12Z INF Done executing stage 'kairos-uki-install.after.before'
+
+2026-12-21T13:04:12Z INF Running stage: kairos-uki-install.after
+
+2026-12-21T13:04:12Z INF Done executing stage 'kairos-uki-install.after'
+
+2026-12-21T13:04:12Z INF Running stage: kairos-uki-install.after.after
+
+2026-12-21T13:04:12Z INF Done executing stage 'kairos-uki-install.after.after'
+
+2026-12-21T13:04:12Z INF Unmounting disk partitions
+root@kairos-d3c5:~# echo END""_ff210035:$?
+
+===== manual-provider-error-output.txt =====
+
+install-rc=0
+
+2026-12-21T13:05:17Z INF Done executing stage 'kairos-uki-install.after.before'
+
+2026-12-21T13:05:17Z INF Running stage: kairos-uki-install.after
+
+2026-12-21T13:05:17Z INF Done executing stage 'kairos-uki-install.after'
+
+2026-12-21T13:05:17Z INF Running stage: kairos-uki-install.after.after
+
+2026-12-21T13:05:17Z INF Done executing stage 'kairos-uki-install.after.after'
+
+2026-12-21T13:05:17Z INF Unmounting disk partitions
+root@kairos-d3c5:~# echo END""_3167587b:$?
+
+===== oem-env-bogus.txt =====
+
+luks-oem-unlocked-with-tpm
+90_custom.yaml	lost+found
+---
+#cloud-config
+
+# Sources:
+# - reader
+# - reader
+# - reader
+# - cmdline
+
+install:
+    device: /dev/vda
+    poweroff: false
+    reboot: false
+users:
+    - groups:
+        - admin
+      name: kairos
+root@kairos-d3c5:~# echo END""_c0b876d8:$?
+
+===== oem-env-interactive.txt =====
+
+luks-oem-unlocked-with-tpm
+90_custom.yaml	lost+found
+---
+#cloud-config
+
+# Sources:
+# - reader
+# - reader
+# - reader
+# - cmdline
+
+install:
+    device: /dev/vda
+    poweroff: false
+    reboot: false
+users:
+    - groups:
+        - admin
+      name: kairos
+root@kairos-d3c5:~# echo END""_0df72db1:$?
+
+===== oem-no-provider.txt =====
+
+luks-oem-unlocked-with-tpm
+90_custom.yaml	lost+found
+---
+#cloud-config
+
+# Sources:
+# - reader
+# - reader
+# - reader
+# - cmdline
+
+install:
+    device: /dev/vda
+    poweroff: false
+    reboot: false
+users:
+    - groups:
+        - admin
+      name: kairos
+root@kairos-d3c5:~# echo END""_84fc6848:$?
+
+===== oem-plain.txt =====
+
+luks-oem-unlocked-with-tpm
+90_custom.yaml	lost+found
+---
+#cloud-config
+
+# Sources:
+# - reader
+# - reader
+# - reader
+# - cmdline
+
+install:
+    device: /dev/vda
+    poweroff: false
+    reboot: false
+users:
+    - groups:
+        - admin
+      name: kairos
+root@kairos-d3c5:~# echo END""_0b4defe7:$?
+
+===== oem-provider-error.txt =====
+
+luks-oem-unlocked-with-tpm
+90_custom.yaml	lost+found
+---
+#cloud-config
+
+# Sources:
+# - reader
+# - reader
+# - reader
+# - cmdline
+
+install:
+    device: /dev/vda
+    poweroff: false
+    reboot: false
+users:
+    - groups:
+        - admin
+      name: kairos
+root@kairos-d3c5:~# echo END""_e1fe94cb:$?
+
+===== pairing-output.txt =====
+
+rc=1
+╰─────────────────────────────────────────────────────────────── Installation ─╯
+2026-12-21T13:05:46Z INF Kairos Agent version=v4.7.0
+2026-12-21T13:05:46Z INF Kairos System version=v4.7.0
+2026-12-21T13:05:46Z INF Boot Mode boot_mode=livecd_boot
+2026-12-21T13:05:46Z INF Boot in uki mode result=true
+  INFO    Starting installation
+no users found in any stage that are part of the 'admin' group.
+In Kairos 3.3.x we no longer ship a default hardcoded user with the system configs and require users to provide their own user. Please provide at least 1 user that is part of the 'admin' group (for sudo) with your cloud configs. If you still want to continue without creating any users in the system, set 'install.nousers: true' to be in the config in order to allow a system with no users
+root@kairos-d3c5:~# echo END""_83ee5a7c:$?
+
+===== provider-env-bogus.txt =====
+
+root@kairos-d3c5:~# echo END""_15ff688c:$?
+
+===== provider-env-interactive.txt =====
+
+root@kairos-d3c5:~# echo END""_9d1719a6:$?
+
+===== provider-no-provider.txt =====
+
+root@kairos-d3c5:~# echo END""_455a182d:$?
+
+===== provider-pairing.txt =====
+
+13:05:41 EVENT=agent.install.challenge PAYLOAD={"name":"agent.install.challenge","data":"{\"config\":\"#cloud-config\n\n# Sources:\n# - reader\n# - cmdline\n\n{}\n\"}","file":""}
+13:05:46 EVENT=agent.install PAYLOAD={"name":"agent.install","data":"{\"token\":\"\",\"config\":\"#cloud-config\n\n# Sources:\n# - reader\n# - cmdline\n\n{}\n\"}","file":""}
+13:05:46 EVENT=agent.install TYPE=none MODE=ok
+root@kairos-d3c5:~# echo END""_d8d4c7db:$?
+
+===== provider-plain.txt =====
+
+root@kairos-d3c5:~# echo END""_8c72065e:$?
+
+===== provider-provider-error.txt =====
+
+root@kairos-d3c5:~# echo END""_fea65f78:$?
+
+===== results.json =====
+{"path": "manual-plain", "agent.install": 0, "types": [], "modes": [], "interactive-install": 0, "challenge": 0, "install_rc": ["0"], "oem_has_provider_cc": false}
+{"path": "manual-env-interactive", "agent.install": 0, "types": [], "modes": [], "interactive-install": 0, "challenge": 0, "install_rc": ["0"], "oem_has_provider_cc": false}
+{"path": "manual-env-bogus", "agent.install": 0, "types": [], "modes": [], "interactive-install": 0, "challenge": 0, "install_rc": ["0"], "oem_has_provider_cc": false}
+{"path": "manual-provider-error", "agent.install": 0, "types": [], "modes": [], "interactive-install": 0, "challenge": 0, "install_rc": ["0"], "oem_has_provider_cc": false}
+{"path": "manual-no-provider", "agent.install": 0, "types": [], "modes": [], "interactive-install": 0, "challenge": 0, "install_rc": ["0"], "oem_has_provider_cc": false}
+{"path": "pairing", "agent.install": 1, "types": ["none"], "modes": ["ok"], "interactive-install": 0, "challenge": 1}
+
+===== steps.log =====
+14:03:50 serial shell up
+14:03:51 manual-install plain
+14:04:14 plain: {'agent.install': 0, 'types': [], 'modes': [], 'interactive-install': 0, 'challenge': 0}
+14:04:15 manual-install env-interactive
+14:04:36 env-interactive: {'agent.install': 0, 'types': [], 'modes': [], 'interactive-install': 0, 'challenge': 0}
+14:04:37 manual-install env-bogus
+14:04:59 env-bogus: {'agent.install': 0, 'types': [], 'modes': [], 'interactive-install': 0, 'challenge': 0}
+14:05:00 manual-install provider-error
+14:05:18 provider-error: {'agent.install': 0, 'types': [], 'modes': [], 'interactive-install': 0, 'challenge': 0}
+14:05:20 manual-install no-provider
+14:05:39 no-provider: {'agent.install': 0, 'types': [], 'modes': [], 'interactive-install': 0, 'challenge': 0}
+14:05:41 pairing: kairos-agent install (QR) for 90s
+14:05:47 pairing: {'agent.install': 1, 'types': ['none'], 'modes': ['ok'], 'interactive-install': 0, 'challenge': 1}
+14:05:47 DONE

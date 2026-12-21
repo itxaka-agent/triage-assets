@@ -1,0 +1,287 @@
+===== auto-agent-log-tail.txt =====
+
+agent.log  immucore.log  kairos-init.log  phonehome.log
+  Name: "Tighten permissions on /etc/cron.d",
+}
+2026-12-21T12:29:21Z DBG [10595] running command `chown root:root /etc/cron.d`
+2026-12-21T12:29:21Z DBG [10595] Empty command output
+2026-12-21T12:29:21Z DBG [10595] running command `chmod 0700 /etc/cron.d`
+2026-12-21T12:29:21Z DBG [10595] Empty command output
+2026-12-21T12:29:21Z INF [10595] Running layout plugin
+2026-12-21T12:29:21Z DBG [10595] Device field empty, skipping layout plugin
+2026-12-21T12:29:21Z DBG [10595] Reading '<STDIN>'
+2026-12-21T12:29:21Z DBG [10595] Executing stage '<STDIN>.Tighten permissions on /etc/cron.allow.81'
+2026-12-21T12:29:21Z DBG [10595] running command `test -e /etc/cron.allow`
+2026-12-21T12:29:21Z WRN [10595] (conditional) Skip 'Skipping stage (if statement error: failed to run test -e /etc/cron.allow: exit status 1)' stage name: <STDIN>.Tighten permissions on /etc/cron.allow.81
+2026-12-21T12:29:21Z DBG [10595] Reading '<STDIN>'
+2026-12-21T12:29:21Z DBG [10595] Executing stage '<STDIN>.Tighten permissions on /etc/cron.deny.82'
+2026-12-21T12:29:21Z DBG [10595] running command `test -e /etc/cron.deny`
+2026-12-21T12:29:21Z WRN [10595] (conditional) Skip 'Skipping stage (if statement error: failed to run test -e /etc/cron.deny: exit status 1)' stage name: <STDIN>.Tighten permissions on /etc/cron.deny.82
+2026-12-21T12:29:21Z DBG [10595] Reading '<STDIN>'
+2026-12-21T12:29:21Z DBG [10595] Executing stage '<STDIN>.Tighten permissions on /etc/at.allow.83'
+2026-12-21T12:29:21Z DBG [10595] running command `test -e /etc/at.allow`
+2026-12-21T12:29:21Z WRN [10595] (conditional) Skip 'Skipping stage (if statement error: failed to run test -e /etc/at.allow: exit status 1)' stage name: <STDIN>.Tighten permissions on /etc/at.allow.83
+2026-12-21T12:29:21Z DBG [10595] Reading '<STDIN>'
+2026-12-21T12:29:21Z DBG [10595] Executing stage '<STDIN>.Tighten permissions on /etc/at.deny.84'
+2026-12-21T12:29:21Z DBG [10595] running command `test -e /etc/at.deny`
+2026-12-21T12:29:21Z WRN [10595] (conditional) Skip 'Skipping stage (if statement error: failed to run test -e /etc/at.deny: exit status 1)' stage name: <STDIN>.Tighten permissions on /etc/at.deny.84
+2026-12-21T12:29:21Z DBG [10595] Reading '<STDIN>'
+2026-12-21T12:29:21Z DBG [10595] Executing stage '<STDIN>.Install the CIS core dump limit.85'
+2026-12-21T12:29:21Z INF [10595] Processing stage step '<STDIN>.Install the CIS core dump limit.85'. ( commands: 0, files: 1, ... )
+2026-12-21T12:29:21Z DBG [10595] Stage: schema.Stage{
+  Files: []schema.File{
+    schema.File{
+      Path: "/etc/security/limits.d/50-kairos-cis.conf",
+      Permissions: 420,
+      Content: "# Managed by kairos-init. CIS 1.5.1: no core dumps.\n* hard core 0\n",
+    },
+  },
+  Name: "Install the CIS core dump limit",
+}
+2026-12-21T12:29:21Z DBG [10595] Creating file /etc/security/limits.d/50-kairos-cis.conf
+2026-12-21T12:29:21Z INF [10595] Running layout plugin
+2026-12-21T12:29:21Z DBG [10595] Device field empty, skipping layout plugin
+2026-12-21T12:29:21Z DBG [10595] Reading '<STDIN>'
+2026-12-21T12:29:21Z DBG [10595] Executing stage '<STDIN>.Set CIS journald compression and persistent storage.86'
+2026-12-21T12:29:21Z DBG [10595] running command `test -f /etc/systemd/journald.conf`
+2026-12-21T12:29:21Z DBG [10595] If statement result 
+2026-12-21T12:29:21Z INF [10595] Processing stage step '<STDIN>.Set CIS journald compression and persistent storage.86'. ( commands: 2, files: 0, ... )
+2026-12-21T12:29:21Z DBG [10595] Stage: schema.Stage{
+  Commands: []string{
+    "f=/etc/systemd/journald.conf; sed -i -E '/^[[:space:]]*Compress=/d' \"$f\"; if ! grep -q '^\\[Journal\\]' \"$f\"; then [ -n \"$(tail -c1 \"$f\")\" ] && printf '\\n' >> \"$f\"; printf '[Journal]\\n' >> \"$f\"; fi; sed -i '/^\\[Journal\\]/a Compress=yes' \"$f\"",
+    "f=/etc/systemd/journald.conf; sed -i -E '/^[[:space:]]*Storage=/d' \"$f\"; if ! grep -q '^\\[Journal\\]' \"$f\"; then [ -n \"$(tail -c1 \"$f\")\" ] && printf '\\n' >> \"$f\"; printf '[Journal]\\n' >> \"$f\"; fi; sed -i '/^\\[Journal\\]/a Storage=persistent' \"$f\"",
+  },
+  If: "test -f /etc/systemd/journald.conf",
+  Name: "Set CIS journald compression and persistent storage",
+}
+2026-12-21T12:29:21Z DBG [10595] running command `f=/etc/systemd/journald.conf; sed -i -E '/^[[:space:]]*Compress=/d' "$f"; if ! grep -q '^\[Journal\]' "$f"; then [ -n "$(tail -c1 "$f")" ] && printf '\n' >> "$f"; printf '[Journal]\n' >> "$f"; fi; sed -i '/^\[Journal\]/a Compress=yes' "$f"`
+2026-12-21T12:29:21Z DBG [10595] Empty command output
+2026-12-21T12:29:21Z DBG [10595] running command `f=/etc/systemd/journald.conf; sed -i -E '/^[[:space:]]*Storage=/d' "$f"; if ! grep -q '^\[Journal\]' "$f"; then [ -n "$(tail -c1 "$f")" ] && printf '\n' >> "$f"; printf '[Journal]\n' >> "$f"; fi; sed -i '/^\[Journal\]/a Storage=persistent' "$f"`
+2026-12-21T12:29:21Z DBG [10595] Empty command output
+2026-12-21T12:29:21Z INF [10595] Running layout plugin
+2026-12-21T12:29:21Z DBG [10595] Device field empty, skipping layout plugin
+2026-12-21T12:29:21Z DBG [10595] Reading '<STDIN>'
+2026-12-21T12:29:21Z DBG [10595] Executing stage '<STDIN>.Restrict log file permissions.87'
+2026-12-21T12:29:21Z DBG [10595] running command `test -d /var/log`
+2026-12-21T12:29:21Z DBG [10595] If statement result 
+2026-12-21T12:29:21Z INF [10595] Processing stage step '<STDIN>.Restrict log file permissions.87'. ( commands: 1, files: 0, ... )
+2026-12-21T12:29:21Z DBG [10595] Stage: schema.Stage{
+  Commands: []string{
+    "find /var/log -type f -exec chmod g-wx,o-rwx {} +",
+  },
+  If: "test -d /var/log",
+  Name: "Restrict log file permissions",
+}
+2026-12-21T12:29:21Z DBG [10595] running command `find /var/log -type f -exec chmod g-wx,o-rwx {} +`
+2026-12-21T12:29:21Z DBG [10595] Empty command output
+2026-12-21T12:29:21Z INF [10595] Running layout plugin
+2026-12-21T12:29:21Z DBG [10595] Device field empty, skipping layout plugin
+2026-12-21T12:29:21Z DBG [10595] Reading '<STDIN>'
+2026-12-21T12:29:21Z DBG [10595] Executing stage '<STDIN>.Remember previous passwords in the Hadron PAM stack.88'
+2026-12-21T12:29:21Z DBG [10595] running command `test -f /etc/pam.d/system-auth`
+2026-12-21T12:29:21Z WRN [10595] (conditional) Skip 'Skipping stage (if statement error: failed to run test -f /etc/pam.d/system-auth: exit status 1)' stage name: <STDIN>.Remember previous passwords in the Hadron PAM stack.88
+2026-12-21T12:29:21Z DBG [10595] Reading '<STDIN>'
+2026-12-21T12:29:21Z DBG [10595] Executing stage '<STDIN>.Single-space the pam_pwquality arguments in the Hadron PAM stack.89'
+2026-12-21T12:29:21Z DBG [10595] running command `test -f /etc/pam.d/system-auth`
+2026-12-21T12:29:21Z WRN [10595] (conditional) Skip 'Skipping stage (if statement error: failed to run test -f /etc/pam.d/system-auth: exit status 1)' stage name: <STDIN>.Single-space the pam_pwquality arguments in the Hadron PAM stack.89
+2026-12-21T12:29:21Z DBG [10595] Reading '<STDIN>'
+2026-12-21T12:29:21Z DBG [10595] Executing stage '<STDIN>.Set the CIS default umask for shells.90'
+2026-12-21T12:29:21Z INF [10595] Processing stage step '<STDIN>.Set the CIS default umask for shells.90'. ( commands: 1, files: 0, ... )
+2026-12-21T12:29:21Z DBG [10595] Stage: schema.Stage{
+  Commands: []string{
+    "for f in /etc/profile /etc/bash.bashrc /etc/bashrc; do [ -f \"$f\" ] || continue; grep -qE '^[[:space:]]*umask[[:space:]]+[0-7][2367]7[[:space:]]*$' \"$f\" && continue; [ -n \"$(tail -c1 \"$f\")\" ] && printf '\\n' >> \"$f\"; printf 'umask 027\\n' >> \"$f\"; done",
+  },
+  Name: "Set the CIS default umask for shells",
+}
+2026-12-21T12:29:21Z DBG [10595] running command `for f in /etc/profile /etc/bash.bashrc /etc/bashrc; do [ -f "$f" ] || continue; grep -qE '^[[:space:]]*umask[[:space:]]+[0-7][2367]7[[:space:]]*$' "$f" && continue; [ -n "$(tail -c1 "$f")" ] && printf '\n' >> "$f"; printf 'umask 027\n' >> "$f"; done`
+2026-12-21T12:29:21Z DBG [10595] Empty command output
+2026-12-21T12:29:21Z INF [10595] Running layout plugin
+2026-12-21T12:29:21Z DBG [10595] Device field empty, skipping layout plugin
+2026-12-21T12:29:21Z DBG [10595] Reading '<STDIN>'
+2026-12-21T12:29:21Z DBG [10595] Executing stage '<STDIN>.Restrict su to the wheel group.91'
+2026-12-21T12:29:21Z DBG [10595] running command `test -f /etc/pam.d/su`
+2026-12-21T12:29:21Z DBG [10595] If statement result 
+2026-12-21T12:29:21Z INF [10595] Processing stage step '<STDIN>.Restrict su to the wheel group.91'. ( commands: 1, files: 0, ... )
+2026-12-21T12:29:21Z DBG [10595] Stage: schema.Stage{
+  Commands: []string{
+    "if grep -qE '^auth[[:space:]]+required[[:space:]]+pam_wheel\\.so use_uid$' /etc/pam.d/su; then :; elif grep -qE '^#[[:space:]]*auth[[:space:]]+required[[:space:]]+pam_wheel\\.so[[:space:]]+use_uid' /etc/pam.d/su; then sed -i -E 's/^#[[:space:]]*auth[[:space:]]+required[[:space:]]+pam_wheel\\.so[[:space:]]+use_uid.*$/auth required pam_wheel.so use_uid/' /etc/pam.d/su; else sed -i '/pam_rootok\\.so/a auth required pam_wheel.so use_uid' /etc/pam.d/su; fi",
+  },
+  If: "test -f /etc/pam.d/su",
+  Name: "Restrict su to the wheel group",
+}
+2026-12-21T12:29:21Z DBG [10595] running command `if grep -qE '^auth[[:space:]]+required[[:space:]]+pam_wheel\.so use_uid$' /etc/pam.d/su; then :; elif grep -qE '^#[[:space:]]*auth[[:space:]]+required[[:space:]]+pam_wheel\.so[[:space:]]+use_uid' /etc/pam.d/su; then sed -i -E 's/^#[[:space:]]*auth[[:space:]]+required[[:space:]]+pam_wheel\.so[[:space:]]+use_uid.*$/auth required pam_wheel.so use_uid/' /etc/pam.d/su; else sed -i '/pam_rootok\.so/a auth required pam_wheel.so use_uid' /etc/pam.d/su; fi`
+2026-12-21T12:29:21Z DBG [10595] Empty command output
+2026-12-21T12:29:21Z INF [10595] Running layout plugin
+2026-12-21T12:29:21Z DBG [10595] Device field empty, skipping layout plugin
+2026-12-21T12:29:21Z DBG [10595] Reading '<STDIN>'
+2026-12-21T12:29:21Z DBG [10595] Executing stage '<STDIN>.Give the dbus launch helper its messagebus group.92'
+2026-12-21T12:29:21Z DBG [10595] running command `command -v getent >/dev/null && getent group messagebus >/dev/null`
+2026-12-21T12:29:21Z DBG [10595] If statement result 
+2026-12-21T12:29:21Z INF [10595] Processing stage step '<STDIN>.Give the dbus launch helper its messagebus group.92'. ( commands: 1, files: 0, ... )
+2026-12-21T12:29:21Z DBG [10595] Stage: schema.Stage{
+  Commands: []string{
+    "for f in /usr/libexec/dbus-daemon-launch-helper /usr/lib/dbus-1.0/dbus-daemon-launch-helper; do [ -e \"$f\" ] || continue; getent group \"$(stat -c %g \"$f\")\" >/dev/null && continue; m=$(stat -c %a \"$f\"); chgrp messagebus \"$f\"; chmod \"$m\" \"$f\"; done",
+  },
+  If: "command -v getent >/dev/null && getent group messagebus >/dev/null",
+  Name: "Give the dbus launch helper its messagebus group",
+}
+2026-12-21T12:29:21Z DBG [10595] running command `for f in /usr/libexec/dbus-daemon-launch-helper /usr/lib/dbus-1.0/dbus-daemon-launch-helper; do [ -e "$f" ] || continue; getent group "$(stat -c %g "$f")" >/dev/null && continue; m=$(stat -c %a "$f"); chgrp messagebus "$f"; chmod "$m" "$f"; done`
+2026-12-21T12:29:21Z DBG [10595] Empty command output
+2026-12-21T12:29:21Z INF [10595] Running layout plugin
+2026-12-21T12:29:21Z DBG [10595] Device field empty, skipping layout plugin
+2026-12-21T12:29:21Z DBG [10595] Reading '<STDIN>'
+2026-12-21T12:29:21Z DBG [10595] Executing stage '<STDIN>.Install the CIS boot-time hardening config.93'
+2026-12-21T12:29:21Z INF [10595] Processing stage step '<STDIN>.Install the CIS boot-time hardening config.93'. ( commands: 0, files: 1, ... )
+2026-12-21T12:29:21Z DBG [10595] Stage: schema.Stage{
+  Files: []schema.File{
+    schema.File{
+      Path: "/system/oem/35_cis_boot.yaml",
+      Permissions: 420,
+      Content: "#cloud-config\n# Managed by kairos-init. See CISBootCloudConfigPath in\n# kairos-init/pkg/bundled/cis.go for why this runs at boot.after.\nname: \"CIS boot-time hardening\"\nstages:\n  boot.after:\n    - name: \"Create /usr/local/sbin\"\n      if: '[ ! -e /usr/local/sbin ]'\n      commands:\n        - mkdir -p -m 0755 /usr/local/sbin\n    - name: \"Close home directories to other users\"\n      if: '[ -d /home ]'\n      commands:\n        - find /home -mindepth 1 -maxdepth 1 -type d -exec chmod g-w,o-rwx {} +\n",
+    },
+  },
+  Name: "Install the CIS boot-time hardening config",
+}
+2026-12-21T12:29:21Z DBG [10595] Creating file /system/oem/35_cis_boot.yaml
+2026-12-21T12:29:21Z INF [10595] Running layout plugin
+2026-12-21T12:29:21Z DBG [10595] Device field empty, skipping layout plugin
+2026-12-21T12:29:21Z INF [10595] Done executing stage 'init'
+
+2026-12-21T12:29:21Z INF [10595] Running stage: after-init
+
+2026-12-21T12:29:21Z INF [10595] Done executing stage 'after-init'
+
+root@kairos-ad96:~# echo END""_d57bc93f:$?
+
+===== auto-journal.txt =====
+
+Dec 21 13:04:01 kairos-ad96 kairos-agent[1456]: Preparing to encrypt partition
+Dec 21 13:04:01 kairos-ad96 kairos-agent[1456]: Found device for label
+Dec 21 13:04:01 kairos-ad96 kairos-agent[1456]: Unmounting partition
+Dec 21 13:04:01 kairos-ad96 kairos-agent[1456]: Encrypting partitions
+Dec 21 13:04:01 kairos-ad96 kairos-agent[1456]: Encrypting partition
+Dec 21 13:04:01 kairos-ad96 kairos-agent[1456]: Flushing filesystem buffers (sync)
+Dec 21 13:04:01 kairos-ad96 kairos-agent[1456]: Waiting for udev to settle
+Dec 21 13:04:01 kairos-ad96 kairos-agent[1456]: udevadm settle completed successfully
+Dec 21 13:04:05 kairos-ad96 kairos-agent[1456]: Triggering udev events
+Dec 21 13:04:05 kairos-ad96 kairos-agent[1456]: Flushing filesystem buffers (sync)
+Dec 21 13:04:05 kairos-ad96 kairos-agent[1456]: Waiting for udev to settle
+Dec 21 13:04:06 kairos-ad96 kairos-agent[1456]: udevadm settle completed successfully
+Dec 21 13:04:09 kairos-ad96 kairos-agent[1456]: Successfully encrypted partition
+Dec 21 13:04:09 kairos-ad96 kairos-agent[1456]: Encrypting partition
+Dec 21 13:04:09 kairos-ad96 kairos-agent[1456]: Flushing filesystem buffers (sync)
+Dec 21 13:04:09 kairos-ad96 kairos-agent[1456]: Waiting for udev to settle
+Dec 21 13:04:09 kairos-ad96 kairos-agent[1456]: udevadm settle completed successfully
+Dec 21 13:04:15 kairos-ad96 kairos-agent[1456]: Triggering udev events
+Dec 21 13:04:15 kairos-ad96 kairos-agent[1456]: Flushing filesystem buffers (sync)
+Dec 21 13:04:15 kairos-ad96 kairos-agent[1456]: Waiting for udev to settle
+Dec 21 13:04:15 kairos-ad96 kairos-agent[1456]: udevadm settle completed successfully
+Dec 21 13:04:16 kairos-ad96 kairos-agent[1456]: Successfully encrypted partition
+Dec 21 13:04:16 kairos-ad96 kairos-agent[1456]: Unlocking encrypted partitions
+Dec 21 13:04:17 kairos-ad96 kairos-agent[1456]: Partition unlocked and verified
+Dec 21 13:04:17 kairos-ad96 kairos-agent[1456]: Partition unlocked and verified
+Dec 21 13:04:17 kairos-ad96 kairos-agent[1456]: All partitions unlocked successfully
+Dec 21 13:04:17 kairos-ad96 kairos-agent[1456]: Restoring OEM partition from backup
+Dec 21 13:04:17 kairos-ad96 kairos-agent[1456]: Checking dmsetup for mapper device
+Dec 21 13:04:17 kairos-ad96 kairos-agent[1456]: Comparing mapper names
+Dec 21 13:04:17 kairos-ad96 kairos-agent[1456]: Found unlocked mapper device
+Dec 21 13:04:17 kairos-ad96 kairos-agent[1456]: Found unlocked OEM mapper device
+Dec 21 13:04:17 kairos-ad96 kairos-agent[1456]: Waiting for udev to create device node
+Dec 21 13:04:17 kairos-ad96 kairos-agent[1456]: Flushing filesystem buffers (sync)
+Dec 21 13:04:17 kairos-ad96 kairos-agent[1456]: Waiting for udev to settle
+Dec 21 13:04:17 kairos-ad96 kairos-agent[1456]: udevadm settle completed successfully
+Dec 21 13:04:17 kairos-ad96 kairos-agent[1456]: Mounting OEM partition
+Dec 21 13:04:17 kairos-ad96 kairos-agent[1456]: Filesystem type on mapper device
+Dec 21 13:04:17 kairos-ad96 kairos-agent[1456]: Starting rsync...
+Dec 21 13:04:17 kairos-ad96 kairos-agent[1456]: Finished syncing
+Dec 21 13:04:17 kairos-ad96 kairos-agent[1456]: OEM partition restored successfully
+Dec 21 13:04:17 kairos-ad96 kairos-agent[1456]: Finished unified encryption flow
+Dec 21 13:04:17 kairos-ad96 kairos-agent[1456]: Cleaning up OEM backup
+Dec 21 13:04:17 kairos-ad96 kairos-agent[1456]: Skipping GrubPostInstallOptions hook in uki mode
+Dec 21 13:04:17 kairos-ad96 kairos-agent[1456]: No bundles to run in BundlePostInstall hook
+Dec 21 13:04:17 kairos-ad96 kairos-agent[1456]: Running CopyLogs hook
+Dec 21 13:04:18 kairos-ad96 kairos-agent[1456]: Starting rsync...
+Dec 21 13:04:18 kairos-ad96 kairos-agent[1456]: Finished syncing
+Dec 21 13:04:18 kairos-ad96 kairos-agent[1456]: Finish CopyLogs hook
+Dec 21 13:04:18 kairos-ad96 kairos-agent[1456]: Running after-install hook
+Dec 21 13:04:18 kairos-ad96 kairos-agent[1456]: Running stage: after-install.before
+Dec 21 13:04:18 kairos-ad96 kairos-agent[1456]: Done executing stage 'after-install.before'
+Dec 21 13:04:18 kairos-ad96 kairos-agent[1456]: Running stage: after-install
+Dec 21 13:04:18 kairos-ad96 kairos-agent[1456]: (conditional) Skip 'Skipping stage (if statement error: failed to run grep -vq "rd.immucore.uki" /proc/cmdline: exit status 1)' stage name: Boot assessment and branding.Mount state
+Dec 21 13:04:18 kairos-ad96 kairos-agent[1456]: (conditional) Skip 'Skipping stage (if statement error: failed to run ! grep -q "grub_boot_assessment" /tmp/mnt/STATE/grubcustom && grep -vq "rd.immucore.uki" /proc/cmdline
+                                                : exit status 1)' stage name: Boot assessment and branding.Hook boot assessment grub configuration
+Dec 21 13:04:18 kairos-ad96 kairos-agent[1456]: (conditional) Skip 'Skipping stage (if statement error: failed to run grep -vq "rd.immucore.uki" /proc/cmdline: exit status 1)' stage name: Boot assessment and branding.Add boot assessment grub configuration
+Dec 21 13:04:18 kairos-ad96 kairos-agent[1456]: (conditional) Skip 'Skipping stage (if statement error: failed to run [ -e "/etc/kairos/branding/grubmenu.cfg" ] && grep -vq "rd.immucore.uki" /proc/cmdline: exit status 1)' stage name: Boot assessment and branding.Grub branding
+Dec 21 13:04:18 kairos-ad96 kairos-agent[1456]: (conditional) Skip 'Skipping stage (if statement error: failed to run grep -vq "rd.immucore.uki" /proc/cmdline: exit status 1)' stage name: Boot assessment and branding.umount state
+Dec 21 13:04:18 kairos-ad96 kairos-agent[1456]: Done executing stage 'after-install'
+Dec 21 13:04:18 kairos-ad96 kairos-agent[1456]: Running stage: after-install.after
+Dec 21 13:04:18 kairos-ad96 kairos-agent[1456]: Done executing stage 'after-install.after'
+Dec 21 13:04:18 kairos-ad96 kairos-agent[1456]: Running stage: after-install.before
+Dec 21 13:04:18 kairos-ad96 kairos-agent[1456]: Done executing stage 'after-install.before'
+Dec 21 13:04:18 kairos-ad96 kairos-agent[1456]: Running stage: after-install
+Dec 21 13:04:18 kairos-ad96 kairos-agent[1456]: Done executing stage 'after-install'
+Dec 21 13:04:18 kairos-ad96 kairos-agent[1456]: Running stage: after-install.after
+Dec 21 13:04:18 kairos-ad96 kairos-agent[1456]: Done executing stage 'after-install.after'
+Dec 21 13:04:18 kairos-ad96 kairos-agent[1456]: Running stage: kairos-uki-install.after.before
+Dec 21 13:04:18 kairos-ad96 kairos-agent[1456]: Done executing stage 'kairos-uki-install.after.before'
+Dec 21 13:04:18 kairos-ad96 kairos-agent[1456]: Running stage: kairos-uki-install.after
+Dec 21 13:04:18 kairos-ad96 kairos-agent[1456]: Done executing stage 'kairos-uki-install.after'
+Dec 21 13:04:18 kairos-ad96 kairos-agent[1456]: Running stage: kairos-uki-install.after.after
+Dec 21 13:04:18 kairos-ad96 kairos-agent[1456]: Done executing stage 'kairos-uki-install.after.after'
+Dec 21 13:04:18 kairos-ad96 kairos-agent[1456]: Running stage: kairos-uki-install.after.before
+Dec 21 13:04:18 kairos-ad96 kairos-agent[1456]: Done executing stage 'kairos-uki-install.after.before'
+Dec 21 13:04:18 kairos-ad96 kairos-agent[1456]: Running stage: kairos-uki-install.after
+Dec 21 13:04:18 kairos-ad96 kairos-agent[1456]: Done executing stage 'kairos-uki-install.after'
+Dec 21 13:04:18 kairos-ad96 kairos-agent[1456]: Running stage: kairos-uki-install.after.after
+Dec 21 13:04:18 kairos-ad96 kairos-agent[1456]: Done executing stage 'kairos-uki-install.after.after'
+Dec 21 13:04:18 kairos-ad96 kairos-agent[1456]: Unmounting disk partitions
+root@kairos-ad96:~# echo END""_6c5c95bc:$?
+
+===== oem-auto.txt =====
+
+luks-oem-unlocked-with-tpm
+90_custom.yaml	lost+found
+13:qa_provider:
+17:        - hostname: qa-from-provider-auto
+18:          name: qa-provider-cc
+---
+#cloud-config
+
+# Sources:
+# - /oem/95_userdata/userdata.yaml
+# - reader
+# - cmdline
+
+install:
+    auto: true
+    device: /dev/vda
+    poweroff: false
+    reboot: false
+qa_provider:
+    type: auto
+stages:
+    initramfs:
+        - hostname: qa-from-provider-auto
+          name: qa-provider-cc
+users:
+    - groups:
+        - admin
+      name: kairos
+root@kairos-ad96:~# echo END""_5eaff739:$?
+
+===== provider-auto.txt =====
+
+13:03:53 EVENT=agent.bootstrap PAYLOAD={"name":"agent.bootstrap","data":"{\"api\":\"\",\"config\":\"#cloud-config\n\n# Sources:\n# - /oem/95_userdata/userdata.yaml\n\ninstall:\n    auto: true\n    device: /dev/vda\n    poweroff: false\n    reboot: false\nusers:\n    - groups:\n        - admin\n      name: kairos\n\",\"logfile\":\"/var/log/kairos/agent-provider.log\"}","file":""}
+13:03:54 EVENT=agent.install PAYLOAD={"name":"agent.install","data":"{\"token\":\"\",\"config\":\"#cloud-config\n\n# Sources:\n# - /oem/95_userdata/userdata.yaml\n# - reader\n# - cmdline\n\ninstall:\n    auto: true\n    device: /dev/vda\n    poweroff: false\n    reboot: false\nusers:\n    - groups:\n        - admin\n      name: kairos\n\",\"type\":\"auto\"}","file":""}
+13:03:54 EVENT=agent.install TYPE=auto MODE=ok
+root@kairos-ad96:~# echo END""_ffe2db2a:$?
+
+===== results.json =====
+{"path": "auto", "agent.install": 1, "types": ["auto"], "modes": ["ok"], "interactive-install": 0, "challenge": 0, "finished": true, "oem_has_provider_cc": true}
+
+===== steps.log =====
+14:04:03 serial shell up
+14:04:03 waiting for auto install to finish
+14:04:39 auto install finished ok=True after 36s
+14:04:42 auto: {'agent.install': 1, 'types': ['auto'], 'modes': ['ok'], 'interactive-install': 0, 'challenge': 0}
+14:04:43 DONE

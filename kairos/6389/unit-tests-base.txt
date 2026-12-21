@@ -1,0 +1,16 @@
+ok  	github.com/kairos-io/kairos/v4/agent/internal/agent	3.482s
+ok  	github.com/kairos-io/kairos/v4/agent/internal/agent/hooks	0.242s
+ok  	github.com/kairos-io/kairos/v4/agent/internal/bus	0.012s
+ok  	github.com/kairos-io/kairos/v4/sdk/agentrun	0.075s
+ok  	github.com/kairos-io/kairos/v4/sdk/bus	0.010s
+ok  	github.com/kairos-io/kairos/v4/installer	0.039s
+ok  	github.com/kairos-io/kairos/v4/installer/internal/checks	0.027s
+ok  	github.com/kairos-io/kairos/v4/installer/internal/debugbundle	0.033s
+ok  	github.com/kairos-io/kairos/v4/installer/internal/disks	0.003s
+ok  	github.com/kairos-io/kairos/v4/installer/internal/mcp	0.094s
+ok  	github.com/kairos-io/kairos/v4/installer/internal/tui	0.100s
+ok  	github.com/kairos-io/kairos/v4/installer/internal/webui	4.033s
+ok  	github.com/kairos-io/kairos/v4/installer/internal/wizard	0.029s
+ok  	github.com/kairos-io/kairos/v4/installer/prereqs	0.005s
+?   	github.com/kairos-io/kairos/v4/installer/tui-check-examples/tui-check-diskwipe	[no test files]
+?   	github.com/kairos-io/kairos/v4/installer/tui-check-examples/tui-check-magicword	[no test files]

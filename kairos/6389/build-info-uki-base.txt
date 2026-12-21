@@ -1,0 +1,27 @@
+
+kairos v4.7.0
+/etc/kairos-release:KAIROS_FLAVOR="ubuntu"
+/etc/kairos-release:KAIROS_FLAVOR_RELEASE="24.04"
+/etc/kairos-release:KAIROS_INIT_VERSION="v4.7.0"
+/etc/kairos-release:KAIROS_VERSION="v4.7.0"
+console=ttyS0 console=tty1 splash net.ifnames=1 rd.immucore.oemlabel=COS_OEM rd.immucore.oemtimeout=2 rd.immucore.uki selinux=0 panic=5 rd.shell=0 systemd.crash_reboot=yes console=ttyS0
+
+   Secure Boot: enabled (user)
+  TPM2 Support: yes
+  Measured UKI: yes
+      Product: systemd-boot 259
+SecureBoot-efivar:
+ 06 00 00 00 01
+/dev/tpm0  /dev/tpmrm0
+/system/installer:
+total 21612
+drwxr-xr-x 2 root root       60 Jan  1  1970 .
+drwxr-xr-x 6 root root      120 Jan  1  1970 ..
+-rwxr-xr-x 1 root root 22126752 Jan  1  1970 kairos-installer
+
+/system/providers:
+total 4
+drwxr-xr-x 2 root root   60 Jan  1  1970 .
+drwxr-xr-x 6 root root  120 Jan  1  1970 ..
+-rwxr-xr-x 1 root root 1208 Jan  1  1970 agent-provider-qastub.sh
+root@kairos-961e:~# echo END""_7440cd49:$?

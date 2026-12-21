@@ -1,0 +1,23 @@
+
+kairos v4.7.0
+/etc/kairos-release:KAIROS_FLAVOR="ubuntu"
+/etc/kairos-release:KAIROS_FLAVOR_RELEASE="24.04"
+/etc/kairos-release:KAIROS_INIT_VERSION="v4.7.0"
+/etc/kairos-release:KAIROS_VERSION="v4.7.0"
+BOOT_IMAGE=(cd0)/boot/kernel cdroot root=live:CDLABEL=COS_LIVE rd.live.dir=/ rd.live.squashimg=rootfs.squashfs net.ifnames=1 console=ttyS0 console=tty1 rd.cos.disable vga=795 nomodeset install-mode-interactive selinux=0 rd.overlay rd.live.overlay.overlayfs
+
+SecureBoot-efivar:
+od: /sys/firmware/efi/efivars/SecureBoot-8be4df61-93ca-11d2-aa0d-00e098032b8c: No such file or directory
+ls: cannot access '/dev/tpm*': No such file or directory
+/system/installer:
+total 21609
+drwxr-xr-x 2 root root       39 Dec 21 12:27 .
+drwxr-xr-x 6 root root       77 Dec 21 12:40 ..
+-rwxr-xr-x 1 root root 22126752 Dec 21 12:27 kairos-installer
+
+/system/providers:
+total 2
+drwxr-xr-x 2 root root   47 Dec 21 12:40 .
+drwxr-xr-x 6 root root   77 Dec 21 12:40 ..
+-rwxr-xr-x 1 root root 1140 Dec 21 12:38 agent-provider-qastub.sh
+root@kairos-3ff4:~# echo END""_08390005:$?

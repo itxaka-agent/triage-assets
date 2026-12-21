@@ -1,0 +1,293 @@
+===== manual-env-bogus-output.txt =====
+
+install-rc=0
+2026-12-21T12:53:11Z INF Running stage: kairos-install.after.before
+
+2026-12-21T12:53:11Z INF Done executing stage 'kairos-install.after.before'
+
+2026-12-21T12:53:11Z INF Running stage: kairos-install.after
+
+2026-12-21T12:53:11Z INF Done executing stage 'kairos-install.after'
+
+2026-12-21T12:53:11Z INF Running stage: kairos-install.after.after
+
+2026-12-21T12:53:11Z INF Done executing stage 'kairos-install.after.after'
+
+root@kairos-5cf3:~# echo END""_e210d962:$?
+
+===== manual-env-interactive-output.txt =====
+
+install-rc=0
+2026-12-21T12:52:54Z INF Running stage: kairos-install.after.before
+
+2026-12-21T12:52:54Z INF Done executing stage 'kairos-install.after.before'
+
+2026-12-21T12:52:54Z INF Running stage: kairos-install.after
+
+2026-12-21T12:52:54Z INF Done executing stage 'kairos-install.after'
+
+2026-12-21T12:52:54Z INF Running stage: kairos-install.after.after
+
+2026-12-21T12:52:54Z INF Done executing stage 'kairos-install.after.after'
+
+root@kairos-5cf3:~# echo END""_b2d9501d:$?
+
+===== manual-no-provider-output.txt =====
+
+install-rc=0
+2026-12-21T12:53:49Z INF Running stage: kairos-install.after.before
+
+2026-12-21T12:53:49Z INF Done executing stage 'kairos-install.after.before'
+
+2026-12-21T12:53:49Z INF Running stage: kairos-install.after
+
+2026-12-21T12:53:49Z INF Done executing stage 'kairos-install.after'
+
+2026-12-21T12:53:49Z INF Running stage: kairos-install.after.after
+
+2026-12-21T12:53:49Z INF Done executing stage 'kairos-install.after.after'
+
+root@kairos-5cf3:~# echo END""_f9866a76:$?
+
+===== manual-plain-output.txt =====
+
+install-rc=0
+2026-12-21T12:52:33Z INF Running stage: kairos-install.after.before
+
+2026-12-21T12:52:33Z INF Done executing stage 'kairos-install.after.before'
+
+2026-12-21T12:52:33Z INF Running stage: kairos-install.after
+
+2026-12-21T12:52:33Z INF Done executing stage 'kairos-install.after'
+
+2026-12-21T12:52:33Z INF Running stage: kairos-install.after.after
+
+2026-12-21T12:52:33Z INF Done executing stage 'kairos-install.after.after'
+
+root@kairos-5cf3:~# echo END""_dfac210d:$?
+
+===== manual-provider-error-output.txt =====
+
+install-rc=0
+2026-12-21T12:53:32Z INF Running stage: kairos-install.after.before
+
+2026-12-21T12:53:32Z INF Done executing stage 'kairos-install.after.before'
+
+2026-12-21T12:53:32Z INF Running stage: kairos-install.after
+
+2026-12-21T12:53:32Z INF Done executing stage 'kairos-install.after'
+
+2026-12-21T12:53:32Z INF Running stage: kairos-install.after.after
+
+2026-12-21T12:53:32Z INF Done executing stage 'kairos-install.after.after'
+
+root@kairos-5cf3:~# echo END""_ad879294:$?
+
+===== oem-env-bogus.txt =====
+
+90_custom.yaml	lost+found
+13:qa_provider:
+17:        - hostname: qa-from-provider-manual
+18:          name: qa-provider-cc
+---
+#cloud-config
+
+# Sources:
+# - reader
+# - reader
+# - reader
+# - cmdline
+
+install:
+    device: /dev/vda
+    poweroff: false
+    reboot: false
+qa_provider:
+    type: manual
+stages:
+    initramfs:
+        - hostname: qa-from-provider-manual
+          name: qa-provider-cc
+users:
+    - groups:
+        - admin
+      name: kairos
+root@kairos-5cf3:~# echo END""_57bd54af:$?
+
+===== oem-env-interactive.txt =====
+
+90_custom.yaml	lost+found
+13:qa_provider:
+17:        - hostname: qa-from-provider-interactive
+18:          name: qa-provider-cc
+---
+#cloud-config
+
+# Sources:
+# - reader
+# - reader
+# - reader
+# - cmdline
+
+install:
+    device: /dev/vda
+    poweroff: false
+    reboot: false
+qa_provider:
+    type: interactive
+stages:
+    initramfs:
+        - hostname: qa-from-provider-interactive
+          name: qa-provider-cc
+users:
+    - groups:
+        - admin
+      name: kairos
+root@kairos-5cf3:~# echo END""_dc113e07:$?
+
+===== oem-no-provider.txt =====
+
+90_custom.yaml	lost+found
+---
+#cloud-config
+
+# Sources:
+# - reader
+# - reader
+# - reader
+# - cmdline
+
+install:
+    device: /dev/vda
+    poweroff: false
+    reboot: false
+users:
+    - groups:
+        - admin
+      name: kairos
+root@kairos-5cf3:~# echo END""_dcb80e4c:$?
+
+===== oem-plain.txt =====
+
+90_custom.yaml	lost+found
+13:qa_provider:
+17:        - hostname: qa-from-provider-manual
+18:          name: qa-provider-cc
+---
+#cloud-config
+
+# Sources:
+# - reader
+# - reader
+# - reader
+# - cmdline
+
+install:
+    device: /dev/vda
+    poweroff: false
+    reboot: false
+qa_provider:
+    type: manual
+stages:
+    initramfs:
+        - hostname: qa-from-provider-manual
+          name: qa-provider-cc
+users:
+    - groups:
+        - admin
+      name: kairos
+root@kairos-5cf3:~# echo END""_843fce3d:$?
+
+===== oem-provider-error.txt =====
+
+90_custom.yaml	lost+found
+---
+#cloud-config
+
+# Sources:
+# - reader
+# - reader
+# - reader
+# - cmdline
+
+install:
+    device: /dev/vda
+    poweroff: false
+    reboot: false
+users:
+    - groups:
+        - admin
+      name: kairos
+root@kairos-5cf3:~# echo END""_68116e18:$?
+
+===== pairing-output.txt =====
+
+rc=1
+╰─────────────────────────────────────────────────────────────── Installation ─╯
+2026-12-21T12:53:58Z INF Kairos Agent version=v4.7.1-qa
+2026-12-21T12:53:58Z INF Kairos System version=v4.7.1-qa
+2026-12-21T12:53:58Z INF Boot Mode boot_mode=livecd_boot
+2026-12-21T12:53:58Z INF Boot in uki mode result=false
+  INFO    Starting installation
+no users found in any stage that are part of the 'admin' group.
+In Kairos 3.3.x we no longer ship a default hardcoded user with the system configs and require users to provide their own user. Please provide at least 1 user that is part of the 'admin' group (for sudo) with your cloud configs. If you still want to continue without creating any users in the system, set 'install.nousers: true' to be in the config in order to allow a system with no users
+root@kairos-5cf3:~# echo END""_3aa60afa:$?
+
+===== provider-env-bogus.txt =====
+
+12:52:56 EVENT=agent.install PAYLOAD={"name":"agent.install","data":"{\"token\":\"\",\"config\":\"#cloud-config\n\n# Sources:\n# - reader\n# - reader\n# - reader\n# - cmdline\n\ninstall:\n    device: /dev/vda\n    poweroff: false\n    reboot: false\nusers:\n    - groups:\n        - admin\n      name: kairos\n\",\"type\":\"manual\"}","file":""}
+12:52:57 EVENT=agent.install TYPE=manual MODE=ok
+root@kairos-5cf3:~# echo END""_e1147adb:$?
+
+===== provider-env-interactive.txt =====
+
+12:52:37 EVENT=agent.install PAYLOAD={"name":"agent.install","data":"{\"token\":\"\",\"config\":\"#cloud-config\n\n# Sources:\n# - reader\n# - reader\n# - reader\n# - cmdline\n\ninstall:\n    device: /dev/vda\n    poweroff: false\n    reboot: false\nusers:\n    - groups:\n        - admin\n      name: kairos\n\",\"type\":\"interactive\"}","file":""}
+12:52:37 EVENT=agent.install TYPE=interactive MODE=ok
+root@kairos-5cf3:~# echo END""_b5b47ea9:$?
+
+===== provider-no-provider.txt =====
+
+root@kairos-5cf3:~# echo END""_114e7e62:$?
+
+===== provider-pairing.txt =====
+
+12:53:53 EVENT=agent.install.challenge PAYLOAD={"name":"agent.install.challenge","data":"{\"config\":\"#cloud-config\n\n# Sources:\n# - reader\n# - cmdline\n\n{}\n\"}","file":""}
+12:53:58 EVENT=agent.install PAYLOAD={"name":"agent.install","data":"{\"token\":\"\",\"config\":\"#cloud-config\n\n# Sources:\n# - reader\n# - cmdline\n\n{}\n\"}","file":""}
+12:53:58 EVENT=agent.install TYPE=none MODE=ok
+root@kairos-5cf3:~# echo END""_df03dc90:$?
+
+===== provider-plain.txt =====
+
+12:52:15 EVENT=agent.install PAYLOAD={"name":"agent.install","data":"{\"token\":\"\",\"config\":\"#cloud-config\n\n# Sources:\n# - reader\n# - reader\n# - reader\n# - cmdline\n\ninstall:\n    device: /dev/vda\n    poweroff: false\n    reboot: false\nusers:\n    - groups:\n        - admin\n      name: kairos\n\",\"type\":\"manual\"}","file":""}
+12:52:15 EVENT=agent.install TYPE=manual MODE=ok
+root@kairos-5cf3:~# echo END""_9af5024e:$?
+
+===== provider-provider-error.txt =====
+
+12:53:15 EVENT=agent.install PAYLOAD={"name":"agent.install","data":"{\"token\":\"\",\"config\":\"#cloud-config\n\n# Sources:\n# - reader\n# - reader\n# - reader\n# - cmdline\n\ninstall:\n    device: /dev/vda\n    poweroff: false\n    reboot: false\nusers:\n    - groups:\n        - admin\n      name: kairos\n\",\"type\":\"manual\"}","file":""}
+12:53:15 EVENT=agent.install TYPE=manual MODE=error
+root@kairos-5cf3:~# echo END""_c4eb1750:$?
+
+===== results.json =====
+{"path": "manual-plain", "agent.install": 1, "types": ["manual"], "modes": ["ok"], "interactive-install": 0, "challenge": 0, "install_rc": ["0"], "oem_has_provider_cc": true}
+{"path": "manual-env-interactive", "agent.install": 1, "types": ["interactive"], "modes": ["ok"], "interactive-install": 0, "challenge": 0, "install_rc": ["0"], "oem_has_provider_cc": true}
+{"path": "manual-env-bogus", "agent.install": 1, "types": ["manual"], "modes": ["ok"], "interactive-install": 0, "challenge": 0, "install_rc": ["0"], "oem_has_provider_cc": true}
+{"path": "manual-provider-error", "agent.install": 1, "types": ["manual"], "modes": ["error"], "interactive-install": 0, "challenge": 0, "install_rc": ["0"], "oem_has_provider_cc": false}
+{"path": "manual-no-provider", "agent.install": 0, "types": [], "modes": [], "interactive-install": 0, "challenge": 0, "install_rc": ["0"], "oem_has_provider_cc": false}
+{"path": "pairing", "agent.install": 1, "types": ["none"], "modes": ["ok"], "interactive-install": 0, "challenge": 1}
+
+===== steps.log =====
+13:52:15 serial shell up
+13:52:16 manual-install plain
+13:52:35 plain: {'agent.install': 1, 'types': ['manual'], 'modes': ['ok'], 'interactive-install': 0, 'challenge': 0}
+13:52:36 manual-install env-interactive
+13:52:55 env-interactive: {'agent.install': 1, 'types': ['interactive'], 'modes': ['ok'], 'interactive-install': 0, 'challenge': 0}
+13:52:56 manual-install env-bogus
+13:53:12 env-bogus: {'agent.install': 1, 'types': ['manual'], 'modes': ['ok'], 'interactive-install': 0, 'challenge': 0}
+13:53:14 manual-install provider-error
+13:53:33 provider-error: {'agent.install': 1, 'types': ['manual'], 'modes': ['error'], 'interactive-install': 0, 'challenge': 0}
+13:53:35 manual-install no-provider
+13:53:51 no-provider: {'agent.install': 0, 'types': [], 'modes': [], 'interactive-install': 0, 'challenge': 0}
+13:53:52 pairing: kairos-agent install (QR) for 90s
+13:53:59 pairing: {'agent.install': 1, 'types': ['none'], 'modes': ['ok'], 'interactive-install': 0, 'challenge': 1}
+13:53:59 DONE

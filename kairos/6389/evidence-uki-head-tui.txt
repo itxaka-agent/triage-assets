@@ -1,0 +1,50 @@
+===== oem-tui.txt =====
+
+luks-oem-unlocked-with-tpm
+90_custom.yaml	lost+found
+14:qa:
+15:    provider_prompt: answer-tui-7
+16:qa_provider:
+20:        - hostname: qa-from-provider-interactive
+21:          name: qa-provider-cc
+---
+#cloud-config
+
+# Sources:
+# - reader
+# - reader
+# - reader
+# - cmdline
+
+install:
+    device: /dev/vda
+    nousers: true
+    poweroff: false
+    reboot: false
+qa:
+    provider_prompt: answer-tui-7
+qa_provider:
+    type: interactive
+stages:
+    initramfs:
+        - hostname: qa-from-provider-interactive
+          name: qa-provider-cc
+root@kairos-0ca2:~# echo END""_e1177f85:$?
+
+===== provider-tui.txt =====
+
+13:03:37 EVENT=agent.bootstrap PAYLOAD={"name":"agent.bootstrap","data":"{\"api\":\"\",\"config\":\"#cloud-config\n\n{}\n\",\"logfile\":\"/var/log/kairos/agent-provider.log\"}","file":""}
+13:03:37 EVENT=agent.interactive-install PAYLOAD={"name":"agent.interactive-install","data":"{\"config\":\"\"}","file":""}
+13:04:42 EVENT=agent.install PAYLOAD={"name":"agent.install","data":"{\"token\":\"\",\"config\":\"#cloud-config\n\n# Sources:\n# - reader\n# - reader\n# - reader\n# - cmdline\n\ninstall:\n    device: /dev/vda\n    nousers: true\n    poweroff: false\n    reboot: false\nqa:\n    provider_prompt: answer-tui-7\n\",\"type\":\"interactive\"}","file":""}
+13:04:42 EVENT=agent.install TYPE=interactive MODE=ok
+root@kairos-0ca2:~# echo END""_92267eb5:$?
+
+===== results.json =====
+{"path": "tui", "agent.install": 1, "types": ["interactive"], "modes": ["ok"], "interactive-install": 1, "challenge": 0, "finished": true, "oem_has_provider_cc": true, "oem_has_answer": true}
+
+===== steps.log =====
+14:03:45 serial shell up
+14:04:47 install started via TUI, waiting
+14:05:39 tui install finished ok=True
+14:05:40 tui: {'agent.install': 1, 'types': ['interactive'], 'modes': ['ok'], 'interactive-install': 1, 'challenge': 0}
+14:05:40 DONE

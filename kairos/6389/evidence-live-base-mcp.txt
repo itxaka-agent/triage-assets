@@ -1,0 +1,65 @@
+===== mcp-initialize.txt =====
+echo BEG""_6cabedd1; curl -s -i -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"qa","version":"1"}}}' localhost:8080/mcp | tr -d '\r' | head -n 20
+BEG_6cabedd1
+HTTP/1.1 200 OK
+Cache-Control: no-cache, no-transform
+Connection: keep-alive
+Content-Type: text/event-stream
+Mcp-Session-Id: 24O6KALMHQ4J2JZCPWSPPYEI3C
+Date: Mon, 21 Dec 2026 12:43:33 GMT
+Transfer-Encoding: chunked
+
+event: message
+data: {"jsonrpc":"2.0","id":1,"result":{"capabilities":{"logging":{},"tools":{"listChanged":true}},"protocolVersion":"2025-03-26","serverInfo":{"name":"kairos-installer","version":"v1"}}}
+
+root@kairos-54dc:~# echo END""_6cabedd1:$?
+
+===== mcp-install-response.txt =====
+echo BEG""_ff2624b1; curl -s -N --max-time 1500 -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -H 'Mcp-Session-Id: 24O6KALMHQ4J2JZCPWSPPYEI3C' -d @/root/mcp-call.json localhost:8080/mcp | tail -n 5 | cut -c1-2500
+BEG_ff2624b1
+event: message
+data: {"jsonrpc":"2.0","id":3,"result":{"content":[{"type":"text","text":"Installed Kairos to /dev/vda. Steps reached: partition, before-install, active, bootloader, recovery, passive, after-install, done."}],"structuredContent":{"cloud_config":"#cloud-config\ninstall:\n    device: /dev/vda\n    poweroff: false\n    reboot: false\nqa:\n    provider_prompt: answer-mcp-9\nusers:\n    - groups:\n        - admin\n      name: kairos\n","device":"/dev/vda","steps_reached":["partition","before-install","active","bootloader","recovery","passive","after-install","done"],"succeeded":true}}}
+
+root@kairos-54dc:~# echo END""_ff2624b1:$?
+
+===== oem-mcp.txt =====
+echo BEG""_6bc65654; umount /mnt/oem 2>/dev/null; mkdir -p /mnt/oem; mount /dev/disk/by-label/COS_OEM /mnt/oem && ls /mnt/oem && grep -n -E 'qa|hostname|provider|answer' /mnt/oem/*.yaml; echo ---; cat /mnt/oem/90_custom.yaml | cat; umount /mnt/oem
+BEG_6bc65654
+90_custom.yaml	lost+found
+13:qa:
+14:    provider_prompt: answer-mcp-9
+---
+#cloud-config
+
+# Sources:
+# - reader
+# - reader
+# - reader
+# - cmdline
+
+install:
+    device: /dev/vda
+    poweroff: false
+    reboot: false
+qa:
+    provider_prompt: answer-mcp-9
+users:
+    - groups:
+        - admin
+      name: kairos
+root@kairos-54dc:~# echo END""_6bc65654:$?
+
+===== provider-mcp.txt =====
+echo BEG""_c329dae5; cat /var/log/qa-provider.log | cut -c1-600
+BEG_c329dae5
+12:43:15 EVENT=agent.bootstrap PAYLOAD={"name":"agent.bootstrap","data":"{\"api\":\"\",\"config\":\"#cloud-config\n\n{}\n\",\"logfile\":\"/var/log/kairos/agent-provider.log\"}","file":""}
+12:43:16 EVENT=agent.interactive-install PAYLOAD={"name":"agent.interactive-install","data":"{\"config\":\"\"}","file":""}
+root@kairos-54dc:~# echo END""_c329dae5:$?
+
+===== results.json =====
+{"path": "mcp", "agent.install": 0, "types": [], "modes": [], "interactive-install": 1, "challenge": 0, "oem_has_provider_cc": false, "oem_has_answer": true, "succeeded": true}
+
+===== steps.log =====
+13:43:24 serial shell up
+13:43:53 mcp: {'agent.install': 0, 'types': [], 'modes': [], 'interactive-install': 1, 'challenge': 0}
+13:43:53 DONE

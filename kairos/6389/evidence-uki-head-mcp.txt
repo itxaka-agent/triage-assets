@@ -1,0 +1,73 @@
+===== mcp-initialize.txt =====
+
+HTTP/1.1 200 OK
+Cache-Control: no-cache, no-transform
+Connection: keep-alive
+Content-Type: text/event-stream
+Mcp-Session-Id: 35TITEGJAO5Y6TAVINTGHTVXR3
+Date: Mon, 21 Dec 2026 13:03:57 GMT
+Transfer-Encoding: chunked
+
+event: message
+data: {"jsonrpc":"2.0","id":1,"result":{"capabilities":{"logging":{},"tools":{"listChanged":true}},"protocolVersion":"2025-03-26","serverInfo":{"name":"kairos-installer","version":"v1"}}}
+
+root@kairos-9de6:~# echo END""_325586f6:$?
+
+===== mcp-install-response.txt =====
+
+event: message
+data: {"jsonrpc":"2.0","id":3,"result":{"content":[{"type":"text","text":"Installed Kairos to /dev/vda. Steps reached: partition, before-install, active, bootloader, after-install, done."}],"structuredContent":{"cloud_config":"#cloud-config\ninstall:\n    device: /dev/vda\n    poweroff: false\n    reboot: false\nqa:\n    provider_prompt: answer-mcp-9\nusers:\n    - groups:\n        - admin\n      name: kairos\n","device":"/dev/vda","steps_reached":["partition","before-install","active","bootloader","after-install","done"],"succeeded":true}}}
+
+root@kairos-9de6:~# echo END""_82a84a99:$?
+
+===== oem-mcp.txt =====
+
+luks-oem-unlocked-with-tpm
+90_custom.yaml	lost+found
+13:qa:
+14:    provider_prompt: answer-mcp-9
+15:qa_provider:
+19:        - hostname: qa-from-provider-interactive
+20:          name: qa-provider-cc
+---
+#cloud-config
+
+# Sources:
+# - reader
+# - reader
+# - reader
+# - cmdline
+
+install:
+    device: /dev/vda
+    poweroff: false
+    reboot: false
+qa:
+    provider_prompt: answer-mcp-9
+qa_provider:
+    type: interactive
+stages:
+    initramfs:
+        - hostname: qa-from-provider-interactive
+          name: qa-provider-cc
+users:
+    - groups:
+        - admin
+      name: kairos
+root@kairos-9de6:~# echo END""_c285f85e:$?
+
+===== provider-mcp.txt =====
+
+13:03:39 EVENT=agent.bootstrap PAYLOAD={"name":"agent.bootstrap","data":"{\"api\":\"\",\"config\":\"#cloud-config\n\n{}\n\",\"logfile\":\"/var/log/kairos/agent-provider.log\"}","file":""}
+13:03:39 EVENT=agent.interactive-install PAYLOAD={"name":"agent.interactive-install","data":"{\"config\":\"\"}","file":""}
+13:03:58 EVENT=agent.install PAYLOAD={"name":"agent.install","data":"{\"token\":\"\",\"config\":\"#cloud-config\n\n# Sources:\n# - reader\n# - reader\n# - reader\n# - cmdline\n\ninstall:\n    device: /dev/vda\n    poweroff: false\n    reboot: false\nqa:\n    provider_prompt: answer-mcp-9\nusers:\n    - groups:\n        - admin\n      name: kairos\n\",\"type\":\"interactive\"}","file":""}
+13:03:58 EVENT=agent.install TYPE=interactive MODE=ok
+root@kairos-9de6:~# echo END""_8593bd78:$?
+
+===== results.json =====
+{"path": "mcp", "agent.install": 1, "types": ["interactive"], "modes": ["ok"], "interactive-install": 1, "challenge": 0, "oem_has_provider_cc": true, "oem_has_answer": true, "succeeded": true}
+
+===== steps.log =====
+14:03:48 serial shell up
+14:04:29 mcp: {'agent.install': 1, 'types': ['interactive'], 'modes': ['ok'], 'interactive-install': 1, 'challenge': 0}
+14:04:29 DONE

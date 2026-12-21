@@ -1,0 +1,88 @@
+QA of kairos-io/kairos#6389 at 5c1ba9e6add19f6718bac100c71750a72ae0a324 (backport of #6344 + #6387 to rel/v4.7, for #6343 / #6328)
+
+What was built (real 4.7.x images, not a swapped binary):
+  - "PR": source tree of the PR head (rel/v4.7 + both cherry-picks). "plain v4.7.0": source tree of the v4.7.0 tag (the base of rel/v4.7).
+  - Each tree: make kairos kairos-installer provider-kairos + kairos-init (embedded binaries, VERSION v4.7.1-qa / v4.7.0) in golang:1.27.4,
+    then images/Dockerfile with kairos-init, BASE_IMAGE=ubuntu:24.04, MODEL=generic (core flavor). Same for TRUSTED_BOOT=true.
+  - A stub provider (agent-provider-qastub.sh) was added as one extra layer on top: it logs every event+payload, answers agent.install with a
+    cloud-config (hostname qa-from-provider-<type seen in payload>, key qa_provider.type) and agent.interactive-install with one prompt (qa.provider_prompt).
+  - ISOs built with quay.io/kairos/auroraboot:v4.7.0 (build-iso; build-uki with freshly generated Secure Boot keys + TPM PCR key, console=ttyS0 appended).
+  - Booted in QEMU/KVM: live ISO on OVMF (GRUB); UKI ISO on OVMF Secure Boot (keys auto-enrolled, bootctl: "Secure Boot: enabled (user)") with a swtpm TPM2.
+    The UKI install encrypts COS_OEM / COS_PERSISTENT; the installed OEM config was read by unlocking COS_OEM_LUKS with the TPM.
+  Differences from a release build: core ubuntu 24.04 flavor only (no k3s/standard image, so no agent-provider-kairos), binaries built locally with the
+  same Makefile targets the release workflow uses, but not by the release pipeline itself.
+
+Paths (each in its own VM boot; "install ok" = install finished, rc 0):
+  auto        : datasource (cidata) with install.auto: true, device /dev/vda
+  manual      : kairos-agent manual-install <cfg>; plus KAIROS_AGENT_INSTALL_TYPE=interactive and =whatever; plus provider answering with an error
+                (provider-error); plus the provider removed from /system/providers (no-provider, bind-mounted empty dir)
+  pairing     : kairos-agent install (QR flow), killed after 90s; it stops with "no users found" because there is no user config, after the event
+  tui         : welcome page -> Customize -> disk -> Customize further -> Provider settings (prompt from the stub, typed answer-tui-7) -> Finish -> summary -> y
+  web         : GET /api/wizard (step list incl. "provider"), POST /install on :8080 of the booted installer, cloud-config carries answer-web-5
+  mcp         : MCP over HTTP on :8080/mcp, tool "install" with confirm=true and cloud_config carrying answer-mcp-9
+
+boot                     build                path                         agent.install  type          provider cc applied  user answer kept  install ok
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+live ISO (GRUB)          rel/v4.7 + PR #6389  auto                         1              auto          yes                  n/a               yes
+live ISO (GRUB)          rel/v4.7 + PR #6389  auto-error                   1              auto          no                   n/a               yes
+live ISO (GRUB)          rel/v4.7 + PR #6389  manual-plain                 1              manual        yes                  n/a               yes
+live ISO (GRUB)          rel/v4.7 + PR #6389  manual-env-interactive       1              interactive   yes                  n/a               yes
+live ISO (GRUB)          rel/v4.7 + PR #6389  manual-env-bogus             1              manual        yes                  n/a               yes
+live ISO (GRUB)          rel/v4.7 + PR #6389  manual-provider-error        1              manual        no                   n/a               yes
+live ISO (GRUB)          rel/v4.7 + PR #6389  manual-no-provider           0              (none)        no                   n/a               yes
+live ISO (GRUB)          rel/v4.7 + PR #6389  pairing                      1              (empty) expected n/a                  n/a               n/a
+live ISO (GRUB)          rel/v4.7 + PR #6389  tui                          1              interactive   yes                  yes               yes
+live ISO (GRUB)          rel/v4.7 + PR #6389  web                          1              interactive   yes                  yes               yes
+live ISO (GRUB)          rel/v4.7 + PR #6389  mcp                          1              interactive   yes                  yes               yes
+live ISO (GRUB)          plain v4.7.0         auto                         0              (none)        no                   n/a               yes
+live ISO (GRUB)          plain v4.7.0         manual-plain                 0              (none)        no                   n/a               yes
+live ISO (GRUB)          plain v4.7.0         manual-env-interactive       0              (none)        no                   n/a               yes
+live ISO (GRUB)          plain v4.7.0         manual-env-bogus             0              (none)        no                   n/a               yes
+live ISO (GRUB)          plain v4.7.0         manual-provider-error        0              (none)        no                   n/a               yes
+live ISO (GRUB)          plain v4.7.0         manual-no-provider           0              (none)        no                   n/a               yes
+live ISO (GRUB)          plain v4.7.0         pairing                      1              (empty) expected n/a                  n/a               n/a
+live ISO (GRUB)          plain v4.7.0         tui                          0              (none)        no                   yes               yes
+live ISO (GRUB)          plain v4.7.0         web                          0              (none)        no                   yes               yes
+live ISO (GRUB)          plain v4.7.0         mcp                          0              (none)        no                   yes               yes
+UKI, Secure Boot + TPM   rel/v4.7 + PR #6389  auto                         1              auto          yes                  n/a               yes
+UKI, Secure Boot + TPM   rel/v4.7 + PR #6389  manual-plain                 1              manual        yes                  n/a               yes
+UKI, Secure Boot + TPM   rel/v4.7 + PR #6389  manual-env-interactive       1              interactive   yes                  n/a               yes
+UKI, Secure Boot + TPM   rel/v4.7 + PR #6389  manual-env-bogus             1              manual        yes                  n/a               yes
+UKI, Secure Boot + TPM   rel/v4.7 + PR #6389  manual-provider-error        1              manual        no                   n/a               yes
+UKI, Secure Boot + TPM   rel/v4.7 + PR #6389  manual-no-provider           0              (none)        no                   n/a               yes
+UKI, Secure Boot + TPM   rel/v4.7 + PR #6389  pairing                      1              (empty) expected n/a                  n/a               n/a
+UKI, Secure Boot + TPM   rel/v4.7 + PR #6389  tui                          1              interactive   yes                  yes               yes
+UKI, Secure Boot + TPM   rel/v4.7 + PR #6389  web                          1              interactive   yes                  yes               yes
+UKI, Secure Boot + TPM   rel/v4.7 + PR #6389  mcp                          1              interactive   yes                  yes               yes
+UKI, Secure Boot + TPM   plain v4.7.0         auto                         0              (none)        no                   n/a               yes
+UKI, Secure Boot + TPM   plain v4.7.0         manual-plain                 0              (none)        no                   n/a               yes
+UKI, Secure Boot + TPM   plain v4.7.0         manual-env-interactive       0              (none)        no                   n/a               yes
+UKI, Secure Boot + TPM   plain v4.7.0         manual-env-bogus             0              (none)        no                   n/a               yes
+UKI, Secure Boot + TPM   plain v4.7.0         manual-provider-error        0              (none)        no                   n/a               yes
+UKI, Secure Boot + TPM   plain v4.7.0         manual-no-provider           0              (none)        no                   n/a               yes
+UKI, Secure Boot + TPM   plain v4.7.0         pairing                      1              (empty) expected n/a                  n/a               n/a
+UKI, Secure Boot + TPM   plain v4.7.0         tui                          0              (none)        no                   yes               yes
+UKI, Secure Boot + TPM   plain v4.7.0         web                          0              (none)        no                   yes               yes
+UKI, Secure Boot + TPM   plain v4.7.0         mcp                          0              (none)        no                   yes               yes
+
+Reading the table:
+  - "agent.install" is how many agent.install events the stub received for that install. "type" is the payload type.
+  - "provider cc applied" = the stub's answer (qa_provider / hostname stage) is in the installed /oem/90_custom.yaml.
+  - "user answer kept" = the prompt answer / cloud-config the frontend sent is still in the installed config.
+  - manual-provider-error / auto-error: the stub answered agent.install with an error. The install still finished (rc 0); the agent prints
+    "WARNING: ignoring the error from the install event: ..." and, as expected, the provider's cloud-config is not applied.
+  - manual-no-provider: no provider registered, no event, install finished as before.
+  - pairing: agent.install once, empty type (documented), plus agent.install.challenge; same on v4.7.0.
+  - agent.interactive-install is the wizard's prompt query only: once per TUI start, once per GET /api/wizard (3 curl calls in the web run).
+
+Before/after: on plain v4.7.0 no auto, manual, TUI, web or MCP install sends agent.install, so the provider's cloud-config is never applied (same on UKI).
+On the PR build all of them send it exactly once with type auto / manual / interactive and the cloud-config lands in the installed config.
+
+Installed disks booted afterwards (installed-boot-hostnames.txt): the PR builds come up with the hostname the provider sent
+(qa-from-provider-auto / qa-from-provider-interactive); the plain v4.7.0 installs come up with a random kairos-xxxx hostname.
+
+Known and not caused by this PR: a provider cloud-config with a stages.initramfs entry replaces the user's whole stages.initramfs list (and a top-level key
+the provider also sets, such as qa:, replaces the user's map). This is how the overlay works on master too, so the stub uses its own qa_provider key.
+
+Unit tests (golang:1.27.4 container, libssl-dev added for the TPM simulator): agent/internal/agent/..., agent/internal/bus/..., sdk/agentrun/..., sdk/bus/...,
+installer/... all pass on the PR head and on v4.7.0 (unit-tests-head.txt, unit-tests-base.txt).
