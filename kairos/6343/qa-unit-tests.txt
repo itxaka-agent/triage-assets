@@ -1,0 +1,15 @@
+  },
+}
+•
+
+Summarizing 1 Failure:
+  [FAIL] Bootstrap provider Config [It] gets entire content
+  /src/agent/internal/agent/agent_test.go:53
+
+Ran 92 of 93 Specs in 8.245 seconds
+FAIL! -- 91 Passed | 1 Failed | 0 Pending | 1 Skipped
+--- FAIL: TestConfig (8.25s)
+FAIL
+FAIL	github.com/kairos-io/kairos/v4/agent/internal/agent	8.259s
+ok  	github.com/kairos-io/kairos/v4/agent/internal/agent/hooks	0.374s
+FAIL
