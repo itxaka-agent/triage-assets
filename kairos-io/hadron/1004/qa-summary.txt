@@ -1,0 +1,11 @@
+PR head (merged onto main 47ba8ea):
+vmtoolsd rc=1
+/usr/lib/libpcre2-8.so.0.17.0
+10.50 2026-12-14
+	libglib-2.0.so.0 => /lib/libglib-2.0.so.0 (0x7f324eeaa000)
+	libpcre2-8.so.0 => /lib/libpcre2-8.so.0 (0x7f324edf9000)
+
+main (47ba8ea):
+rc=1
+/usr/lib/libpcre2-8.so.0.16.1
+10.49 2026-09-28
