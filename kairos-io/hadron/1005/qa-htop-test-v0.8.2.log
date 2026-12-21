@@ -1,0 +1,1220 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load local bake definitions
+#1 reading docker-bake.hcl 14.67kB / 14.67kB done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 4.68kB done
+#2 WARN: InvalidDefaultArgInFrom: Default value for ARG ghcr.io/kairos-io/hadron-toolchain:${HADRON_TOOLCHAIN_VERSION} results in empty or invalid base image name (line 21)
+#2 WARN: InvalidDefaultArgInFrom: Default value for ARG ghcr.io/kairos-io/hadron-toolchain:${HADRON_TOOLCHAIN_VERSION} results in empty or invalid base image name (line 70)
+#2 WARN: InvalidDefaultArgInFrom: Default value for ARG ghcr.io/kairos-io/hadron:${HADRON_VERSION} results in empty or invalid base image name (line 88)
+#2 DONE 0.0s
+
+#3 [internal] load metadata for ghcr.io/kairos-io/hadron-toolchain:v0.8.2
+#3 ...
+
+#4 [auth] kairos-io/hadron:pull token for ghcr.io
+#4 DONE 0.0s
+
+#5 [auth] kairos-io/hadron-sources/ncurses:pull token for ghcr.io
+#5 DONE 0.0s
+
+#6 [auth] kairos-io/hadron-toolchain:pull token for ghcr.io
+#6 DONE 0.0s
+
+#7 [internal] load metadata for ghcr.io/kairos-io/hadron-sources/ncurses:6.6
+#7 DONE 1.0s
+
+#8 [internal] load metadata for ghcr.io/kairos-io/hadron:v0.8.2
+#8 DONE 1.7s
+
+#3 [internal] load metadata for ghcr.io/kairos-io/hadron-toolchain:v0.8.2
+#3 DONE 1.7s
+
+#9 [internal] load .dockerignore
+#9 transferring context: 2B done
+#9 DONE 0.0s
+
+#10 [ncurses-download 1/1] FROM ghcr.io/kairos-io/hadron-sources/ncurses:6.6@sha256:e27cba3c7e9ec237f14a734aba2696e84fd1f2b0023f11b269fadddfe085bb6c
+#10 resolve ghcr.io/kairos-io/hadron-sources/ncurses:6.6@sha256:e27cba3c7e9ec237f14a734aba2696e84fd1f2b0023f11b269fadddfe085bb6c 0.0s done
+#10 CACHED
+
+#11 [downloader 1/6] FROM ghcr.io/kairos-io/hadron-toolchain:v0.8.2@sha256:327db37d32edb6df6783d9785f0b420cba9bee8f2728c6e0c3422a233d642737
+#11 resolve ghcr.io/kairos-io/hadron-toolchain:v0.8.2@sha256:327db37d32edb6df6783d9785f0b420cba9bee8f2728c6e0c3422a233d642737 0.0s done
+#11 sha256:9249a13f67d50a3e06161e72ba47f5006632b436b8f7539ba43fe38f6df08af8 0B / 210B 0.2s
+#11 sha256:ef9653b60359f7fcec216803b59c555c6d22b3f2418e2a66af7e8da1899f284a 0B / 163B 0.2s
+#11 sha256:9bf1af35bc84f1f00e6a2d1ec3f78c04bc38303127e9b27b75a4d3246f6143ec 0B / 145B 0.2s
+#11 sha256:9249a13f67d50a3e06161e72ba47f5006632b436b8f7539ba43fe38f6df08af8 210B / 210B 0.3s done
+#11 sha256:ef9653b60359f7fcec216803b59c555c6d22b3f2418e2a66af7e8da1899f284a 163B / 163B 0.4s done
+#11 sha256:9bf1af35bc84f1f00e6a2d1ec3f78c04bc38303127e9b27b75a4d3246f6143ec 145B / 145B 0.4s done
+#11 sha256:052e10765de5613cd4b436dc3f83f18804eae6f14b945a8e22e01d47652b3fae 0B / 143B 0.2s
+#11 sha256:7baf8167db3c19e27c6ed45df5f7ba8f9d77086998f8282734cf4d6f79a09a6e 0B / 953.09MB 0.2s
+#11 sha256:052e10765de5613cd4b436dc3f83f18804eae6f14b945a8e22e01d47652b3fae 143B / 143B 0.3s done
+#11 sha256:7baf8167db3c19e27c6ed45df5f7ba8f9d77086998f8282734cf4d6f79a09a6e 48.23MB / 953.09MB 1.7s
+#11 sha256:7baf8167db3c19e27c6ed45df5f7ba8f9d77086998f8282734cf4d6f79a09a6e 98.57MB / 953.09MB 3.5s
+#11 sha256:7baf8167db3c19e27c6ed45df5f7ba8f9d77086998f8282734cf4d6f79a09a6e 146.80MB / 953.09MB 5.0s
+#11 ...
+
+#12 [test 1/7] FROM ghcr.io/kairos-io/hadron:v0.8.2@sha256:c69536f0d7b07f73a35746c4de870757aa30aee1015d784da65cb58f5fa4a0d9
+#12 resolve ghcr.io/kairos-io/hadron:v0.8.2@sha256:c69536f0d7b07f73a35746c4de870757aa30aee1015d784da65cb58f5fa4a0d9 0.0s done
+#12 sha256:326255cc087e9a4b15875f295fd8cb59995827d1bd189ed4146d533a3873b983 159.19MB / 159.19MB 4.8s done
+#12 extracting sha256:326255cc087e9a4b15875f295fd8cb59995827d1bd189ed4146d533a3873b983 1.0s done
+#12 DONE 5.8s
+
+#11 [downloader 1/6] FROM ghcr.io/kairos-io/hadron-toolchain:v0.8.2@sha256:327db37d32edb6df6783d9785f0b420cba9bee8f2728c6e0c3422a233d642737
+#11 sha256:7baf8167db3c19e27c6ed45df5f7ba8f9d77086998f8282734cf4d6f79a09a6e 195.04MB / 953.09MB 6.3s
+#11 sha256:7baf8167db3c19e27c6ed45df5f7ba8f9d77086998f8282734cf4d6f79a09a6e 248.51MB / 953.09MB 8.3s
+#11 sha256:7baf8167db3c19e27c6ed45df5f7ba8f9d77086998f8282734cf4d6f79a09a6e 300.94MB / 953.09MB 9.8s
+#11 sha256:7baf8167db3c19e27c6ed45df5f7ba8f9d77086998f8282734cf4d6f79a09a6e 353.37MB / 953.09MB 11.4s
+#11 sha256:7baf8167db3c19e27c6ed45df5f7ba8f9d77086998f8282734cf4d6f79a09a6e 406.85MB / 953.09MB 13.1s
+#11 sha256:7baf8167db3c19e27c6ed45df5f7ba8f9d77086998f8282734cf4d6f79a09a6e 455.08MB / 953.09MB 14.7s
+#11 sha256:7baf8167db3c19e27c6ed45df5f7ba8f9d77086998f8282734cf4d6f79a09a6e 503.32MB / 953.09MB 15.9s
+#11 sha256:7baf8167db3c19e27c6ed45df5f7ba8f9d77086998f8282734cf4d6f79a09a6e 551.55MB / 953.09MB 17.4s
+#11 sha256:7baf8167db3c19e27c6ed45df5f7ba8f9d77086998f8282734cf4d6f79a09a6e 603.98MB / 953.09MB 19.4s
+#11 sha256:7baf8167db3c19e27c6ed45df5f7ba8f9d77086998f8282734cf4d6f79a09a6e 653.26MB / 953.09MB 20.9s
+#11 sha256:7baf8167db3c19e27c6ed45df5f7ba8f9d77086998f8282734cf4d6f79a09a6e 702.55MB / 953.09MB 22.2s
+#11 sha256:7baf8167db3c19e27c6ed45df5f7ba8f9d77086998f8282734cf4d6f79a09a6e 754.97MB / 953.09MB 23.6s
+#11 sha256:7baf8167db3c19e27c6ed45df5f7ba8f9d77086998f8282734cf4d6f79a09a6e 807.40MB / 953.09MB 24.9s
+#11 sha256:7baf8167db3c19e27c6ed45df5f7ba8f9d77086998f8282734cf4d6f79a09a6e 859.83MB / 953.09MB 27.2s
+#11 sha256:7baf8167db3c19e27c6ed45df5f7ba8f9d77086998f8282734cf4d6f79a09a6e 912.26MB / 953.09MB 28.5s
+#11 sha256:7baf8167db3c19e27c6ed45df5f7ba8f9d77086998f8282734cf4d6f79a09a6e 953.09MB / 953.09MB 29.7s done
+#11 extracting sha256:7baf8167db3c19e27c6ed45df5f7ba8f9d77086998f8282734cf4d6f79a09a6e
+#11 extracting sha256:7baf8167db3c19e27c6ed45df5f7ba8f9d77086998f8282734cf4d6f79a09a6e 8.6s done
+#11 DONE 38.7s
+
+#11 [downloader 1/6] FROM ghcr.io/kairos-io/hadron-toolchain:v0.8.2@sha256:327db37d32edb6df6783d9785f0b420cba9bee8f2728c6e0c3422a233d642737
+#11 extracting sha256:052e10765de5613cd4b436dc3f83f18804eae6f14b945a8e22e01d47652b3fae 0.0s done
+#11 extracting sha256:9bf1af35bc84f1f00e6a2d1ec3f78c04bc38303127e9b27b75a4d3246f6143ec 0.0s done
+#11 extracting sha256:ef9653b60359f7fcec216803b59c555c6d22b3f2418e2a66af7e8da1899f284a 0.0s done
+#11 extracting sha256:9249a13f67d50a3e06161e72ba47f5006632b436b8f7539ba43fe38f6df08af8 0.0s done
+#11 DONE 38.7s
+
+#13 [downloader 2/6] WORKDIR /sources
+#13 DONE 0.5s
+
+#14 [downloader 3/6] RUN curl -fL https://github.com/htop-dev/htop/releases/download/3.5.3/htop-3.5.3.tar.xz -o htop.tar.xz
+#14 0.219   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+#14 0.219                                  Dload  Upload  Total   Spent   Left   Speed
+#14 0.219   0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0           00:01              0  0      0   0      0   0      0      0      0           00:02              0  0      0   0      0   0      0      0      0           00:02              0  0      0   0      0   0      0      0      0           00:02              0
+#14 2.457   0      0   0      0   0      0      0      0           00:02              0100 464.5k 100 464.5k   0      0 200.6k      0   00:02   00:02              0100 464.5k 100 464.5k   0      0 200.6k      0   00:02   00:02              0100 464.5k 100 464.5k   0      0 200.6k      0   00:02   00:02              0
+#14 DONE 2.6s
+
+#15 [downloader 4/6] COPY --from=ncurses-download /sources/downloads/ncurses.tar.gz /sources/
+#15 DONE 0.4s
+
+#16 [downloader 5/6] RUN tar -xf htop.tar.xz && mv htop-* htop
+#16 DONE 1.0s
+
+#17 [downloader 6/6] RUN tar -xf ncurses.tar.gz && mv ncurses-* ncurses
+#17 DONE 0.7s
+
+#18 [ncurses 1/4] WORKDIR /sources/ncurses
+#18 DONE 0.3s
+
+#19 [ncurses 2/4] RUN ./configure --quiet --prefix=/usr --host=x86_64-hadron-linux-musl --build=x86_64-hadron-linux-musl --enable-lto  --disable-static     --without-shared     --with-normal     --enable-widec     --enable-pc-files     --with-pkg-config-libdir=/usr/lib/pkgconfig     --with-terminfo-dirs=/etc/terminfo:/usr/share/terminfo     --with-default-terminfo-dir=/usr/share/terminfo     --without-ada     --without-cxx-binding     --without-manpages     --without-progs     --without-tests     --without-debug
+#19 2.572 configure: WARNING: _XOPEN_SOURCE feature test macro appears to be predefined
+#19 10.55 configure: WARNING: MB_LEN_MAX is missing/inconsistent in system headers
+#19 12.15 package: ncursesw
+#19 12.27 config.status: creating include/MKterm.h.awk
+#19 12.29 config.status: creating include/curses.head
+#19 12.31 config.status: creating include/ncurses_dll.h
+#19 12.33 config.status: creating include/nc_win32.h
+#19 12.34 config.status: creating include/termcap.h
+#19 12.36 config.status: creating include/unctrl.h
+#19 12.37 config.status: creating man/MKterminfo.tmp
+#19 12.39 config.status: creating man/man_db.renames
+#19 12.40 config.status: creating include/Makefile
+#19 12.42 config.status: creating ncurses/Makefile
+#19 12.44 config.status: creating panel/Makefile
+#19 12.46 config.status: creating menu/Makefile
+#19 12.48 config.status: creating form/Makefile
+#19 12.49 config.status: creating misc/Makefile
+#19 12.52 config.status: creating misc/run_tic.sh
+#19 12.53 config.status: creating misc/ncurses-config
+#19 12.55 config.status: creating man/ncursesw6-config.1
+#19 12.57 config.status: creating misc/gen-pkgconfig
+#19 12.59 config.status: creating Makefile
+#19 12.60 config.status: creating include/ncurses_cfg.h
+#19 12.63 Appending rules for normal model (ncurses: termlib+ext_tinfo+base+widechar+ext_funcs)
+#19 12.64 Appending rules for normal model (panel: termlib+ext_tinfo+base+widechar+ext_funcs)
+#19 12.65 Appending rules for normal model (menu: termlib+ext_tinfo+base+widechar+ext_funcs)
+#19 12.66 Appending rules for normal model (form: termlib+ext_tinfo+base+widechar+ext_funcs)
+#19 12.68 creating headers.sh
+#19 12.70 
+#19 12.70 ** Configuration summary for NCURSES 6.6 20251230:
+#19 12.70 
+#19 12.70        extended funcs: yes
+#19 12.70        xterm terminfo: xterm-new
+#19 12.70            ABI suffix: w
+#19 12.70 
+#19 12.70         bin directory: /usr/bin
+#19 12.71         lib directory: /usr/lib
+#19 12.71     include directory: /usr/include
+#19 12.71         man directory: /usr/share/man
+#19 12.71    terminfo directory: /usr/share/terminfo
+#19 12.71  pkg-config directory: /usr/lib/pkgconfig
+#19 12.71 
+#19 DONE 12.7s
+
+#20 [ncurses 3/4] RUN make -j"${JOBS}"
+#20 0.149 ( cd include && make DESTDIR="" RPATH_LIST="/usr/lib" all )
+#20 0.150 make[1]: Entering directory '/sources/ncurses/include'
+#20 0.150 cat curses.head >curses.h
+#20 0.150 /bin/sh ./MKhashsize.sh ./Caps ./Caps-ncurses >hashsize.h
+#20 0.151 AWK=gawk /bin/sh ./MKncurses_def.sh ./ncurses_defs >ncurses_def.h
+#20 0.151 AWK=gawk /bin/sh ./MKparametrized.sh ./Caps ./Caps-ncurses >parametrized.h
+#20 0.151 touch config.h
+#20 0.151 gawk -f MKterm.h.awk ./Caps ./Caps-ncurses > term.h
+#20 0.152 AWK=gawk /bin/sh ./MKkey_defs.sh ./Caps ./Caps-ncurses >>curses.h
+#20 0.153 /bin/sh ./edit_cfg.sh ../include/ncurses_cfg.h term.h
+#20 0.155 ** edit: HAVE_TCGETATTR 1
+#20 0.163 ** edit: HAVE_TERMIOS_H 1
+#20 0.170 ** edit: HAVE_TERMIO_H 0
+#20 0.176 /bin/sh -c 'if test "0" = "1" ; then cat ./curses.events >>curses.h ; fi'
+#20 0.176 /bin/sh -c 'if test "cchar_t" = "cchar_t" ; then cat ./curses.wide >>curses.h ; fi'
+#20 0.176 ** edit: BROKEN_LINKER 0
+#20 0.178 cat ./curses.tail >>curses.h
+#20 0.181 make[1]: Leaving directory '/sources/ncurses/include'
+#20 0.182 ( cd ncurses && make DESTDIR="" RPATH_LIST="/usr/lib" all )
+#20 0.187 make[1]: Entering directory '/sources/ncurses/ncurses'
+#20 0.187 gawk -f ./tinfo/MKcodes.awk bigstrings=1 ../include/Caps ../include/Caps-ncurses >codes.c
+#20 0.187 x86_64-hadron-linux-musl-gcc -o make_hash -DHAVE_CONFIG_H -DUSE_BUILD_CC -I../ncurses -I. -I../include -I./../include -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  ./tinfo/make_hash.c -Wl,--gc-sections -Wl,--as-needed -flto=auto  
+#20 0.187 /bin/sh -e ./tty/MKexpanded.sh "x86_64-hadron-linux-musl-gcc -E" -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG > expanded.c
+#20 0.187 /bin/sh -e ./tinfo/MKfallback.sh /usr/share/terminfo ../misc/terminfo.src "" ""  >fallback.c
+#20 0.187 FGREP="grep -F" /bin/sh -e ./base/MKlib_gen.sh "x86_64-hadron-linux-musl-gcc -E -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG" "gawk" generated <../include/curses.h >lib_gen.c
+#20 0.188 AWK=gawk USE_SIGWINCH=1 /bin/sh ./tinfo/MKkeys_list.sh ../include/Caps ../include/Caps-ncurses | LC_ALL=C sort >keys.list
+#20 0.188 FGREP="grep -F" /bin/sh -e ./base/MKlib_gen.sh "x86_64-hadron-linux-musl-gcc -E -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG" "gawk" implemented <../include/curses.h >link_test.c
+#20 0.188 gawk -f ./tinfo/MKnames.awk bigstrings=1 ../include/Caps ../include/Caps-ncurses >names.c
+#20 0.188 echo | gawk -f ./base/MKunctrl.awk bigstrings=1 >unctrl.c
+#20 0.188 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tty/hardscroll.c -o ../objects/hardscroll.o
+#20 0.188 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tty/hashmap.c -o ../objects/hashmap.o
+#20 0.189 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_addch.c -o ../objects/lib_addch.o
+#20 0.189 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_addstr.c -o ../objects/lib_addstr.o
+#20 0.189 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_beep.c -o ../objects/lib_beep.o
+#20 0.189 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_bkgd.c -o ../objects/lib_bkgd.o
+#20 0.189 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_box.c -o ../objects/lib_box.o
+#20 0.190 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_chgat.c -o ../objects/lib_chgat.o
+#20 0.190 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_clear.c -o ../objects/lib_clear.o
+#20 0.190 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_clearok.c -o ../objects/lib_clearok.o
+#20 0.191 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_clrbot.c -o ../objects/lib_clrbot.o
+#20 0.191 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_clreol.c -o ../objects/lib_clreol.o
+#20 0.192 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_color.c -o ../objects/lib_color.o
+#20 0.193 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_colorset.c -o ../objects/lib_colorset.o
+#20 0.193 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_delch.c -o ../objects/lib_delch.o
+#20 0.193 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_delwin.c -o ../objects/lib_delwin.o
+#20 0.194 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_echo.c -o ../objects/lib_echo.o
+#20 0.195 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_endwin.c -o ../objects/lib_endwin.o
+#20 0.195 .. adding -P option to work around x86_64-hadron-linux-musl-gcc 15.3.0
+#20 0.197 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_erase.c -o ../objects/lib_erase.o
+#20 0.197 .. adding -P option to work around x86_64-hadron-linux-musl-gcc 15.3.0
+#20 0.202 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_flash.c -o ../objects/lib_flash.o
+#20 0.202 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_getch.c -o ../objects/lib_getch.o
+#20 0.202 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_getstr.c -o ../objects/lib_getstr.o
+#20 0.204 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_hline.c -o ../objects/lib_hline.o
+#20 0.204 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_immedok.c -o ../objects/lib_immedok.o
+#20 0.204 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_inchstr.c -o ../objects/lib_inchstr.o
+#20 0.209 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_initscr.c -o ../objects/lib_initscr.o
+#20 0.209 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_insch.c -o ../objects/lib_insch.o
+#20 0.210 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_insdel.c -o ../objects/lib_insdel.o
+#20 0.214 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_insnstr.c -o ../objects/lib_insnstr.o
+#20 0.214 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_instr.c -o ../objects/lib_instr.o
+#20 0.217 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_isendwin.c -o ../objects/lib_isendwin.o
+#20 0.219 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_leaveok.c -o ../objects/lib_leaveok.o
+#20 0.222 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_mouse.c -o ../objects/lib_mouse.o
+#20 0.222 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_move.c -o ../objects/lib_move.o
+#20 0.226 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tty/lib_mvcur.c -o ../objects/lib_mvcur.o
+#20 0.226 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_mvwin.c -o ../objects/lib_mvwin.o
+#20 0.235 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_newterm.c -o ../objects/lib_newterm.o
+#20 0.235 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_newwin.c -o ../objects/lib_newwin.o
+#20 0.235 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_nl.c -o ../objects/lib_nl.o
+#20 0.235 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_overlay.c -o ../objects/lib_overlay.o
+#20 0.236 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_pad.c -o ../objects/lib_pad.o
+#20 0.240 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_printw.c -o ../objects/lib_printw.o
+#20 0.243 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_redrawln.c -o ../objects/lib_redrawln.o
+#20 0.246 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_refresh.c -o ../objects/lib_refresh.o
+#20 0.246 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_restart.c -o ../objects/lib_restart.o
+#20 0.253 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_scanw.c -o ../objects/lib_scanw.o
+#20 0.254 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_screen.c -o ../objects/lib_screen.o
+#20 0.257 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_scroll.c -o ../objects/lib_scroll.o
+#20 0.261 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_scrollok.c -o ../objects/lib_scrollok.o
+#20 0.266 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_scrreg.c -o ../objects/lib_scrreg.o
+#20 0.269 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_set_term.c -o ../objects/lib_set_term.o
+#20 0.270 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_slk.c -o ../objects/lib_slk.o
+#20 0.273 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_slkatr_set.c -o ../objects/lib_slkatr_set.o
+#20 0.274 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_slkatrof.c -o ../objects/lib_slkatrof.o
+#20 0.276 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_slkatron.c -o ../objects/lib_slkatron.o
+#20 0.279 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_slkatrset.c -o ../objects/lib_slkatrset.o
+#20 0.280 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_slkattr.c -o ../objects/lib_slkattr.o
+#20 0.282 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_slkclear.c -o ../objects/lib_slkclear.o
+#20 0.287 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_slkcolor.c -o ../objects/lib_slkcolor.o
+#20 0.287 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_slkinit.c -o ../objects/lib_slkinit.o
+#20 0.298 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_slklab.c -o ../objects/lib_slklab.o
+#20 0.299 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_slkrefr.c -o ../objects/lib_slkrefr.o
+#20 0.301 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_slkset.c -o ../objects/lib_slkset.o
+#20 0.307 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_slktouch.c -o ../objects/lib_slktouch.o
+#20 0.307 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_touch.c -o ../objects/lib_touch.o
+#20 0.308 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tty/lib_tstp.c -o ../objects/lib_tstp.o
+#20 0.309 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_ungetch.c -o ../objects/lib_ungetch.o
+#20 0.314 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tty/lib_vidattr.c -o ../objects/lib_vidattr.o
+#20 0.315 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_vline.c -o ../objects/lib_vline.o
+#20 0.319 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_wattroff.c -o ../objects/lib_wattroff.o
+#20 0.320 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_wattron.c -o ../objects/lib_wattron.o
+#20 0.321 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_winch.c -o ../objects/lib_winch.o
+#20 0.324 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_window.c -o ../objects/lib_window.o
+#20 0.324 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/nc_panel.c -o ../objects/nc_panel.o
+#20 0.325 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/safe_sprintf.c -o ../objects/safe_sprintf.o
+#20 0.332 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tty/tty_update.c -o ../objects/tty_update.o
+#20 0.332 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./trace/varargs.c -o ../objects/varargs.o
+#20 0.337 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/vsscanf.c -o ../objects/vsscanf.o
+#20 0.337 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_freeall.c -o ../objects/lib_freeall.o
+#20 0.337 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./widechar/charable.c -o ../objects/charable.o
+#20 0.338 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./widechar/lib_add_wch.c -o ../objects/lib_add_wch.o
+#20 0.342 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./widechar/lib_box_set.c -o ../objects/lib_box_set.o
+#20 0.345 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./widechar/lib_cchar.c -o ../objects/lib_cchar.o
+#20 0.345 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./widechar/lib_erasewchar.c -o ../objects/lib_erasewchar.o
+#20 0.350 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./widechar/lib_get_wch.c -o ../objects/lib_get_wch.o
+#20 0.351 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./widechar/lib_get_wstr.c -o ../objects/lib_get_wstr.o
+#20 0.356 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./widechar/lib_hline_set.c -o ../objects/lib_hline_set.o
+#20 0.361 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./widechar/lib_in_wch.c -o ../objects/lib_in_wch.o
+#20 0.362 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./widechar/lib_in_wchnstr.c -o ../objects/lib_in_wchnstr.o
+#20 0.363 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./widechar/lib_ins_wch.c -o ../objects/lib_ins_wch.o
+#20 0.367 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./widechar/lib_inwstr.c -o ../objects/lib_inwstr.o
+#20 0.370 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./widechar/lib_key_name.c -o ../objects/lib_key_name.o
+#20 0.372 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./widechar/lib_pecho_wchar.c -o ../objects/lib_pecho_wchar.o
+#20 0.373 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./widechar/lib_slk_wset.c -o ../objects/lib_slk_wset.o
+#20 0.374 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./widechar/lib_unget_wch.c -o ../objects/lib_unget_wch.o
+#20 0.376 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./widechar/lib_vid_attr.c -o ../objects/lib_vid_attr.o
+#20 0.376 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./widechar/lib_vline_set.c -o ../objects/lib_vline_set.o
+#20 0.381 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./widechar/lib_wacs.c -o ../objects/lib_wacs.o
+#20 0.385 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./widechar/lib_wunctrl.c -o ../objects/lib_wunctrl.o
+#20 0.386 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/expanded.c -o ../objects/expanded.o
+#20 0.387 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/legacy_coding.c -o ../objects/legacy_coding.o
+#20 0.392 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/lib_dft_fgbg.c -o ../objects/lib_dft_fgbg.o
+#20 0.398 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tinfo/lib_print.c -o ../objects/lib_print.o
+#20 0.401 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/new_pair.c -o ../objects/new_pair.o
+#20 0.401 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/resizeterm.c -o ../objects/resizeterm.o
+#20 0.407 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tinfo/use_screen.c -o ../objects/use_screen.o
+#20 0.414 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/use_window.c -o ../objects/use_window.o
+#20 0.417 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/wresize.c -o ../objects/wresize.o
+#20 0.422 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tinfo/access.c -o ../objects/access.o
+#20 0.427 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tinfo/add_tries.c -o ../objects/add_tries.o
+#20 0.427 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tinfo/alloc_ttype.c -o ../objects/alloc_ttype.o
+#20 0.427 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/codes.c -o ../objects/codes.o
+#20 0.435 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tinfo/comp_error.c -o ../objects/comp_error.o
+#20 0.439 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tinfo/comp_hash.c -o ../objects/comp_hash.o
+#20 0.439 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tinfo/db_iterator.c -o ../objects/db_iterator.o
+#20 0.442 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tinfo/doalloc.c -o ../objects/doalloc.o
+#20 0.445 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tinfo/entries.c -o ../objects/entries.o
+#20 0.445 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/fallback.c -o ../objects/fallback.o
+#20 0.445 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tinfo/free_ttype.c -o ../objects/free_ttype.o
+#20 0.445 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tinfo/getenv_num.c -o ../objects/getenv_num.o
+#20 0.449 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tinfo/home_terminfo.c -o ../objects/home_terminfo.o
+#20 0.456 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tinfo/lib_acs.c -o ../objects/lib_acs.o
+#20 0.457 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tinfo/lib_baudrate.c -o ../objects/lib_baudrate.o
+#20 0.460 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tinfo/lib_cur_term.c -o ../objects/lib_cur_term.o
+#20 0.461 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tinfo/lib_data.c -o ../objects/lib_data.o
+#20 0.462 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tinfo/lib_has_cap.c -o ../objects/lib_has_cap.o
+#20 0.463 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tinfo/lib_kernel.c -o ../objects/lib_kernel.o
+#20 0.464 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tinfo/lib_longname.c -o ../objects/lib_longname.o
+#20 0.464 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tinfo/lib_napms.c -o ../objects/lib_napms.o
+#20 0.465 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tinfo/lib_options.c -o ../objects/lib_options.o
+#20 0.466 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tinfo/lib_raw.c -o ../objects/lib_raw.o
+#20 0.470 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tinfo/lib_setup.c -o ../objects/lib_setup.o
+#20 0.473 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tinfo/lib_termcap.c -o ../objects/lib_termcap.o
+#20 0.473 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tinfo/lib_termname.c -o ../objects/lib_termname.o
+#20 0.473 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tinfo/lib_tgoto.c -o ../objects/lib_tgoto.o
+#20 0.475 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tinfo/lib_ti.c -o ../objects/lib_ti.o
+#20 0.477 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tinfo/lib_tparm.c -o ../objects/lib_tparm.o
+#20 0.481 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tinfo/lib_tputs.c -o ../objects/lib_tputs.o
+#20 0.486 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./trace/lib_trace.c -o ../objects/lib_trace.o
+#20 0.491 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tinfo/lib_ttyflags.c -o ../objects/lib_ttyflags.o
+#20 0.492 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tty/lib_twait.c -o ../objects/lib_twait.o
+#20 0.497 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tinfo/name_match.c -o ../objects/name_match.o
+#20 0.498 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/names.c -o ../objects/names.o
+#20 0.501 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tinfo/obsolete.c -o ../objects/obsolete.o
+#20 0.503 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tinfo/read_entry.c -o ../objects/read_entry.o
+#20 0.504 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tinfo/read_termcap.c -o ../objects/read_termcap.o
+#20 0.508 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tinfo/strings.c -o ../objects/strings.o
+#20 0.512 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/tries.c -o ../objects/tries.o
+#20 0.512 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tinfo/trim_sgr0.c -o ../objects/trim_sgr0.o
+#20 0.516 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/unctrl.c -o ../objects/unctrl.o
+#20 0.520 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./trace/visbuf.c -o ../objects/visbuf.o
+#20 0.524 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/define_key.c -o ../objects/define_key.o
+#20 0.525 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tinfo/hashed_db.c -o ../objects/hashed_db.o
+#20 0.526 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/key_defined.c -o ../objects/key_defined.o
+#20 0.531 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/keybound.c -o ../objects/keybound.o
+#20 0.532 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/keyok.c -o ../objects/keyok.o
+#20 0.533 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./base/version.c -o ../objects/version.o
+#20 0.533 gawk -f ./base/MKkeyname.awk use_sigwinch=1 bigstrings=1 keys.list > lib_keyname.c
+#20 0.534 x86_64-hadron-linux-musl-gcc -o make_keys -DHAVE_CONFIG_H -DUSE_BUILD_CC -I../ncurses -I. -I../include -I./../include -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  ./tinfo/make_keys.c -Wl,--gc-sections -Wl,--as-needed -flto=auto  
+#20 0.534 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/lib_gen.c -o ../objects/lib_gen.o
+#20 0.542 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/lib_keyname.c -o ../objects/lib_keyname.o
+#20 0.627 ... made make_hash
+#20 0.627 /bin/sh -e ./tinfo/MKcaptab.sh gawk 1 ./tinfo/MKcaptab.awk ../include/Caps ../include/Caps-ncurses > comp_captab.c
+#20 0.627 /bin/sh -e ./tinfo/MKuserdefs.sh gawk 1 ../include/Caps ../include/Caps-ncurses > comp_userdefs.c
+#20 0.633 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/comp_userdefs.c -o ../objects/comp_userdefs.o
+#20 0.639 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/comp_captab.c -o ../objects/comp_captab.o
+#20 0.653 ... made make_keys
+#20 0.653 ./make_keys keys.list > init_keytry.h
+#20 0.655 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../ncurses/./tinfo/init_keytry.c -o ../objects/init_keytry.o
+#20 1.684 gcc-ar -curvU ../lib/libncursesw.a ../objects/hardscroll.o ../objects/hashmap.o ../objects/lib_addch.o ../objects/lib_addstr.o ../objects/lib_beep.o ../objects/lib_bkgd.o ../objects/lib_box.o ../objects/lib_chgat.o ../objects/lib_clear.o ../objects/lib_clearok.o ../objects/lib_clrbot.o ../objects/lib_clreol.o ../objects/lib_color.o ../objects/lib_colorset.o ../objects/lib_delch.o ../objects/lib_delwin.o ../objects/lib_echo.o ../objects/lib_endwin.o ../objects/lib_erase.o ../objects/lib_flash.o ../objects/lib_gen.o ../objects/lib_getch.o ../objects/lib_getstr.o ../objects/lib_hline.o ../objects/lib_immedok.o ../objects/lib_inchstr.o ../objects/lib_initscr.o ../objects/lib_insch.o ../objects/lib_insdel.o ../objects/lib_insnstr.o ../objects/lib_instr.o ../objects/lib_isendwin.o ../objects/lib_leaveok.o ../objects/lib_mouse.o ../objects/lib_move.o ../objects/lib_mvcur.o ../objects/lib_mvwin.o ../objects/lib_newterm.o ../objects/lib_newwin.o ../objects/lib_nl.o ../objects/lib_overlay.o ../objects/lib_pad.o ../objects/lib_printw.o ../objects/lib_redrawln.o ../objects/lib_refresh.o ../objects/lib_restart.o ../objects/lib_scanw.o ../objects/lib_screen.o ../objects/lib_scroll.o ../objects/lib_scrollok.o ../objects/lib_scrreg.o ../objects/lib_set_term.o ../objects/lib_slk.o ../objects/lib_slkatr_set.o ../objects/lib_slkatrof.o ../objects/lib_slkatron.o ../objects/lib_slkatrset.o ../objects/lib_slkattr.o ../objects/lib_slkclear.o ../objects/lib_slkcolor.o ../objects/lib_slkinit.o ../objects/lib_slklab.o ../objects/lib_slkrefr.o ../objects/lib_slkset.o ../objects/lib_slktouch.o ../objects/lib_touch.o ../objects/lib_tstp.o ../objects/lib_ungetch.o ../objects/lib_vidattr.o ../objects/lib_vline.o ../objects/lib_wattroff.o ../objects/lib_wattron.o ../objects/lib_winch.o ../objects/lib_window.o ../objects/nc_panel.o ../objects/safe_sprintf.o ../objects/tty_update.o ../objects/varargs.o ../objects/vsscanf.o ../objects/lib_freeall.o ../objects/charable.o ../objects/lib_add_wch.o ../objects/lib_box_set.o ../objects/lib_cchar.o ../objects/lib_erasewchar.o ../objects/lib_get_wch.o ../objects/lib_get_wstr.o ../objects/lib_hline_set.o ../objects/lib_in_wch.o ../objects/lib_in_wchnstr.o ../objects/lib_ins_wch.o ../objects/lib_inwstr.o ../objects/lib_key_name.o ../objects/lib_pecho_wchar.o ../objects/lib_slk_wset.o ../objects/lib_unget_wch.o ../objects/lib_vid_attr.o ../objects/lib_vline_set.o ../objects/lib_wacs.o ../objects/lib_wunctrl.o ../objects/expanded.o ../objects/legacy_coding.o ../objects/lib_dft_fgbg.o ../objects/lib_print.o ../objects/new_pair.o ../objects/resizeterm.o ../objects/use_screen.o ../objects/use_window.o ../objects/wresize.o ../objects/access.o ../objects/add_tries.o ../objects/alloc_ttype.o ../objects/codes.o ../objects/comp_captab.o ../objects/comp_error.o ../objects/comp_hash.o ../objects/comp_userdefs.o ../objects/db_iterator.o ../objects/doalloc.o ../objects/entries.o ../objects/fallback.o ../objects/free_ttype.o ../objects/getenv_num.o ../objects/home_terminfo.o ../objects/init_keytry.o ../objects/lib_acs.o ../objects/lib_baudrate.o ../objects/lib_cur_term.o ../objects/lib_data.o ../objects/lib_has_cap.o ../objects/lib_kernel.o ../objects/lib_keyname.o ../objects/lib_longname.o ../objects/lib_napms.o ../objects/lib_options.o ../objects/lib_raw.o ../objects/lib_setup.o ../objects/lib_termcap.o ../objects/lib_termname.o ../objects/lib_tgoto.o ../objects/lib_ti.o ../objects/lib_tparm.o ../objects/lib_tputs.o ../objects/lib_trace.o ../objects/lib_ttyflags.o ../objects/lib_twait.o ../objects/name_match.o ../objects/names.o ../objects/obsolete.o ../objects/read_entry.o ../objects/read_termcap.o ../objects/strings.o ../objects/tries.o ../objects/trim_sgr0.o ../objects/unctrl.o ../objects/visbuf.o ../objects/define_key.o ../objects/hashed_db.o ../objects/key_defined.o ../objects/keybound.o ../objects/keyok.o ../objects/version.o
+#20 1.685 a - ../objects/hardscroll.o
+#20 1.686 a - ../objects/hashmap.o
+#20 1.686 a - ../objects/lib_addch.o
+#20 1.686 a - ../objects/lib_addstr.o
+#20 1.686 a - ../objects/lib_beep.o
+#20 1.686 a - ../objects/lib_bkgd.o
+#20 1.686 a - ../objects/lib_box.o
+#20 1.686 a - ../objects/lib_chgat.o
+#20 1.686 a - ../objects/lib_clear.o
+#20 1.686 a - ../objects/lib_clearok.o
+#20 1.686 a - ../objects/lib_clrbot.o
+#20 1.686 a - ../objects/lib_clreol.o
+#20 1.686 a - ../objects/lib_color.o
+#20 1.686 a - ../objects/lib_colorset.o
+#20 1.686 a - ../objects/lib_delch.o
+#20 1.686 a - ../objects/lib_delwin.o
+#20 1.686 a - ../objects/lib_echo.o
+#20 1.686 a - ../objects/lib_endwin.o
+#20 1.686 a - ../objects/lib_erase.o
+#20 1.686 a - ../objects/lib_flash.o
+#20 1.686 a - ../objects/lib_gen.o
+#20 1.686 a - ../objects/lib_getch.o
+#20 1.686 a - ../objects/lib_getstr.o
+#20 1.686 a - ../objects/lib_hline.o
+#20 1.686 a - ../objects/lib_immedok.o
+#20 1.686 a - ../objects/lib_inchstr.o
+#20 1.686 a - ../objects/lib_initscr.o
+#20 1.686 a - ../objects/lib_insch.o
+#20 1.686 a - ../objects/lib_insdel.o
+#20 1.686 a - ../objects/lib_insnstr.o
+#20 1.686 a - ../objects/lib_instr.o
+#20 1.686 a - ../objects/lib_isendwin.o
+#20 1.686 a - ../objects/lib_leaveok.o
+#20 1.686 a - ../objects/lib_mouse.o
+#20 1.686 a - ../objects/lib_move.o
+#20 1.686 a - ../objects/lib_mvcur.o
+#20 1.686 a - ../objects/lib_mvwin.o
+#20 1.686 a - ../objects/lib_newterm.o
+#20 1.686 a - ../objects/lib_newwin.o
+#20 1.686 a - ../objects/lib_nl.o
+#20 1.686 a - ../objects/lib_overlay.o
+#20 1.686 a - ../objects/lib_pad.o
+#20 1.686 a - ../objects/lib_printw.o
+#20 1.686 a - ../objects/lib_redrawln.o
+#20 1.686 a - ../objects/lib_refresh.o
+#20 1.686 a - ../objects/lib_restart.o
+#20 1.686 a - ../objects/lib_scanw.o
+#20 1.686 a - ../objects/lib_screen.o
+#20 1.686 a - ../objects/lib_scroll.o
+#20 1.686 a - ../objects/lib_scrollok.o
+#20 1.686 a - ../objects/lib_scrreg.o
+#20 1.686 a - ../objects/lib_set_term.o
+#20 1.686 a - ../objects/lib_slk.o
+#20 1.686 a - ../objects/lib_slkatr_set.o
+#20 1.686 a - ../objects/lib_slkatrof.o
+#20 1.686 a - ../objects/lib_slkatron.o
+#20 1.686 a - ../objects/lib_slkatrset.o
+#20 1.686 a - ../objects/lib_slkattr.o
+#20 1.686 a - ../objects/lib_slkclear.o
+#20 1.686 a - ../objects/lib_slkcolor.o
+#20 1.686 a - ../objects/lib_slkinit.o
+#20 1.686 a - ../objects/lib_slklab.o
+#20 1.686 a - ../objects/lib_slkrefr.o
+#20 1.686 a - ../objects/lib_slkset.o
+#20 1.686 a - ../objects/lib_slktouch.o
+#20 1.686 a - ../objects/lib_touch.o
+#20 1.686 a - ../objects/lib_tstp.o
+#20 1.686 a - ../objects/lib_ungetch.o
+#20 1.686 a - ../objects/lib_vidattr.o
+#20 1.686 a - ../objects/lib_vline.o
+#20 1.686 a - ../objects/lib_wattroff.o
+#20 1.686 a - ../objects/lib_wattron.o
+#20 1.686 a - ../objects/lib_winch.o
+#20 1.686 a - ../objects/lib_window.o
+#20 1.686 a - ../objects/nc_panel.o
+#20 1.686 a - ../objects/safe_sprintf.o
+#20 1.686 a - ../objects/tty_update.o
+#20 1.686 a - ../objects/varargs.o
+#20 1.686 a - ../objects/vsscanf.o
+#20 1.686 a - ../objects/lib_freeall.o
+#20 1.686 a - ../objects/charable.o
+#20 1.686 a - ../objects/lib_add_wch.o
+#20 1.686 a - ../objects/lib_box_set.o
+#20 1.686 a - ../objects/lib_cchar.o
+#20 1.686 a - ../objects/lib_erasewchar.o
+#20 1.686 a - ../objects/lib_get_wch.o
+#20 1.686 a - ../objects/lib_get_wstr.o
+#20 1.686 a - ../objects/lib_hline_set.o
+#20 1.686 a - ../objects/lib_in_wch.o
+#20 1.686 a - ../objects/lib_in_wchnstr.o
+#20 1.686 a - ../objects/lib_ins_wch.o
+#20 1.686 a - ../objects/lib_inwstr.o
+#20 1.686 a - ../objects/lib_key_name.o
+#20 1.686 a - ../objects/lib_pecho_wchar.o
+#20 1.686 a - ../objects/lib_slk_wset.o
+#20 1.686 a - ../objects/lib_unget_wch.o
+#20 1.686 a - ../objects/lib_vid_attr.o
+#20 1.686 a - ../objects/lib_vline_set.o
+#20 1.686 a - ../objects/lib_wacs.o
+#20 1.686 a - ../objects/lib_wunctrl.o
+#20 1.686 a - ../objects/expanded.o
+#20 1.686 a - ../objects/legacy_coding.o
+#20 1.686 a - ../objects/lib_dft_fgbg.o
+#20 1.686 a - ../objects/lib_print.o
+#20 1.686 a - ../objects/new_pair.o
+#20 1.686 a - ../objects/resizeterm.o
+#20 1.686 a - ../objects/use_screen.o
+#20 1.686 a - ../objects/use_window.o
+#20 1.686 a - ../objects/wresize.o
+#20 1.686 a - ../objects/access.o
+#20 1.686 a - ../objects/add_tries.o
+#20 1.686 a - ../objects/alloc_ttype.o
+#20 1.686 a - ../objects/codes.o
+#20 1.686 a - ../objects/comp_captab.o
+#20 1.686 a - ../objects/comp_error.o
+#20 1.686 a - ../objects/comp_hash.o
+#20 1.686 a - ../objects/comp_userdefs.o
+#20 1.686 a - ../objects/db_iterator.o
+#20 1.686 a - ../objects/doalloc.o
+#20 1.686 a - ../objects/entries.o
+#20 1.686 a - ../objects/fallback.o
+#20 1.686 a - ../objects/free_ttype.o
+#20 1.686 a - ../objects/getenv_num.o
+#20 1.686 a - ../objects/home_terminfo.o
+#20 1.686 a - ../objects/init_keytry.o
+#20 1.686 a - ../objects/lib_acs.o
+#20 1.686 a - ../objects/lib_baudrate.o
+#20 1.686 a - ../objects/lib_cur_term.o
+#20 1.686 a - ../objects/lib_data.o
+#20 1.686 a - ../objects/lib_has_cap.o
+#20 1.686 a - ../objects/lib_kernel.o
+#20 1.686 a - ../objects/lib_keyname.o
+#20 1.686 a - ../objects/lib_longname.o
+#20 1.686 a - ../objects/lib_napms.o
+#20 1.686 a - ../objects/lib_options.o
+#20 1.686 a - ../objects/lib_raw.o
+#20 1.686 a - ../objects/lib_setup.o
+#20 1.686 a - ../objects/lib_termcap.o
+#20 1.686 a - ../objects/lib_termname.o
+#20 1.686 a - ../objects/lib_tgoto.o
+#20 1.686 a - ../objects/lib_ti.o
+#20 1.686 a - ../objects/lib_tparm.o
+#20 1.686 a - ../objects/lib_tputs.o
+#20 1.686 a - ../objects/lib_trace.o
+#20 1.686 a - ../objects/lib_ttyflags.o
+#20 1.686 a - ../objects/lib_twait.o
+#20 1.686 a - ../objects/name_match.o
+#20 1.686 a - ../objects/names.o
+#20 1.686 a - ../objects/obsolete.o
+#20 1.696 a - ../objects/read_entry.o
+#20 1.696 a - ../objects/read_termcap.o
+#20 1.696 a - ../objects/strings.o
+#20 1.696 a - ../objects/tries.o
+#20 1.696 a - ../objects/trim_sgr0.o
+#20 1.696 a - ../objects/unctrl.o
+#20 1.696 a - ../objects/visbuf.o
+#20 1.696 a - ../objects/define_key.o
+#20 1.696 a - ../objects/hashed_db.o
+#20 1.696 a - ../objects/key_defined.o
+#20 1.696 a - ../objects/keybound.o
+#20 1.696 a - ../objects/keyok.o
+#20 1.696 a - ../objects/version.o
+#20 1.697 gcc-ranlib ../lib/libncursesw.a
+#20 1.704 x86_64-hadron-linux-musl-gcc -o report_offsets -DHAVE_CONFIG_H -DUSE_BUILD_CC -I../ncurses -I. -I../include -I./../include -DHAVE_CONFIG_H -DBUILDING_NCURSES -I../ncurses -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  ./report_offsets.c -Wl,--gc-sections -Wl,--as-needed -flto=auto  
+#20 1.767 ... made report_offsets
+#20 1.767 ./report_offsets
+#20 1.767 Size/offsets of data structures:
+#20 1.767     4   attr_t
+#20 1.767     4   chtype
+#20 1.767    28   cchar_t
+#20 1.767    28   color_t
+#20 1.767    20   colorpair_t
+#20 1.767     4   mmask_t
+#20 1.767     4   rgb_bits_t
+#20 1.767    20   MEVENT
+#20 1.767     1   NCURSES_BOOL
+#20 1.767    24   TRIES
+#20 1.767 
+#20 1.767 Sizes of buffers/arrays:
+#20 1.767     5   CCHARW_MAX
+#20 1.767     8   EV_MAX
+#20 1.767   137   FIFO_SIZE
+#20 1.767   256   NAMESIZE
+#20 1.767    16   MB_LEN_MAX
+#20 1.767  4096   PATH_MAX
+#20 1.767 
+#20 1.767  1576   SCREEN
+#20 1.767     0   SCREEN._ifd
+#20 1.767   172   SCREEN._fifo
+#20 1.767   720   SCREEN._fifohead
+#20 1.767   940   SCREEN._direct_color
+#20 1.767  1272   SCREEN._panelHook
+#20 1.767  1368   SCREEN.jump
+#20 1.767  1496   SCREEN.rsp
+#20 1.767  1508 + SCREEN._no_padding
+#20 1.767  1509 + SCREEN._use_ritm
+#20 1.767  1510 + SCREEN._assumed_color
+#20 1.767  1528 + SCREEN._resize
+#20 1.767  1544 n SCREEN._windowlist
+#20 1.767  1552 s SCREEN.use_tioctl
+#20 1.767  1553 w SCREEN._screen_acs_fix
+#20 1.767  1560 c SCREEN._ordered_pairs
+#20 1.767 
+#20 1.767   760   TERMINAL
+#20 1.767     0   TERMINAL.type
+#20 1.767    72   TERMINAL.Filedes
+#20 1.767    76   TERMINAL.Ottyb
+#20 1.767   136   TERMINAL.Nttyb
+#20 1.767   196   TERMINAL._baudrate
+#20 1.767   200   TERMINAL._termname
+#20 1.767   208   TERMINAL.tparm_state
+#20 1.767   688 c TERMINAL.type2
+#20 1.767 
+#20 1.767    72   TERMTYPE
+#20 1.767    40 + TERMTYPE.ext_str_table
+#20 1.767    66 + TERMTYPE.ext_Strings
+#20 1.767 
+#20 1.767   480   TPARM_STATE
+#20 1.767     8   TPARM_STATE.stack
+#20 1.767   328   TPARM_STATE.stack_ptr
+#20 1.767   336   TPARM_STATE.out_buff
+#20 1.767   360   TPARM_STATE.fmt_buff
+#20 1.767   376   TPARM_STATE.static_vars
+#20 1.767 
+#20 1.767   120   WINDOW
+#20 1.767    88 w WINDOW._bkgrnd
+#20 1.767   116 c WINDOW._color
+#20 1.767 
+#20 1.767   480   NCURSES_GLOBALS
+#20 1.767    12   NCURSES_GLOBALS.init_signals
+#20 1.767   112   NCURSES_GLOBALS.tgetent_cache
+#20 1.767   328   NCURSES_GLOBALS.dbd_vars
+#20 1.767   424   NCURSES_GLOBALS.cached_tparm
+#20 1.767   440 + NCURSES_GLOBALS.home_terminfo
+#20 1.767   452 + NCURSES_GLOBALS.safeprint_rows
+#20 1.767   456 w NCURSES_GLOBALS.key_name
+#20 1.767 
+#20 1.767   656   NCURSES_PRESCREEN
+#20 1.767    16   NCURSES_PRESCREEN.tparm_state
+#20 1.767   496   NCURSES_PRESCREEN.saved_tty
+#20 1.767   504   NCURSES_PRESCREEN.use_tioctl
+#20 1.767   512   NCURSES_PRESCREEN._outch
+#20 1.767   520 n NCURSES_PRESCREEN.rippedoff
+#20 1.767   648 + NCURSES_PRESCREEN._no_padding
+#20 1.767 make[1]: Leaving directory '/sources/ncurses/ncurses'
+#20 1.767 ( cd panel && make DESTDIR="" RPATH_LIST="/usr/lib" all )
+#20 1.769 make[1]: Entering directory '/sources/ncurses/panel'
+#20 1.769 rm -f ../include/panel.h
+#20 1.770 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_PANEL -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../panel/panel.c -o ../objects/panel.o
+#20 1.770 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_PANEL -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../panel/p_above.c -o ../objects/p_above.o
+#20 1.770 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_PANEL -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../panel/p_below.c -o ../objects/p_below.o
+#20 1.770 cp ./panel.h ../include/panel.h
+#20 1.770 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_PANEL -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../panel/p_bottom.c -o ../objects/p_bottom.o
+#20 1.771 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_PANEL -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../panel/p_delete.c -o ../objects/p_delete.o
+#20 1.771 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_PANEL -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../panel/p_hide.c -o ../objects/p_hide.o
+#20 1.771 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_PANEL -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../panel/p_hidden.c -o ../objects/p_hidden.o
+#20 1.771 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_PANEL -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../panel/p_move.c -o ../objects/p_move.o
+#20 1.772 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_PANEL -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../panel/p_new.c -o ../objects/p_new.o
+#20 1.772 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_PANEL -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../panel/p_replace.c -o ../objects/p_replace.o
+#20 1.772 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_PANEL -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../panel/p_show.c -o ../objects/p_show.o
+#20 1.773 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_PANEL -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../panel/p_top.c -o ../objects/p_top.o
+#20 1.773 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_PANEL -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../panel/p_update.c -o ../objects/p_update.o
+#20 1.773 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_PANEL -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../panel/p_user.c -o ../objects/p_user.o
+#20 1.773 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_PANEL -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../panel/p_win.c -o ../objects/p_win.o
+#20 2.822 gcc-ar -curvU ../lib/libpanelw.a ../objects/panel.o ../objects/p_above.o ../objects/p_below.o ../objects/p_bottom.o ../objects/p_delete.o ../objects/p_hide.o ../objects/p_hidden.o ../objects/p_move.o ../objects/p_new.o ../objects/p_replace.o ../objects/p_show.o ../objects/p_top.o ../objects/p_update.o ../objects/p_user.o ../objects/p_win.o
+#20 2.823 a - ../objects/panel.o
+#20 2.825 a - ../objects/p_above.o
+#20 2.825 a - ../objects/p_below.o
+#20 2.825 a - ../objects/p_bottom.o
+#20 2.825 a - ../objects/p_delete.o
+#20 2.825 a - ../objects/p_hide.o
+#20 2.825 a - ../objects/p_hidden.o
+#20 2.825 a - ../objects/p_move.o
+#20 2.825 a - ../objects/p_new.o
+#20 2.825 a - ../objects/p_replace.o
+#20 2.825 a - ../objects/p_show.o
+#20 2.825 a - ../objects/p_top.o
+#20 2.825 a - ../objects/p_update.o
+#20 2.825 a - ../objects/p_user.o
+#20 2.825 a - ../objects/p_win.o
+#20 2.825 gcc-ranlib ../lib/libpanelw.a
+#20 2.827 make[1]: Leaving directory '/sources/ncurses/panel'
+#20 2.828 ( cd menu && make DESTDIR="" RPATH_LIST="/usr/lib" all )
+#20 2.829 make[1]: Entering directory '/sources/ncurses/menu'
+#20 2.829 rm -f ../include/menu.h
+#20 2.830 rm -f ../include/eti.h
+#20 2.830 rm -f ../include/mf_common.h
+#20 2.830 cp ./mf_common.h ../include/mf_common.h
+#20 2.830 cp ./menu.h ../include/menu.h
+#20 2.830 cp ./eti.h ../include/eti.h
+#20 2.831 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_MENU -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../menu/m_attribs.c -o ../objects/m_attribs.o
+#20 2.831 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_MENU -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../menu/m_cursor.c -o ../objects/m_cursor.o
+#20 2.832 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_MENU -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../menu/m_driver.c -o ../objects/m_driver.o
+#20 2.832 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_MENU -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../menu/m_format.c -o ../objects/m_format.o
+#20 2.832 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_MENU -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../menu/m_global.c -o ../objects/m_global.o
+#20 2.832 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_MENU -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../menu/m_hook.c -o ../objects/m_hook.o
+#20 2.832 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_MENU -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../menu/m_item_cur.c -o ../objects/m_item_cur.o
+#20 2.832 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_MENU -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../menu/m_item_nam.c -o ../objects/m_item_nam.o
+#20 2.832 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_MENU -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../menu/m_item_new.c -o ../objects/m_item_new.o
+#20 2.832 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_MENU -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../menu/m_item_opt.c -o ../objects/m_item_opt.o
+#20 2.832 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_MENU -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../menu/m_item_top.c -o ../objects/m_item_top.o
+#20 2.833 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_MENU -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../menu/m_item_use.c -o ../objects/m_item_use.o
+#20 2.833 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_MENU -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../menu/m_item_val.c -o ../objects/m_item_val.o
+#20 2.834 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_MENU -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../menu/m_item_vis.c -o ../objects/m_item_vis.o
+#20 2.834 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_MENU -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../menu/m_items.c -o ../objects/m_items.o
+#20 2.834 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_MENU -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../menu/m_new.c -o ../objects/m_new.o
+#20 2.834 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_MENU -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../menu/m_opts.c -o ../objects/m_opts.o
+#20 2.835 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_MENU -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../menu/m_pad.c -o ../objects/m_pad.o
+#20 2.835 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_MENU -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../menu/m_pattern.c -o ../objects/m_pattern.o
+#20 2.836 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_MENU -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../menu/m_post.c -o ../objects/m_post.o
+#20 2.836 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_MENU -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../menu/m_req_name.c -o ../objects/m_req_name.o
+#20 2.837 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_MENU -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../menu/m_scale.c -o ../objects/m_scale.o
+#20 2.843 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_MENU -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../menu/m_spacing.c -o ../objects/m_spacing.o
+#20 2.849 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_MENU -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../menu/m_sub.c -o ../objects/m_sub.o
+#20 2.849 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_MENU -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../menu/m_userptr.c -o ../objects/m_userptr.o
+#20 2.849 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_MENU -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../menu/m_win.c -o ../objects/m_win.o
+#20 3.912 gcc-ar -curvU ../lib/libmenuw.a ../objects/m_attribs.o ../objects/m_cursor.o ../objects/m_driver.o ../objects/m_format.o ../objects/m_global.o ../objects/m_hook.o ../objects/m_item_cur.o ../objects/m_item_nam.o ../objects/m_item_new.o ../objects/m_item_opt.o ../objects/m_item_top.o ../objects/m_item_use.o ../objects/m_item_val.o ../objects/m_item_vis.o ../objects/m_items.o ../objects/m_new.o ../objects/m_opts.o ../objects/m_pad.o ../objects/m_pattern.o ../objects/m_post.o ../objects/m_req_name.o ../objects/m_scale.o ../objects/m_spacing.o ../objects/m_sub.o ../objects/m_userptr.o ../objects/m_win.o
+#20 3.914 a - ../objects/m_attribs.o
+#20 3.915 a - ../objects/m_cursor.o
+#20 3.915 a - ../objects/m_driver.o
+#20 3.915 a - ../objects/m_format.o
+#20 3.915 a - ../objects/m_global.o
+#20 3.915 a - ../objects/m_hook.o
+#20 3.915 a - ../objects/m_item_cur.o
+#20 3.915 a - ../objects/m_item_nam.o
+#20 3.915 a - ../objects/m_item_new.o
+#20 3.915 a - ../objects/m_item_opt.o
+#20 3.915 a - ../objects/m_item_top.o
+#20 3.915 a - ../objects/m_item_use.o
+#20 3.915 a - ../objects/m_item_val.o
+#20 3.915 a - ../objects/m_item_vis.o
+#20 3.915 a - ../objects/m_items.o
+#20 3.915 a - ../objects/m_new.o
+#20 3.915 a - ../objects/m_opts.o
+#20 3.915 a - ../objects/m_pad.o
+#20 3.915 a - ../objects/m_pattern.o
+#20 3.915 a - ../objects/m_post.o
+#20 3.915 a - ../objects/m_req_name.o
+#20 3.915 a - ../objects/m_scale.o
+#20 3.915 a - ../objects/m_spacing.o
+#20 3.915 a - ../objects/m_sub.o
+#20 3.915 a - ../objects/m_userptr.o
+#20 3.915 a - ../objects/m_win.o
+#20 3.915 gcc-ranlib ../lib/libmenuw.a
+#20 3.918 make[1]: Leaving directory '/sources/ncurses/menu'
+#20 3.918 ( cd form && make DESTDIR="" RPATH_LIST="/usr/lib" all )
+#20 3.920 make[1]: Entering directory '/sources/ncurses/form'
+#20 3.920 rm -f ../include/form.h
+#20 3.921 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_FORM -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../form/fld_arg.c -o ../objects/fld_arg.o
+#20 3.921 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_FORM -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../form/fld_attr.c -o ../objects/fld_attr.o
+#20 3.921 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_FORM -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../form/fld_current.c -o ../objects/fld_current.o
+#20 3.921 cp ./form.h ../include/form.h
+#20 3.921 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_FORM -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../form/fld_def.c -o ../objects/fld_def.o
+#20 3.921 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_FORM -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../form/fld_dup.c -o ../objects/fld_dup.o
+#20 3.922 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_FORM -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../form/fld_ftchoice.c -o ../objects/fld_ftchoice.o
+#20 3.922 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_FORM -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../form/fld_ftlink.c -o ../objects/fld_ftlink.o
+#20 3.922 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_FORM -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../form/fld_info.c -o ../objects/fld_info.o
+#20 3.922 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_FORM -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../form/fld_just.c -o ../objects/fld_just.o
+#20 3.923 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_FORM -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../form/fld_link.c -o ../objects/fld_link.o
+#20 3.923 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_FORM -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../form/fld_max.c -o ../objects/fld_max.o
+#20 3.923 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_FORM -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../form/fld_move.c -o ../objects/fld_move.o
+#20 3.923 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_FORM -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../form/fld_newftyp.c -o ../objects/fld_newftyp.o
+#20 3.924 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_FORM -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../form/fld_opts.c -o ../objects/fld_opts.o
+#20 3.924 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_FORM -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../form/fld_pad.c -o ../objects/fld_pad.o
+#20 3.924 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_FORM -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../form/fld_page.c -o ../objects/fld_page.o
+#20 3.925 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_FORM -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../form/fld_stat.c -o ../objects/fld_stat.o
+#20 3.925 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_FORM -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../form/fld_type.c -o ../objects/fld_type.o
+#20 3.926 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_FORM -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../form/fld_user.c -o ../objects/fld_user.o
+#20 3.926 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_FORM -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../form/frm_cursor.c -o ../objects/frm_cursor.o
+#20 3.927 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_FORM -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../form/frm_data.c -o ../objects/frm_data.o
+#20 3.928 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_FORM -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../form/frm_def.c -o ../objects/frm_def.o
+#20 3.931 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_FORM -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../form/frm_driver.c -o ../objects/frm_driver.o
+#20 3.934 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_FORM -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../form/frm_hook.c -o ../objects/frm_hook.o
+#20 3.934 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_FORM -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../form/frm_opts.c -o ../objects/frm_opts.o
+#20 3.934 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_FORM -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../form/frm_page.c -o ../objects/frm_page.o
+#20 3.937 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_FORM -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../form/frm_post.c -o ../objects/frm_post.o
+#20 3.937 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_FORM -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../form/frm_req_name.c -o ../objects/frm_req_name.o
+#20 3.938 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_FORM -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../form/frm_scale.c -o ../objects/frm_scale.o
+#20 3.939 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_FORM -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../form/frm_sub.c -o ../objects/frm_sub.o
+#20 3.943 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_FORM -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../form/frm_user.c -o ../objects/frm_user.o
+#20 3.945 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_FORM -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../form/frm_win.c -o ../objects/frm_win.o
+#20 3.945 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_FORM -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../form/fty_alnum.c -o ../objects/fty_alnum.o
+#20 3.946 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_FORM -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../form/fty_alpha.c -o ../objects/fty_alpha.o
+#20 3.948 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_FORM -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../form/fty_enum.c -o ../objects/fty_enum.o
+#20 3.948 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_FORM -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../form/fty_generic.c -o ../objects/fty_generic.o
+#20 3.950 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_FORM -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../form/fty_int.c -o ../objects/fty_int.o
+#20 3.953 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_FORM -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../form/fty_ipv4.c -o ../objects/fty_ipv4.o
+#20 3.954 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_FORM -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../form/fty_num.c -o ../objects/fty_num.o
+#20 3.957 x86_64-hadron-linux-musl-gcc -I../ncurses -DHAVE_CONFIG_H -DBUILDING_FORM -I. -I../include -D_BSD_SOURCE -DNDEBUG -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto --param max-inline-insns-single=1200  -DNCURSES_STATIC -c ../form/fty_regex.c -o ../objects/fty_regex.o
+#20 5.106 gcc-ar -curvU ../lib/libformw.a ../objects/fld_arg.o ../objects/fld_attr.o ../objects/fld_current.o ../objects/fld_def.o ../objects/fld_dup.o ../objects/fld_ftchoice.o ../objects/fld_ftlink.o ../objects/fld_info.o ../objects/fld_just.o ../objects/fld_link.o ../objects/fld_max.o ../objects/fld_move.o ../objects/fld_newftyp.o ../objects/fld_opts.o ../objects/fld_pad.o ../objects/fld_page.o ../objects/fld_stat.o ../objects/fld_type.o ../objects/fld_user.o ../objects/frm_cursor.o ../objects/frm_data.o ../objects/frm_def.o ../objects/frm_driver.o ../objects/frm_hook.o ../objects/frm_opts.o ../objects/frm_page.o ../objects/frm_post.o ../objects/frm_req_name.o ../objects/frm_scale.o ../objects/frm_sub.o ../objects/frm_user.o ../objects/frm_win.o ../objects/fty_alnum.o ../objects/fty_alpha.o ../objects/fty_enum.o ../objects/fty_generic.o ../objects/fty_int.o ../objects/fty_ipv4.o ../objects/fty_num.o ../objects/fty_regex.o
+#20 5.107 a - ../objects/fld_arg.o
+#20 5.107 a - ../objects/fld_attr.o
+#20 5.107 a - ../objects/fld_current.o
+#20 5.107 a - ../objects/fld_def.o
+#20 5.107 a - ../objects/fld_dup.o
+#20 5.107 a - ../objects/fld_ftchoice.o
+#20 5.107 a - ../objects/fld_ftlink.o
+#20 5.107 a - ../objects/fld_info.o
+#20 5.107 a - ../objects/fld_just.o
+#20 5.107 a - ../objects/fld_link.o
+#20 5.107 a - ../objects/fld_max.o
+#20 5.107 a - ../objects/fld_move.o
+#20 5.107 a - ../objects/fld_newftyp.o
+#20 5.107 a - ../objects/fld_opts.o
+#20 5.107 a - ../objects/fld_pad.o
+#20 5.107 a - ../objects/fld_page.o
+#20 5.107 a - ../objects/fld_stat.o
+#20 5.107 a - ../objects/fld_type.o
+#20 5.107 a - ../objects/fld_user.o
+#20 5.107 a - ../objects/frm_cursor.o
+#20 5.107 a - ../objects/frm_data.o
+#20 5.107 a - ../objects/frm_def.o
+#20 5.107 a - ../objects/frm_driver.o
+#20 5.107 a - ../objects/frm_hook.o
+#20 5.107 a - ../objects/frm_opts.o
+#20 5.107 a - ../objects/frm_page.o
+#20 5.107 a - ../objects/frm_post.o
+#20 5.107 a - ../objects/frm_req_name.o
+#20 5.107 a - ../objects/frm_scale.o
+#20 5.107 a - ../objects/frm_sub.o
+#20 5.107 a - ../objects/frm_user.o
+#20 5.107 a - ../objects/frm_win.o
+#20 5.107 a - ../objects/fty_alnum.o
+#20 5.107 a - ../objects/fty_alpha.o
+#20 5.107 a - ../objects/fty_enum.o
+#20 5.107 a - ../objects/fty_generic.o
+#20 5.107 a - ../objects/fty_int.o
+#20 5.107 a - ../objects/fty_ipv4.o
+#20 5.107 a - ../objects/fty_num.o
+#20 5.107 a - ../objects/fty_regex.o
+#20 5.110 gcc-ranlib ../lib/libformw.a
+#20 5.114 make[1]: Leaving directory '/sources/ncurses/form'
+#20 5.115 ( cd misc && make DESTDIR="" RPATH_LIST="/usr/lib" all )
+#20 5.116 make[1]: Entering directory '/sources/ncurses/misc'
+#20 5.116 WHICH_XTERM=xterm-new \
+#20 5.116 XTERM_KBS=DEL \
+#20 5.116 datadir=/usr/share \
+#20 5.116 /bin/sh ./gen_edit.sh >run_tic.sed
+#20 5.118 ** using DEL for XTerm backspace-key
+#20 5.119 echo '** adjusting tabset paths'
+#20 5.120 ** adjusting tabset paths
+#20 5.120 sed -f run_tic.sed ../misc/terminfo.src >terminfo.tmp
+#20 5.141 /bin/sh ./gen-pkgconfig
+#20 5.145 ** creating ncursesw.pc
+#20 5.148 ** creating panelw.pc
+#20 5.151 ** creating menuw.pc
+#20 5.154 ** creating formw.pc
+#20 5.156 touch pc-files
+#20 5.157 make[1]: Leaving directory '/sources/ncurses/misc'
+#20 DONE 5.2s
+
+#21 [ncurses 4/4] RUN make DESTDIR=/deps install.libs install.includes
+#21 0.121 ( cd "include" && make DESTDIR="/deps" RPATH_LIST="/usr/lib" install.libs )
+#21 0.122 make[1]: Entering directory '/sources/ncurses/include'
+#21 0.122 mkdir -p /deps/usr/include
+#21 0.127 installing curses.h in /deps/usr/include
+#21 0.140 installing unctrl.h in /deps/usr/include
+#21 0.148 installing ncurses_dll.h in /deps/usr/include
+#21 0.155 installing term.h in /deps/usr/include
+#21 0.163 installing termcap.h in /deps/usr/include
+#21 0.167 make[1]: Leaving directory '/sources/ncurses/include'
+#21 0.167 ( cd "ncurses" && make DESTDIR="/deps" RPATH_LIST="/usr/lib" install.libs )
+#21 0.172 make[1]: Entering directory '/sources/ncurses/ncurses'
+#21 0.172 mkdir -p /deps/usr/lib
+#21 0.177 installing ../lib/libncursesw.a as /deps/usr/lib/libncursesw.a
+#21 0.177 /usr/bin/install -c -m 644 ../lib/libncursesw.a /deps/usr/lib/libncursesw.a
+#21 0.179 make[1]: Leaving directory '/sources/ncurses/ncurses'
+#21 0.179 ( cd "panel" && make DESTDIR="/deps" RPATH_LIST="/usr/lib" install.libs )
+#21 0.181 make[1]: Entering directory '/sources/ncurses/panel'
+#21 0.182 installing ../lib/libpanelw.a as /deps/usr/lib/libpanelw.a
+#21 0.182 /usr/bin/install -c -m 644 ../lib/libpanelw.a /deps/usr/lib/libpanelw.a
+#21 0.187 installing ./panel.h in /deps/usr/include
+#21 0.192 make[1]: Leaving directory '/sources/ncurses/panel'
+#21 0.192 ( cd "menu" && make DESTDIR="/deps" RPATH_LIST="/usr/lib" install.libs )
+#21 0.195 make[1]: Entering directory '/sources/ncurses/menu'
+#21 0.196 installing ../lib/libmenuw.a as /deps/usr/lib/libmenuw.a
+#21 0.196 /usr/bin/install -c -m 644 ../lib/libmenuw.a /deps/usr/lib/libmenuw.a
+#21 0.200 installing ./eti.h in /deps/usr/include
+#21 0.208 installing ./menu.h in /deps/usr/include
+#21 0.213 make[1]: Leaving directory '/sources/ncurses/menu'
+#21 0.213 ( cd "form" && make DESTDIR="/deps" RPATH_LIST="/usr/lib" install.libs )
+#21 0.216 make[1]: Entering directory '/sources/ncurses/form'
+#21 0.217 installing ../lib/libformw.a as /deps/usr/lib/libformw.a
+#21 0.217 /usr/bin/install -c -m 644 ../lib/libformw.a /deps/usr/lib/libformw.a
+#21 0.220 installing ./form.h in /deps/usr/include
+#21 0.224 make[1]: Leaving directory '/sources/ncurses/form'
+#21 0.225 ( cd misc && make DESTDIR="/deps" RPATH_LIST="/usr/lib" install.libs )
+#21 0.226 make[1]: Entering directory '/sources/ncurses/misc'
+#21 0.226 mkdir -p /deps/usr/bin
+#21 0.227 /usr/bin/install -c ncurses-config /deps/usr/bin/ncursesw6-config
+#21 0.230 installing ncursesw.pc
+#21 0.231 installing ncursesw.pc
+#21 0.232 installing panelw.pc
+#21 0.233 installing menuw.pc
+#21 0.234 installing formw.pc
+#21 0.235 make[1]: Leaving directory '/sources/ncurses/misc'
+#21 0.235 ( cd "include" && make DESTDIR="/deps" RPATH_LIST="/usr/lib" install.includes )
+#21 0.237 make[1]: Entering directory '/sources/ncurses/include'
+#21 0.240 installing curses.h in /deps/usr/include
+#21 0.252 installing unctrl.h in /deps/usr/include
+#21 0.261 installing ncurses_dll.h in /deps/usr/include
+#21 0.268 installing term.h in /deps/usr/include
+#21 0.277 installing termcap.h in /deps/usr/include
+#21 0.281 make[1]: Leaving directory '/sources/ncurses/include'
+#21 0.282 ( cd "panel" && make DESTDIR="/deps" RPATH_LIST="/usr/lib" install.includes )
+#21 0.284 make[1]: Entering directory '/sources/ncurses/panel'
+#21 0.287 installing ./panel.h in /deps/usr/include
+#21 0.291 make[1]: Leaving directory '/sources/ncurses/panel'
+#21 0.292 ( cd "menu" && make DESTDIR="/deps" RPATH_LIST="/usr/lib" install.includes )
+#21 0.294 make[1]: Entering directory '/sources/ncurses/menu'
+#21 0.298 installing ./eti.h in /deps/usr/include
+#21 0.306 installing ./menu.h in /deps/usr/include
+#21 0.311 make[1]: Leaving directory '/sources/ncurses/menu'
+#21 0.312 ( cd "form" && make DESTDIR="/deps" RPATH_LIST="/usr/lib" install.includes )
+#21 0.314 make[1]: Entering directory '/sources/ncurses/form'
+#21 0.318 installing ./form.h in /deps/usr/include
+#21 0.323 make[1]: Leaving directory '/sources/ncurses/form'
+#21 DONE 0.3s
+
+#22 [builder 1/5] COPY --from=ncurses /deps/ /
+#22 DONE 0.0s
+
+#23 [builder 2/5] WORKDIR /sources/htop
+#23 DONE 0.0s
+
+#24 [builder 3/5] RUN ./configure --quiet --prefix=/usr --host=x86_64-hadron-linux-musl --build=x86_64-hadron-linux-musl --enable-lto --enable-shared --disable-static     --enable-unicode     --disable-sensors     --disable-capabilities     --disable-delayacct     --disable-hwloc     --disable-unwind
+#24 0.155 configure: WARNING: unrecognized options: --enable-lto, --enable-shared, --disable-unwind
+#24 5.833 configure: WARNING: --enable-unwind is deprecated; use --with-libunwind instead
+#24 8.509 configure: WARNING: unrecognized options: --enable-lto, --enable-shared, --disable-unwind
+#24 DONE 8.6s
+
+#25 [builder 4/5] RUN make -j"${JOBS}"
+#25 0.300 make  all-am
+#25 0.313 make[1]: Entering directory '/sources/htop'
+#25 0.315 depbase=`echo htop.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.315 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT htop.o -MD -MP -MF $depbase.Tpo -c -o htop.o htop.c &&\
+#25 0.315 mv -f $depbase.Tpo $depbase.Po
+#25 0.316 depbase=`echo Action.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.316 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT Action.o -MD -MP -MF $depbase.Tpo -c -o Action.o Action.c &&\
+#25 0.316 mv -f $depbase.Tpo $depbase.Po
+#25 0.317 depbase=`echo Affinity.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.317 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT Affinity.o -MD -MP -MF $depbase.Tpo -c -o Affinity.o Affinity.c &&\
+#25 0.317 mv -f $depbase.Tpo $depbase.Po
+#25 0.321 depbase=`echo AffinityPanel.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.321 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT AffinityPanel.o -MD -MP -MF $depbase.Tpo -c -o AffinityPanel.o AffinityPanel.c &&\
+#25 0.321 mv -f $depbase.Tpo $depbase.Po
+#25 0.324 depbase=`echo AvailableColumnsPanel.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.324 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT AvailableColumnsPanel.o -MD -MP -MF $depbase.Tpo -c -o AvailableColumnsPanel.o AvailableColumnsPanel.c &&\
+#25 0.324 mv -f $depbase.Tpo $depbase.Po
+#25 0.326 depbase=`echo AvailableMetersPanel.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.326 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT AvailableMetersPanel.o -MD -MP -MF $depbase.Tpo -c -o AvailableMetersPanel.o AvailableMetersPanel.c &&\
+#25 0.326 mv -f $depbase.Tpo $depbase.Po
+#25 0.326 depbase=`echo BatteryMeter.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.326 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT BatteryMeter.o -MD -MP -MF $depbase.Tpo -c -o BatteryMeter.o BatteryMeter.c &&\
+#25 0.326 mv -f $depbase.Tpo $depbase.Po
+#25 0.330 depbase=`echo CategoriesPanel.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.330 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT CategoriesPanel.o -MD -MP -MF $depbase.Tpo -c -o CategoriesPanel.o CategoriesPanel.c &&\
+#25 0.330 mv -f $depbase.Tpo $depbase.Po
+#25 0.334 depbase=`echo ColorsPanel.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.334 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT ColorsPanel.o -MD -MP -MF $depbase.Tpo -c -o ColorsPanel.o ColorsPanel.c &&\
+#25 0.334 mv -f $depbase.Tpo $depbase.Po
+#25 0.335 depbase=`echo ColumnsPanel.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.335 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT ColumnsPanel.o -MD -MP -MF $depbase.Tpo -c -o ColumnsPanel.o ColumnsPanel.c &&\
+#25 0.335 mv -f $depbase.Tpo $depbase.Po
+#25 0.339 depbase=`echo CommandLine.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.339 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT CommandLine.o -MD -MP -MF $depbase.Tpo -c -o CommandLine.o CommandLine.c &&\
+#25 0.339 mv -f $depbase.Tpo $depbase.Po
+#25 0.341 depbase=`echo CommandScreen.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.341 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT CommandScreen.o -MD -MP -MF $depbase.Tpo -c -o CommandScreen.o CommandScreen.c &&\
+#25 0.341 mv -f $depbase.Tpo $depbase.Po
+#25 0.346 depbase=`echo CPUMeter.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.346 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT CPUMeter.o -MD -MP -MF $depbase.Tpo -c -o CPUMeter.o CPUMeter.c &&\
+#25 0.346 mv -f $depbase.Tpo $depbase.Po
+#25 0.346 depbase=`echo CRT.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.346 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT CRT.o -MD -MP -MF $depbase.Tpo -c -o CRT.o CRT.c &&\
+#25 0.346 mv -f $depbase.Tpo $depbase.Po
+#25 0.348 depbase=`echo DateTimeMeter.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.348 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT DateTimeMeter.o -MD -MP -MF $depbase.Tpo -c -o DateTimeMeter.o DateTimeMeter.c &&\
+#25 0.348 mv -f $depbase.Tpo $depbase.Po
+#25 0.353 depbase=`echo DiskIOMeter.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.353 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT DiskIOMeter.o -MD -MP -MF $depbase.Tpo -c -o DiskIOMeter.o DiskIOMeter.c &&\
+#25 0.353 mv -f $depbase.Tpo $depbase.Po
+#25 0.359 depbase=`echo DisplayOptionsPanel.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.359 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT DisplayOptionsPanel.o -MD -MP -MF $depbase.Tpo -c -o DisplayOptionsPanel.o DisplayOptionsPanel.c &&\
+#25 0.359 mv -f $depbase.Tpo $depbase.Po
+#25 0.363 depbase=`echo DynamicColumn.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.363 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT DynamicColumn.o -MD -MP -MF $depbase.Tpo -c -o DynamicColumn.o DynamicColumn.c &&\
+#25 0.363 mv -f $depbase.Tpo $depbase.Po
+#25 0.364 depbase=`echo DynamicMeter.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.364 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT DynamicMeter.o -MD -MP -MF $depbase.Tpo -c -o DynamicMeter.o DynamicMeter.c &&\
+#25 0.364 mv -f $depbase.Tpo $depbase.Po
+#25 0.367 depbase=`echo DynamicScreen.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.367 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT DynamicScreen.o -MD -MP -MF $depbase.Tpo -c -o DynamicScreen.o DynamicScreen.c &&\
+#25 0.367 mv -f $depbase.Tpo $depbase.Po
+#25 0.369 depbase=`echo EnvScreen.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.369 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT EnvScreen.o -MD -MP -MF $depbase.Tpo -c -o EnvScreen.o EnvScreen.c &&\
+#25 0.369 mv -f $depbase.Tpo $depbase.Po
+#25 0.374 depbase=`echo FileDescriptorMeter.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.374 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT FileDescriptorMeter.o -MD -MP -MF $depbase.Tpo -c -o FileDescriptorMeter.o FileDescriptorMeter.c &&\
+#25 0.374 mv -f $depbase.Tpo $depbase.Po
+#25 0.377 depbase=`echo FunctionBar.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.377 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT FunctionBar.o -MD -MP -MF $depbase.Tpo -c -o FunctionBar.o FunctionBar.c &&\
+#25 0.377 mv -f $depbase.Tpo $depbase.Po
+#25 0.389 depbase=`echo Hashtable.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.389 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT Hashtable.o -MD -MP -MF $depbase.Tpo -c -o Hashtable.o Hashtable.c &&\
+#25 0.389 mv -f $depbase.Tpo $depbase.Po
+#25 0.389 depbase=`echo Header.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.389 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT Header.o -MD -MP -MF $depbase.Tpo -c -o Header.o Header.c &&\
+#25 0.389 mv -f $depbase.Tpo $depbase.Po
+#25 0.389 depbase=`echo HeaderOptionsPanel.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.389 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT HeaderOptionsPanel.o -MD -MP -MF $depbase.Tpo -c -o HeaderOptionsPanel.o HeaderOptionsPanel.c &&\
+#25 0.389 mv -f $depbase.Tpo $depbase.Po
+#25 0.393 depbase=`echo HostnameMeter.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.393 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT HostnameMeter.o -MD -MP -MF $depbase.Tpo -c -o HostnameMeter.o HostnameMeter.c &&\
+#25 0.393 mv -f $depbase.Tpo $depbase.Po
+#25 0.393 depbase=`echo History.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.393 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT History.o -MD -MP -MF $depbase.Tpo -c -o History.o History.c &&\
+#25 0.393 mv -f $depbase.Tpo $depbase.Po
+#25 0.396 depbase=`echo IncSet.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.396 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT IncSet.o -MD -MP -MF $depbase.Tpo -c -o IncSet.o IncSet.c &&\
+#25 0.396 mv -f $depbase.Tpo $depbase.Po
+#25 0.407 depbase=`echo InfoScreen.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.407 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT InfoScreen.o -MD -MP -MF $depbase.Tpo -c -o InfoScreen.o InfoScreen.c &&\
+#25 0.407 mv -f $depbase.Tpo $depbase.Po
+#25 0.407 depbase=`echo LineEditor.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.407 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT LineEditor.o -MD -MP -MF $depbase.Tpo -c -o LineEditor.o LineEditor.c &&\
+#25 0.407 mv -f $depbase.Tpo $depbase.Po
+#25 0.413 depbase=`echo ListItem.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.413 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT ListItem.o -MD -MP -MF $depbase.Tpo -c -o ListItem.o ListItem.c &&\
+#25 0.413 mv -f $depbase.Tpo $depbase.Po
+#25 0.414 depbase=`echo LoadAverageMeter.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.414 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT LoadAverageMeter.o -MD -MP -MF $depbase.Tpo -c -o LoadAverageMeter.o LoadAverageMeter.c &&\
+#25 0.414 mv -f $depbase.Tpo $depbase.Po
+#25 0.417 depbase=`echo Machine.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.417 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT Machine.o -MD -MP -MF $depbase.Tpo -c -o Machine.o Machine.c &&\
+#25 0.417 mv -f $depbase.Tpo $depbase.Po
+#25 0.418 depbase=`echo MainPanel.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.418 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT MainPanel.o -MD -MP -MF $depbase.Tpo -c -o MainPanel.o MainPanel.c &&\
+#25 0.418 mv -f $depbase.Tpo $depbase.Po
+#25 0.422 depbase=`echo MemoryMeter.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.422 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT MemoryMeter.o -MD -MP -MF $depbase.Tpo -c -o MemoryMeter.o MemoryMeter.c &&\
+#25 0.422 mv -f $depbase.Tpo $depbase.Po
+#25 0.423 depbase=`echo MemorySwapMeter.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.423 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT MemorySwapMeter.o -MD -MP -MF $depbase.Tpo -c -o MemorySwapMeter.o MemorySwapMeter.c &&\
+#25 0.423 mv -f $depbase.Tpo $depbase.Po
+#25 0.426 depbase=`echo Meter.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.426 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT Meter.o -MD -MP -MF $depbase.Tpo -c -o Meter.o Meter.c &&\
+#25 0.426 mv -f $depbase.Tpo $depbase.Po
+#25 0.428 depbase=`echo MetersPanel.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.428 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT MetersPanel.o -MD -MP -MF $depbase.Tpo -c -o MetersPanel.o MetersPanel.c &&\
+#25 0.428 mv -f $depbase.Tpo $depbase.Po
+#25 0.429 depbase=`echo NetworkIOMeter.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.429 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT NetworkIOMeter.o -MD -MP -MF $depbase.Tpo -c -o NetworkIOMeter.o NetworkIOMeter.c &&\
+#25 0.429 mv -f $depbase.Tpo $depbase.Po
+#25 0.430 depbase=`echo Object.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.430 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT Object.o -MD -MP -MF $depbase.Tpo -c -o Object.o Object.c &&\
+#25 0.430 mv -f $depbase.Tpo $depbase.Po
+#25 0.440 depbase=`echo OpenFilesScreen.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.440 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT OpenFilesScreen.o -MD -MP -MF $depbase.Tpo -c -o OpenFilesScreen.o OpenFilesScreen.c &&\
+#25 0.440 mv -f $depbase.Tpo $depbase.Po
+#25 0.440 depbase=`echo OptionItem.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.440 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT OptionItem.o -MD -MP -MF $depbase.Tpo -c -o OptionItem.o OptionItem.c &&\
+#25 0.440 mv -f $depbase.Tpo $depbase.Po
+#25 0.445 depbase=`echo Panel.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.445 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT Panel.o -MD -MP -MF $depbase.Tpo -c -o Panel.o Panel.c &&\
+#25 0.445 mv -f $depbase.Tpo $depbase.Po
+#25 0.445 depbase=`echo Process.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.445 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT Process.o -MD -MP -MF $depbase.Tpo -c -o Process.o Process.c &&\
+#25 0.445 mv -f $depbase.Tpo $depbase.Po
+#25 0.453 depbase=`echo ProcessLocksScreen.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.453 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT ProcessLocksScreen.o -MD -MP -MF $depbase.Tpo -c -o ProcessLocksScreen.o ProcessLocksScreen.c &&\
+#25 0.453 mv -f $depbase.Tpo $depbase.Po
+#25 0.457 depbase=`echo ProcessTable.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.457 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT ProcessTable.o -MD -MP -MF $depbase.Tpo -c -o ProcessTable.o ProcessTable.c &&\
+#25 0.457 mv -f $depbase.Tpo $depbase.Po
+#25 0.474 depbase=`echo Row.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.474 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT Row.o -MD -MP -MF $depbase.Tpo -c -o Row.o Row.c &&\
+#25 0.474 mv -f $depbase.Tpo $depbase.Po
+#25 0.475 depbase=`echo RichString.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.475 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT RichString.o -MD -MP -MF $depbase.Tpo -c -o RichString.o RichString.c &&\
+#25 0.475 mv -f $depbase.Tpo $depbase.Po
+#25 0.484 depbase=`echo Scheduling.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.484 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT Scheduling.o -MD -MP -MF $depbase.Tpo -c -o Scheduling.o Scheduling.c &&\
+#25 0.484 mv -f $depbase.Tpo $depbase.Po
+#25 0.492 depbase=`echo ScreenManager.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.492 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT ScreenManager.o -MD -MP -MF $depbase.Tpo -c -o ScreenManager.o ScreenManager.c &&\
+#25 0.492 mv -f $depbase.Tpo $depbase.Po
+#25 0.501 depbase=`echo ScreensPanel.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.501 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT ScreensPanel.o -MD -MP -MF $depbase.Tpo -c -o ScreensPanel.o ScreensPanel.c &&\
+#25 0.501 mv -f $depbase.Tpo $depbase.Po
+#25 0.501 depbase=`echo ScreenTabsPanel.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.501 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT ScreenTabsPanel.o -MD -MP -MF $depbase.Tpo -c -o ScreenTabsPanel.o ScreenTabsPanel.c &&\
+#25 0.501 mv -f $depbase.Tpo $depbase.Po
+#25 0.510 depbase=`echo Settings.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.510 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT Settings.o -MD -MP -MF $depbase.Tpo -c -o Settings.o Settings.c &&\
+#25 0.510 mv -f $depbase.Tpo $depbase.Po
+#25 0.513 depbase=`echo SignalsPanel.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.513 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT SignalsPanel.o -MD -MP -MF $depbase.Tpo -c -o SignalsPanel.o SignalsPanel.c &&\
+#25 0.513 mv -f $depbase.Tpo $depbase.Po
+#25 0.522 depbase=`echo SwapMeter.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.522 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT SwapMeter.o -MD -MP -MF $depbase.Tpo -c -o SwapMeter.o SwapMeter.c &&\
+#25 0.522 mv -f $depbase.Tpo $depbase.Po
+#25 0.535 depbase=`echo SysArchMeter.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.535 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT SysArchMeter.o -MD -MP -MF $depbase.Tpo -c -o SysArchMeter.o SysArchMeter.c &&\
+#25 0.535 mv -f $depbase.Tpo $depbase.Po
+#25 0.537 depbase=`echo Table.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.537 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT Table.o -MD -MP -MF $depbase.Tpo -c -o Table.o Table.c &&\
+#25 0.537 mv -f $depbase.Tpo $depbase.Po
+#25 0.545 depbase=`echo TasksMeter.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.545 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT TasksMeter.o -MD -MP -MF $depbase.Tpo -c -o TasksMeter.o TasksMeter.c &&\
+#25 0.545 mv -f $depbase.Tpo $depbase.Po
+#25 0.549 depbase=`echo TraceScreen.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.549 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT TraceScreen.o -MD -MP -MF $depbase.Tpo -c -o TraceScreen.o TraceScreen.c &&\
+#25 0.549 mv -f $depbase.Tpo $depbase.Po
+#25 0.554 depbase=`echo UptimeMeter.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.554 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT UptimeMeter.o -MD -MP -MF $depbase.Tpo -c -o UptimeMeter.o UptimeMeter.c &&\
+#25 0.554 mv -f $depbase.Tpo $depbase.Po
+#25 0.557 depbase=`echo UsersTable.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.557 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT UsersTable.o -MD -MP -MF $depbase.Tpo -c -o UsersTable.o UsersTable.c &&\
+#25 0.557 mv -f $depbase.Tpo $depbase.Po
+#25 0.558 depbase=`echo Vector.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.558 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT Vector.o -MD -MP -MF $depbase.Tpo -c -o Vector.o Vector.c &&\
+#25 0.558 mv -f $depbase.Tpo $depbase.Po
+#25 0.562 depbase=`echo XUtils.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.562 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT XUtils.o -MD -MP -MF $depbase.Tpo -c -o XUtils.o XUtils.c &&\
+#25 0.562 mv -f $depbase.Tpo $depbase.Po
+#25 0.563 depbase=`echo GPUMeter.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.563 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT GPUMeter.o -MD -MP -MF $depbase.Tpo -c -o GPUMeter.o GPUMeter.c &&\
+#25 0.563 mv -f $depbase.Tpo $depbase.Po
+#25 0.605 depbase=`echo generic/gettime.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.605 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT generic/gettime.o -MD -MP -MF $depbase.Tpo -c -o generic/gettime.o generic/gettime.c &&\
+#25 0.605 mv -f $depbase.Tpo $depbase.Po
+#25 0.605 depbase=`echo generic/hostname.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.605 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT generic/hostname.o -MD -MP -MF $depbase.Tpo -c -o generic/hostname.o generic/hostname.c &&\
+#25 0.605 mv -f $depbase.Tpo $depbase.Po
+#25 0.612 depbase=`echo generic/uname.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.612 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT generic/uname.o -MD -MP -MF $depbase.Tpo -c -o generic/uname.o generic/uname.c &&\
+#25 0.612 mv -f $depbase.Tpo $depbase.Po
+#25 0.612 depbase=`echo linux/CGroupUtils.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.612 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT linux/CGroupUtils.o -MD -MP -MF $depbase.Tpo -c -o linux/CGroupUtils.o linux/CGroupUtils.c &&\
+#25 0.612 mv -f $depbase.Tpo $depbase.Po
+#25 0.617 depbase=`echo linux/Compat.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.617 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT linux/Compat.o -MD -MP -MF $depbase.Tpo -c -o linux/Compat.o linux/Compat.c &&\
+#25 0.617 mv -f $depbase.Tpo $depbase.Po
+#25 0.617 depbase=`echo linux/GPU.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.617 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT linux/GPU.o -MD -MP -MF $depbase.Tpo -c -o linux/GPU.o linux/GPU.c &&\
+#25 0.617 mv -f $depbase.Tpo $depbase.Po
+#25 0.621 depbase=`echo linux/HugePageMeter.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.621 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT linux/HugePageMeter.o -MD -MP -MF $depbase.Tpo -c -o linux/HugePageMeter.o linux/HugePageMeter.c &&\
+#25 0.621 mv -f $depbase.Tpo $depbase.Po
+#25 0.628 depbase=`echo linux/IOPriorityPanel.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.628 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT linux/IOPriorityPanel.o -MD -MP -MF $depbase.Tpo -c -o linux/IOPriorityPanel.o linux/IOPriorityPanel.c &&\
+#25 0.628 mv -f $depbase.Tpo $depbase.Po
+#25 0.630 depbase=`echo linux/LibSensors.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.630 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT linux/LibSensors.o -MD -MP -MF $depbase.Tpo -c -o linux/LibSensors.o linux/LibSensors.c &&\
+#25 0.630 mv -f $depbase.Tpo $depbase.Po
+#25 0.634 depbase=`echo linux/LinuxMachine.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.634 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT linux/LinuxMachine.o -MD -MP -MF $depbase.Tpo -c -o linux/LinuxMachine.o linux/LinuxMachine.c &&\
+#25 0.634 mv -f $depbase.Tpo $depbase.Po
+#25 0.634 depbase=`echo linux/LinuxProcess.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.634 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT linux/LinuxProcess.o -MD -MP -MF $depbase.Tpo -c -o linux/LinuxProcess.o linux/LinuxProcess.c &&\
+#25 0.634 mv -f $depbase.Tpo $depbase.Po
+#25 0.641 depbase=`echo linux/LinuxProcessTable.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.641 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT linux/LinuxProcessTable.o -MD -MP -MF $depbase.Tpo -c -o linux/LinuxProcessTable.o linux/LinuxProcessTable.c &&\
+#25 0.641 mv -f $depbase.Tpo $depbase.Po
+#25 0.649 depbase=`echo linux/OpenRCMeter.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.649 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT linux/OpenRCMeter.o -MD -MP -MF $depbase.Tpo -c -o linux/OpenRCMeter.o linux/OpenRCMeter.c &&\
+#25 0.649 mv -f $depbase.Tpo $depbase.Po
+#25 0.652 depbase=`echo linux/Platform.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.652 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT linux/Platform.o -MD -MP -MF $depbase.Tpo -c -o linux/Platform.o linux/Platform.c &&\
+#25 0.652 mv -f $depbase.Tpo $depbase.Po
+#25 0.662 depbase=`echo linux/PressureStallMeter.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.662 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT linux/PressureStallMeter.o -MD -MP -MF $depbase.Tpo -c -o linux/PressureStallMeter.o linux/PressureStallMeter.c &&\
+#25 0.662 mv -f $depbase.Tpo $depbase.Po
+#25 0.663 depbase=`echo linux/SELinuxMeter.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.663 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT linux/SELinuxMeter.o -MD -MP -MF $depbase.Tpo -c -o linux/SELinuxMeter.o linux/SELinuxMeter.c &&\
+#25 0.663 mv -f $depbase.Tpo $depbase.Po
+#25 0.669 depbase=`echo linux/SystemdMeter.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.669 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT linux/SystemdMeter.o -MD -MP -MF $depbase.Tpo -c -o linux/SystemdMeter.o linux/SystemdMeter.c &&\
+#25 0.669 mv -f $depbase.Tpo $depbase.Po
+#25 0.675 depbase=`echo linux/ZramMeter.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.675 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT linux/ZramMeter.o -MD -MP -MF $depbase.Tpo -c -o linux/ZramMeter.o linux/ZramMeter.c &&\
+#25 0.675 mv -f $depbase.Tpo $depbase.Po
+#25 0.678 depbase=`echo linux/ZswapMeter.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.678 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT linux/ZswapMeter.o -MD -MP -MF $depbase.Tpo -c -o linux/ZswapMeter.o linux/ZswapMeter.c &&\
+#25 0.678 mv -f $depbase.Tpo $depbase.Po
+#25 0.680 depbase=`echo zfs/ZfsArcMeter.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.680 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT zfs/ZfsArcMeter.o -MD -MP -MF $depbase.Tpo -c -o zfs/ZfsArcMeter.o zfs/ZfsArcMeter.c &&\
+#25 0.680 mv -f $depbase.Tpo $depbase.Po
+#25 0.685 depbase=`echo zfs/ZfsCompressedArcMeter.o | sed 's|[^/]*$|.deps/&|;s|\.o$||'`;\
+#25 0.685 x86_64-hadron-linux-musl-gcc -DHAVE_CONFIG_H -I.  -DNDEBUG  -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -MT zfs/ZfsCompressedArcMeter.o -MD -MP -MF $depbase.Tpo -c -o zfs/ZfsCompressedArcMeter.o zfs/ZfsCompressedArcMeter.c &&\
+#25 0.685 mv -f $depbase.Tpo $depbase.Po
+#25 0.860 x86_64-hadron-linux-musl-gcc -std=c99 -pedantic -D_BSD_SOURCE -DNCURSES_WIDECHAR -Wall -Wcast-align -Wcast-qual -Wextra -Wfloat-equal -Wformat=2 -Winit-self -Wmissing-format-attribute -Wmissing-noreturn -Wmissing-prototypes -Wpointer-arith -Wshadow -Wstrict-prototypes -Wundef -Wunused -Wwrite-strings -Wnull-dereference -DSYSCONFDIR="\"/usr/etc\"" -I"./linux" -Os -pipe -fomit-frame-pointer -fno-unroll-loops -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -flto=auto -rdynamic  -Wl,--gc-sections -Wl,--as-needed -flto=auto -o htop htop.o    Action.o Affinity.o AffinityPanel.o AvailableColumnsPanel.o AvailableMetersPanel.o BatteryMeter.o CategoriesPanel.o ColorsPanel.o ColumnsPanel.o CommandLine.o CommandScreen.o CPUMeter.o CRT.o DateTimeMeter.o DiskIOMeter.o DisplayOptionsPanel.o DynamicColumn.o DynamicMeter.o DynamicScreen.o EnvScreen.o FileDescriptorMeter.o FunctionBar.o Hashtable.o Header.o HeaderOptionsPanel.o HostnameMeter.o History.o IncSet.o InfoScreen.o LineEditor.o ListItem.o LoadAverageMeter.o Machine.o MainPanel.o MemoryMeter.o MemorySwapMeter.o Meter.o MetersPanel.o NetworkIOMeter.o Object.o OpenFilesScreen.o OptionItem.o Panel.o Process.o ProcessLocksScreen.o ProcessTable.o Row.o RichString.o Scheduling.o ScreenManager.o ScreensPanel.o ScreenTabsPanel.o Settings.o SignalsPanel.o SwapMeter.o SysArchMeter.o Table.o TasksMeter.o TraceScreen.o UptimeMeter.o UsersTable.o Vector.o XUtils.o   GPUMeter.o generic/gettime.o generic/hostname.o generic/uname.o linux/CGroupUtils.o linux/Compat.o linux/GPU.o linux/HugePageMeter.o linux/IOPriorityPanel.o linux/LibSensors.o linux/LinuxMachine.o linux/LinuxProcess.o linux/LinuxProcessTable.o linux/OpenRCMeter.o linux/Platform.o linux/PressureStallMeter.o linux/SELinuxMeter.o linux/SystemdMeter.o linux/ZramMeter.o linux/ZswapMeter.o zfs/ZfsArcMeter.o zfs/ZfsCompressedArcMeter.o    -Wl,--gc-sections -flto=auto -lncursesw 
+#25 2.504 make[1]: Leaving directory '/sources/htop'
+#25 DONE 2.6s
+
+#26 [builder 5/5] RUN make DESTDIR=/output install
+#26 0.148 make[1]: Entering directory '/sources/htop'
+#26 0.157  /usr/bin/mkdir -p '/output/usr/bin'
+#26 0.159   /usr/bin/install -c htop '/output/usr/bin'
+#26 0.161  /usr/bin/mkdir -p '/output/usr/share/icons/hicolor/scalable/apps'
+#26 0.163  /usr/bin/install -c -m 644 htop.svg '/output/usr/share/icons/hicolor/scalable/apps'
+#26 0.165  /usr/bin/mkdir -p '/output/usr/share/applications'
+#26 0.166  /usr/bin/install -c -m 644 htop.desktop '/output/usr/share/applications'
+#26 0.169  /usr/bin/mkdir -p '/output/usr/share/man/man1'
+#26 0.171  /usr/bin/install -c -m 644 htop.1 '/output/usr/share/man/man1'
+#26 0.173  /usr/bin/mkdir -p '/output/usr/share/pixmaps'
+#26 0.174  /usr/bin/install -c -m 644 htop.png '/output/usr/share/pixmaps'
+#26 0.176 make[1]: Leaving directory '/sources/htop'
+#26 DONE 0.2s
+
+#27 [merge 2/3] COPY --from=builder /output/ /output/
+#27 DONE 0.0s
+
+#28 [merge 3/3] RUN rm -rf /output/usr/include            /output/usr/lib/pkgconfig            /output/usr/share/man            /output/usr/share/doc            /output/usr/share/info
+#28 DONE 0.2s
+
+#29 [default 1/1] COPY --from=merge /output/ /
+#29 CACHED
+
+#30 [test 2/7] COPY --from=default / /layer/
+#30 DONE 0.1s
+
+#31 [test 3/7] RUN set -eu;     clash=$(cd /layer && find . ! -type d | while read -r f; do [ ! -e "/${f#./}" ] || echo "${f#./}"; done);     if [ -n "$clash" ]; then echo "layer overlays base files: $clash" >&2; exit 1; fi
+#31 DONE 0.2s
+
+#32 [test 4/7] RUN cp -a /layer/. / && rm -rf /layer
+#32 DONE 0.4s
+
+#33 [test 5/7] RUN htop --version
+#33 0.191 htop 3.5.3-3.5.3
+#33 DONE 0.2s
+
+#34 [test 6/7] RUN set -eux;     libs=$(ldd /usr/bin/htop | grep -v -e 'ld-musl' -e 'libc\.' -e 'linux-vdso' || true);     [ -z "$libs" ]
+#34 0.130 ++ ldd /usr/bin/htop
+#34 0.130 ++ grep -v -e ld-musl -e 'libc\.' -e linux-vdso
+#34 0.130 ++ true
+#34 0.130 + libs=
+#34 0.130 + '[' -z '' ']'
+#34 DONE 0.1s
+
+#35 [test 7/7] RUN set -eux;     export TERM=xterm-256color HOME=/tmp;     script -q -c 'htop -n 1 -d 1' /dev/null </dev/null >/tmp/htop.out 2>&1 & pid=$!;     sleep 3; kill "$pid" 2>/dev/null || true;     grep -q 'Load average' /tmp/htop.out;     grep -q 'PID USER' /tmp/htop.out
+#35 0.133 + export TERM=xterm-256color HOME=/tmp
+#35 0.133 + TERM=xterm-256color
+#35 0.133 + HOME=/tmp
+#35 0.133 + pid=7
+#35 0.133 + sleep 3
+#35 0.133 + script -q -c 'htop -n 1 -d 1' /dev/null
+#35 3.134 + kill 7
+#35 3.134 + true
+#35 3.134 + grep -q 'Load average' /tmp/htop.out
+#35 3.135 + grep -q 'PID USER' /tmp/htop.out
+#35 DONE 3.2s
+
+ 3 warnings found (use docker --debug to expand):
+ - InvalidDefaultArgInFrom: Default value for ARG ghcr.io/kairos-io/hadron-toolchain:${HADRON_TOOLCHAIN_VERSION} results in empty or invalid base image name (line 21)
+ - InvalidDefaultArgInFrom: Default value for ARG ghcr.io/kairos-io/hadron-toolchain:${HADRON_TOOLCHAIN_VERSION} results in empty or invalid base image name (line 70)
+ - InvalidDefaultArgInFrom: Default value for ARG ghcr.io/kairos-io/hadron:${HADRON_VERSION} results in empty or invalid base image name (line 88)
+docker buildx bake --progress=plain --set '*.platform=linux/amd64' --set      0,36s user 0,14s system 0% cpu 1:21,29 total
