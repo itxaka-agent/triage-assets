@@ -1,0 +1,8 @@
+$ tailscale version   (layer binary run in ghcr.io/kairos-io/hadron:v0.8.2, amd64, built at 387cac0)
+1.106.7
+  long version: 1.106.7
+  go version: go1.27.5
+$ tailscaled --version
+1.106.7
+  long version: 1.106.7
+  go version: go1.27.5
