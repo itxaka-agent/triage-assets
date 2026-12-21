@@ -1,0 +1,8 @@
+disk ['Target disk']
+user ['Username', 'Password']
+ssh_keys ['Keys']
+hostname ['Hostname']
+locale ['Timezone', 'Keyboard layout']
+extensions ['Extensions']
+provider ['QA provider prompt: type anything']
+finish ['Action']
