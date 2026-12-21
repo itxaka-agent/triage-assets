@@ -1,0 +1,3 @@
+event: message
+data: {"jsonrpc":"2.0","id":3,"result":{"content":[{"type":"text","text":"Installed Kairos to /dev/vda. Steps reached: partition, before-install, active, bootloader, recovery, passive, after-install, done."}],"structuredContent":{"cloud_config":"#cloud-config\ninstall:\n    device: /dev/vda\n    poweroff: false\n    reboot: false\nqa:\n    provider_prompt: mcp-answer-9\nusers:\n    - groups:\n        - admin\n      name: kairos\n      passwd: <redacted>\n","device":"/dev/vda","steps_reached":["partition","before-install","active","bootloader","recovery","passive","after-install","done"],"succeeded":true}}}
+
