@@ -1,0 +1,47 @@
+Warning: Permanently added '[127.0.0.1]:2230' (ED25519) to the list of known hosts.
+=== version
+kairos v4.9.4-dev.13+g1313c043f
+=== A: before-upgrade hook writes /run/cos/fail_upgrade, no strict key
+-rw-r--r-- 1 root root 509607936 2026-12-21 11:40:24.829000000 +0000 active.img
+-rw-r--r-- 1 root root 509607936 2026-12-21 11:40:25.382000000 +0000 passive.img
+2026-12-21T11:42:28Z INF Processing stage step 'Boot assessment and branding.umount state'. ( commands: 1, files: 0, ... )
+2026-12-21T11:42:28Z INF Running layout plugin
+2026-12-21T11:42:28Z INF Done executing stage 'after-upgrade'
+2026-12-21T11:42:28Z INF Running stage: after-upgrade.after
+2026-12-21T11:42:28Z INF Done executing stage 'after-upgrade.after'
+2026-12-21T11:42:28Z INF Running stage: after-upgrade.before
+2026-12-21T11:42:28Z INF Done executing stage 'after-upgrade.before'
+2026-12-21T11:42:28Z INF Running stage: after-upgrade
+2026-12-21T11:42:28Z INF Done executing stage 'after-upgrade'
+2026-12-21T11:42:28Z INF Running stage: after-upgrade.after
+2026-12-21T11:42:28Z INF Done executing stage 'after-upgrade.after'
+2026-12-21T11:42:28Z INF Upgrade completed
+2026-12-21T11:42:28Z WRN Remember that recovery is upgraded separately by passing the --recovery flag to the upgrade command!
+See more info about this on https://kairos.io/docs/upgrade/
+2026-12-21T11:42:28Z INF Setting default boot entry to cos
+2026-12-21T11:42:28Z INF Default boot entry set to cos
+A exit code: 0
+--- state after A
+-rw------- 1 root root 3221225472 2026-12-21 11:42:28.468290090 +0000 active.img
+-rw-r--r-- 1 root root  509607936 2026-12-21 11:42:28.480290397 +0000 passive.img
+=== B: control, no hook, no sentinel
+2026-12-21T11:42:31Z INF Running layout plugin
+2026-12-21T11:42:31Z INF Done executing stage 'after-upgrade'
+2026-12-21T11:42:31Z INF Running stage: after-upgrade.after
+2026-12-21T11:42:31Z INF Done executing stage 'after-upgrade.after'
+2026-12-21T11:42:31Z INF Running stage: after-upgrade.before
+2026-12-21T11:42:31Z INF Done executing stage 'after-upgrade.before'
+2026-12-21T11:42:31Z INF Running stage: after-upgrade
+2026-12-21T11:42:31Z INF Done executing stage 'after-upgrade'
+2026-12-21T11:42:31Z INF Running stage: after-upgrade.after
+2026-12-21T11:42:31Z INF Done executing stage 'after-upgrade.after'
+2026-12-21T11:42:31Z INF Upgrade completed
+2026-12-21T11:42:31Z WRN Remember that recovery is upgraded separately by passing the --recovery flag to the upgrade command!
+See more info about this on https://kairos.io/docs/upgrade/
+2026-12-21T11:42:31Z INF Setting default boot entry to cos
+2026-12-21T11:42:31Z WRN Overriding existing grubenv variable key=next_entry newValue=cos oldValue=cos
+2026-12-21T11:42:31Z INF Default boot entry set to cos
+B exit code: 0
+--- state after B
+-rw------- 1 root root 3221225472 2026-12-21 11:42:30.973349627 +0000 active.img
+-rw------- 1 root root 3221225472 2026-12-21 11:42:30.984349875 +0000 passive.img
