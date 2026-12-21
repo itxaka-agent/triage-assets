@@ -1,0 +1,21 @@
+QA of kairos-io/kairos#6387 at 62fede156603a1e5cf388075d188e3b2e63dfa68 (fixes #6343)
+Image: hadron core v4.9.3 with head kairos + kairos-installer from #6387, plus a stub provider
+(agent-provider-qastub.sh). Base agent (051996e63) kept at /opt/base/kairos-agent for comparison.
+Stub: agent.install -> cloud-config with hostname qa-from-provider-<type seen in payload>;
+      agent.interactive-install -> one prompt (qa.provider_prompt). Every event+payload is logged.
+
+path                         publisher                       agent.install count  payload type   provider cc applied   provider prompt
+auto (install.auto, cidata)  kairos-agent interactive-install  1 (no interactive-install)  auto        hostname qa-from-provider-auto        n/a
+manual (CLI)                 kairos-agent manual-install       1                            manual      hostname qa-from-provider-manual      n/a
+manual, base agent           /opt/base/kairos-agent            1                            absent      n/a                                    n/a
+interactive TUI              installer -> manual-install       1 (+1 agent.interactive-install) interactive hostname qa-from-provider-interactive  prompt shown, answer qa-answer-42 in installed config
+interactive web UI           POST /install -> manual-install   1                            interactive hostname qa-from-provider-interactive  wizard step "provider" has the prompt; answer in installed config
+interactive MCP              tool "install" -> manual-install  1                            interactive hostname qa-from-provider-interactive  answer mcp-answer-9 in installed config
+pairing (kairos-agent install, no auto)  Install()            1 (+agent.install.challenge) absent (documented as empty for pairing)
+
+Observation (not caused by this PR): a provider cloud-config with a stages.initramfs entry replaces the user's own
+stages.initramfs list wholesale. Seen on manual-install with a user config (user-chosen-host lost) and on the TUI
+(hostname chosen in the TUI, qa-tui-host, lost). Same overlay behaviour #6344 introduced.
+
+Unit tests in container: sdk/agentrun, sdk/bus pass. agent/internal/agent: 91 pass, 1 fail ("Bootstrap provider Config gets entire content"),
+which fails the same way on base 051996e63 in the container.
