@@ -1,0 +1,24 @@
+== tests/autobumper_changelog_test.rb
+Finished in 0.002307s, 3901.8249 runs/s, 6503.0415 assertions/s.
+
+9 runs, 15 assertions, 0 failures, 0 errors, 0 skips
+== tests/canary_gaps_test.rb
+Finished in 0.220730s, 18.1217 runs/s, 95.1388 assertions/s.
+
+4 runs, 21 assertions, 0 failures, 0 errors, 0 skips
+== tests/kernels_test.rb
+Finished in 0.740777s, 18.8991 runs/s, 76.9462 assertions/s.
+
+14 runs, 57 assertions, 0 failures, 0 errors, 0 skips
+== tests/layer_matrix_test.rb
+Finished in 5.743301s, 4.0047 runs/s, 12.0140 assertions/s.
+
+23 runs, 69 assertions, 0 failures, 0 errors, 0 skips
+== tests/layers_policy_test.rb
+Finished in 0.031979s, 844.3084 runs/s, 10100.4305 assertions/s.
+
+27 runs, 323 assertions, 0 failures, 0 errors, 0 skips
+== tests/release_coverage_test.rb
+Finished in 0.966216s, 9.3147 runs/s, 37.2587 assertions/s.
+
+9 runs, 36 assertions, 0 failures, 0 errors, 0 skips
