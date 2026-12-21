@@ -1,0 +1,61 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load local bake definitions
+#1 reading docker-bake.hcl 14.67kB / 14.67kB done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile:
+#2 transferring dockerfile: 2.56kB done
+#2 WARN: InvalidDefaultArgInFrom: Default value for ARG ghcr.io/kairos-io/hadron-toolchain:${HADRON_TOOLCHAIN_VERSION} results in empty or invalid base image name (line 18)
+#2 WARN: InvalidDefaultArgInFrom: Default value for ARG ghcr.io/kairos-io/hadron:${HADRON_VERSION} results in empty or invalid base image name (line 53)
+#2 DONE 0.0s
+
+#3 [hadron-base 1/1] FROM ghcr.io/kairos-io/hadron:v0.8.1@sha256:f3fc6710d03fb74547e380cdeedfd7199085e78e12c744561d2ffe21f0acfd53
+#3 resolve ghcr.io/kairos-io/hadron:v0.8.1@sha256:f3fc6710d03fb74547e380cdeedfd7199085e78e12c744561d2ffe21f0acfd53 0.0s done
+#3 DONE 0.0s
+
+#4 [downloader  1/16] FROM ghcr.io/kairos-io/hadron-toolchain:v0.8.1@sha256:b0b282e2693d0dbb211783784219bbe589d39388b4a1e35b20e56695ceebd10d
+#4 resolve ghcr.io/kairos-io/hadron-toolchain:v0.8.1@sha256:b0b282e2693d0dbb211783784219bbe589d39388b4a1e35b20e56695ceebd10d 0.0s done
+#4 DONE 0.1s
+
+#5 [internal] load metadata for ghcr.io/kairos-io/hadron-toolchain:v0.8.1
+#5 DONE 0.0s
+
+#6 [internal] load metadata for ghcr.io/kairos-io/hadron:v0.8.1
+#6 DONE 0.0s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 2B done
+#7 DONE 0.0s
+
+#8 [fetch 2/5] WORKDIR /build
+#8 CACHED
+
+#9 [fetch 3/5] RUN case "amd64" in       amd64) echo x86_64 > arch ;;       arm64) echo aarch64 > arch ;;       *) echo "unsupported architecture: amd64" >&2; exit 1 ;;     esac
+#9 DONE 0.1s
+
+#10 [fetch 4/5] RUN curl -fsSLO "https://github.com/spinframework/containerd-shim-spin/releases/download/v0.29.0/containerd-shim-spin-v2-linux-$(cat arch).tar.gz"
+#10 DONE 2.9s
+
+#11 [fetch 5/5] RUN mkdir -p /output/usr/bin &&     tar -xzf "containerd-shim-spin-v2-linux-$(cat arch).tar.gz" -C /output/usr/bin containerd-shim-spin-v2
+#11 DONE 0.6s
+
+#12 [default 1/1] COPY --from=fetch /output/ /
+#12 DONE 0.0s
+
+#3 [hadron-base 1/1] FROM ghcr.io/kairos-io/hadron:v0.8.1@sha256:f3fc6710d03fb74547e380cdeedfd7199085e78e12c744561d2ffe21f0acfd53
+#3 CACHED
+
+#13 [test 2/4] COPY --from=default / /
+#13 DONE 0.1s
+
+#14 [test 3/4] RUN test -x /usr/bin/containerd-shim-spin-v2
+#14 DONE 0.2s
+
+#15 [test 4/4] RUN [ "$(command -v containerd-shim-spin-v2)" = /usr/bin/containerd-shim-spin-v2 ]
+#15 DONE 0.2s
+
+ 2 warnings found (use docker --debug to expand):
+ - InvalidDefaultArgInFrom: Default value for ARG ghcr.io/kairos-io/hadron-toolchain:${HADRON_TOOLCHAIN_VERSION} results in empty or invalid base image name (line 18)
+ - InvalidDefaultArgInFrom: Default value for ARG ghcr.io/kairos-io/hadron:${HADRON_VERSION} results in empty or invalid base image name (line 53)
