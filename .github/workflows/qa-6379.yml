@@ -1,0 +1,25 @@
+name: qa-6379
+on:
+  push:
+    branches: [qa-6379]
+permissions: {}
+jobs:
+  before-main-keys:
+    uses: kairos-io/kairos/.github/workflows/reusable-factory.yaml@master
+    permissions: {contents: write, actions: read, security-events: write, packages: write, id-token: write, attestations: write, artifact-metadata: write, models: none}
+    with:
+      trusted_boot: true
+      generate_test_keys: true
+      iso: true
+      sbom: false
+      cleanup: true
+  head-keys:
+    uses: kairos-io/kairos/.github/workflows/reusable-factory.yaml@0630e7a2cfcd99a93bb11053689c34c47d6214f3
+    permissions: {contents: write, actions: read, security-events: write, packages: write, id-token: write, attestations: write, artifact-metadata: write, models: none}
+    with:
+      trusted_boot: true
+      generate_test_keys: true
+      iso: true
+      sbom: false
+      cleanup: true
+      runs_on: '["ubuntu-24.04"]'
