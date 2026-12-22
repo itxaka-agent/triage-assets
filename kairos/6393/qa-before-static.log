@@ -1,0 +1,72 @@
+{"return": ""}
+login prompt True
+## cat /proc/cmdline
+
+cdroot root=live:CDLABEL=COS_LIVE rd.live.dir=/ rd.live.squashimg=rootfs.squashfs net.ifnames=0 console=tty1 console=ttyS0 kairos.boot_live_mode selinux=0 rd.overlay rd.live.overlay.overlayfs ip=10.0.2.50::10.0.2.2:255.255.255.0:qa:eth0:off
+END
+]# 
+## ip -4 addr show eth0
+
+END
+]# 
+## ip route
+
+END
+]# 
+## ls -l /etc/systemd/network
+
+total 8
+-rw-r--r-- 1 root root 65 Dec 22 09:54 20-dhcp-legacy.network
+-rw-r--r-- 1 root root 64 Dec 22 09:54 20-dhcp.network
+END
+]# 
+## networkctl status eth0 --no-pager | head -20
+<rkctl status eth0 --no-pager | head -20; echo EN"D"
+
+● 2: eth0
+                   Link File: /usr/lib/systemd/network/99-default.link
+                Network File: /etc/systemd/network/20-dhcp-legacy.network
+                       State: degraded (configuring)
+                Online state: online
+                        Type: ether
+                        Path: pci-0000:00:03.0
+                      Driver: virtio_net
+                      Vendor: Red Hat, Inc.
+                       Model: Virtio network device
+           Alternative Names: enp0s3
+                              ens3
+                              enx525400123456
+            Hardware Address: 52:54:00:12:34:56
+                         MTU: 1500 (min: 68, max: 65535)
+                       QDisc: fq_codel
+IPv6 Address Generation Mode: eui64
+    Number of Queues (Tx/Rx): 1/1
+            Auto negotiation: no
+                     Address: fe80::5054:ff:fe12:3456
+END
+]# 
+## journalctl -b --no-pager | grep -i -E 'network|dhcp' | head -20
+< | grep -i -E 'network|dhcp' | head -20; echo EN"D"
+
+Dec 22 09:54:41 localhost kernel: drop_monitor: Initializing network drop monitor service
+Dec 22 09:54:41 localhost systemd[1]: Listening on Network Management Netlink Socket.
+Dec 22 09:54:41 localhost systemd[1]: Starting Generate Network Units from Kernel Command Line...
+Dec 22 09:54:41 localhost systemd[1]: Finished Generate Network Units from Kernel Command Line.
+Dec 22 09:54:41 localhost systemd[1]: Reached target Preparation for Network.
+Dec 22 09:54:41 localhost systemd[1]: Listening on Network Management Resolve Hook Socket.
+Dec 22 09:54:41 localhost systemd[1]: Starting Network Name Resolution...
+Dec 22 09:54:41 localhost systemd[1]: Started Network Name Resolution.
+Dec 22 09:54:41 localhost systemd[1]: Reached target Host and Network Name Lookups.
+Dec 22 09:54:41 localhost systemd[1]: Starting Network Management...
+Dec 22 09:54:41 localhost systemd-networkd[561]: lo: Link UP
+Dec 22 09:54:41 localhost systemd-networkd[561]: lo: Gained carrier
+Dec 22 09:54:41 localhost systemd[1]: Started Network Management.
+Dec 22 09:54:41 localhost systemd[1]: Reached target Network.
+Dec 22 09:54:41 localhost systemd[1]: Wait for Network to be Online skipped, unmet condition check ConditionPathExists=/run/networkd/initrd/neednet
+Dec 22 09:54:41 localhost (udev-worker)[559]: Network interface NamePolicy= disabled on kernel command line.
+Dec 22 09:54:41 localhost systemd-networkd[561]: eth0: Found matching .network file, based on potentially unpredictable interface name: /run/systemd/network/70-eth0.network
+Dec 22 09:54:41 localhost systemd-networkd[561]: eth0: Configuring with /run/systemd/network/70-eth0.network.
+Dec 22 09:54:41 localhost systemd-networkd[561]: eth0: Link UP
+Dec 22 09:54:41 localhost systemd-networkd[561]: eth0: Gained carrier
+END
+]# 

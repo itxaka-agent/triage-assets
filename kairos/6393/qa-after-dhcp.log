@@ -1,0 +1,79 @@
+{"return": ""}
+login prompt True
+## cat /proc/cmdline
+
+cdroot root=live:CDLABEL=COS_LIVE rd.live.dir=/ rd.live.squashimg=rootfs.squashfs net.ifnames=0 console=tty1 console=ttyS0 kairos.boot_live_mode selinux=0 rd.overlay rd.live.overlay.overlayfs ip=dhcp
+END
+]# 
+## ip -4 addr show eth0
+
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP qlen 1000
+    inet 10.0.2.15/24 brd 10.0.2.255 scope global dynamic eth0
+       valid_lft 86363sec preferred_lft 86363sec
+END
+]# 
+## ip route
+
+default via 10.0.2.2 dev eth0  src 10.0.2.15  metric 1024 
+10.0.2.0/24 dev eth0 scope link  src 10.0.2.15  metric 1024 
+10.0.2.2 dev eth0 scope link  src 10.0.2.15  metric 1024 
+10.0.2.3 dev eth0 scope link  src 10.0.2.15  metric 1024 
+END
+]# 
+## ls -l /etc/systemd/network
+
+total 8
+-rw-r--r-- 1 root root 65 Dec 22 09:54 20-dhcp-legacy.network
+-rw-r--r-- 1 root root 64 Dec 22 09:54 20-dhcp.network
+END
+]# 
+## networkctl status eth0 --no-pager | head -20
+<rkctl status eth0 --no-pager | head -20; echo EN"D"
+
+● 2: eth0
+                   Link File: /usr/lib/systemd/network/99-default.link
+                Network File: /etc/systemd/network/20-dhcp-legacy.network
+                       State: routable (configured)
+                Online state: online
+                        Type: ether
+                        Path: pci-0000:00:03.0
+                      Driver: virtio_net
+                      Vendor: Red Hat, Inc.
+                       Model: Virtio network device
+           Alternative Names: enp0s3
+                              ens3
+                              enx525400123456
+            Hardware Address: 52:54:00:12:34:56
+                         MTU: 1500 (min: 68, max: 65535)
+                       QDisc: fq_codel
+IPv6 Address Generation Mode: eui64
+    Number of Queues (Tx/Rx): 1/1
+            Auto negotiation: no
+                     Address: 10.0.2.15 (DHCPv4 via 10.0.2.2)
+END
+]# 
+## journalctl -b --no-pager | grep -i -E 'network|dhcp' | head -20
+< | grep -i -E 'network|dhcp' | head -20; echo EN"D"
+
+Dec 22 09:54:41 localhost kernel: Command line: cdroot root=live:CDLABEL=COS_LIVE rd.live.dir=/ rd.live.squashimg=rootfs.squashfs net.ifnames=0 console=tty1 console=ttyS0 kairos.boot_live_mode selinux=0 rd.overlay rd.live.overlay.overlayfs ip=dhcp
+Dec 22 09:54:41 localhost kernel: Kernel command line: cdroot root=live:CDLABEL=COS_LIVE rd.live.dir=/ rd.live.squashimg=rootfs.squashfs net.ifnames=0 console=tty1 console=ttyS0 kairos.boot_live_mode selinux=0 rd.overlay rd.live.overlay.overlayfs ip=dhcp
+Dec 22 09:54:41 localhost kernel: Unknown kernel command line parameters "cdroot ip=dhcp", will be passed to user space.
+Dec 22 09:54:41 localhost kernel: drop_monitor: Initializing network drop monitor service
+Dec 22 09:54:41 localhost kernel:     ip=dhcp
+Dec 22 09:54:41 localhost systemd[1]: Listening on Network Management Netlink Socket.
+Dec 22 09:54:41 localhost systemd[1]: Starting Generate Network Units from Kernel Command Line...
+Dec 22 09:54:41 localhost systemd[1]: Finished Generate Network Units from Kernel Command Line.
+Dec 22 09:54:41 localhost systemd[1]: Reached target Preparation for Network.
+Dec 22 09:54:41 localhost systemd[1]: Listening on Network Management Resolve Hook Socket.
+Dec 22 09:54:41 localhost systemd[1]: Starting Network Name Resolution...
+Dec 22 09:54:41 localhost dracut-cmdline[359]: Using kernel command line parameters:    cdroot root=live:CDLABEL=COS_LIVE rd.live.dir=/ rd.live.squashimg=rootfs.squashfs net.ifnames=0 console=tty1 console=ttyS0 kairos.boot_live_mode selinux=0 rd.overlay rd.live.overlay.overlayfs ip=dhcp
+Dec 22 09:54:41 localhost systemd[1]: Started Network Name Resolution.
+Dec 22 09:54:41 localhost systemd[1]: Reached target Host and Network Name Lookups.
+Dec 22 09:54:41 localhost systemd[1]: Starting Network Management...
+Dec 22 09:54:41 localhost systemd-networkd[574]: lo: Link UP
+Dec 22 09:54:41 localhost systemd-networkd[574]: lo: Gained carrier
+Dec 22 09:54:41 localhost systemd[1]: Started Network Management.
+Dec 22 09:54:41 localhost systemd[1]: Reached target Network.
+Dec 22 09:54:41 localhost systemd[1]: Wait for Network to be Online skipped, unmet condition check ConditionPathExists=/run/networkd/initrd/neednet
+END
+]# 
