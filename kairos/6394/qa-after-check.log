@@ -1,0 +1,60 @@
+\BEGIN_QA
+[Jenabled
+inactive
+lrwxrwxrwx 1 root root 40 Dec 22 07:57 kairos-agent.service -> /etc/systemd/system/kairos-agent.service
+lrwxrwxrwx 1 root root 46 Dec 22 07:57 kairos-interactive.service -> /etc/systemd/system/kairos-interactive.service
+lrwxrwxrwx 1 root root 48 Dec 22 07:57 kairos-persist-hostname.path -> /etc/systemd/system/kairos-persist-hostname.path
+lrwxrwxrwx 1 root root 45 Dec 22 07:53 kairos-splash.service -> /usr/lib/systemd/system/kairos-splash.service
+Dec 22 07:57:45 localhost systemd[1]: Reloading...
+Dec 22 07:57:45 localhost systemd[1]: Reloading finished in 61 ms.
+Dec 22 07:57:48 kairos-96de kairos-agent[1208]: (conditional) Skip 'Skipping stage (if statement error: failed to run [ -f "/run/cos/recovery_mode" ] && ! grep -Eq "^[[:space:]]*127\.0\.0\.1([[:space:]]|$)" /etc/hosts 2>/dev/null: exit status 1)' stage name: Start recovery on tty1.Seed the recovery hosts file
+Dec 22 07:57:48 kairos-96de kairos-agent[1208]: 2026-12-22T07:57:48Z WRN (conditional) Skip 'Skipping stage (if statement error: failed to run [ -f "/run/cos/recovery_mode" ] && ! grep -Eq "^[[:space:]]*127\.0\.0\.1([[:space:]]|$)" /etc/hosts 2>/dev/null: exit status 1)' stage name: Start recovery on tty1.Seed the recovery hosts file
+Dec 22 07:57:48 kairos-96de kairos-agent[1208]: (conditional) Skip 'Skipping stage (if statement error: failed to run [ -f "/run/cos/recovery_mode" ]: exit status 1)' stage name: Start recovery on tty1.Recovery
+Dec 22 07:57:48 kairos-96de kairos-agent[1208]: 2026-12-22T07:57:48Z WRN (conditional) Skip 'Skipping stage (if statement error: failed to run [ -f "/run/cos/recovery_mode" ]: exit status 1)' stage name: Start recovery on tty1.Recovery
+Dec 22 07:57:48 kairos-96de kairos-agent[1208]: Done executing stage 'boot'
+Dec 22 07:57:48 kairos-96de kairos-agent[1208]: 2026-12-22T07:57:48Z INF Done executing stage 'boot'
+Dec 22 07:57:48 kairos-96de kairos-agent[1208]: 
+Dec 22 07:57:48 kairos-96de kairos-agent[1208]: Running stage: boot.after
+Dec 22 07:57:48 kairos-96de kairos-agent[1208]: 2026-12-22T07:57:48Z INF Running stage: boot.after
+Dec 22 07:57:48 kairos-96de kairos-agent[1208]: 
+Dec 22 07:57:48 kairos-96de kairos-agent[1208]: (conditional) Skip 'Skipping stage (if statement error: failed to run [ -d /run/faillock ]: exit status 1)' stage name: /system/oem/34_cis_faillock_reset.yaml.Drop faillock tally collected before users were provisioned
+Dec 22 07:57:48 kairos-96de kairos-agent[1208]: 2026-12-22T07:57:48Z WRN (conditional) Skip 'Skipping stage (if statement error: failed to run [ -d /run/faillock ]: exit status 1)' stage name: /system/oem/34_cis_faillock_reset.yaml.Drop faillock tally collected before users were provisioned
+Dec 22 07:57:48 kairos-96de kairos-agent[1208]: (conditional) Skip 'Skipping stage (if statement error: failed to run [ ! -e /usr/local/sbin ]: exit status 1)' stage name: /system/oem/35_cis_boot.yaml.Create /usr/local/sbin
+Dec 22 07:57:48 kairos-96de kairos-agent[1208]: 2026-12-22T07:57:48Z WRN (conditional) Skip 'Skipping stage (if statement error: failed to run [ ! -e /usr/local/sbin ]: exit status 1)' stage name: /system/oem/35_cis_boot.yaml.Create /usr/local/sbin
+Dec 22 07:57:48 kairos-96de kairos-agent[1208]: Processing stage step '/system/oem/35_cis_boot.yaml.Close home directories to other users'. ( commands: 1, files: 0, ... )
+Dec 22 07:57:48 kairos-96de kairos-agent[1208]: 2026-12-22T07:57:48Z INF Processing stage step '/system/oem/35_cis_boot.yaml.Close home directories to other users'. ( commands: 1, files: 0, ... )
+Dec 22 07:57:48 kairos-96de kairos-agent[1208]: Running layout plugin
+Dec 22 07:57:48 kairos-96de kairos-agent[1208]: 2026-12-22T07:57:48Z INF Running layout plugin
+Dec 22 07:57:48 kairos-96de kairos-agent[1208]: 2026-12-22T07:57:48Z INF Done executing stage 'boot.after'
+Dec 22 07:57:48 kairos-96de kairos-agent[1208]: 
+Dec 22 07:57:48 kairos-96de kairos-agent[1208]: 2026-12-22T07:57:48Z INF Running stage: boot.before
+Dec 22 07:57:48 kairos-96de kairos-agent[1208]: 
+Dec 22 07:57:48 kairos-96de kairos-agent[1208]: 2026-12-22T07:57:48Z INF Done executing stage 'boot.before'
+Dec 22 07:57:48 kairos-96de kairos-agent[1208]: 
+Dec 22 07:57:48 kairos-96de kairos-agent[1208]: 2026-12-22T07:57:48Z INF Running stage: boot
+Dec 22 07:57:48 kairos-96de kairos-agent[1208]: 
+Dec 22 07:57:48 kairos-96de kairos-agent[1208]: 2026-12-22T07:57:48Z INF Done executing stage 'boot'
+Dec 22 07:57:48 kairos-96de kairos-agent[1208]: 
+Dec 22 07:57:48 kairos-96de kairos-agent[1208]: 2026-12-22T07:57:48Z INF Running stage: boot.after
+Dec 22 07:57:48 kairos-96de kairos-agent[1208]: 
+Dec 22 07:57:48 kairos-96de kairos-agent[1208]: 2026-12-22T07:57:48Z INF Done executing stage 'boot.after'
+Dec 22 07:57:48 kairos-96de kairos-agent[1208]: 
+Dec 22 07:57:48 kairos-96de kairos-agent[1208]: Done executing stage 'boot.after'
+Dec 22 07:57:48 kairos-96de kairos-agent[1208]: Running stage: boot.before
+Dec 22 07:57:48 kairos-96de kairos-agent[1208]: Done executing stage 'boot.before'
+Dec 22 07:57:48 kairos-96de kairos-agent[1208]: Running stage: boot
+Dec 22 07:57:48 kairos-96de kairos-agent[1208]: Done executing stage 'boot'
+Dec 22 07:57:48 kairos-96de kairos-agent[1208]: Running stage: boot.after
+Dec 22 07:57:48 kairos-96de kairos-agent[1208]: Done executing stage 'boot.after'
+Dec 22 07:57:48 kairos-96de systemd[1]: Finished cOS system configuration.
+Dec 22 07:57:52 kairos-96de kairos-agent[1288]: 2026-12-22T07:57:52Z INF Finish first-boot hook
+Dec 22 07:57:52 kairos-96de kairos-agent[1288]: Kairos Agent
+Dec 22 07:57:52 kairos-96de kairos-agent[1288]: 2026-12-22T07:57:52Z INF Kairos Agent version=v4.9.4-dev.12+g72f0f5a54
+Dec 22 07:57:52 kairos-96de kairos-agent[1288]: 2026-12-22T07:57:52Z INF Kairos System version=v4.9.3-12-g72f0f5a54
+Dec 22 07:57:52 kairos-96de kairos-agent[1288]: Kairos System
+Dec 22 07:57:52 kairos-96de kairos-agent[1288]: Boot Mode
+Dec 22 07:57:52 kairos-96de kairos-agent[1288]: Boot in uki mode
+Dec 22 07:57:52 kairos-96de kairos-agent[1288]: 2026-12-22T07:57:52Z INF Boot Mode boot_mode=livecd_boot
+Dec 22 07:57:52 kairos-96de kairos-agent[1288]: 2026-12-22T07:57:52Z INF Boot in uki mode result=false
+Dec 22 07:57:52 kairos-96de systemd[1]: kairos-agent.service: Deactivated successfully.
+QA_DONE_MARK
