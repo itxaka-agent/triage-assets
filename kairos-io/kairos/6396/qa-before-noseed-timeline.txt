@@ -1,0 +1,40 @@
+Dec 22 15:40:14.421908 Running stage: rootfs.before
+Dec 22 15:40:14.424111 Generating op for stage 'Datasource handling.Pull data from provider'
+Dec 22 15:40:14.431585 Executing stage 'Datasource handling.Pull data from provider'
+Dec 22 15:40:14.780793 Starting provider CDROM(/dev/sr0)
+Dec 22 15:40:14.780938 Starting provider CDROM(/dev/sr1)
+Dec 22 15:40:14.781113 Starting provider CONFIG_DRIVE(/dev/sr0)
+Dec 22 15:40:14.781993 Starting provider CONFIG_DRIVE(/dev/sr1)
+Dec 22 15:40:14.782229 Starting provider VMWARE
+Dec 22 15:40:14.782406 Starting provider GCP
+Dec 22 15:40:14.782470 Starting provider Openstack
+Dec 22 15:40:14.782528 Starting provider AWS
+Dec 22 15:40:14.782581 Starting provider Azure
+Dec 22 15:40:14.782640 Starting provider Hetzner
+Dec 22 15:40:14.782695 Starting provider Packet
+Dec 22 15:40:14.782748 Starting provider Vultr
+Dec 22 15:40:14.782801 Starting provider DigitalOcean
+Dec 22 15:40:14.782878 Starting provider Metaldata
+Dec 22 15:40:14.782931 Starting provider MAAS
+Dec 22 15:40:16.790363 Error on file /system/oem/00_datasource.yaml on stage Pull data from provider: no metadata/userdata found
+Dec 22 15:40:16.906819 Running stage: rootfs.before
+Dec 22 15:40:16.907591 Running stage: initramfs.before
+Dec 22 15:40:16.908011 Generating op for stage 'Datasource handling.Pull data from provider'
+Dec 22 15:40:16.925874 Executing stage 'Datasource handling.Pull data from provider'
+Dec 22 15:40:17.207636 Starting provider CDROM(/dev/sr0)
+Dec 22 15:40:17.207754 Starting provider CDROM(/dev/sr1)
+Dec 22 15:40:17.207957 Starting provider CONFIG_DRIVE(/dev/sr0)
+Dec 22 15:40:17.208075 Starting provider CONFIG_DRIVE(/dev/sr1)
+Dec 22 15:40:17.209943 Starting provider VMWARE
+Dec 22 15:40:17.210180 Starting provider GCP
+Dec 22 15:40:17.210280 Starting provider Openstack
+Dec 22 15:40:17.210361 Starting provider AWS
+Dec 22 15:40:17.210428 Starting provider Azure
+Dec 22 15:40:17.210480 Starting provider Hetzner
+Dec 22 15:40:17.210534 Starting provider Packet
+Dec 22 15:40:17.210588 Starting provider Vultr
+Dec 22 15:40:17.210641 Starting provider DigitalOcean
+Dec 22 15:40:17.210693 Starting provider Metaldata
+Dec 22 15:40:17.210749 Starting provider MAAS
+Dec 22 15:40:19.214612 Error on file /system/oem/00_datasource.yaml on stage Pull data from provider: no metadata/userdata found
+Dec 22 15:40:20.175136 kairos-c664 kairos-immucore[612]: Running stage: initramfs.before

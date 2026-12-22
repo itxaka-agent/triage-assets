@@ -1,0 +1,10 @@
+Dec 22 15:36:51.498414 Running stage: rootfs.before
+Dec 22 15:36:51.503312 Generating op for stage 'Datasource handling.Pull data from provider'
+Dec 22 15:36:51.511375 Executing stage 'Datasource handling.Pull data from provider'
+Dec 22 15:36:51.907839 Starting provider CDROM(/dev/sr1)
+Dec 22 15:36:51.907974 Creating file /oem/95_userdata/userdata
+Dec 22 15:36:52.023872 Running stage: rootfs.before
+Dec 22 15:36:52.025286 Running stage: initramfs.before
+Dec 22 15:36:52.025478 Generating op for stage 'Datasource handling.Pull data from provider'
+Dec 22 15:36:52.043553 Executing stage 'Datasource handling.Pull data from provider'
+Dec 22 15:36:52.314301 kairos-5f89 kairos-immucore[606]: Running stage: initramfs.before

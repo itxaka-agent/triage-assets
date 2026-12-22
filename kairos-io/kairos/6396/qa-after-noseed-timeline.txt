@@ -1,0 +1,30 @@
+Dec 22 15:37:58.463728 Running stage: rootfs.before
+Dec 22 15:37:58.469166 Generating op for stage 'Datasource handling.Pull data from provider'
+Dec 22 15:37:58.478138 Executing stage 'Datasource handling.Pull data from provider'
+Dec 22 15:37:58.837281 Starting provider CDROM(/dev/sr0)
+Dec 22 15:37:58.837394 Starting provider CDROM(/dev/sr1)
+Dec 22 15:37:58.838286 Starting provider CONFIG_DRIVE(/dev/sr0)
+Dec 22 15:37:58.838459 Starting provider CONFIG_DRIVE(/dev/sr1)
+Dec 22 15:37:58.838711 Starting provider VMWARE
+Dec 22 15:37:58.838856 Starting provider GCP
+Dec 22 15:37:58.838920 Starting provider Openstack
+Dec 22 15:37:58.838979 Starting provider AWS
+Dec 22 15:37:58.839032 Starting provider Azure
+Dec 22 15:37:58.839089 Starting provider Hetzner
+Dec 22 15:37:58.839145 Starting provider Packet
+Dec 22 15:37:58.839217 Starting provider Vultr
+Dec 22 15:37:58.839269 Starting provider DigitalOcean
+Dec 22 15:37:58.839324 Starting provider Metaldata
+Dec 22 15:37:58.839378 Starting provider MAAS
+Dec 22 15:38:00.848082 Error on file /system/oem/00_datasource.yaml on stage Pull data from provider: no metadata/userdata found
+Dec 22 15:38:00.954967 Running stage: rootfs.before
+Dec 22 15:38:00.956030 Running stage: initramfs.before
+Dec 22 15:38:00.956345 Generating op for stage 'Datasource handling.Pull data from provider'
+Dec 22 15:38:00.975722 Executing stage 'Datasource handling.Pull data from provider'
+Dec 22 15:38:01.257429 Starting provider CDROM(/dev/sr0)
+Dec 22 15:38:01.257640 Starting provider CDROM(/dev/sr1)
+Dec 22 15:38:01.259365 Starting provider CONFIG_DRIVE(/dev/sr0)
+Dec 22 15:38:01.259609 Starting provider CONFIG_DRIVE(/dev/sr1)
+Dec 22 15:38:01.259930 Starting provider VMWARE
+Dec 22 15:38:01.260144 Error on file /system/oem/00_datasource.yaml on stage Pull data from provider: no metadata/userdata found
+Dec 22 15:38:01.800472 kairos-25ce kairos-immucore[610]: Running stage: initramfs.before
