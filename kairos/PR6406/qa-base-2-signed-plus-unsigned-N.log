@@ -1,0 +1,15 @@
+##### base :: 2-signed-plus-unsigned-N
+systemd 262 (262.2)
+kairos v4.7.3
+kairos v4.7.3
+require_signatures=N
+2026-12-23T09:39:04Z WRN Extension carries a verity signature this boot has no certificate to check, skipping src=/sysroot/var/lib/kairos/extensions/qa6406s.sysext.raw
+2026-12-23T09:39:04Z WRN sysext does not pass validation src=/sysroot/var/lib/kairos/extensions/qa6406s.sysext.raw
+2026-12-23T09:39:04Z DBG Enabled sysext what=qa6406u.sysext.raw
+# systemd-sysext status 2>&1
+HIERARCHY  EXTENSIONS SINCE
+/usr/bin   qa6406u    Wed 2026-12-23 09:39:08 UTC
+/usr/lib   qa6406u    Wed 2026-12-23 09:39:08 UTC
+/usr/sbin  -          -
+/usr/share -          -
+/usr/src   -          -

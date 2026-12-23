@@ -1,0 +1,13 @@
+##### base :: 3-unsigned-only-N
+systemd 262 (262.2)
+kairos v4.7.3
+kairos v4.7.3
+require_signatures=N
+2026-12-23T09:40:01Z DBG Enabled sysext what=qa6406u.sysext.raw
+# systemd-sysext status 2>&1
+HIERARCHY  EXTENSIONS SINCE
+/usr/bin   qa6406u    Wed 2026-12-23 09:40:04 UTC
+/usr/lib   qa6406u    Wed 2026-12-23 09:40:04 UTC
+/usr/sbin  -          -
+/usr/share -          -
+/usr/src   -          -

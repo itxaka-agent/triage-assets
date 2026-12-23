@@ -1,0 +1,1231 @@
+[2J[001;001H[=3h[2J[001;001H[2J[001;001H[8;056;240t[2J[001;001H[2J[001;001H[=3h[2J[001;001H[2J[001;001H[8;042;160t[2J[001;001HBdsDxe: loading Boot000A "Kairos" from HD(1,GPT,81444E82-66B3-5ED2-961B-497665F12BE2,0x800,0x20000)/\EFI\BOOT\BOOTX64.EFI
+BdsDxe: starting Boot000A "Kairos" from HD(1,GPT,81444E82-66B3-5ED2-961B-497665F12BE2,0x800,0x20000)/\EFI\BOOT\BOOTX64.EFI
+[0m[30m[40m[2J[001;001H[0m[37m[40merror: commands/search.c:grub_search_fs_file:371:no such device: /grubenv.
+error: commands/search.c:grub_search_fs_file:371:no such device: /grub_oem_env.
+error: commands/search.c:grub_search_fs_file:371:no such device: /boot_assessment.
+[0m[30m[40m[2J[001;001H[0m[37m[40m[002;070HGNU GRUB  version 2.14
+
+[004;002H┌────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐[005;002H│[005;159H│[006;002H│[006;159H│[007;002H│[007;159H│[008;002H│[008;159H│[009;002H│[009;159H│[010;002H│[010;159H│[011;002H│[011;159H│[012;002H│[012;159H│[013;002H│[013;159H│[014;002H│[014;159H│[015;002H│[015;159H│[016;002H│[016;159H│[017;002H│[017;159H│[018;002H│[018;159H│[019;002H│[019;159H│[020;002H│[020;159H│[021;002H│[021;159H│[022;002H│[022;159H│[023;002H│[023;159H│[024;002H│[024;159H│[025;002H│[025;159H│[026;002H│[026;159H│[027;002H│[027;159H│[028;002H│[028;159H│[029;002H│[029;159H│[030;002H│[030;159H│[031;002H│[031;159H│[032;002H│[032;159H│[033;002H│[033;159H│[034;002H│[034;159H│[035;002H│[035;159H│[036;002H└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘[037;002H[038;002H     Use the ▲ and ▼ keys to select which entry is highlighted.                                                                                          
+      Press enter to boot the selected OS, `e' to edit the commands before booting or `c' for a command-line. ESC to return previous menu.                [005;160H [0m[30m[47m[005;003H*Kairos                                                                                                                                                     [0m[37m[40m[005;158H[006;003H Kairos (fallback)                                                                                                                                          [006;158H[007;003H Kairos recovery                                                                                                                                            [007;158H[008;003H Kairos state reset (auto)                                                                                                                                  [008;158H[009;003H                                                                                                                                                            [009;158H[010;003H                                                                                                                                                            [010;158H[011;003H                                                                                                                                                            [011;158H[012;003H                                                                                                                                                            [012;158H[013;003H                                                                                                                                                            [013;158H[014;003H                                                                                                                                                            [014;158H[015;003H                                                                                                                                                            [015;158H[016;003H                                                                                                                                                            [016;158H[017;003H                                                                                                                                                            [017;158H[018;003H                                                                                                                                                            [018;158H[019;003H                                                                                                                                                            [019;158H[020;003H                                                                                                                                                            [020;158H[021;003H                                                                                                                                                            [021;158H[022;003H                                                                                                                                                            [022;158H[023;003H                                                                                                                                                            [023;158H[024;003H                                                                                                                                                            [024;158H[025;003H                                                                                                                                                            [025;158H[026;003H                                                                                                                                                            [026;158H[027;003H                                                                                                                                                            [027;158H[028;003H                                                                                                                                                            [028;158H[029;003H                                                                                                                                                            [029;158H[030;003H                                                                                                                                                            [030;158H[031;003H                                                                                                                                                            [031;158H[032;003H                                                                                                                                                            [032;158H[033;003H                                                                                                                                                            [033;158H[034;003H                                                                                                                                                            [034;158H[035;003H                                                                                                                                                            [035;158H[035;160H [005;158H[040;001H   The highlighted entry will be executed automatically in 10s.                                                                                                [005;158H[040;001H   The highlighted entry will be executed automatically in 9s.                                                                                                 [005;158H[040;001H   The highlighted entry will be executed automatically in 8s.                                                                                                 [005;158H[040;001H   The highlighted entry will be executed automatically in 7s.                                                                                                 [005;158H[040;001H   The highlighted entry will be executed automatically in 6s.                                                                                                 [005;158H[040;001H   The highlighted entry will be executed automatically in 5s.                                                                                                 [005;158H[040;001H   The highlighted entry will be executed automatically in 4s.                                                                                                 [005;158H[040;001H   The highlighted entry will be executed automatically in 3s.                                                                                                 [005;158H[040;001H   The highlighted entry will be executed automatically in 2s.                                                                                                 [005;158H[040;001H   The highlighted entry will be executed automatically in 1s.                                                                                                 [005;158H[040;001H   The highlighted entry will be executed automatically in 0s.                                                                                                 [005;158H[0m[30m[40m[2J[001;001H[0m[37m[40m  Booting `Kairos'
+
+[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;start=ccaefc309e61490397fc1d51f08ecd9b;user=root;hostname=kairos-76b0;machineid=76b034ae603d4d26a3bdbf02b256f006;bootid=ded3eea1db8a4cc9a03fc476b4536682;pid=1331;pidfdid=705;comm=(agetty);servicename=serial-getty@ttyS0.service;invocationid=cd53bbf774bb4a0695283e2a6ed03de8;type=service\P+q6E616D65\
+kairos-76b0 login: kairos
+Password: 
+]3008;start=239251d8f7ca4163aaee98eeac954047;user=root;hostname=kairos-76b0;machineid=76b034ae603d4d26a3bdbf02b256f006;bootid=ded3eea1db8a4cc9a03fc476b4536682;pid=1331;pidfdid=705;comm=login;targetuser=kairos;sessionid=1;type=session\Welcome to Kairos!
+
+Refer to https://kairos.io for documentation.
+]3008;start=37006a1a46d74eb18cdf05bcc070ff5c;user=root;hostname=kairos-76b0;machineid=76b034ae603d4d26a3bdbf02b256f006;bootid=ded3eea1db8a4cc9a03fc476b4536682;pid=1331;pidfdid=705;comm=login;targetuser=kairos;sessionid=1;type=session\]3008;start=4fc68d48-c6a9-4dc1-a1cf-852c1bdf149f;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=kairos;hostname=kairos-76b0;bootid=ded3eea1-db8a-4cc9-a03f-c476b4536682;pid=1443;cwd=/home/kairos\[kairos@kairos-76b0 ~]$ sudo -i
+]3008;start=9d818973-c4c2-42aa-bd30-2d0449cbdcaf;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=kairos;hostname=kairos-76b0;bootid=ded3eea1-db8a-4cc9-a03f-c476b4536682;pid=1443;cwd=/home/kairos\]3008;start=e0358d80-de06-4f85-9b35-3520cde1dfe0;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=ded3eea1-db8a-4cc9-a03f-c476b4536682;pid=1454;cwd=/root\[root@kairos-76b0 ~]# <TERM=dumb SYSTEMD_COLORS=0 SYSTEMD_PAGER= PAGER=cat
+]3008;start=83426ef8-e625-4381-bfe0-084f77cb36e9;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=ded3eea1-db8a-4cc9-a03f-c476b4536682;pid=1454;cwd=/root\]3008;end=83426ef8-e625-4381-bfe0-084f77cb36e9;exit=success\]3008;start=e0358d80-de06-4f85-9b35-3520cde1dfe0;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=ded3eea1-db8a-4cc9-a03f-c476b4536682;pid=1454;cwd=/root\[root@kairos-76b0 ~]# <ery /var/lib/kairos/extensions/common; echo END_"1"
+]3008;start=5ede25a1-55fb-4875-81e4-126fb96e8ae2;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=ded3eea1-db8a-4cc9-a03f-c476b4536682;pid=1454;cwd=/root\BEG_1
+END_1
+]3008;end=5ede25a1-55fb-4875-81e4-126fb96e8ae2;exit=success\]3008;start=e0358d80-de06-4f85-9b35-3520cde1dfe0;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=ded3eea1-db8a-4cc9-a03f-c476b4536682;pid=1454;cwd=/root\[root@kairos-76b0 ~]# <6s.sysext.raw && echo fetched-qa6406s; echo END_"2"
+]3008;start=b829d4dd-c53d-4aee-94ca-322a4cf5bdb6;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=ded3eea1-db8a-4cc9-a03f-c476b4536682;pid=1454;cwd=/root\BEG_2
+fetched-qa6406s
+END_2
+]3008;end=b829d4dd-c53d-4aee-94ca-322a4cf5bdb6;exit=success\]3008;start=e0358d80-de06-4f85-9b35-3520cde1dfe0;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=ded3eea1-db8a-4cc9-a03f-c476b4536682;pid=1454;cwd=/root\[root@kairos-76b0 ~]# <6u.sysext.raw && echo fetched-qa6406u; echo END_"3"
+]3008;start=79a39c33-b26c-4fb2-88ec-e059769ca285;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=ded3eea1-db8a-4cc9-a03f-c476b4536682;pid=1454;cwd=/root\BEG_3
+fetched-qa6406u
+END_3
+]3008;end=79a39c33-b26c-4fb2-88ec-e059769ca285;exit=success\echo BEG_"4"; (grub2-editenv /oem/grubenv set extra_cmdline='rd.immucore.debug' || grub-editenv /oem/grubenv set extra_cmdline='rd.immucore.debug') 2>&1; echo END_"4"
+]3008;start=e0358d80-de06-4f85-9b35-3520cde1dfe0;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=ded3eea1-db8a-4cc9-a03f-c476b4536682;pid=1454;cwd=/root\[root@kairos-76b0 ~]# <tra_cmdline='rd.immucore.debug') 2>&1; echo END_"4"
+]3008;start=70c1ec9c-3a63-43c8-8208-13a5f0de0417;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=ded3eea1-db8a-4cc9-a03f-c476b4536682;pid=1454;cwd=/root\BEG_4
+END_4
+]3008;end=70c1ec9c-3a63-43c8-8208-13a5f0de0417;exit=success\echo BEG_"5"; cat /proc/cmdline | tr ' ' '\n' | grep -E '^(rd.immucore|kairos|dm_verity|console|cos|rd.cos)' ; ls /sys/firmware/efi >/dev/null 2>&1 && echo efi-boot; echo END_"5"
+]3008;start=e0358d80-de06-4f85-9b35-3520cde1dfe0;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=ded3eea1-db8a-4cc9-a03f-c476b4536682;pid=1454;cwd=/root\[root@kairos-76b0 ~]# </efi >/dev/null 2>&1 && echo efi-boot; echo END_"5"
+]3008;start=8a6577c7-a5bf-45f4-9d0c-5ad96873a243;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=ded3eea1-db8a-4cc9-a03f-c476b4536682;pid=1454;cwd=/root\BEG_5
+console=ttyS0
+console=tty1
+rd.cos.oemlabel=COS_OEM
+rd.cos.oemtimeout=10
+cos-img/filename=/cOS/active.img
+efi-boot
+END_5
+]3008;end=8a6577c7-a5bf-45f4-9d0c-5ad96873a243;exit=success\]3008;start=e0358d80-de06-4f85-9b35-3520cde1dfe0;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=ded3eea1-db8a-4cc9-a03f-c476b4536682;pid=1454;cwd=/root\[root@kairos-76b0 ~]# <; kairos-agent version 2>&1 | head -2; echo END_"6"
+]3008;start=663d039e-8014-4210-93c3-135ee3e261d5;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=ded3eea1-db8a-4cc9-a03f-c476b4536682;pid=1454;cwd=/root\BEG_6
+NAME="Hadron Linux"
+PRETTY_NAME="Hadron Linux"
+VERSION_ID="v0.7.1"
+systemd 262 (262.2)
++PAM -AUDIT -SELINUX -APPARMOR +IMA +IPE +SMACK +SECCOMP -GNUTLS +OPENSSL +ACL +BLKID -CURL -ELFUTILS -FIDO2 -IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK -PCRE2 -PWQUALITY -P11KIT -QRENCODE +TPM2 -BZIP2 +LZ4 +XZ +ZLIB +ZSTD -BPF_FRAMEWORK -BTF -XKBCOMMON -UTMP -LIBARCHIVE
+kairos v4.7.4-dev.1+g5d5f67c18
+kairos v4.7.4-dev.1+g5d5f67c18
+END_6
+]3008;end=663d039e-8014-4210-93c3-135ee3e261d5;exit=success\echo BEG_"7"; echo require_signatures=$(cat /sys/module/dm_verity/parameters/require_signatures 2>&1); lsmod | grep -E 'dm_verity|dm_mod'; echo END_"7"
+]3008;start=e0358d80-de06-4f85-9b35-3520cde1dfe0;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=ded3eea1-db8a-4cc9-a03f-c476b4536682;pid=1454;cwd=/root\[root@kairos-76b0 ~]# <); lsmod | grep -E 'dm_verity|dm_mod'; echo END_"7"
+]3008;start=a6e3391b-2b98-48fb-b174-d8fefd309105;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=ded3eea1-db8a-4cc9-a03f-c476b4536682;pid=1454;cwd=/root\BEG_7
+require_signatures=cat: /sys/module/dm_verity/parameters/require_signatures: No such file or directory
+END_7
+]3008;end=a6e3391b-2b98-48fb-b174-d8fefd309105;exit=success\echo BEG_"8"; grep -i -E 'sysext|extension|does not pass|cannot be resolved|valid|dm-verity|verity|signature|Enabled' /run/immucore/immucore.log | grep -v -E 'Processing stage|Skip |^ <' | cut -c1-300; echo END_"8"
+]3008;start=e0358d80-de06-4f85-9b35-3520cde1dfe0;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=ded3eea1-db8a-4cc9-a03f-c476b4536682;pid=1454;cwd=/root\[root@kairos-76b0 ~]# <essing stage|Skip |^ <' | cut -c1-300; echo END_"8"
+]3008;start=8285e9e3-ee03-4bcd-8b64-170ef2f42300;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=ded3eea1-db8a-4cc9-a03f-c476b4536682;pid=1454;cwd=/root\BEG_8
+9. <enable-sysext-confext> 13ms (ok)
+2026-12-23T09:37:19Z INF Boot timeline step duration=13.077255 rank=9 step=enable-sysext-confext
+END_8
+]3008;end=8285e9e3-ee03-4bcd-8b64-170ef2f42300;exit=success\echo BEG_"9"; systemd-sysext status 2>&1; echo END_"9"
+]3008;start=e0358d80-de06-4f85-9b35-3520cde1dfe0;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=ded3eea1-db8a-4cc9-a03f-c476b4536682;pid=1454;cwd=/root\[root@kairos-76b0 ~]# echo BEG_"9"; systemd-sysext status 2>&1; echo END_"9"
+]3008;start=32810277-e808-4dc5-b48e-43f9ff0ceeda;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=ded3eea1-db8a-4cc9-a03f-c476b4536682;pid=1454;cwd=/root\BEG_9
+HIERARCHY  EXTENSIONS SINCE
+/usr/bin   -          -
+/usr/lib   -          -
+/usr/sbin  -          -
+/usr/share -          -
+/usr/src   -          -
+END_9
+]3008;end=32810277-e808-4dc5-b48e-43f9ff0ceeda;exit=success\]3008;start=e0358d80-de06-4f85-9b35-3520cde1dfe0;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=ded3eea1-db8a-4cc9-a03f-c476b4536682;pid=1454;cwd=/root\[root@kairos-76b0 ~]# <cise 2>&1 | cut -c1-300 | tail -n 25; echo END_"10"
+]3008;start=4b3c521a-0efc-451b-898d-1ad08d0d7eec;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=ded3eea1-db8a-4cc9-a03f-c476b4536682;pid=1454;cwd=/root\BEG_10
+inactive
+Dec 23 09:37:22.229276 kairos-76b0 systemd[1]: Merge System Extension Images into /usr/ and /opt/ skipped, no trigger condition checks were met.
+END_10
+echo BEG_"11"; ls -l /run/extensions /var/lib/kairos/extensions/* 2>&1 | cut -c1-200; (dmsetup table 2>&1 || ls /dev/mapper) | cut -c1-200; echo END_"11"
+]3008;end=4b3c521a-0efc-451b-898d-1ad08d0d7eec;exit=success\]3008;start=e0358d80-de06-4f85-9b35-3520cde1dfe0;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=ded3eea1-db8a-4cc9-a03f-c476b4536682;pid=1454;cwd=/root\[root@kairos-76b0 ~]# <>&1 || ls /dev/mapper) | cut -c1-200; echo END_"11"
+]3008;start=dd19cc1c-bdba-458b-bafc-dd22037d5ceb;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=ded3eea1-db8a-4cc9-a03f-c476b4536682;pid=1454;cwd=/root\BEG_11
+-rw-r----- 1 root root 1093632 Dec 23 09:37 /var/lib/kairos/extensions/qa6406s.sysext.raw
+-rw-r----- 1 root root 1077248 Dec 23 09:37 /var/lib/kairos/extensions/qa6406u.sysext.raw
+
+/run/extensions:
+total 0
+
+/var/lib/kairos/extensions/active:
+total 0
+
+/var/lib/kairos/extensions/common:
+total 0
+
+/var/lib/kairos/extensions/passive:
+total 0
+
+/var/lib/kairos/extensions/recovery:
+total 0
+No devices found
+END_11
+]3008;end=dd19cc1c-bdba-458b-bafc-dd22037d5ceb;exit=success\]3008;start=e0358d80-de06-4f85-9b35-3520cde1dfe0;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=ded3eea1-db8a-4cc9-a03f-c476b4536682;pid=1454;cwd=/root\[root@kairos-76b0 ~]# <e-mapper' | cut -c1-250 | head -n 15; echo END_"12"
+]3008;start=85157e97-567c-4b3e-91a4-c0ca8ffd2312;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=ded3eea1-db8a-4cc9-a03f-c476b4536682;pid=1454;cwd=/root\BEG_12
+Dec 23 09:37:11 localhost kernel: device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
+Dec 23 09:37:11 localhost kernel: device-mapper: uevent: version 1.0.3
+Dec 23 09:37:11 localhost kernel: device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+Dec 23 09:37:11 localhost kernel: Btrfs loaded, zoned=yes, fsverity=yes
+Dec 23 09:37:11 localhost systemd[1]: Reached target Local Verity Protected Volumes.
+Dec 23 09:37:11 localhost systemd[1]: Starting Device-Mapper Multipath Device Controller...
+Dec 23 09:37:11 localhost systemd[1]: Started Device-Mapper Multipath Device Controller.
+Dec 23 09:37:20 kairos-76b0 systemd[1]: Reached target Local Verity Protected Volumes.
+Dec 23 09:37:20 kairos-76b0 systemd[1]: Starting Device-Mapper Multipath Device Controller...
+END_12
+]3008;end=85157e97-567c-4b3e-91a4-c0ca8ffd2312;exit=success\echo BEG_"13"; hello-qa6406s.sh 2>&1; echo END_"13"
+]3008;start=e0358d80-de06-4f85-9b35-3520cde1dfe0;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=ded3eea1-db8a-4cc9-a03f-c476b4536682;pid=1454;cwd=/root\[root@kairos-76b0 ~]# echo BEG_"13"; hello-qa6406s.sh 2>&1; echo END_"13"
+]3008;start=62edf7c2-f32d-43de-80ee-8443434e3c23;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=ded3eea1-db8a-4cc9-a03f-c476b4536682;pid=1454;cwd=/root\BEG_13
+-bash: hello-qa6406s.sh: command not found
+END_13
+]3008;end=62edf7c2-f32d-43de-80ee-8443434e3c23;exit=success\]3008;start=e0358d80-de06-4f85-9b35-3520cde1dfe0;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=ded3eea1-db8a-4cc9-a03f-c476b4536682;pid=1454;cwd=/root\[root@kairos-76b0 ~]# echo BEG_"14"; hello-qa6406u.sh 2>&1; echo END_"14"
+]3008;start=ce3d7b20-6705-4125-8b94-b729feb6a91e;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=ded3eea1-db8a-4cc9-a03f-c476b4536682;pid=1454;cwd=/root\BEG_14
+-bash: hello-qa6406u.sh: command not found
+END_14
+]3008;end=ce3d7b20-6705-4125-8b94-b729feb6a91e;exit=success\]3008;start=e0358d80-de06-4f85-9b35-3520cde1dfe0;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=ded3eea1-db8a-4cc9-a03f-c476b4536682;pid=1454;cwd=/root\[root@kairos-76b0 ~]# </var/lib/kairos/extensions/passive/*; echo END_"15"
+]3008;start=6c0a567e-6508-49b2-a202-f0978bb580bb;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=ded3eea1-db8a-4cc9-a03f-c476b4536682;pid=1454;cwd=/root\BEG_15
+END_15
+]3008;end=6c0a567e-6508-49b2-a202-f0978bb580bb;exit=success\]3008;start=e0358d80-de06-4f85-9b35-3520cde1dfe0;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=ded3eea1-db8a-4cc9-a03f-c476b4536682;pid=1454;cwd=/root\[root@kairos-76b0 ~]# <le --active qa6406s 2>&1 | tail -n 2; echo END_"16"
+]3008;start=0deb05e7-e8d9-495d-ba8e-dd1cabc4c91c;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=ded3eea1-db8a-4cc9-a03f-c476b4536682;pid=1454;cwd=/root\BEG_16
+[90m2026-12-23T09:37:29Z[0m [32mINF[0m [1mBoot in uki mode[0m [36mresult=[0mfalse
+[90m2026-12-23T09:37:29Z[0m [32mINF[0m [1mExtension qa6406s.sysext.raw enabled in active[0m
+END_16
+]3008;end=0deb05e7-e8d9-495d-ba8e-dd1cabc4c91c;exit=success\echo BEG_"17"; (grub2-editenv /oem/grubenv set extra_cmdline='rd.immucore.debug' || grub-editenv /oem/grubenv set extra_cmdline='rd.immucore.debug') 2>&1; echo END_"17"
+]3008;start=e0358d80-de06-4f85-9b35-3520cde1dfe0;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=ded3eea1-db8a-4cc9-a03f-c476b4536682;pid=1454;cwd=/root\[root@kairos-76b0 ~]# <ra_cmdline='rd.immucore.debug') 2>&1; echo END_"17"
+]3008;start=8be98bbe-bebc-4ebd-94ab-95589adbf2e7;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=ded3eea1-db8a-4cc9-a03f-c476b4536682;pid=1454;cwd=/root\BEG_17
+END_17
+]3008;end=8be98bbe-bebc-4ebd-94ab-95589adbf2e7;exit=success\sync; reboot
+]3008;start=e0358d80-de06-4f85-9b35-3520cde1dfe0;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=ded3eea1-db8a-4cc9-a03f-c476b4536682;pid=1454;cwd=/root\[ro[[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;start=59b3df2d0d674a01a7d808e9e90f043f;user=root;hostname=kairos-76b0;machineid=76b034ae603d4d26a3bdbf02b256f006;bootid=680019d929474039a07a320661270ac0;pid=1355;pidfdid=765;comm=(agetty);servicename=serial-getty@ttyS0.service;invocationid=a55c92baf8a147dd92875db3cd5bf331;type=service\P+q6E616D65\
+kairos-76b0 login: kairos
+Password: 
+]3008;start=57171f133a8c46f3b65a4e0395a9c77d;user=root;hostname=kairos-76b0;machineid=76b034ae603d4d26a3bdbf02b256f006;bootid=680019d929474039a07a320661270ac0;pid=1355;pidfdid=765;comm=login;targetuser=kairos;sessionid=1;type=session\Welcome to Kairos!
+
+Refer to https://kairos.io for documentation.
+]3008;start=6f818059e79a414d8ae83b49b5cf1f83;user=root;hostname=kairos-76b0;machineid=76b034ae603d4d26a3bdbf02b256f006;bootid=680019d929474039a07a320661270ac0;pid=1355;pidfdid=765;comm=login;targetuser=kairos;sessionid=1;type=session\]3008;start=a992d6cb-426d-4d94-97a9-ee50effbe911;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=kairos;hostname=kairos-76b0;bootid=680019d9-2947-4039-a07a-320661270ac0;pid=1461;cwd=/home/kairos\[kairos@kairos-76b0 ~]$ sudo -i
+]3008;start=cd89549d-1828-409f-a1ad-99c83a0468e0;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=kairos;hostname=kairos-76b0;bootid=680019d9-2947-4039-a07a-320661270ac0;pid=1461;cwd=/home/kairos\]3008;start=b6bfaa90-aac5-458a-bd12-0ca1443f6b84;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=680019d9-2947-4039-a07a-320661270ac0;pid=1472;cwd=/root\[root@kairos-76b0 ~]# <TERM=dumb SYSTEMD_COLORS=0 SYSTEMD_PAGER= PAGER=cat
+]3008;start=c5040fbf-bb4e-46b9-acae-428affbd2393;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=680019d9-2947-4039-a07a-320661270ac0;pid=1472;cwd=/root\]3008;end=c5040fbf-bb4e-46b9-acae-428affbd2393;exit=success\]3008;start=b6bfaa90-aac5-458a-bd12-0ca1443f6b84;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=680019d9-2947-4039-a07a-320661270ac0;pid=1472;cwd=/root\[root@kairos-76b0 ~]# <efi >/dev/null 2>&1 && echo efi-boot; echo END_"18"
+]3008;start=b7066ed5-5d10-4410-939f-87621eff82dd;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=680019d9-2947-4039-a07a-320661270ac0;pid=1472;cwd=/root\BEG_18
+console=ttyS0
+console=tty1
+rd.cos.oemlabel=COS_OEM
+rd.cos.oemtimeout=10
+cos-img/filename=/cOS/active.img
+rd.immucore.debug
+efi-boot
+END_18
+]3008;end=b7066ed5-5d10-4410-939f-87621eff82dd;exit=success\echo BEG_"19"; grep -E '^(NAME|VERSION_ID|PRETTY_NAME)=' /etc/os-release; systemctl --version | head -2; immucore version 2>&1; kairos-agent version 2>&1 | head -2; echo END_"19"
+]3008;start=b6bfaa90-aac5-458a-bd12-0ca1443f6b84;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=680019d9-2947-4039-a07a-320661270ac0;pid=1472;cwd=/root\[root@kairos-76b0 ~]# < kairos-agent version 2>&1 | head -2; echo END_"19"
+]3008;start=5802604b-74b8-42a4-b707-a92b88b6e1df;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=680019d9-2947-4039-a07a-320661270ac0;pid=1472;cwd=/root\BEG_19
+NAME="Hadron Linux"
+PRETTY_NAME="Hadron Linux"
+VERSION_ID="v0.7.1"
+systemd 262 (262.2)
++PAM -AUDIT -SELINUX -APPARMOR +IMA +IPE +SMACK +SECCOMP -GNUTLS +OPENSSL +ACL +BLKID -CURL -ELFUTILS -FIDO2 -IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK -PCRE2 -PWQUALITY -P11KIT -QRENCODE +TPM2 -BZIP2 +LZ4 +XZ +ZLIB +ZSTD -BPF_FRAMEWORK -BTF -XKBCOMMON -UTMP -LIBARCHIVE
+kairos v4.7.4-dev.1+g5d5f67c18
+kairos v4.7.4-dev.1+g5d5f67c18
+END_19
+]3008;end=5802604b-74b8-42a4-b707-a92b88b6e1df;exit=success\echo BEG_"20"; echo require_signatures=$(cat /sys/module/dm_verity/parameters/require_signatures 2>&1); lsmod | grep -E 'dm_verity|dm_mod'; echo END_"20"
+]3008;start=b6bfaa90-aac5-458a-bd12-0ca1443f6b84;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=680019d9-2947-4039-a07a-320661270ac0;pid=1472;cwd=/root\[root@kairos-76b0 ~]# <; lsmod | grep -E 'dm_verity|dm_mod'; echo END_"20"
+]3008;start=d654db45-065c-4c0c-a506-a91415713398;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=680019d9-2947-4039-a07a-320661270ac0;pid=1472;cwd=/root\BEG_20
+require_signatures=N
+dm_verity              61440  1
+reed_solomon           20480  1 dm_verity
+END_20
+]3008;end=d654db45-065c-4c0c-a506-a91415713398;exit=success\]3008;start=b6bfaa90-aac5-458a-bd12-0ca1443f6b84;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=680019d9-2947-4039-a07a-320661270ac0;pid=1472;cwd=/root\[root@kairos-76b0 ~]# <ssing stage|Skip |^ <' | cut -c1-300; echo END_"21"
+]3008;start=8e70a32f-f199-4a6f-ab51-7764043c8fa1;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=680019d9-2947-4039-a07a-320661270ac0;pid=1472;cwd=/root\BEG_21
+2026-12-23T09:38:05Z DBG Write-protected media layout not enabled on the cmdline; not probing
+2026-12-23T09:38:05Z DBG extractEncryptOnBootPolicy: enabled=false partitions=[]
+2026-12-23T09:38:05Z DBG kcrypt.encrypt_on_boot not enabled; encrypt-pending is a no-op
+    "PERSISTENT_STATE_PATHS": "/etc/cni /etc/init.d /etc/iscsi /etc/k0s /etc/kubernetes /etc/modprobe.d /etc/pki/ca-trust/source/anchors /etc/pki/trust/anchors /etc/pwx /etc/rancher /etc/runlevels /etc/ssh /etc/ssl/certs /etc/ssl/private /etc/sysconfig /etc/systemd /etc/zfs /home /opt /root /var/cor
+2026-12-23T09:38:07Z DBG Mounting binds mounts=["/etc/cni","/etc/init.d","/etc/iscsi","/etc/k0s","/etc/kubernetes","/etc/modprobe.d","/etc/pki/ca-trust/source/anchors","/etc/pki/trust/anchors","/etc/pwx","/etc/rancher","/etc/runlevels","/etc/ssh","/etc/ssl/certs","/etc/ssl/private","/etc/sysconfig",
+2026-12-23T09:38:09Z DBG Bind mount start what=/var/lib/extensions
+2026-12-23T09:38:09Z DBG Bind mount what=/sysroot/usr/local/.state/var-lib-extensions.bind where=/sysroot/var/lib/extensions
+2026-12-23T09:38:09Z DBG Cleaning for sysroot new=/var/lib/extensions old=/var/lib/extensions
+2026-12-23T09:38:09Z DBG Cleaning for sysroot new=/usr/local/.state/var-lib-extensions.bind old=/sysroot/usr/local/.state/var-lib-extensions.bind
+2026-12-23T09:38:09Z DBG mount ready options=["bind"] type=overlay what=/sysroot/usr/local/.state/var-lib-extensions.bind where=/sysroot/var/lib/extensions
+2026-12-23T09:38:09Z DBG Bind mount end what=/var/lib/extensions
+2026-12-23T09:38:09Z DBG Adding line to fstab what="/usr/local/.state/var-lib-extensions.bind /var/lib/extensions overlay bind 0 0"
+2026-12-23T09:38:09Z DBG Enabling system extensions
+2026-12-23T09:38:09Z DBG Enabled sysext what=qa6406s.sysext.raw
+2026-12-23T09:38:09Z DBG Enabling config extensions
+2026-12-23T09:38:12Z DBG Generating op for stage 'Profile extensions.Set KUBECONFIG to access k9s and kubectl'
+2026-12-23T09:38:12Z DBG Generating op for stage 'sysext and confext configuration.systemd-sysext/confext uki config'
+2026-12-23T09:38:12Z DBG Generating op for stage 'sysext and confext configuration.systemd-sysext/confext config'
+2026-12-23T09:38:12Z DBG Generating op for stage 'sysext and confext configuration.systemd-sysext set hierarchy system-wide'
+2026-12-23T09:38:12Z DBG Generating op for stage 'sysext and confext configuration.systemd-sysext initramfs settings'
+2026-12-23T09:38:12Z DBG Generating op for stage 'sysext and confext configuration.systemd-confext initramfs settings'
+2026-12-23T09:38:12Z DBG Executing stage 'Profile extensions.Set KUBECONFIG to access k9s and kubectl'
+2026-12-23T09:38:12Z DBG Reading '/system/oem/99_sysext.yaml'
+2026-12-23T09:38:12Z DBG Executing stage 'sysext and confext configuration.systemd-sysext/confext uki config'
+2026-12-23T09:38:12Z DBG Reading '/system/oem/99_sysext.yaml'
+2026-12-23T09:38:12Z DBG Executing stage 'sysext and confext configuration.systemd-sysext/confext config'
+      Path: "/etc/systemd/system/systemd-sysext.service.d/kairos.conf",
+      Content: "[Service]\n# Make it timeout early to avoid blocking boot if keys are not in there to unlock sysext\nTimeoutStartSec=10\n# override exec and reload to set the image policy\nExecStart=\nExecStart=systemd-sysext refresh --image-policy=\"root=verity+absent:usr=verity+absent\"\nExecReloa
+      Content: "[Service]\n# Make it timeout early to avoid blocking boot if keys are not in there to unlock sysext\nTimeoutStartSec=10\n# override exec and reload to set the image policy\nExecStart=\nExecStart=systemd-confext refresh --image-policy=\"root=verity+absent:usr=verity+absent\"\nExecRelo
+  Name: "systemd-sysext/confext config",
+2026-12-23T09:38:12Z DBG Creating file /etc/systemd/system/systemd-sysext.service.d/kairos.conf
+2026-12-23T09:38:12Z DBG Reading '/system/oem/99_sysext.yaml'
+2026-12-23T09:38:12Z DBG Executing stage 'sysext and confext configuration.systemd-sysext set hierarchy system-wide'
+      Path: "/etc/profile.d/systemd-sysext.sh",
+      Content: "# Same list as the service drop-ins above, so that an interactive\n# `systemd-sysext status` reports on the hierarchies the boot\n# actually merged. /usr/local is deliberately absent: it is the\n# persistent partition mount and must stay writable.\nexport SYSTEMD_SYSEXT_HIERARCHIES=\
+  Name: "systemd-sysext set hierarchy system-wide",
+2026-12-23T09:38:12Z DBG Creating file /etc/profile.d/systemd-sysext.sh
+2026-12-23T09:38:12Z DBG Reading '/system/oem/99_sysext.yaml'
+2026-12-23T09:38:12Z DBG Executing stage 'sysext and confext configuration.systemd-sysext initramfs settings'
+  If: "[ -e /usr/lib/systemd/system/systemd-sysext.service ] || [ -e /lib/systemd/system/systemd-sysext.service ]",
+  Name: "systemd-sysext initramfs settings",
+      "systemd-sysext",
+2026-12-23T09:38:12Z DBG Reading '/system/oem/99_sysext.yaml'
+2026-12-23T09:38:12Z DBG Executing stage 'sysext and confext configuration.systemd-confext initramfs settings'
+8. <enable-sysext-confext> 27ms (ok)
+2026-12-23T09:38:12Z INF Boot timeline step duration=27.055021 rank=8 step=enable-sysext-confext
+END_21
+]3008;end=8e70a32f-f199-4a6f-ab51-7764043c8fa1;exit=success\]3008;start=b6bfaa90-aac5-458a-bd12-0ca1443f6b84;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=680019d9-2947-4039-a07a-320661270ac0;pid=1472;cwd=/root\[root@kairos-76b0 ~]# <BEG_"22"; systemd-sysext status 2>&1; echo END_"22"
+]3008;start=4b38f490-1074-4734-ad59-3607e8df8ece;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=680019d9-2947-4039-a07a-320661270ac0;pid=1472;cwd=/root\BEG_22
+HIERARCHY  EXTENSIONS SINCE
+/usr/bin   qa6406s    Wed 2026-12-23 09:38:13 UTC
+/usr/lib   qa6406s    Wed 2026-12-23 09:38:13 UTC
+/usr/sbin  -          -
+/usr/share -          -
+/usr/src   -          -
+END_22
+]3008;end=4b38f490-1074-4734-ad59-3607e8df8ece;exit=success\]3008;start=b6bfaa90-aac5-458a-bd12-0ca1443f6b84;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=680019d9-2947-4039-a07a-320661270ac0;pid=1472;cwd=/root\[root@kairos-76b0 ~]# <cise 2>&1 | cut -c1-300 | tail -n 25; echo END_"23"
+]3008;start=cd5c59c6-f287-4d82-b30d-61752062bded;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=680019d9-2947-4039-a07a-320661270ac0;pid=1472;cwd=/root\BEG_23
+active
+Dec 23 09:37:22.229276 kairos-76b0 systemd[1]: Merge System Extension Images into /usr/ and /opt/ skipped, no trigger condition checks were met.
+-- Boot 680019d929474039a07a320661270ac0 --
+Dec 23 09:38:13.741658 kairos-76b0 systemd[1]: Starting Merge System Extension Images into /usr/ and /opt/...
+Dec 23 09:38:13.758594 kairos-76b0 systemd-sysext[1256]: device-mapper: reload ioctl on loop1p1-20-verity (252:0) failed: Required key not available
+Dec 23 09:38:13.836929 kairos-76b0 (sd-merge)[1279]: Using extensions 'qa6406s.sysext.raw'.
+Dec 23 09:38:13.839554 kairos-76b0 (sd-merge)[1279]: Merged extensions into '/usr/bin'.
+Dec 23 09:38:13.839621 kairos-76b0 (sd-merge)[1279]: Merged extensions into '/usr/lib'.
+Dec 23 09:38:13.841227 kairos-76b0 systemd[1]: Finished Merge System Extension Images into /usr/ and /opt/.
+END_23
+]3008;end=cd5c59c6-f287-4d82-b30d-61752062bded;exit=success\]3008;start=b6bfaa90-aac5-458a-bd12-0ca1443f6b84;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=680019d9-2947-4039-a07a-320661270ac0;pid=1472;cwd=/root\[root@kairos-76b0 ~]# <>&1 || ls /dev/mapper) | cut -c1-200; echo END_"24"
+]3008;start=10a90fcd-383c-470f-955b-9c4924781096;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=680019d9-2947-4039-a07a-320661270ac0;pid=1472;cwd=/root\BEG_24
+-rw-r----- 1 root root 1093632 Dec 23 09:37 /var/lib/kairos/extensions/qa6406s.sysext.raw
+-rw-r----- 1 root root 1077248 Dec 23 09:37 /var/lib/kairos/extensions/qa6406u.sysext.raw
+
+/run/extensions:
+total 0
+lrwxrwxrwx 1 root root 52 Dec 23 09:38 qa6406s.sysext.raw -> /var/lib/kairos/extensions/active/qa6406s.sysext.raw
+
+/var/lib/kairos/extensions/active:
+total 0
+lrwxrwxrwx 1 root root 21 Dec 23 09:37 qa6406s.sysext.raw -> ../qa6406s.sysext.raw
+
+/var/lib/kairos/extensions/common:
+total 0
+
+/var/lib/kairos/extensions/passive:
+total 0
+
+/var/lib/kairos/extensions/recovery:
+total 0
+loop1p1-25-verity: 0 8 verity 1 259:0 259:1 4096 4096 1 1 sha256 c5025321d5045b15374a92bec6200b3dda068d86e56913f851464bf479669f4e f86e5fc8e9685c5bdca3d4f2932017738ea78c546ffd8f6df32f1f3bf785d46d
+END_24
+]3008;end=10a90fcd-383c-470f-955b-9c4924781096;exit=success\]3008;start=b6bfaa90-aac5-458a-bd12-0ca1443f6b84;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=680019d9-2947-4039-a07a-320661270ac0;pid=1472;cwd=/root\[root@kairos-76b0 ~]# <e-mapper' | cut -c1-250 | head -n 15; echo END_"25"
+]3008;start=76543488-1f41-4e3c-ae68-d0699d963b01;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=680019d9-2947-4039-a07a-320661270ac0;pid=1472;cwd=/root\BEG_25
+Dec 23 09:38:04 localhost kernel: device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
+Dec 23 09:38:04 localhost kernel: device-mapper: uevent: version 1.0.3
+Dec 23 09:38:04 localhost kernel: device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+Dec 23 09:38:04 localhost kernel: Btrfs loaded, zoned=yes, fsverity=yes
+Dec 23 09:38:04 localhost systemd[1]: Reached target Local Verity Protected Volumes.
+Dec 23 09:38:04 localhost systemd[1]: Starting Device-Mapper Multipath Device Controller...
+Dec 23 09:38:04 localhost systemd[1]: Started Device-Mapper Multipath Device Controller.
+Dec 23 09:38:12 kairos-76b0 systemd[1]: Reached target Local Verity Protected Volumes.
+Dec 23 09:38:12 kairos-76b0 systemd[1]: Starting Device-Mapper Multipath Device Controller...
+Dec 23 09:38:13 kairos-76b0 kernel: device-mapper: table: 252:0: verity: Root hash verification failed (-ENOKEY)
+Dec 23 09:38:13 kairos-76b0 kernel: device-mapper: ioctl: error adding target to table
+END_25
+]3008;end=76543488-1f41-4e3c-ae68-d0699d963b01;exit=success\]3008;start=b6bfaa90-aac5-458a-bd12-0ca1443f6b84;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=680019d9-2947-4039-a07a-320661270ac0;pid=1472;cwd=/root\[root@kairos-76b0 ~]# echo BEG_"26"; hello-qa6406s.sh 2>&1; echo END_"26"
+]3008;start=e7efb382-3058-483c-a598-e1aa5eb71c37;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=680019d9-2947-4039-a07a-320661270ac0;pid=1472;cwd=/root\BEG_26
+Hello qa6406s
+END_26
+]3008;end=e7efb382-3058-483c-a598-e1aa5eb71c37;exit=success\]3008;start=b6bfaa90-aac5-458a-bd12-0ca1443f6b84;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=680019d9-2947-4039-a07a-320661270ac0;pid=1472;cwd=/root\[root@kairos-76b0 ~]# echo BEG_"27"; hello-qa6406u.sh 2>&1; echo END_"27"
+]3008;start=0ce72e79-f42e-4772-9beb-5a691a15d79b;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=680019d9-2947-4039-a07a-320661270ac0;pid=1472;cwd=/root\BEG_27
+-bash: hello-qa6406u.sh: command not found
+END_27
+]3008;end=0ce72e79-f42e-4772-9beb-5a691a15d79b;exit=success\]3008;start=b6bfaa90-aac5-458a-bd12-0ca1443f6b84;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=680019d9-2947-4039-a07a-320661270ac0;pid=1472;cwd=/root\[root@kairos-76b0 ~]# </var/lib/kairos/extensions/passive/*; echo END_"28"
+]3008;start=937e56c4-a51e-4fba-a2af-7a7b24ff42a7;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=680019d9-2947-4039-a07a-320661270ac0;pid=1472;cwd=/root\BEG_28
+END_28
+echo BEG_"29"; kairos-agent sysext enable --active qa6406s 2>&1 | tail -n 2; echo END_"29"
+]3008;end=937e56c4-a51e-4fba-a2af-7a7b24ff42a7;exit=success\]3008;start=b6bfaa90-aac5-458a-bd12-0ca1443f6b84;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=680019d9-2947-4039-a07a-320661270ac0;pid=1472;cwd=/root\[root@kairos-76b0 ~]# <le --active qa6406s 2>&1 | tail -n 2; echo END_"29"
+]3008;start=0e52c63f-9210-4ed4-acfb-dc0cde6ac57e;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=680019d9-2947-4039-a07a-320661270ac0;pid=1472;cwd=/root\BEG_29
+[90m2026-12-23T09:38:23Z[0m [32mINF[0m [1mBoot in uki mode[0m [36mresult=[0mfalse
+[90m2026-12-23T09:38:23Z[0m [32mINF[0m [1mExtension qa6406s.sysext.raw enabled in active[0m
+END_29
+echo BEG_"30"; kairos-agent sysext enable --active qa6406u 2>&1 | tail -n 2; echo END_"30"
+]3008;end=0e52c63f-9210-4ed4-acfb-dc0cde6ac57e;exit=success\]3008;start=b6bfaa90-aac5-458a-bd12-0ca1443f6b84;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=680019d9-2947-4039-a07a-320661270ac0;pid=1472;cwd=/root\[root@kairos-76b0 ~]# <le --active qa6406u 2>&1 | tail -n 2; echo END_"30"
+]3008;start=61f8e75c-98a4-4b22-9da9-9a5c791de092;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=680019d9-2947-4039-a07a-320661270ac0;pid=1472;cwd=/root\BEG_30
+[90m2026-12-23T09:38:23Z[0m [32mINF[0m [1mBoot in uki mode[0m [36mresult=[0mfalse
+[90m2026-12-23T09:38:23Z[0m [32mINF[0m [1mExtension qa6406u.sysext.raw enabled in active[0m
+END_30
+]3008;end=61f8e75c-98a4-4b22-9da9-9a5c791de092;exit=success\echo BEG_"31"; (grub2-editenv /oem/grubenv set extra_cmdline='rd.immucore.debug' || grub-editenv /oem/grubenv set extra_cmdline='rd.immucore.debug') 2>&1; echo END_"31"
+]3008;start=b6bfaa90-aac5-458a-bd12-0ca1443f6b84;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=680019d9-2947-4039-a07a-320661270ac0;pid=1472;cwd=/root\[root@kairos-76b0 ~]# <ra_cmdline='rd.immucore.debug') 2>&1; echo END_"31"
+]3008;start=d8c3919f-c4ea-4711-8a44-2de7fc514696;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=680019d9-2947-4039-a07a-320661270ac0;pid=1472;cwd=/root\BEG_31
+END_31
+]3008;end=d8c3919f-c4ea-4711-8a44-2de7fc514696;exit=success\]3008;start=b6bfaa90-aac5-458a-bd12-0ca1443f6b84;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=680019d9-2947-4039-a07a-320661270ac0;pid=1472;cwd=/root\[root@kairos-76b0[[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;start=7a9380032c4e4074bf1e6eb9ed5c4a33;user=root;hostname=kairos-76b0;machineid=76b034ae603d4d26a3bdbf02b256f006;bootid=6511949cf10f4383b1f89543a42d537e;pid=1379;pidfdid=4752;comm=(agetty);servicename=serial-getty@ttyS0.service;invocationid=a3df31aa587e4c4eb41234ffbc7001c2;type=service\P+q6E616D65\
+kairos-76b0 login: kairos
+Password: 
+]3008;start=6784d7795c654e569d174fc7c112d726;user=root;hostname=kairos-76b0;machineid=76b034ae603d4d26a3bdbf02b256f006;bootid=6511949cf10f4383b1f89543a42d537e;pid=1379;pidfdid=4752;comm=login;targetuser=kairos;sessionid=1;type=session\Welcome to Kairos!
+
+Refer to https://kairos.io for documentation.
+]3008;start=c155eab6cadc4e31853a0a126358e6b9;user=root;hostname=kairos-76b0;machineid=76b034ae603d4d26a3bdbf02b256f006;bootid=6511949cf10f4383b1f89543a42d537e;pid=1379;pidfdid=4752;comm=login;targetuser=kairos;sessionid=1;type=session\]3008;start=47719a9b-2b32-4c0c-92a5-c4fef905a9c6;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=kairos;hostname=kairos-76b0;bootid=6511949c-f10f-4383-b1f8-9543a42d537e;pid=1486;cwd=/home/kairos\[kairos@kairos-76b0 ~]$ sudo -i
+]3008;start=4823b51b-beaa-4f95-a341-cb1218081fbf;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=kairos;hostname=kairos-76b0;bootid=6511949c-f10f-4383-b1f8-9543a42d537e;pid=1486;cwd=/home/kairos\]3008;start=0718e011-17b4-4db4-b192-941d4fd45ea1;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=6511949c-f10f-4383-b1f8-9543a42d537e;pid=1497;cwd=/root\[root@kairos-76b0 ~]# <TERM=dumb SYSTEMD_COLORS=0 SYSTEMD_PAGER= PAGER=cat
+]3008;start=e2cb80b7-6a0e-44a1-a0e4-96d9b46a43d7;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=6511949c-f10f-4383-b1f8-9543a42d537e;pid=1497;cwd=/root\]3008;end=e2cb80b7-6a0e-44a1-a0e4-96d9b46a43d7;exit=success\]3008;start=0718e011-17b4-4db4-b192-941d4fd45ea1;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=6511949c-f10f-4383-b1f8-9543a42d537e;pid=1497;cwd=/root\[root@kairos-76b0 ~]# <efi >/dev/null 2>&1 && echo efi-boot; echo END_"32"
+]3008;start=b1ad5e08-99d9-429d-817b-070d6e403e48;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=6511949c-f10f-4383-b1f8-9543a42d537e;pid=1497;cwd=/root\BEG_32
+console=ttyS0
+console=tty1
+rd.cos.oemlabel=COS_OEM
+rd.cos.oemtimeout=10
+cos-img/filename=/cOS/active.img
+rd.immucore.debug
+efi-boot
+END_32
+echo BEG_"33"; grep -E '^(NAME|VERSION_ID|PRETTY_NAME)=' /etc/os-release; systemctl --version | head -2; immucore version 2>&1; kairos-agent version 2>&1 | head -2; echo END_"33"
+]3008;end=b1ad5e08-99d9-429d-817b-070d6e403e48;exit=success\]3008;start=0718e011-17b4-4db4-b192-941d4fd45ea1;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=6511949c-f10f-4383-b1f8-9543a42d537e;pid=1497;cwd=/root\[root@kairos-76b0 ~]# < kairos-agent version 2>&1 | head -2; echo END_"33"
+]3008;start=12dab2b6-b297-41ff-8165-30053cc02d21;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=6511949c-f10f-4383-b1f8-9543a42d537e;pid=1497;cwd=/root\BEG_33
+NAME="Hadron Linux"
+PRETTY_NAME="Hadron Linux"
+VERSION_ID="v0.7.1"
+systemd 262 (262.2)
++PAM -AUDIT -SELINUX -APPARMOR +IMA +IPE +SMACK +SECCOMP -GNUTLS +OPENSSL +ACL +BLKID -CURL -ELFUTILS -FIDO2 -IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK -PCRE2 -PWQUALITY -P11KIT -QRENCODE +TPM2 -BZIP2 +LZ4 +XZ +ZLIB +ZSTD -BPF_FRAMEWORK -BTF -XKBCOMMON -UTMP -LIBARCHIVE
+kairos v4.7.4-dev.1+g5d5f67c18
+kairos v4.7.4-dev.1+g5d5f67c18
+END_33
+]3008;end=12dab2b6-b297-41ff-8165-30053cc02d21;exit=success\]3008;start=0718e011-17b4-4db4-b192-941d4fd45ea1;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=6511949c-f10f-4383-b1f8-9543a42d537e;pid=1497;cwd=/root\[root@kairos-76b0 ~]# <; lsmod | grep -E 'dm_verity|dm_mod'; echo END_"34"
+]3008;start=9aa79df3-b632-419e-9caf-0ca0ce9f3c60;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=6511949c-f10f-4383-b1f8-9543a42d537e;pid=1497;cwd=/root\BEG_34
+require_signatures=N
+dm_verity              61440  2
+reed_solomon           20480  1 dm_verity
+END_34
+]3008;end=9aa79df3-b632-419e-9caf-0ca0ce9f3c60;exit=success\]3008;start=0718e011-17b4-4db4-b192-941d4fd45ea1;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=6511949c-f10f-4383-b1f8-9543a42d537e;pid=1497;cwd=/root\[root@kairos-76b0 ~]# <ssing stage|Skip |^ <' | cut -c1-300; echo END_"35"
+]3008;start=6912625a-d9ce-4755-a029-3408404597fc;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=6511949c-f10f-4383-b1f8-9543a42d537e;pid=1497;cwd=/root\BEG_35
+2026-12-23T09:38:59Z DBG Write-protected media layout not enabled on the cmdline; not probing
+2026-12-23T09:38:59Z DBG extractEncryptOnBootPolicy: enabled=false partitions=[]
+2026-12-23T09:38:59Z DBG kcrypt.encrypt_on_boot not enabled; encrypt-pending is a no-op
+    "PERSISTENT_STATE_PATHS": "/etc/cni /etc/init.d /etc/iscsi /etc/k0s /etc/kubernetes /etc/modprobe.d /etc/pki/ca-trust/source/anchors /etc/pki/trust/anchors /etc/pwx /etc/rancher /etc/runlevels /etc/ssh /etc/ssl/certs /etc/ssl/private /etc/sysconfig /etc/systemd /etc/zfs /home /opt /root /var/cor
+2026-12-23T09:39:01Z DBG Mounting binds mounts=["/etc/cni","/etc/init.d","/etc/iscsi","/etc/k0s","/etc/kubernetes","/etc/modprobe.d","/etc/pki/ca-trust/source/anchors","/etc/pki/trust/anchors","/etc/pwx","/etc/rancher","/etc/runlevels","/etc/ssh","/etc/ssl/certs","/etc/ssl/private","/etc/sysconfig",
+2026-12-23T09:39:03Z DBG Bind mount start what=/var/lib/extensions
+2026-12-23T09:39:03Z DBG Bind mount what=/sysroot/usr/local/.state/var-lib-extensions.bind where=/sysroot/var/lib/extensions
+2026-12-23T09:39:03Z DBG Cleaning for sysroot new=/var/lib/extensions old=/var/lib/extensions
+2026-12-23T09:39:03Z DBG Cleaning for sysroot new=/usr/local/.state/var-lib-extensions.bind old=/sysroot/usr/local/.state/var-lib-extensions.bind
+2026-12-23T09:39:03Z DBG mount ready options=["bind"] type=overlay what=/sysroot/usr/local/.state/var-lib-extensions.bind where=/sysroot/var/lib/extensions
+2026-12-23T09:39:03Z DBG Bind mount end what=/var/lib/extensions
+2026-12-23T09:39:03Z DBG Adding line to fstab what="/usr/local/.state/var-lib-extensions.bind /var/lib/extensions overlay bind 0 0"
+2026-12-23T09:39:03Z DBG Enabling system extensions
+2026-12-23T09:39:03Z DBG Enabled sysext what=qa6406s.sysext.raw
+2026-12-23T09:39:03Z DBG Enabled sysext what=qa6406u.sysext.raw
+2026-12-23T09:39:03Z DBG Enabling config extensions
+2026-12-23T09:39:06Z DBG Generating op for stage 'Profile extensions.Set KUBECONFIG to access k9s and kubectl'
+2026-12-23T09:39:06Z DBG Generating op for stage 'sysext and confext configuration.systemd-sysext/confext uki config'
+2026-12-23T09:39:06Z DBG Generating op for stage 'sysext and confext configuration.systemd-sysext/confext config'
+2026-12-23T09:39:06Z DBG Generating op for stage 'sysext and confext configuration.systemd-sysext set hierarchy system-wide'
+2026-12-23T09:39:06Z DBG Generating op for stage 'sysext and confext configuration.systemd-sysext initramfs settings'
+2026-12-23T09:39:06Z DBG Generating op for stage 'sysext and confext configuration.systemd-confext initramfs settings'
+2026-12-23T09:39:06Z DBG Executing stage 'Profile extensions.Set KUBECONFIG to access k9s and kubectl'
+2026-12-23T09:39:06Z DBG Reading '/system/oem/99_sysext.yaml'
+2026-12-23T09:39:06Z DBG Executing stage 'sysext and confext configuration.systemd-sysext/confext uki config'
+2026-12-23T09:39:06Z DBG Reading '/system/oem/99_sysext.yaml'
+2026-12-23T09:39:06Z DBG Executing stage 'sysext and confext configuration.systemd-sysext/confext config'
+      Path: "/etc/systemd/system/systemd-sysext.service.d/kairos.conf",
+      Content: "[Service]\n# Make it timeout early to avoid blocking boot if keys are not in there to unlock sysext\nTimeoutStartSec=10\n# override exec and reload to set the image policy\nExecStart=\nExecStart=systemd-sysext refresh --image-policy=\"root=verity+absent:usr=verity+absent\"\nExecReloa
+      Content: "[Service]\n# Make it timeout early to avoid blocking boot if keys are not in there to unlock sysext\nTimeoutStartSec=10\n# override exec and reload to set the image policy\nExecStart=\nExecStart=systemd-confext refresh --image-policy=\"root=verity+absent:usr=verity+absent\"\nExecRelo
+  Name: "systemd-sysext/confext config",
+2026-12-23T09:39:06Z DBG Creating file /etc/systemd/system/systemd-sysext.service.d/kairos.conf
+2026-12-23T09:39:06Z DBG Reading '/system/oem/99_sysext.yaml'
+2026-12-23T09:39:06Z DBG Executing stage 'sysext and confext configuration.systemd-sysext set hierarchy system-wide'
+      Path: "/etc/profile.d/systemd-sysext.sh",
+      Content: "# Same list as the service drop-ins above, so that an interactive\n# `systemd-sysext status` reports on the hierarchies the boot\n# actually merged. /usr/local is deliberately absent: it is the\n# persistent partition mount and must stay writable.\nexport SYSTEMD_SYSEXT_HIERARCHIES=\
+  Name: "systemd-sysext set hierarchy system-wide",
+2026-12-23T09:39:06Z DBG Creating file /etc/profile.d/systemd-sysext.sh
+2026-12-23T09:39:06Z DBG Reading '/system/oem/99_sysext.yaml'
+2026-12-23T09:39:06Z DBG Executing stage 'sysext and confext configuration.systemd-sysext initramfs settings'
+  If: "[ -e /usr/lib/systemd/system/systemd-sysext.service ] || [ -e /lib/systemd/system/systemd-sysext.service ]",
+  Name: "systemd-sysext initramfs settings",
+      "systemd-sysext",
+2026-12-23T09:39:06Z DBG Reading '/system/oem/99_sysext.yaml'
+2026-12-23T09:39:06Z DBG Executing stage 'sysext and confext configuration.systemd-confext initramfs settings'
+9. <enable-sysext-confext> 30ms (ok)
+2026-12-23T09:39:06Z INF Boot timeline step duration=29.712959 rank=9 step=enable-sysext-confext
+END_35
+]3008;end=6912625a-d9ce-4755-a029-3408404597fc;exit=success\]3008;start=0718e011-17b4-4db4-b192-941d4fd45ea1;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=6511949c-f10f-4383-b1f8-9543a42d537e;pid=1497;cwd=/root\[root@kairos-76b0 ~]# <BEG_"36"; systemd-sysext status 2>&1; echo END_"36"
+]3008;start=da6fa46a-b351-4986-aa5d-6527c1689116;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=6511949c-f10f-4383-b1f8-9543a42d537e;pid=1497;cwd=/root\BEG_36
+HIERARCHY  EXTENSIONS SINCE
+/usr/bin   qa6406s    Wed 2026-12-23 09:39:07 UTC
+           qa6406u    
+/usr/lib   qa6406s    Wed 2026-12-23 09:39:07 UTC
+           qa6406u    
+/usr/sbin  -          -
+/usr/share -          -
+/usr/src   -          -
+END_36
+]3008;end=da6fa46a-b351-4986-aa5d-6527c1689116;exit=success\echo BEG_"37"; systemctl is-active systemd-sysext 2>&1; journalctl -u systemd-sysext --no-pager -o short-precise 2>&1 | cut -c1-300 | tail -n 25; echo END_"37"
+]3008;start=0718e011-17b4-4db4-b192-941d4fd45ea1;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=6511949c-f10f-4383-b1f8-9543a42d537e;pid=1497;cwd=/root\[root@kairos-76b0 ~]# <cise 2>&1 | cut -c1-300 | tail -n 25; echo END_"37"
+]3008;start=9d223deb-b521-4624-a56a-10b7329a1314;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=6511949c-f10f-4383-b1f8-9543a42d537e;pid=1497;cwd=/root\BEG_37
+active
+Dec 23 09:37:22.229276 kairos-76b0 systemd[1]: Merge System Extension Images into /usr/ and /opt/ skipped, no trigger condition checks were met.
+-- Boot 680019d929474039a07a320661270ac0 --
+Dec 23 09:38:13.741658 kairos-76b0 systemd[1]: Starting Merge System Extension Images into /usr/ and /opt/...
+Dec 23 09:38:13.758594 kairos-76b0 systemd-sysext[1256]: device-mapper: reload ioctl on loop1p1-20-verity (252:0) failed: Required key not available
+Dec 23 09:38:13.836929 kairos-76b0 (sd-merge)[1279]: Using extensions 'qa6406s.sysext.raw'.
+Dec 23 09:38:13.839554 kairos-76b0 (sd-merge)[1279]: Merged extensions into '/usr/bin'.
+Dec 23 09:38:13.839621 kairos-76b0 (sd-merge)[1279]: Merged extensions into '/usr/lib'.
+Dec 23 09:38:13.841227 kairos-76b0 systemd[1]: Finished Merge System Extension Images into /usr/ and /opt/.
+Dec 23 09:38:24.171408 kairos-76b0 systemd[1]: Stopping Merge System Extension Images into /usr/ and /opt/...
+-- Boot 6511949cf10f4383b1f89543a42d537e --
+Dec 23 09:39:07.162957 kairos-76b0 systemd[1]: Starting Merge System Extension Images into /usr/ and /opt/...
+Dec 23 09:39:07.184125 kairos-76b0 systemd-sysext[1268]: device-mapper: reload ioctl on loop1p1-20-verity (252:0) failed: Required key not available
+Dec 23 09:39:07.350125 kairos-76b0 (sd-merge)[1297]: Using extensions 'qa6406s.sysext.raw', 'qa6406u.sysext.raw'.
+Dec 23 09:39:07.352553 kairos-76b0 (sd-merge)[1297]: Merged extensions into '/usr/bin'.
+Dec 23 09:39:07.352580 kairos-76b0 (sd-merge)[1297]: Merged extensions into '/usr/lib'.
+Dec 23 09:39:07.354928 kairos-76b0 systemd[1]: Finished Merge System Extension Images into /usr/ and /opt/.
+END_37
+]3008;end=9d223deb-b521-4624-a56a-10b7329a1314;exit=success\]3008;start=0718e011-17b4-4db4-b192-941d4fd45ea1;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=6511949c-f10f-4383-b1f8-9543a42d537e;pid=1497;cwd=/root\[root@kairos-76b0 ~]# <>&1 || ls /dev/mapper) | cut -c1-200; echo END_"38"
+]3008;start=d12f4184-fa46-4960-988e-0212ec5e5c2d;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=6511949c-f10f-4383-b1f8-9543a42d537e;pid=1497;cwd=/root\BEG_38
+-rw-r----- 1 root root 1093632 Dec 23 09:37 /var/lib/kairos/extensions/qa6406s.sysext.raw
+-rw-r----- 1 root root 1077248 Dec 23 09:37 /var/lib/kairos/extensions/qa6406u.sysext.raw
+
+/run/extensions:
+total 0
+lrwxrwxrwx 1 root root 52 Dec 23 09:39 qa6406s.sysext.raw -> /var/lib/kairos/extensions/active/qa6406s.sysext.raw
+lrwxrwxrwx 1 root root 52 Dec 23 09:39 qa6406u.sysext.raw -> /var/lib/kairos/extensions/active/qa6406u.sysext.raw
+
+/var/lib/kairos/extensions/active:
+total 0
+lrwxrwxrwx 1 root root 21 Dec 23 09:38 qa6406s.sysext.raw -> ../qa6406s.sysext.raw
+lrwxrwxrwx 1 root root 21 Dec 23 09:38 qa6406u.sysext.raw -> ../qa6406u.sysext.raw
+
+/var/lib/kairos/extensions/common:
+total 0
+
+/var/lib/kairos/extensions/passive:
+total 0
+
+/var/lib/kairos/extensions/recovery:
+total 0
+loop1p1-29-verity: 0 8 verity 1 259:0 259:1 4096 4096 1 1 sha256 c5025321d5045b15374a92bec6200b3dda068d86e56913f851464bf479669f4e f86e5fc8e9685c5bdca3d4f2932017738ea78c546ffd8f6df32f1f3bf785d46d
+loop2p1-32-verity: 0 8 verity 1 259:3 259:4 4096 4096 1 1 sha256 05fceda8213ff80a97fe61ff2a337b955ceb9f8d81d28c4d43803c1e514eaf09 f86e5fc8e9685c5bdca3d4f2932017738ea78c546ffd8f6df32f1f3bf785d46d
+END_38
+]3008;end=d12f4184-fa46-4960-988e-0212ec5e5c2d;exit=success\]3008;start=0718e011-17b4-4db4-b192-941d4fd45ea1;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=6511949c-f10f-4383-b1f8-9543a42d537e;pid=1497;cwd=/root\[root@kairos-76b0 ~]# <e-mapper' | cut -c1-250 | head -n 15; echo END_"39"
+]3008;start=3b206753-9c2f-4416-bf47-3afc8493261c;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=6511949c-f10f-4383-b1f8-9543a42d537e;pid=1497;cwd=/root\BEG_39
+Dec 23 09:38:58 localhost kernel: device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
+Dec 23 09:38:58 localhost kernel: device-mapper: uevent: version 1.0.3
+Dec 23 09:38:58 localhost kernel: device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+Dec 23 09:38:58 localhost kernel: Btrfs loaded, zoned=yes, fsverity=yes
+Dec 23 09:38:58 localhost systemd[1]: Reached target Local Verity Protected Volumes.
+Dec 23 09:38:58 localhost systemd[1]: Starting Device-Mapper Multipath Device Controller...
+Dec 23 09:38:58 localhost systemd[1]: Started Device-Mapper Multipath Device Controller.
+Dec 23 09:39:06 kairos-76b0 systemd[1]: Reached target Local Verity Protected Volumes.
+Dec 23 09:39:06 kairos-76b0 systemd[1]: Starting Device-Mapper Multipath Device Controller...
+Dec 23 09:39:07 kairos-76b0 kernel: device-mapper: table: 252:0: verity: Root hash verification failed (-ENOKEY)
+Dec 23 09:39:07 kairos-76b0 kernel: device-mapper: ioctl: error adding target to table
+END_39
+]3008;end=3b206753-9c2f-4416-bf47-3afc8493261c;exit=success\]3008;start=0718e011-17b4-4db4-b192-941d4fd45ea1;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=6511949c-f10f-4383-b1f8-9543a42d537e;pid=1497;cwd=/root\[root@kairos-76b0 ~]# echo BEG_"40"; hello-qa6406s.sh 2>&1; echo END_"40"
+]3008;start=6f3a1e9d-7a06-473a-b43e-d314f170394f;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=6511949c-f10f-4383-b1f8-9543a42d537e;pid=1497;cwd=/root\BEG_40
+Hello qa6406s
+END_40
+]3008;end=6f3a1e9d-7a06-473a-b43e-d314f170394f;exit=success\]3008;start=0718e011-17b4-4db4-b192-941d4fd45ea1;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=6511949c-f10f-4383-b1f8-9543a42d537e;pid=1497;cwd=/root\[root@kairos-76b0 ~]# echo BEG_"41"; hello-qa6406u.sh 2>&1; echo END_"41"
+]3008;start=03b624e7-ce21-49d6-a912-97d6489914dd;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=6511949c-f10f-4383-b1f8-9543a42d537e;pid=1497;cwd=/root\BEG_41
+Hello qa6406u
+END_41
+]3008;end=03b624e7-ce21-49d6-a912-97d6489914dd;exit=success\]3008;start=0718e011-17b4-4db4-b192-941d4fd45ea1;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=6511949c-f10f-4383-b1f8-9543a42d537e;pid=1497;cwd=/root\[root@kairos-76b0 ~]# </var/lib/kairos/extensions/passive/*; echo END_"42"
+]3008;start=7302608a-0fc5-4d8f-a936-a2e2e46482ee;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=6511949c-f10f-4383-b1f8-9543a42d537e;pid=1497;cwd=/root\BEG_42
+END_42
+]3008;end=7302608a-0fc5-4d8f-a936-a2e2e46482ee;exit=success\]3008;start=0718e011-17b4-4db4-b192-941d4fd45ea1;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=6511949c-f10f-4383-b1f8-9543a42d537e;pid=1497;cwd=/root\[root@kairos-76b0 ~]# <le --active qa6406u 2>&1 | tail -n 2; echo END_"43"
+]3008;start=25c337ed-36e5-4830-888f-093994cab03a;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=6511949c-f10f-4383-b1f8-9543a42d537e;pid=1497;cwd=/root\BEG_43
+[90m2026-12-23T09:39:16Z[0m [32mINF[0m [1mBoot in uki mode[0m [36mresult=[0mfalse
+[90m2026-12-23T09:39:16Z[0m [32mINF[0m [1mExtension qa6406u.sysext.raw enabled in active[0m
+END_43
+]3008;end=25c337ed-36e5-4830-888f-093994cab03a;exit=success\]3008;start=0718e011-17b4-4db4-b192-941d4fd45ea1;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=6511949c-f10f-4383-b1f8-9543a42d537e;pid=1497;cwd=/root\[root@kairos-76b0 ~]# <ra_cmdline='rd.immucore.debug') 2>&1; echo END_"44"
+]3008;start=5adf699a-d800-4a2e-92f7-1600a1d578d9;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=6511949c-f10f-4383-b1f8-9543a42d537e;pid=1497;cwd=/root\BEG_44
+END_44
+sync; reboot
+]3008;end=5adf699a-d800-4a2e-92f7-1600a1d578d9;exit=success\]3008;start=0718e011-17b4-4db4-b192-941d4fd45ea1;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=6511949c-f10f-4383-b1f8-9543a42d537e;pid=1497;cwd=/root\[ro[2[2J[001;001H[=3h[2J[001;001H[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;start=f8ee36f10805449eb895a623f1afc15e;user=root;hostname=kairos-76b0;machineid=76b034ae603d4d26a3bdbf02b256f006;bootid=dbb88ca1924246fc94e3fe640e9bdab6;pid=1350;pidfdid=631;comm=(agetty);servicename=serial-getty@ttyS0.service;invocationid=de4249c9a27b4b8388ef97ff890b5149;type=service\P+q6E616D65\
+kairos-76b0 login: kairos
+Password: 
+]3008;start=11033eb189ca43b6af670ae1ac1cfffb;user=root;hostname=kairos-76b0;machineid=76b034ae603d4d26a3bdbf02b256f006;bootid=dbb88ca1924246fc94e3fe640e9bdab6;pid=1350;pidfdid=631;comm=login;targetuser=kairos;sessionid=1;type=session\Welcome to Kairos!
+
+Refer to https://kairos.io for documentation.
+]3008;start=bf77a9ba403f4b24a97ac1514104cbe1;user=root;hostname=kairos-76b0;machineid=76b034ae603d4d26a3bdbf02b256f006;bootid=dbb88ca1924246fc94e3fe640e9bdab6;pid=1350;pidfdid=631;comm=login;targetuser=kairos;sessionid=1;type=session\]3008;start=8185632e-76ce-49a1-a2cd-2b2959c5fff9;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=kairos;hostname=kairos-76b0;bootid=dbb88ca1-9242-46fc-94e3-fe640e9bdab6;pid=1455;cwd=/home/kairos\[kairos@kairos-76b0 ~]$ sudo -i
+]3008;start=57295f7c-e410-4301-a921-24756ff02f8d;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=kairos;hostname=kairos-76b0;bootid=dbb88ca1-9242-46fc-94e3-fe640e9bdab6;pid=1455;cwd=/home/kairos\]3008;start=6c1c2894-d9e7-4c1d-91eb-0436736eec55;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=dbb88ca1-9242-46fc-94e3-fe640e9bdab6;pid=1466;cwd=/root\[root@kairos-76b0 ~]# <TERM=dumb SYSTEMD_COLORS=0 SYSTEMD_PAGER= PAGER=cat
+]3008;start=f60153bc-d2bb-452b-bfd1-8e00b7a4287a;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=dbb88ca1-9242-46fc-94e3-fe640e9bdab6;pid=1466;cwd=/root\]3008;end=f60153bc-d2bb-452b-bfd1-8e00b7a4287a;exit=success\]3008;start=6c1c2894-d9e7-4c1d-91eb-0436736eec55;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=dbb88ca1-9242-46fc-94e3-fe640e9bdab6;pid=1466;cwd=/root\[root@kairos-76b0 ~]# <efi >/dev/null 2>&1 && echo efi-boot; echo END_"45"
+]3008;start=4e038d97-ba96-4ad4-b3a1-a89d9a824ff1;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=dbb88ca1-9242-46fc-94e3-fe640e9bdab6;pid=1466;cwd=/root\BEG_45
+console=ttyS0
+console=tty1
+rd.cos.oemlabel=COS_OEM
+rd.cos.oemtimeout=10
+cos-img/filename=/cOS/active.img
+rd.immucore.debug
+efi-boot
+END_45
+]3008;end=4e038d97-ba96-4ad4-b3a1-a89d9a824ff1;exit=success\]3008;start=6c1c2894-d9e7-4c1d-91eb-0436736eec55;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=dbb88ca1-9242-46fc-94e3-fe640e9bdab6;pid=1466;cwd=/root\[root@kairos-76b0 ~]# < kairos-agent version 2>&1 | head -2; echo END_"46"
+]3008;start=113adf10-3912-456d-bea4-d84a0377c1a8;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=dbb88ca1-9242-46fc-94e3-fe640e9bdab6;pid=1466;cwd=/root\BEG_46
+NAME="Hadron Linux"
+PRETTY_NAME="Hadron Linux"
+VERSION_ID="v0.7.1"
+systemd 262 (262.2)
++PAM -AUDIT -SELINUX -APPARMOR +IMA +IPE +SMACK +SECCOMP -GNUTLS +OPENSSL +ACL +BLKID -CURL -ELFUTILS -FIDO2 -IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK -PCRE2 -PWQUALITY -P11KIT -QRENCODE +TPM2 -BZIP2 +LZ4 +XZ +ZLIB +ZSTD -BPF_FRAMEWORK -BTF -XKBCOMMON -UTMP -LIBARCHIVE
+kairos v4.7.4-dev.1+g5d5f67c18
+kairos v4.7.4-dev.1+g5d5f67c18
+END_46
+]3008;end=113adf10-3912-456d-bea4-d84a0377c1a8;exit=success\echo BEG_"47"; echo require_signatures=$(cat /sys/module/dm_verity/parameters/require_signatures 2>&1); lsmod | grep -E 'dm_verity|dm_mod'; echo END_"47"
+]3008;start=6c1c2894-d9e7-4c1d-91eb-0436736eec55;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=dbb88ca1-9242-46fc-94e3-fe640e9bdab6;pid=1466;cwd=/root\[root@kairos-76b0 ~]# <; lsmod | grep -E 'dm_verity|dm_mod'; echo END_"47"
+]3008;start=761bfc92-1ac6-440b-9d90-0608588aacce;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=dbb88ca1-9242-46fc-94e3-fe640e9bdab6;pid=1466;cwd=/root\BEG_47
+require_signatures=N
+dm_verity              61440  1
+reed_solomon           20480  1 dm_verity
+END_47
+]3008;end=761bfc92-1ac6-440b-9d90-0608588aacce;exit=success\]3008;start=6c1c2894-d9e7-4c1d-91eb-0436736eec55;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=dbb88ca1-9242-46fc-94e3-fe640e9bdab6;pid=1466;cwd=/root\[root@kairos-76b0 ~]# <ssing stage|Skip |^ <' | cut -c1-300; echo END_"48"
+]3008;start=0fdcaaec-2128-4650-8f7d-2e59d7bfa028;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=dbb88ca1-9242-46fc-94e3-fe640e9bdab6;pid=1466;cwd=/root\BEG_48
+2026-12-23T09:39:54Z DBG Write-protected media layout not enabled on the cmdline; not probing
+2026-12-23T09:39:54Z DBG extractEncryptOnBootPolicy: enabled=false partitions=[]
+2026-12-23T09:39:54Z DBG kcrypt.encrypt_on_boot not enabled; encrypt-pending is a no-op
+    "PERSISTENT_STATE_PATHS": "/etc/cni /etc/init.d /etc/iscsi /etc/k0s /etc/kubernetes /etc/modprobe.d /etc/pki/ca-trust/source/anchors /etc/pki/trust/anchors /etc/pwx /etc/rancher /etc/runlevels /etc/ssh /etc/ssl/certs /etc/ssl/private /etc/sysconfig /etc/systemd /etc/zfs /home /opt /root /var/cor
+2026-12-23T09:39:56Z DBG Mounting binds mounts=["/etc/cni","/etc/init.d","/etc/iscsi","/etc/k0s","/etc/kubernetes","/etc/modprobe.d","/etc/pki/ca-trust/source/anchors","/etc/pki/trust/anchors","/etc/pwx","/etc/rancher","/etc/runlevels","/etc/ssh","/etc/ssl/certs","/etc/ssl/private","/etc/sysconfig",
+2026-12-23T09:39:58Z DBG Bind mount start what=/var/lib/extensions
+2026-12-23T09:39:58Z DBG Bind mount what=/sysroot/usr/local/.state/var-lib-extensions.bind where=/sysroot/var/lib/extensions
+2026-12-23T09:39:58Z DBG Cleaning for sysroot new=/var/lib/extensions old=/var/lib/extensions
+2026-12-23T09:39:58Z DBG Cleaning for sysroot new=/usr/local/.state/var-lib-extensions.bind old=/sysroot/usr/local/.state/var-lib-extensions.bind
+2026-12-23T09:39:58Z DBG mount ready options=["bind"] type=overlay what=/sysroot/usr/local/.state/var-lib-extensions.bind where=/sysroot/var/lib/extensions
+2026-12-23T09:39:58Z DBG Bind mount end what=/var/lib/extensions
+2026-12-23T09:39:58Z DBG Adding line to fstab what="/usr/local/.state/var-lib-extensions.bind /var/lib/extensions overlay bind 0 0"
+2026-12-23T09:39:58Z DBG Enabling system extensions
+2026-12-23T09:39:58Z DBG Enabled sysext what=qa6406u.sysext.raw
+2026-12-23T09:39:58Z DBG Enabling config extensions
+2026-12-23T09:40:01Z DBG Generating op for stage 'Profile extensions.Set KUBECONFIG to access k9s and kubectl'
+2026-12-23T09:40:01Z DBG Generating op for stage 'sysext and confext configuration.systemd-sysext/confext uki config'
+2026-12-23T09:40:01Z DBG Generating op for stage 'sysext and confext configuration.systemd-sysext/confext config'
+2026-12-23T09:40:01Z DBG Generating op for stage 'sysext and confext configuration.systemd-sysext set hierarchy system-wide'
+2026-12-23T09:40:01Z DBG Generating op for stage 'sysext and confext configuration.systemd-sysext initramfs settings'
+2026-12-23T09:40:01Z DBG Generating op for stage 'sysext and confext configuration.systemd-confext initramfs settings'
+2026-12-23T09:40:01Z DBG Executing stage 'Profile extensions.Set KUBECONFIG to access k9s and kubectl'
+2026-12-23T09:40:01Z DBG Reading '/system/oem/99_sysext.yaml'
+2026-12-23T09:40:01Z DBG Executing stage 'sysext and confext configuration.systemd-sysext/confext uki config'
+2026-12-23T09:40:01Z DBG Reading '/system/oem/99_sysext.yaml'
+2026-12-23T09:40:01Z DBG Executing stage 'sysext and confext configuration.systemd-sysext/confext config'
+      Path: "/etc/systemd/system/systemd-sysext.service.d/kairos.conf",
+      Content: "[Service]\n# Make it timeout early to avoid blocking boot if keys are not in there to unlock sysext\nTimeoutStartSec=10\n# override exec and reload to set the image policy\nExecStart=\nExecStart=systemd-sysext refresh --image-policy=\"root=verity+absent:usr=verity+absent\"\nExecReloa
+      Content: "[Service]\n# Make it timeout early to avoid blocking boot if keys are not in there to unlock sysext\nTimeoutStartSec=10\n# override exec and reload to set the image policy\nExecStart=\nExecStart=systemd-confext refresh --image-policy=\"root=verity+absent:usr=verity+absent\"\nExecRelo
+  Name: "systemd-sysext/confext config",
+2026-12-23T09:40:01Z DBG Creating file /etc/systemd/system/systemd-sysext.service.d/kairos.conf
+2026-12-23T09:40:01Z DBG Reading '/system/oem/99_sysext.yaml'
+2026-12-23T09:40:01Z DBG Executing stage 'sysext and confext configuration.systemd-sysext set hierarchy system-wide'
+      Path: "/etc/profile.d/systemd-sysext.sh",
+      Content: "# Same list as the service drop-ins above, so that an interactive\n# `systemd-sysext status` reports on the hierarchies the boot\n# actually merged. /usr/local is deliberately absent: it is the\n# persistent partition mount and must stay writable.\nexport SYSTEMD_SYSEXT_HIERARCHIES=\
+  Name: "systemd-sysext set hierarchy system-wide",
+2026-12-23T09:40:01Z DBG Creating file /etc/profile.d/systemd-sysext.sh
+2026-12-23T09:40:01Z DBG Reading '/system/oem/99_sysext.yaml'
+2026-12-23T09:40:01Z DBG Executing stage 'sysext and confext configuration.systemd-sysext initramfs settings'
+  If: "[ -e /usr/lib/systemd/system/systemd-sysext.service ] || [ -e /lib/systemd/system/systemd-sysext.service ]",
+  Name: "systemd-sysext initramfs settings",
+      "systemd-sysext",
+2026-12-23T09:40:01Z DBG Reading '/system/oem/99_sysext.yaml'
+2026-12-23T09:40:01Z DBG Executing stage 'sysext and confext configuration.systemd-confext initramfs settings'
+10. <enable-sysext-confext> 16ms (ok)
+2026-12-23T09:40:01Z INF Boot timeline step duration=15.730183 rank=10 step=enable-sysext-confext
+END_48
+]3008;end=0fdcaaec-2128-4650-8f7d-2e59d7bfa028;exit=success\]3008;start=6c1c2894-d9e7-4c1d-91eb-0436736eec55;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=dbb88ca1-9242-46fc-94e3-fe640e9bdab6;pid=1466;cwd=/root\[root@kairos-76b0 ~]# <BEG_"49"; systemd-sysext status 2>&1; echo END_"49"
+]3008;start=df63f289-b1a7-4474-a9fd-d1e6d5ceeb22;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=dbb88ca1-9242-46fc-94e3-fe640e9bdab6;pid=1466;cwd=/root\BEG_49
+HIERARCHY  EXTENSIONS SINCE
+/usr/bin   qa6406u    Wed 2026-12-23 09:40:02 UTC
+/usr/lib   qa6406u    Wed 2026-12-23 09:40:02 UTC
+/usr/sbin  -          -
+/usr/share -          -
+/usr/src   -          -
+END_49
+]3008;end=df63f289-b1a7-4474-a9fd-d1e6d5ceeb22;exit=success\]3008;start=6c1c2894-d9e7-4c1d-91eb-0436736eec55;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=dbb88ca1-9242-46fc-94e3-fe640e9bdab6;pid=1466;cwd=/root\[root@kairos-76b0 ~]# <cise 2>&1 | cut -c1-300 | tail -n 25; echo END_"50"
+]3008;start=11a40a58-8dd7-4ab8-bd2a-4d21ffbf9d35;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=dbb88ca1-9242-46fc-94e3-fe640e9bdab6;pid=1466;cwd=/root\BEG_50
+active
+Dec 23 09:37:22.229276 kairos-76b0 systemd[1]: Merge System Extension Images into /usr/ and /opt/ skipped, no trigger condition checks were met.
+-- Boot 680019d929474039a07a320661270ac0 --
+Dec 23 09:38:13.741658 kairos-76b0 systemd[1]: Starting Merge System Extension Images into /usr/ and /opt/...
+Dec 23 09:38:13.758594 kairos-76b0 systemd-sysext[1256]: device-mapper: reload ioctl on loop1p1-20-verity (252:0) failed: Required key not available
+Dec 23 09:38:13.836929 kairos-76b0 (sd-merge)[1279]: Using extensions 'qa6406s.sysext.raw'.
+Dec 23 09:38:13.839554 kairos-76b0 (sd-merge)[1279]: Merged extensions into '/usr/bin'.
+Dec 23 09:38:13.839621 kairos-76b0 (sd-merge)[1279]: Merged extensions into '/usr/lib'.
+Dec 23 09:38:13.841227 kairos-76b0 systemd[1]: Finished Merge System Extension Images into /usr/ and /opt/.
+Dec 23 09:38:24.171408 kairos-76b0 systemd[1]: Stopping Merge System Extension Images into /usr/ and /opt/...
+-- Boot 6511949cf10f4383b1f89543a42d537e --
+Dec 23 09:39:07.162957 kairos-76b0 systemd[1]: Starting Merge System Extension Images into /usr/ and /opt/...
+Dec 23 09:39:07.184125 kairos-76b0 systemd-sysext[1268]: device-mapper: reload ioctl on loop1p1-20-verity (252:0) failed: Required key not available
+Dec 23 09:39:07.350125 kairos-76b0 (sd-merge)[1297]: Using extensions 'qa6406s.sysext.raw', 'qa6406u.sysext.raw'.
+Dec 23 09:39:07.352553 kairos-76b0 (sd-merge)[1297]: Merged extensions into '/usr/bin'.
+Dec 23 09:39:07.352580 kairos-76b0 (sd-merge)[1297]: Merged extensions into '/usr/lib'.
+Dec 23 09:39:07.354928 kairos-76b0 systemd[1]: Finished Merge System Extension Images into /usr/ and /opt/.
+Dec 23 09:39:17.717933 kairos-76b0 systemd[1]: Stopping Merge System Extension Images into /usr/ and /opt/...
+-- Boot dbb88ca1924246fc94e3fe640e9bdab6 --
+Dec 23 09:40:02.096011 kairos-76b0 systemd[1]: Starting Merge System Extension Images into /usr/ and /opt/...
+Dec 23 09:40:02.218689 kairos-76b0 (sd-merge)[1274]: Using extensions 'qa6406u.sysext.raw'.
+Dec 23 09:40:02.221482 kairos-76b0 (sd-merge)[1274]: Merged extensions into '/usr/bin'.
+Dec 23 09:40:02.221559 kairos-76b0 (sd-merge)[1274]: Merged extensions into '/usr/lib'.
+Dec 23 09:40:02.223825 kairos-76b0 systemd[1]: Finished Merge System Extension Images into /usr/ and /opt/.
+END_50
+]3008;end=11a40a58-8dd7-4ab8-bd2a-4d21ffbf9d35;exit=success\echo BEG_"51"; ls -l /run/extensions /var/lib/kairos/extensions/* 2>&1 | cut -c1-200; (dmsetup table 2>&1 || ls /dev/mapper) | cut -c1-200; echo END_"51"
+]3008;start=6c1c2894-d9e7-4c1d-91eb-0436736eec55;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=dbb88ca1-9242-46fc-94e3-fe640e9bdab6;pid=1466;cwd=/root\[root@kairos-76b0 ~]# <>&1 || ls /dev/mapper) | cut -c1-200; echo END_"51"
+]3008;start=18cca63c-d2a5-45b3-8f0b-de4733262990;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=dbb88ca1-9242-46fc-94e3-fe640e9bdab6;pid=1466;cwd=/root\BEG_51
+-rw-r----- 1 root root 1093632 Dec 23 09:37 /var/lib/kairos/extensions/qa6406s.sysext.raw
+-rw-r----- 1 root root 1077248 Dec 23 09:37 /var/lib/kairos/extensions/qa6406u.sysext.raw
+
+/run/extensions:
+total 0
+lrwxrwxrwx 1 root root 52 Dec 23 09:39 qa6406u.sysext.raw -> /var/lib/kairos/extensions/active/qa6406u.sysext.raw
+
+/var/lib/kairos/extensions/active:
+total 0
+lrwxrwxrwx 1 root root 21 Dec 23 09:39 qa6406u.sysext.raw -> ../qa6406u.sysext.raw
+
+/var/lib/kairos/extensions/common:
+total 0
+
+/var/lib/kairos/extensions/passive:
+total 0
+
+/var/lib/kairos/extensions/recovery:
+total 0
+loop1p1-24-verity: 0 8 verity 1 259:0 259:1 4096 4096 1 1 sha256 05fceda8213ff80a97fe61ff2a337b955ceb9f8d81d28c4d43803c1e514eaf09 f86e5fc8e9685c5bdca3d4f2932017738ea78c546ffd8f6df32f1f3bf785d46d
+END_51
+]3008;end=18cca63c-d2a5-45b3-8f0b-de4733262990;exit=success\]3008;start=6c1c2894-d9e7-4c1d-91eb-0436736eec55;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=dbb88ca1-9242-46fc-94e3-fe640e9bdab6;pid=1466;cwd=/root\[root@kairos-76b0 ~]# <e-mapper' | cut -c1-250 | head -n 15; echo END_"52"
+]3008;start=7572c0a0-d8b2-445b-b85c-88907d9f73b6;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=dbb88ca1-9242-46fc-94e3-fe640e9bdab6;pid=1466;cwd=/root\BEG_52
+Dec 23 09:39:53 localhost kernel: device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
+Dec 23 09:39:53 localhost kernel: device-mapper: uevent: version 1.0.3
+Dec 23 09:39:53 localhost kernel: device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+Dec 23 09:39:53 localhost kernel: Btrfs loaded, zoned=yes, fsverity=yes
+Dec 23 09:39:53 localhost systemd[1]: Reached target Local Verity Protected Volumes.
+Dec 23 09:39:53 localhost systemd[1]: Starting Device-Mapper Multipath Device Controller...
+Dec 23 09:39:53 localhost systemd[1]: Started Device-Mapper Multipath Device Controller.
+Dec 23 09:40:01 kairos-76b0 systemd[1]: Reached target Local Verity Protected Volumes.
+Dec 23 09:40:01 kairos-76b0 systemd[1]: Starting Device-Mapper Multipath Device Controller...
+Dec 23 09:40:01 kairos-76b0 systemd[1]: Started Device-Mapper Multipath Device Controller.
+END_52
+]3008;end=7572c0a0-d8b2-445b-b85c-88907d9f73b6;exit=success\]3008;start=6c1c2894-d9e7-4c1d-91eb-0436736eec55;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=dbb88ca1-9242-46fc-94e3-fe640e9bdab6;pid=1466;cwd=/root\[root@kairos-76b0 ~]# echo BEG_"53"; hello-qa6406s.sh 2>&1; echo END_"53"
+]3008;start=10971bd3-2973-4036-9853-b8b9ba921e45;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=dbb88ca1-9242-46fc-94e3-fe640e9bdab6;pid=1466;cwd=/root\BEG_53
+-bash: hello-qa6406s.sh: command not found
+END_53
+]3008;end=10971bd3-2973-4036-9853-b8b9ba921e45;exit=success\echo BEG_"54"; hello-qa6406u.sh 2>&1; echo END_"54"
+]3008;start=6c1c2894-d9e7-4c1d-91eb-0436736eec55;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=dbb88ca1-9242-46fc-94e3-fe640e9bdab6;pid=1466;cwd=/root\[root@kairos-76b0 ~]# echo BEG_"54"; hello-qa6406u.sh 2>&1; echo END_"54"
+]3008;start=752846d4-9d94-46f0-ab6e-324524fcce78;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=dbb88ca1-9242-46fc-94e3-fe640e9bdab6;pid=1466;cwd=/root\BEG_54
+Hello qa6406u
+END_54
+]3008;end=752846d4-9d94-46f0-ab6e-324524fcce78;exit=success\]3008;start=6c1c2894-d9e7-4c1d-91eb-0436736eec55;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=dbb88ca1-9242-46fc-94e3-fe640e9bdab6;pid=1466;cwd=/root\[root@kairos-76b0 ~]# </var/lib/kairos/extensions/passive/*; echo END_"55"
+]3008;start=d9733330-6165-4d3f-b4ba-39610ff8a06d;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=dbb88ca1-9242-46fc-94e3-fe640e9bdab6;pid=1466;cwd=/root\BEG_55
+END_55
+]3008;end=d9733330-6165-4d3f-b4ba-39610ff8a06d;exit=success\echo BEG_"56"; kairos-agent sysext enable --active qa6406s 2>&1 | tail -n 2; echo END_"56"
+]3008;start=6c1c2894-d9e7-4c1d-91eb-0436736eec55;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=dbb88ca1-9242-46fc-94e3-fe640e9bdab6;pid=1466;cwd=/root\[root@kairos-76b0 ~]# <le --active qa6406s 2>&1 | tail -n 2; echo END_"56"
+]3008;start=2d434247-741e-4f58-a190-a5412aac45be;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=dbb88ca1-9242-46fc-94e3-fe640e9bdab6;pid=1466;cwd=/root\BEG_56
+[90m2026-12-23T09:40:11Z[0m [32mINF[0m [1mBoot in uki mode[0m [36mresult=[0mfalse
+[90m2026-12-23T09:40:11Z[0m [32mINF[0m [1mExtension qa6406s.sysext.raw enabled in active[0m
+END_56
+]3008;end=2d434247-741e-4f58-a190-a5412aac45be;exit=success\]3008;start=6c1c2894-d9e7-4c1d-91eb-0436736eec55;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=dbb88ca1-9242-46fc-94e3-fe640e9bdab6;pid=1466;cwd=/root\[root@kairos-76b0 ~]# <le --active qa6406u 2>&1 | tail -n 2; echo END_"57"
+]3008;start=1ebe05e6-91be-4ee4-80be-34d4452f5edb;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=dbb88ca1-9242-46fc-94e3-fe640e9bdab6;pid=1466;cwd=/root\BEG_57
+[90m2026-12-23T09:40:11Z[0m [32mINF[0m [1mBoot in uki mode[0m [36mresult=[0mfalse
+[90m2026-12-23T09:40:11Z[0m [32mINF[0m [1mExtension qa6406u.sysext.raw enabled in active[0m
+END_57
+]3008;end=1ebe05e6-91be-4ee4-80be-34d4452f5edb;exit=success\echo BEG_"58"; (grub2-editenv /oem/grubenv set extra_cmdline='rd.immucore.debug dm_verity.require_signatures=1' || grub-editenv /oem/grubenv set extra_cmdline='rd.immucore.debug dm_verity.require_signatures=1') 2>&1; echo END_"58"
+]3008;start=6c1c2894-d9e7-4c1d-91eb-0436736eec55;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=dbb88ca1-9242-46fc-94e3-fe640e9bdab6;pid=1466;cwd=/root\[root@kairos-76b0 ~]# <m_verity.require_signatures=1') 2>&1; echo END_"58"
+]3008;start=7d560551-7eb4-4f92-973c-7fb88b024645;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=dbb88ca1-9242-46fc-94e3-fe640e9bdab6;pid=1466;cwd=/root\BEG_58
+END_58
+]3008;end=7d560551-7eb4-4f92-973c-7fb88b024645;exit=success\]3008;start=6c1c2894-d9e7-4c1d-91eb-0436736eec55;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=dbb88ca1-9242-46fc-94e3-fe640e9bdab6;pid=1466;cwd=/root\sync; reboot
+[ro[[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;start=4b2d7871745a43e790166746032c6ade;user=root;hostname=kairos-76b0;machineid=76b034ae603d4d26a3bdbf02b256f006;bootid=48e48addcc864227b1ea8564a7d23bd6;pid=1350;pidfdid=4757;comm=(agetty);servicename=serial-getty@ttyS0.service;invocationid=b44d6ddffaa04ed4b63941d153b70dfd;type=service\P+q6E616D65\
+kairos-76b0 login: kairos
+Password: 
+]3008;start=1454c2d9ae954accb7eeab2ba43ba38b;user=root;hostname=kairos-76b0;machineid=76b034ae603d4d26a3bdbf02b256f006;bootid=48e48addcc864227b1ea8564a7d23bd6;pid=1350;pidfdid=4757;comm=login;targetuser=kairos;sessionid=1;type=session\Welcome to Kairos!
+
+Refer to https://kairos.io for documentation.
+]3008;start=576a8c1193f9421ca608a3a42488671f;user=root;hostname=kairos-76b0;machineid=76b034ae603d4d26a3bdbf02b256f006;bootid=48e48addcc864227b1ea8564a7d23bd6;pid=1350;pidfdid=4757;comm=login;targetuser=kairos;sessionid=1;type=session\]3008;start=fafd10b5-ef4e-4865-97da-607ac14218d3;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=kairos;hostname=kairos-76b0;bootid=48e48add-cc86-4227-b1ea-8564a7d23bd6;pid=1457;cwd=/home/kairos\[kairos@kairos-76b0 ~]$ sudo -i
+]3008;start=47d145d7-cd0e-4e01-9d7c-f1f2135f8a0c;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=kairos;hostname=kairos-76b0;bootid=48e48add-cc86-4227-b1ea-8564a7d23bd6;pid=1457;cwd=/home/kairos\]3008;start=34edbeac-321c-4fd5-974c-de38eb6cb8e7;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=48e48add-cc86-4227-b1ea-8564a7d23bd6;pid=1468;cwd=/root\[root@kairos-76b0 ~]# <TERM=dumb SYSTEMD_COLORS=0 SYSTEMD_PAGER= PAGER=cat
+]3008;start=92f68832-3f25-4a01-aea3-3c023d541595;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=48e48add-cc86-4227-b1ea-8564a7d23bd6;pid=1468;cwd=/root\]3008;end=92f68832-3f25-4a01-aea3-3c023d541595;exit=success\]3008;start=34edbeac-321c-4fd5-974c-de38eb6cb8e7;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=48e48add-cc86-4227-b1ea-8564a7d23bd6;pid=1468;cwd=/root\[root@kairos-76b0 ~]# <efi >/dev/null 2>&1 && echo efi-boot; echo END_"59"
+]3008;start=65b47b95-8ab4-4f6a-b9c4-a808936e813d;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=48e48add-cc86-4227-b1ea-8564a7d23bd6;pid=1468;cwd=/root\BEG_59
+console=ttyS0
+console=tty1
+rd.cos.oemlabel=COS_OEM
+rd.cos.oemtimeout=10
+cos-img/filename=/cOS/active.img
+rd.immucore.debug
+dm_verity.require_signatures=1
+efi-boot
+END_59
+]3008;end=65b47b95-8ab4-4f6a-b9c4-a808936e813d;exit=success\echo BEG_"60"; grep -E '^(NAME|VERSION_ID|PRETTY_NAME)=' /etc/os-release; systemctl --version | head -2; immucore version 2>&1; kairos-agent version 2>&1 | head -2; echo END_"60"
+]3008;start=34edbeac-321c-4fd5-974c-de38eb6cb8e7;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=48e48add-cc86-4227-b1ea-8564a7d23bd6;pid=1468;cwd=/root\[root@kairos-76b0 ~]# < kairos-agent version 2>&1 | head -2; echo END_"60"
+]3008;start=f0e6f702-c330-4df5-ae8c-8deb1f180fd0;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=48e48add-cc86-4227-b1ea-8564a7d23bd6;pid=1468;cwd=/root\BEG_60
+NAME="Hadron Linux"
+PRETTY_NAME="Hadron Linux"
+VERSION_ID="v0.7.1"
+systemd 262 (262.2)
++PAM -AUDIT -SELINUX -APPARMOR +IMA +IPE +SMACK +SECCOMP -GNUTLS +OPENSSL +ACL +BLKID -CURL -ELFUTILS -FIDO2 -IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK -PCRE2 -PWQUALITY -P11KIT -QRENCODE +TPM2 -BZIP2 +LZ4 +XZ +ZLIB +ZSTD -BPF_FRAMEWORK -BTF -XKBCOMMON -UTMP -LIBARCHIVE
+kairos v4.7.4-dev.1+g5d5f67c18
+kairos v4.7.4-dev.1+g5d5f67c18
+END_60
+]3008;end=f0e6f702-c330-4df5-ae8c-8deb1f180fd0;exit=success\]3008;start=34edbeac-321c-4fd5-974c-de38eb6cb8e7;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=48e48add-cc86-4227-b1ea-8564a7d23bd6;pid=1468;cwd=/root\[root@kairos-76b0 ~]# <; lsmod | grep -E 'dm_verity|dm_mod'; echo END_"61"
+]3008;start=b6118aa7-c2a7-46a8-8c05-1c6002d8b966;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=48e48add-cc86-4227-b1ea-8564a7d23bd6;pid=1468;cwd=/root\BEG_61
+require_signatures=Y
+dm_verity              61440  0
+reed_solomon           20480  1 dm_verity
+END_61
+]3008;end=b6118aa7-c2a7-46a8-8c05-1c6002d8b966;exit=success\echo BEG_"62"; grep -i -E 'sysext|extension|does not pass|cannot be resolved|valid|dm-verity|verity|signature|Enabled' /run/immucore/immucore.log | grep -v -E 'Processing stage|Skip |^ <' | cut -c1-300; echo END_"62"
+]3008;start=34edbeac-321c-4fd5-974c-de38eb6cb8e7;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=48e48add-cc86-4227-b1ea-8564a7d23bd6;pid=1468;cwd=/root\[root@kairos-76b0 ~]# <ssing stage|Skip |^ <' | cut -c1-300; echo END_"62"
+]3008;start=b4aa9379-137c-4b7d-82e2-71426eadfafb;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=48e48add-cc86-4227-b1ea-8564a7d23bd6;pid=1468;cwd=/root\BEG_62
+2026-12-23T09:40:47Z DBG cmdline content="BOOT_IMAGE=(loop0)/boot/vmlinuz console=ttyS0 console=tty1 splash net.ifnames=1 rd.cos.oemlabel=COS_OEM rd.cos.oemtimeout=10 panic=5 rd.emergency=reboot rd.shell=0 systemd.crash_reboot=yes quiet root=LABEL=COS_ACTIVE cos-img/filename=/cOS/active.img selinux=
+2026-12-23T09:40:47Z DBG Write-protected media layout not enabled on the cmdline; not probing
+2026-12-23T09:40:47Z DBG extractEncryptOnBootPolicy: enabled=false partitions=[]
+2026-12-23T09:40:47Z DBG kcrypt.encrypt_on_boot not enabled; encrypt-pending is a no-op
+    "PERSISTENT_STATE_PATHS": "/etc/cni /etc/init.d /etc/iscsi /etc/k0s /etc/kubernetes /etc/modprobe.d /etc/pki/ca-trust/source/anchors /etc/pki/trust/anchors /etc/pwx /etc/rancher /etc/runlevels /etc/ssh /etc/ssl/certs /etc/ssl/private /etc/sysconfig /etc/systemd /etc/zfs /home /opt /root /var/cor
+2026-12-23T09:40:49Z DBG Mounting binds mounts=["/etc/cni","/etc/init.d","/etc/iscsi","/etc/k0s","/etc/kubernetes","/etc/modprobe.d","/etc/pki/ca-trust/source/anchors","/etc/pki/trust/anchors","/etc/pwx","/etc/rancher","/etc/runlevels","/etc/ssh","/etc/ssl/certs","/etc/ssl/private","/etc/sysconfig",
+2026-12-23T09:40:51Z DBG Bind mount start what=/var/lib/extensions
+2026-12-23T09:40:51Z DBG Bind mount what=/sysroot/usr/local/.state/var-lib-extensions.bind where=/sysroot/var/lib/extensions
+2026-12-23T09:40:51Z DBG Cleaning for sysroot new=/var/lib/extensions old=/var/lib/extensions
+2026-12-23T09:40:51Z DBG Cleaning for sysroot new=/usr/local/.state/var-lib-extensions.bind old=/sysroot/usr/local/.state/var-lib-extensions.bind
+2026-12-23T09:40:51Z DBG mount ready options=["bind"] type=overlay what=/sysroot/usr/local/.state/var-lib-extensions.bind where=/sysroot/var/lib/extensions
+2026-12-23T09:40:51Z DBG Bind mount end what=/var/lib/extensions
+2026-12-23T09:40:51Z DBG Adding line to fstab what="/usr/local/.state/var-lib-extensions.bind /var/lib/extensions overlay bind 0 0"
+2026-12-23T09:40:51Z DBG Enabling system extensions
+2026-12-23T09:40:51Z WRN Extension carries a verity signature and this kernel requires signatures, skipping src=/sysroot/var/lib/kairos/extensions/qa6406s.sysext.raw
+2026-12-23T09:40:51Z WRN sysext does not pass validation src=/sysroot/var/lib/kairos/extensions/qa6406s.sysext.raw
+2026-12-23T09:40:51Z DBG Enabled sysext what=qa6406u.sysext.raw
+2026-12-23T09:40:51Z DBG Enabling config extensions
+2026-12-23T09:40:54Z DBG Generating op for stage 'Profile extensions.Set KUBECONFIG to access k9s and kubectl'
+2026-12-23T09:40:54Z DBG Generating op for stage 'sysext and confext configuration.systemd-sysext/confext uki config'
+2026-12-23T09:40:54Z DBG Generating op for stage 'sysext and confext configuration.systemd-sysext/confext config'
+2026-12-23T09:40:54Z DBG Generating op for stage 'sysext and confext configuration.systemd-sysext set hierarchy system-wide'
+2026-12-23T09:40:54Z DBG Generating op for stage 'sysext and confext configuration.systemd-sysext initramfs settings'
+2026-12-23T09:40:54Z DBG Generating op for stage 'sysext and confext configuration.systemd-confext initramfs settings'
+2026-12-23T09:40:54Z DBG Executing stage 'Profile extensions.Set KUBECONFIG to access k9s and kubectl'
+2026-12-23T09:40:54Z DBG Reading '/system/oem/99_sysext.yaml'
+2026-12-23T09:40:54Z DBG Executing stage 'sysext and confext configuration.systemd-sysext/confext uki config'
+2026-12-23T09:40:54Z DBG Reading '/system/oem/99_sysext.yaml'
+2026-12-23T09:40:54Z DBG Executing stage 'sysext and confext configuration.systemd-sysext/confext config'
+      Path: "/etc/systemd/system/systemd-sysext.service.d/kairos.conf",
+      Content: "[Service]\n# Make it timeout early to avoid blocking boot if keys are not in there to unlock sysext\nTimeoutStartSec=10\n# override exec and reload to set the image policy\nExecStart=\nExecStart=systemd-sysext refresh --image-policy=\"root=verity+absent:usr=verity+absent\"\nExecReloa
+      Content: "[Service]\n# Make it timeout early to avoid blocking boot if keys are not in there to unlock sysext\nTimeoutStartSec=10\n# override exec and reload to set the image policy\nExecStart=\nExecStart=systemd-confext refresh --image-policy=\"root=verity+absent:usr=verity+absent\"\nExecRelo
+  Name: "systemd-sysext/confext config",
+2026-12-23T09:40:54Z DBG Creating file /etc/systemd/system/systemd-sysext.service.d/kairos.conf
+2026-12-23T09:40:54Z DBG Reading '/system/oem/99_sysext.yaml'
+2026-12-23T09:40:54Z DBG Executing stage 'sysext and confext configuration.systemd-sysext set hierarchy system-wide'
+      Path: "/etc/profile.d/systemd-sysext.sh",
+      Content: "# Same list as the service drop-ins above, so that an interactive\n# `systemd-sysext status` reports on the hierarchies the boot\n# actually merged. /usr/local is deliberately absent: it is the\n# persistent partition mount and must stay writable.\nexport SYSTEMD_SYSEXT_HIERARCHIES=\
+  Name: "systemd-sysext set hierarchy system-wide",
+2026-12-23T09:40:54Z DBG Creating file /etc/profile.d/systemd-sysext.sh
+2026-12-23T09:40:54Z DBG Reading '/system/oem/99_sysext.yaml'
+2026-12-23T09:40:54Z DBG Executing stage 'sysext and confext configuration.systemd-sysext initramfs settings'
+  If: "[ -e /usr/lib/systemd/system/systemd-sysext.service ] || [ -e /lib/systemd/system/systemd-sysext.service ]",
+  Name: "systemd-sysext initramfs settings",
+      "systemd-sysext",
+2026-12-23T09:40:54Z DBG Reading '/system/oem/99_sysext.yaml'
+2026-12-23T09:40:54Z DBG Executing stage 'sysext and confext configuration.systemd-confext initramfs settings'
+9. <enable-sysext-confext> 27ms (ok)
+2026-12-23T09:40:54Z INF Boot timeline step duration=27.390083 rank=9 step=enable-sysext-confext
+END_62
+]3008;end=b4aa9379-137c-4b7d-82e2-71426eadfafb;exit=success\]3008;start=34edbeac-321c-4fd5-974c-de38eb6cb8e7;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=48e48add-cc86-4227-b1ea-8564a7d23bd6;pid=1468;cwd=/root\[root@kairos-76b0 ~]# <BEG_"63"; systemd-sysext status 2>&1; echo END_"63"
+]3008;start=b712ac9c-e435-4357-9eec-f0a411f2cc95;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=48e48add-cc86-4227-b1ea-8564a7d23bd6;pid=1468;cwd=/root\BEG_63
+HIERARCHY  EXTENSIONS SINCE
+/usr/bin   -          -
+/usr/lib   -          -
+/usr/sbin  -          -
+/usr/share -          -
+/usr/src   -          -
+END_63
+]3008;end=b712ac9c-e435-4357-9eec-f0a411f2cc95;exit=success\]3008;start=34edbeac-321c-4fd5-974c-de38eb6cb8e7;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=48e48add-cc86-4227-b1ea-8564a7d23bd6;pid=1468;cwd=/root\[root@kairos-76b0 ~]# <cise 2>&1 | cut -c1-300 | tail -n 25; echo END_"64"
+]3008;start=bde95e13-5c79-4ad0-a431-5ef8f5f8f05a;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=48e48add-cc86-4227-b1ea-8564a7d23bd6;pid=1468;cwd=/root\BEG_64
+failed
+Dec 23 09:38:13.839621 kairos-76b0 (sd-merge)[1279]: Merged extensions into '/usr/lib'.
+Dec 23 09:38:13.841227 kairos-76b0 systemd[1]: Finished Merge System Extension Images into /usr/ and /opt/.
+Dec 23 09:38:24.171408 kairos-76b0 systemd[1]: Stopping Merge System Extension Images into /usr/ and /opt/...
+-- Boot 6511949cf10f4383b1f89543a42d537e --
+Dec 23 09:39:07.162957 kairos-76b0 systemd[1]: Starting Merge System Extension Images into /usr/ and /opt/...
+Dec 23 09:39:07.184125 kairos-76b0 systemd-sysext[1268]: device-mapper: reload ioctl on loop1p1-20-verity (252:0) failed: Required key not available
+Dec 23 09:39:07.350125 kairos-76b0 (sd-merge)[1297]: Using extensions 'qa6406s.sysext.raw', 'qa6406u.sysext.raw'.
+Dec 23 09:39:07.352553 kairos-76b0 (sd-merge)[1297]: Merged extensions into '/usr/bin'.
+Dec 23 09:39:07.352580 kairos-76b0 (sd-merge)[1297]: Merged extensions into '/usr/lib'.
+Dec 23 09:39:07.354928 kairos-76b0 systemd[1]: Finished Merge System Extension Images into /usr/ and /opt/.
+Dec 23 09:39:17.717933 kairos-76b0 systemd[1]: Stopping Merge System Extension Images into /usr/ and /opt/...
+-- Boot dbb88ca1924246fc94e3fe640e9bdab6 --
+Dec 23 09:40:02.096011 kairos-76b0 systemd[1]: Starting Merge System Extension Images into /usr/ and /opt/...
+Dec 23 09:40:02.218689 kairos-76b0 (sd-merge)[1274]: Using extensions 'qa6406u.sysext.raw'.
+Dec 23 09:40:02.221482 kairos-76b0 (sd-merge)[1274]: Merged extensions into '/usr/bin'.
+Dec 23 09:40:02.221559 kairos-76b0 (sd-merge)[1274]: Merged extensions into '/usr/lib'.
+Dec 23 09:40:02.223825 kairos-76b0 systemd[1]: Finished Merge System Extension Images into /usr/ and /opt/.
+Dec 23 09:40:12.563826 kairos-76b0 systemd[1]: Stopping Merge System Extension Images into /usr/ and /opt/...
+-- Boot 48e48addcc864227b1ea8564a7d23bd6 --
+Dec 23 09:40:55.533162 kairos-76b0 systemd[1]: Starting Merge System Extension Images into /usr/ and /opt/...
+Dec 23 09:40:55.549239 kairos-76b0 systemd-sysext[1268]: device-mapper: reload ioctl on loop1p1-20-verity (252:0) failed: Required key not available
+Dec 23 09:40:55.566801 kairos-76b0 systemd-sysext[1268]: Failed to read metadata for image qa6406u: Required key not available
+Dec 23 09:40:55.567662 kairos-76b0 systemd[1]: systemd-sysext.service: Main process exited, code=exited, status=1/FAILURE
+Dec 23 09:40:55.567734 kairos-76b0 systemd[1]: systemd-sysext.service: Failed with result 'exit-code'.
+Dec 23 09:40:55.567880 kairos-76b0 systemd[1]: Failed to start Merge System Extension Images into /usr/ and /opt/.
+END_64
+echo BEG_"65"; ls -l /run/extensions /var/lib/kairos/extensions/* 2>&1 | cut -c1-200; (dmsetup table 2>&1 || ls /dev/mapper) | cut -c1-200; echo END_"65"
+]3008;end=bde95e13-5c79-4ad0-a431-5ef8f5f8f05a;exit=success\]3008;start=34edbeac-321c-4fd5-974c-de38eb6cb8e7;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=48e48add-cc86-4227-b1ea-8564a7d23bd6;pid=1468;cwd=/root\[root@kairos-76b0 ~]# <>&1 || ls /dev/mapper) | cut -c1-200; echo END_"65"
+]3008;start=7ca1643a-9465-437c-b240-48bede6caca7;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=48e48add-cc86-4227-b1ea-8564a7d23bd6;pid=1468;cwd=/root\BEG_65
+-rw-r----- 1 root root 1093632 Dec 23 09:37 /var/lib/kairos/extensions/qa6406s.sysext.raw
+-rw-r----- 1 root root 1077248 Dec 23 09:37 /var/lib/kairos/extensions/qa6406u.sysext.raw
+
+/run/extensions:
+total 0
+lrwxrwxrwx 1 root root 52 Dec 23 09:40 qa6406u.sysext.raw -> /var/lib/kairos/extensions/active/qa6406u.sysext.raw
+
+/var/lib/kairos/extensions/active:
+total 0
+lrwxrwxrwx 1 root root 21 Dec 23 09:40 qa6406s.sysext.raw -> ../qa6406s.sysext.raw
+lrwxrwxrwx 1 root root 21 Dec 23 09:40 qa6406u.sysext.raw -> ../qa6406u.sysext.raw
+
+/var/lib/kairos/extensions/common:
+total 0
+
+/var/lib/kairos/extensions/passive:
+total 0
+
+/var/lib/kairos/extensions/recovery:
+total 0
+No devices found
+END_65
+]3008;end=7ca1643a-9465-437c-b240-48bede6caca7;exit=success\]3008;start=34edbeac-321c-4fd5-974c-de38eb6cb8e7;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=48e48add-cc86-4227-b1ea-8564a7d23bd6;pid=1468;cwd=/root\[root@kairos-76b0 ~]# <e-mapper' | cut -c1-250 | head -n 15; echo END_"66"
+]3008;start=7450c412-9700-4f1b-94d2-1aa6827dbec5;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=48e48add-cc86-4227-b1ea-8564a7d23bd6;pid=1468;cwd=/root\BEG_66
+Dec 23 09:40:46 localhost kernel: Command line: BOOT_IMAGE=(loop0)/boot/vmlinuz console=ttyS0 console=tty1 splash net.ifnames=1 rd.cos.oemlabel=COS_OEM rd.cos.oemtimeout=10 panic=5 rd.emergency=reboot rd.shell=0 systemd.crash_reboot=yes quiet root=LA
+Dec 23 09:40:46 localhost kernel: Kernel command line: BOOT_IMAGE=(loop0)/boot/vmlinuz console=ttyS0 console=tty1 splash net.ifnames=1 rd.cos.oemlabel=COS_OEM rd.cos.oemtimeout=10 panic=5 rd.emergency=reboot rd.shell=0 systemd.crash_reboot=yes quiet 
+Dec 23 09:40:46 localhost kernel: device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
+Dec 23 09:40:46 localhost kernel: device-mapper: uevent: version 1.0.3
+Dec 23 09:40:46 localhost kernel: device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+Dec 23 09:40:46 localhost kernel: Btrfs loaded, zoned=yes, fsverity=yes
+Dec 23 09:40:46 localhost systemd[1]: Reached target Local Verity Protected Volumes.
+Dec 23 09:40:46 localhost systemd[1]: Starting Device-Mapper Multipath Device Controller...
+Dec 23 09:40:46 localhost systemd[1]: Started Device-Mapper Multipath Device Controller.
+Dec 23 09:40:54 kairos-76b0 systemd[1]: Reached target Local Verity Protected Volumes.
+Dec 23 09:40:54 kairos-76b0 systemd[1]: Starting Device-Mapper Multipath Device Controller...
+Dec 23 09:40:55 kairos-76b0 kernel: device-mapper: table: 252:0: verity: Root hash verification failed (-ENOKEY)
+Dec 23 09:40:55 kairos-76b0 kernel: device-mapper: ioctl: error adding target to table
+END_66
+]3008;end=7450c412-9700-4f1b-94d2-1aa6827dbec5;exit=success\]3008;start=34edbeac-321c-4fd5-974c-de38eb6cb8e7;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=48e48add-cc86-4227-b1ea-8564a7d23bd6;pid=1468;cwd=/root\[root@kairos-76b0 ~]# echo BEG_"67"; hello-qa6406s.sh 2>&1; echo END_"67"
+]3008;start=ad8b6fe3-d967-4f54-b324-8ecdbcf74b3d;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=48e48add-cc86-4227-b1ea-8564a7d23bd6;pid=1468;cwd=/root\BEG_67
+-bash: hello-qa6406s.sh: command not found
+END_67
+]3008;end=ad8b6fe3-d967-4f54-b324-8ecdbcf74b3d;exit=success\]3008;start=34edbeac-321c-4fd5-974c-de38eb6cb8e7;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=48e48add-cc86-4227-b1ea-8564a7d23bd6;pid=1468;cwd=/root\[root@kairos-76b0 ~]# echo BEG_"68"; hello-qa6406u.sh 2>&1; echo END_"68"
+]3008;start=083af551-c556-4da5-a95b-01fb95a0ed2c;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=48e48add-cc86-4227-b1ea-8564a7d23bd6;pid=1468;cwd=/root\BEG_68
+-bash: hello-qa6406u.sh: command not found
+END_68
+]3008;end=083af551-c556-4da5-a95b-01fb95a0ed2c;exit=success\]3008;start=34edbeac-321c-4fd5-974c-de38eb6cb8e7;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=48e48add-cc86-4227-b1ea-8564a7d23bd6;pid=1468;cwd=/root\[root@kairos-76b0 ~]# </var/lib/kairos/extensions/passive/*; echo END_"69"
+]3008;start=10783339-1104-42ff-ae97-d72a5e418965;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=48e48add-cc86-4227-b1ea-8564a7d23bd6;pid=1468;cwd=/root\BEG_69
+END_69
+]3008;end=10783339-1104-42ff-ae97-d72a5e418965;exit=success\]3008;start=34edbeac-321c-4fd5-974c-de38eb6cb8e7;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=48e48add-cc86-4227-b1ea-8564a7d23bd6;pid=1468;cwd=/root\[root@kairos-76b0 ~]# <le --active qa6406s 2>&1 | tail -n 2; echo END_"70"
+]3008;start=f20f19a3-1550-41f1-87ae-5897103c9f10;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=48e48add-cc86-4227-b1ea-8564a7d23bd6;pid=1468;cwd=/root\BEG_70
+[90m2026-12-23T09:41:04Z[0m [32mINF[0m [1mBoot in uki mode[0m [36mresult=[0mfalse
+[90m2026-12-23T09:41:04Z[0m [32mINF[0m [1mExtension qa6406s.sysext.raw enabled in active[0m
+END_70
+]3008;end=f20f19a3-1550-41f1-87ae-5897103c9f10;exit=success\]3008;start=34edbeac-321c-4fd5-974c-de38eb6cb8e7;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=48e48add-cc86-4227-b1ea-8564a7d23bd6;pid=1468;cwd=/root\[root@kairos-76b0 ~]# <e --passive qa6406s 2>&1 | tail -n 2; echo END_"71"
+]3008;start=5e837ddd-fbda-407f-bca5-ab22700233df;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=48e48add-cc86-4227-b1ea-8564a7d23bd6;pid=1468;cwd=/root\BEG_71
+[90m2026-12-23T09:41:04Z[0m [32mINF[0m [1mBoot in uki mode[0m [36mresult=[0mfalse
+[90m2026-12-23T09:41:04Z[0m [32mINF[0m [1mExtension qa6406s.sysext.raw enabled in passive[0m
+END_71
+]3008;end=5e837ddd-fbda-407f-bca5-ab22700233df;exit=success\]3008;start=34edbeac-321c-4fd5-974c-de38eb6cb8e7;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=48e48add-cc86-4227-b1ea-8564a7d23bd6;pid=1468;cwd=/root\[root@kairos-76b0 ~]# <le --active qa6406u 2>&1 | tail -n 2; echo END_"72"
+]3008;start=17c73704-6006-42ab-9cc8-27c6d7662ce4;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=48e48add-cc86-4227-b1ea-8564a7d23bd6;pid=1468;cwd=/root\BEG_72
+[90m2026-12-23T09:41:04Z[0m [32mINF[0m [1mBoot in uki mode[0m [36mresult=[0mfalse
+[90m2026-12-23T09:41:04Z[0m [32mINF[0m [1mExtension qa6406u.sysext.raw enabled in active[0m
+END_72
+echo BEG_"73"; kairos-agent sysext enable --passive qa6406u 2>&1 | tail -n 2; echo END_"73"
+]3008;end=17c73704-6006-42ab-9cc8-27c6d7662ce4;exit=success\]3008;start=34edbeac-321c-4fd5-974c-de38eb6cb8e7;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=48e48add-cc86-4227-b1ea-8564a7d23bd6;pid=1468;cwd=/root\[root@kairos-76b0 ~]# <e --passive qa6406u 2>&1 | tail -n 2; echo END_"73"
+]3008;start=7e25a6c1-084e-4dac-b368-834b86425257;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=48e48add-cc86-4227-b1ea-8564a7d23bd6;pid=1468;cwd=/root\BEG_73
+[90m2026-12-23T09:41:04Z[0m [32mINF[0m [1mBoot in uki mode[0m [36mresult=[0mfalse
+[90m2026-12-23T09:41:04Z[0m [32mINF[0m [1mExtension qa6406u.sysext.raw enabled in passive[0m
+END_73
+echo BEG_"74"; (grub2-editenv /oem/grubenv set extra_cmdline='rd.immucore.debug' || grub-editenv /oem/grubenv set extra_cmdline='rd.immucore.debug') 2>&1; echo END_"74"
+]3008;end=7e25a6c1-084e-4dac-b368-834b86425257;exit=success\]3008;start=34edbeac-321c-4fd5-974c-de38eb6cb8e7;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=48e48add-cc86-4227-b1ea-8564a7d23bd6;pid=1468;cwd=/root\[root@kairos-76b0 ~]# <ra_cmdline='rd.immucore.debug') 2>&1; echo END_"74"
+]3008;start=f9f150e6-4137-4715-8242-acc63d49c8db;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=48e48add-cc86-4227-b1ea-8564a7d23bd6;pid=1468;cwd=/root\BEG_74
+END_74
+]3008;end=f9f150e6-4137-4715-8242-acc63d49c8db;exit=success\sync; reboot
+]3008;start=34edbeac-321c-4fd5-974c-de38eb6cb8e7;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=48e48add-cc86-4227-b1ea-8564a7d23bd6;pid=1468;cwd=/root\[ro[[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;start=87cc8a5791aa47509259f4c10bcddd5d;user=root;hostname=kairos-76b0;machineid=76b034ae603d4d26a3bdbf02b256f006;bootid=9a2c7e4f74154e9690d81884962004a6;pid=1363;pidfdid=4721;comm=(agetty);servicename=serial-getty@ttyS0.service;invocationid=a60be64f138342a0a1db0f741cdb74f7;type=service\P+q6E616D65\
+kairos-76b0 login: kairos
+Password: 
+]3008;start=c2d8e082d65a45408a40e788775e6537;user=root;hostname=kairos-76b0;machineid=76b034ae603d4d26a3bdbf02b256f006;bootid=9a2c7e4f74154e9690d81884962004a6;pid=1363;pidfdid=4721;comm=login;targetuser=kairos;sessionid=1;type=session\Welcome to Kairos!
+
+Refer to https://kairos.io for documentation.
+]3008;start=18667c1040624d6da7be7889b9a6394f;user=root;hostname=kairos-76b0;machineid=76b034ae603d4d26a3bdbf02b256f006;bootid=9a2c7e4f74154e9690d81884962004a6;pid=1363;pidfdid=4721;comm=login;targetuser=kairos;sessionid=1;type=session\]3008;start=328534d0-db74-4241-891a-08189f2debd0;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=kairos;hostname=kairos-76b0;bootid=9a2c7e4f-7415-4e96-90d8-1884962004a6;pid=1467;cwd=/home/kairos\[kairos@kairos-76b0 ~]$ sudo -i
+]3008;start=4ec74e7a-436d-4d09-affc-c27c300a36d5;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=kairos;hostname=kairos-76b0;bootid=9a2c7e4f-7415-4e96-90d8-1884962004a6;pid=1467;cwd=/home/kairos\]3008;start=f73dc212-287a-4991-b342-234f58b2383e;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=9a2c7e4f-7415-4e96-90d8-1884962004a6;pid=1479;cwd=/root\[root@kairos-76b0 ~]# <TERM=dumb SYSTEMD_COLORS=0 SYSTEMD_PAGER= PAGER=cat
+]3008;start=d5899103-608a-4caa-9ce6-e04ab2a4db7e;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=9a2c7e4f-7415-4e96-90d8-1884962004a6;pid=1479;cwd=/root\]3008;end=d5899103-608a-4caa-9ce6-e04ab2a4db7e;exit=success\]3008;start=f73dc212-287a-4991-b342-234f58b2383e;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=9a2c7e4f-7415-4e96-90d8-1884962004a6;pid=1479;cwd=/root\[root@kairos-76b0 ~]# <efi >/dev/null 2>&1 && echo efi-boot; echo END_"75"
+]3008;start=b741d84c-e63f-4c18-850f-f6ebc0c341a2;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=9a2c7e4f-7415-4e96-90d8-1884962004a6;pid=1479;cwd=/root\BEG_75
+console=ttyS0
+console=tty1
+rd.cos.oemlabel=COS_OEM
+rd.cos.oemtimeout=10
+cos-img/filename=/cOS/active.img
+rd.immucore.debug
+efi-boot
+END_75
+]3008;end=b741d84c-e63f-4c18-850f-f6ebc0c341a2;exit=success\]3008;start=f73dc212-287a-4991-b342-234f58b2383e;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=9a2c7e4f-7415-4e96-90d8-1884962004a6;pid=1479;cwd=/root\[root@kairos-76b0 ~]# < kairos-agent version 2>&1 | head -2; echo END_"76"
+]3008;start=acc31852-7fd4-45c5-8bca-3a61768a5b9a;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=9a2c7e4f-7415-4e96-90d8-1884962004a6;pid=1479;cwd=/root\BEG_76
+NAME="Hadron Linux"
+PRETTY_NAME="Hadron Linux"
+VERSION_ID="v0.7.1"
+systemd 262 (262.2)
++PAM -AUDIT -SELINUX -APPARMOR +IMA +IPE +SMACK +SECCOMP -GNUTLS +OPENSSL +ACL +BLKID -CURL -ELFUTILS -FIDO2 -IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK -PCRE2 -PWQUALITY -P11KIT -QRENCODE +TPM2 -BZIP2 +LZ4 +XZ +ZLIB +ZSTD -BPF_FRAMEWORK -BTF -XKBCOMMON -UTMP -LIBARCHIVE
+kairos v4.7.4-dev.1+g5d5f67c18
+kairos v4.7.4-dev.1+g5d5f67c18
+END_76
+]3008;end=acc31852-7fd4-45c5-8bca-3a61768a5b9a;exit=success\echo BEG_"77"; echo require_signatures=$(cat /sys/module/dm_verity/parameters/require_signatures 2>&1); lsmod | grep -E 'dm_verity|dm_mod'; echo END_"77"
+]3008;start=f73dc212-287a-4991-b342-234f58b2383e;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=9a2c7e4f-7415-4e96-90d8-1884962004a6;pid=1479;cwd=/root\[root@kairos-76b0 ~]# <; lsmod | grep -E 'dm_verity|dm_mod'; echo END_"77"
+]3008;start=e062c48d-46ec-49ee-988d-541dad490e4e;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=9a2c7e4f-7415-4e96-90d8-1884962004a6;pid=1479;cwd=/root\BEG_77
+require_signatures=N
+dm_verity              61440  2
+reed_solomon           20480  1 dm_verity
+END_77
+]3008;end=e062c48d-46ec-49ee-988d-541dad490e4e;exit=success\]3008;start=f73dc212-287a-4991-b342-234f58b2383e;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=9a2c7e4f-7415-4e96-90d8-1884962004a6;pid=1479;cwd=/root\[root@kairos-76b0 ~]# <ssing stage|Skip |^ <' | cut -c1-300; echo END_"78"
+]3008;start=684576c3-6595-4167-b887-592c450c1400;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=9a2c7e4f-7415-4e96-90d8-1884962004a6;pid=1479;cwd=/root\BEG_78
+2026-12-23T09:41:40Z DBG Write-protected media layout not enabled on the cmdline; not probing
+2026-12-23T09:41:40Z DBG extractEncryptOnBootPolicy: enabled=false partitions=[]
+2026-12-23T09:41:40Z DBG kcrypt.encrypt_on_boot not enabled; encrypt-pending is a no-op
+    "PERSISTENT_STATE_PATHS": "/etc/cni /etc/init.d /etc/iscsi /etc/k0s /etc/kubernetes /etc/modprobe.d /etc/pki/ca-trust/source/anchors /etc/pki/trust/anchors /etc/pwx /etc/rancher /etc/runlevels /etc/ssh /etc/ssl/certs /etc/ssl/private /etc/sysconfig /etc/systemd /etc/zfs /home /opt /root /var/cor
+2026-12-23T09:41:42Z DBG Mounting binds mounts=["/etc/cni","/etc/init.d","/etc/iscsi","/etc/k0s","/etc/kubernetes","/etc/modprobe.d","/etc/pki/ca-trust/source/anchors","/etc/pki/trust/anchors","/etc/pwx","/etc/rancher","/etc/runlevels","/etc/ssh","/etc/ssl/certs","/etc/ssl/private","/etc/sysconfig",
+2026-12-23T09:41:44Z DBG Bind mount start what=/var/lib/extensions
+2026-12-23T09:41:44Z DBG Bind mount what=/sysroot/usr/local/.state/var-lib-extensions.bind where=/sysroot/var/lib/extensions
+2026-12-23T09:41:44Z DBG Cleaning for sysroot new=/var/lib/extensions old=/var/lib/extensions
+2026-12-23T09:41:44Z DBG Cleaning for sysroot new=/usr/local/.state/var-lib-extensions.bind old=/sysroot/usr/local/.state/var-lib-extensions.bind
+2026-12-23T09:41:44Z DBG mount ready options=["bind"] type=overlay what=/sysroot/usr/local/.state/var-lib-extensions.bind where=/sysroot/var/lib/extensions
+2026-12-23T09:41:44Z DBG Bind mount end what=/var/lib/extensions
+2026-12-23T09:41:44Z DBG Adding line to fstab what="/usr/local/.state/var-lib-extensions.bind /var/lib/extensions overlay bind 0 0"
+2026-12-23T09:41:44Z DBG Enabling system extensions
+2026-12-23T09:41:44Z DBG Enabled sysext what=qa6406s.sysext.raw
+2026-12-23T09:41:44Z DBG Enabled sysext what=qa6406u.sysext.raw
+2026-12-23T09:41:44Z DBG Enabling config extensions
+2026-12-23T09:41:46Z DBG Generating op for stage 'Profile extensions.Set KUBECONFIG to access k9s and kubectl'
+2026-12-23T09:41:46Z DBG Generating op for stage 'sysext and confext configuration.systemd-sysext/confext uki config'
+2026-12-23T09:41:46Z DBG Generating op for stage 'sysext and confext configuration.systemd-sysext/confext config'
+2026-12-23T09:41:46Z DBG Generating op for stage 'sysext and confext configuration.systemd-sysext set hierarchy system-wide'
+2026-12-23T09:41:46Z DBG Generating op for stage 'sysext and confext configuration.systemd-sysext initramfs settings'
+2026-12-23T09:41:46Z DBG Generating op for stage 'sysext and confext configuration.systemd-confext initramfs settings'
+2026-12-23T09:41:47Z DBG Executing stage 'Profile extensions.Set KUBECONFIG to access k9s and kubectl'
+2026-12-23T09:41:47Z DBG Reading '/system/oem/99_sysext.yaml'
+2026-12-23T09:41:47Z DBG Executing stage 'sysext and confext configuration.systemd-sysext/confext uki config'
+2026-12-23T09:41:47Z DBG Reading '/system/oem/99_sysext.yaml'
+2026-12-23T09:41:47Z DBG Executing stage 'sysext and confext configuration.systemd-sysext/confext config'
+      Path: "/etc/systemd/system/systemd-sysext.service.d/kairos.conf",
+      Content: "[Service]\n# Make it timeout early to avoid blocking boot if keys are not in there to unlock sysext\nTimeoutStartSec=10\n# override exec and reload to set the image policy\nExecStart=\nExecStart=systemd-sysext refresh --image-policy=\"root=verity+absent:usr=verity+absent\"\nExecReloa
+      Content: "[Service]\n# Make it timeout early to avoid blocking boot if keys are not in there to unlock sysext\nTimeoutStartSec=10\n# override exec and reload to set the image policy\nExecStart=\nExecStart=systemd-confext refresh --image-policy=\"root=verity+absent:usr=verity+absent\"\nExecRelo
+  Name: "systemd-sysext/confext config",
+2026-12-23T09:41:47Z DBG Creating file /etc/systemd/system/systemd-sysext.service.d/kairos.conf
+2026-12-23T09:41:47Z DBG Reading '/system/oem/99_sysext.yaml'
+2026-12-23T09:41:47Z DBG Executing stage 'sysext and confext configuration.systemd-sysext set hierarchy system-wide'
+      Path: "/etc/profile.d/systemd-sysext.sh",
+      Content: "# Same list as the service drop-ins above, so that an interactive\n# `systemd-sysext status` reports on the hierarchies the boot\n# actually merged. /usr/local is deliberately absent: it is the\n# persistent partition mount and must stay writable.\nexport SYSTEMD_SYSEXT_HIERARCHIES=\
+  Name: "systemd-sysext set hierarchy system-wide",
+2026-12-23T09:41:47Z DBG Creating file /etc/profile.d/systemd-sysext.sh
+2026-12-23T09:41:47Z DBG Reading '/system/oem/99_sysext.yaml'
+2026-12-23T09:41:47Z DBG Executing stage 'sysext and confext configuration.systemd-sysext initramfs settings'
+  If: "[ -e /usr/lib/systemd/system/systemd-sysext.service ] || [ -e /lib/systemd/system/systemd-sysext.service ]",
+  Name: "systemd-sysext initramfs settings",
+      "systemd-sysext",
+2026-12-23T09:41:47Z DBG Reading '/system/oem/99_sysext.yaml'
+2026-12-23T09:41:47Z DBG Executing stage 'sysext and confext configuration.systemd-confext initramfs settings'
+9. <enable-sysext-confext> 21ms (ok)
+2026-12-23T09:41:47Z INF Boot timeline step duration=21.049741 rank=9 step=enable-sysext-confext
+END_78
+]3008;end=684576c3-6595-4167-b887-592c450c1400;exit=success\]3008;start=f73dc212-287a-4991-b342-234f58b2383e;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=9a2c7e4f-7415-4e96-90d8-1884962004a6;pid=1479;cwd=/root\[root@kairos-76b0 ~]# <BEG_"79"; systemd-sysext status 2>&1; echo END_"79"
+]3008;start=f181b8fb-ffc3-4d27-8892-ae2e413eca7f;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=9a2c7e4f-7415-4e96-90d8-1884962004a6;pid=1479;cwd=/root\BEG_79
+HIERARCHY  EXTENSIONS SINCE
+/usr/bin   qa6406s    Wed 2026-12-23 09:41:48 UTC
+           qa6406u    
+/usr/lib   qa6406s    Wed 2026-12-23 09:41:48 UTC
+           qa6406u    
+/usr/sbin  -          -
+/usr/share -          -
+/usr/src   -          -
+END_79
+echo BEG_"80"; systemctl is-active systemd-sysext 2>&1; journalctl -u systemd-sysext --no-pager -o short-precise 2>&1 | cut -c1-300 | tail -n 25; echo END_"80"
+]3008;end=f181b8fb-ffc3-4d27-8892-ae2e413eca7f;exit=success\]3008;start=f73dc212-287a-4991-b342-234f58b2383e;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=9a2c7e4f-7415-4e96-90d8-1884962004a6;pid=1479;cwd=/root\[root@kairos-76b0 ~]# <cise 2>&1 | cut -c1-300 | tail -n 25; echo END_"80"
+]3008;start=fad72438-c56f-4e81-9bd0-36572b498381;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=9a2c7e4f-7415-4e96-90d8-1884962004a6;pid=1479;cwd=/root\BEG_80
+active
+Dec 23 09:39:07.352553 kairos-76b0 (sd-merge)[1297]: Merged extensions into '/usr/bin'.
+Dec 23 09:39:07.352580 kairos-76b0 (sd-merge)[1297]: Merged extensions into '/usr/lib'.
+Dec 23 09:39:07.354928 kairos-76b0 systemd[1]: Finished Merge System Extension Images into /usr/ and /opt/.
+Dec 23 09:39:17.717933 kairos-76b0 systemd[1]: Stopping Merge System Extension Images into /usr/ and /opt/...
+-- Boot dbb88ca1924246fc94e3fe640e9bdab6 --
+Dec 23 09:40:02.096011 kairos-76b0 systemd[1]: Starting Merge System Extension Images into /usr/ and /opt/...
+Dec 23 09:40:02.218689 kairos-76b0 (sd-merge)[1274]: Using extensions 'qa6406u.sysext.raw'.
+Dec 23 09:40:02.221482 kairos-76b0 (sd-merge)[1274]: Merged extensions into '/usr/bin'.
+Dec 23 09:40:02.221559 kairos-76b0 (sd-merge)[1274]: Merged extensions into '/usr/lib'.
+Dec 23 09:40:02.223825 kairos-76b0 systemd[1]: Finished Merge System Extension Images into /usr/ and /opt/.
+Dec 23 09:40:12.563826 kairos-76b0 systemd[1]: Stopping Merge System Extension Images into /usr/ and /opt/...
+-- Boot 48e48addcc864227b1ea8564a7d23bd6 --
+Dec 23 09:40:55.533162 kairos-76b0 systemd[1]: Starting Merge System Extension Images into /usr/ and /opt/...
+Dec 23 09:40:55.549239 kairos-76b0 systemd-sysext[1268]: device-mapper: reload ioctl on loop1p1-20-verity (252:0) failed: Required key not available
+Dec 23 09:40:55.566801 kairos-76b0 systemd-sysext[1268]: Failed to read metadata for image qa6406u: Required key not available
+Dec 23 09:40:55.567662 kairos-76b0 systemd[1]: systemd-sysext.service: Main process exited, code=exited, status=1/FAILURE
+Dec 23 09:40:55.567734 kairos-76b0 systemd[1]: systemd-sysext.service: Failed with result 'exit-code'.
+Dec 23 09:40:55.567880 kairos-76b0 systemd[1]: Failed to start Merge System Extension Images into /usr/ and /opt/.
+-- Boot 9a2c7e4f74154e9690d81884962004a6 --
+Dec 23 09:41:48.403226 kairos-76b0 systemd[1]: Starting Merge System Extension Images into /usr/ and /opt/...
+Dec 23 09:41:48.510580 kairos-76b0 systemd-sysext[1250]: device-mapper: reload ioctl on loop1p1-24-verity (252:0) failed: Required key not available
+Dec 23 09:41:48.601995 kairos-76b0 (sd-merge)[1280]: Using extensions 'qa6406s.sysext.raw', 'qa6406u.sysext.raw'.
+Dec 23 09:41:48.605169 kairos-76b0 (sd-merge)[1280]: Merged extensions into '/usr/bin'.
+Dec 23 09:41:48.605187 kairos-76b0 (sd-merge)[1280]: Merged extensions into '/usr/lib'.
+Dec 23 09:41:48.606819 kairos-76b0 systemd[1]: Finished Merge System Extension Images into /usr/ and /opt/.
+END_80
+]3008;end=fad72438-c56f-4e81-9bd0-36572b498381;exit=success\echo BEG_"81"; ls -l /run/extensions /var/lib/kairos/extensions/* 2>&1 | cut -c1-200; (dmsetup table 2>&1 || ls /dev/mapper) | cut -c1-200; echo END_"81"
+]3008;start=f73dc212-287a-4991-b342-234f58b2383e;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=9a2c7e4f-7415-4e96-90d8-1884962004a6;pid=1479;cwd=/root\[root@kairos-76b0 ~]# <>&1 || ls /dev/mapper) | cut -c1-200; echo END_"81"
+]3008;start=0bb899db-834a-4fed-aae1-2f0954ddce6b;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=9a2c7e4f-7415-4e96-90d8-1884962004a6;pid=1479;cwd=/root\BEG_81
+-rw-r----- 1 root root 1093632 Dec 23 09:37 /var/lib/kairos/extensions/qa6406s.sysext.raw
+-rw-r----- 1 root root 1077248 Dec 23 09:37 /var/lib/kairos/extensions/qa6406u.sysext.raw
+
+/run/extensions:
+total 0
+lrwxrwxrwx 1 root root 52 Dec 23 09:41 qa6406s.sysext.raw -> /var/lib/kairos/extensions/active/qa6406s.sysext.raw
+lrwxrwxrwx 1 root root 52 Dec 23 09:41 qa6406u.sysext.raw -> /var/lib/kairos/extensions/active/qa6406u.sysext.raw
+
+/var/lib/kairos/extensions/active:
+total 0
+lrwxrwxrwx 1 root root 21 Dec 23 09:41 qa6406s.sysext.raw -> ../qa6406s.sysext.raw
+lrwxrwxrwx 1 root root 21 Dec 23 09:41 qa6406u.sysext.raw -> ../qa6406u.sysext.raw
+
+/var/lib/kairos/extensions/common:
+total 0
+
+/var/lib/kairos/extensions/passive:
+total 0
+lrwxrwxrwx 1 root root 21 Dec 23 09:41 qa6406s.sysext.raw -> ../qa6406s.sysext.raw
+lrwxrwxrwx 1 root root 21 Dec 23 09:41 qa6406u.sysext.raw -> ../qa6406u.sysext.raw
+
+/var/lib/kairos/extensions/recovery:
+total 0
+loop1p1-29-verity: 0 8 verity 1 259:0 259:1 4096 4096 1 1 sha256 05fceda8213ff80a97fe61ff2a337b955ceb9f8d81d28c4d43803c1e514eaf09 f86e5fc8e9685c5bdca3d4f2932017738ea78c546ffd8f6df32f1f3bf785d46d
+loop2p1-32-verity: 0 8 verity 1 259:2 259:3 4096 4096 1 1 sha256 c5025321d5045b15374a92bec6200b3dda068d86e56913f851464bf479669f4e f86e5fc8e9685c5bdca3d4f2932017738ea78c546ffd8f6df32f1f3bf785d46d
+END_81
+]3008;end=0bb899db-834a-4fed-aae1-2f0954ddce6b;exit=success\]3008;start=f73dc212-287a-4991-b342-234f58b2383e;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=9a2c7e4f-7415-4e96-90d8-1884962004a6;pid=1479;cwd=/root\[root@kairos-76b0 ~]# <e-mapper' | cut -c1-250 | head -n 15; echo END_"82"
+]3008;start=d630aa6e-702f-4627-a5a8-67cddb0eda7d;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=9a2c7e4f-7415-4e96-90d8-1884962004a6;pid=1479;cwd=/root\BEG_82
+Dec 23 09:41:39 localhost kernel: device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
+Dec 23 09:41:39 localhost kernel: device-mapper: uevent: version 1.0.3
+Dec 23 09:41:39 localhost kernel: device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+Dec 23 09:41:39 localhost kernel: Btrfs loaded, zoned=yes, fsverity=yes
+Dec 23 09:41:39 localhost systemd[1]: Reached target Local Verity Protected Volumes.
+Dec 23 09:41:39 localhost systemd[1]: Starting Device-Mapper Multipath Device Controller...
+Dec 23 09:41:39 localhost systemd[1]: Started Device-Mapper Multipath Device Controller.
+Dec 23 09:41:47 kairos-76b0 systemd[1]: Reached target Local Verity Protected Volumes.
+Dec 23 09:41:47 kairos-76b0 systemd[1]: Starting Device-Mapper Multipath Device Controller...
+Dec 23 09:41:47 kairos-76b0 systemd[1]: Started Device-Mapper Multipath Device Controller.
+Dec 23 09:41:48 kairos-76b0 kernel: device-mapper: table: 252:0: verity: Root hash verification failed (-ENOKEY)
+Dec 23 09:41:48 kairos-76b0 kernel: device-mapper: ioctl: error adding target to table
+END_82
+]3008;end=d630aa6e-702f-4627-a5a8-67cddb0eda7d;exit=success\]3008;start=f73dc212-287a-4991-b342-234f58b2383e;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=9a2c7e4f-7415-4e96-90d8-1884962004a6;pid=1479;cwd=/root\[root@kairos-76b0 ~]# echo BEG_"83"; hello-qa6406s.sh 2>&1; echo END_"83"
+]3008;start=92911f10-d387-4b3e-a538-423638a9ccfe;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=9a2c7e4f-7415-4e96-90d8-1884962004a6;pid=1479;cwd=/root\BEG_83
+Hello qa6406s
+END_83
+]3008;end=92911f10-d387-4b3e-a538-423638a9ccfe;exit=success\echo BEG_"84"; hello-qa6406u.sh 2>&1; echo END_"84"
+]3008;start=f73dc212-287a-4991-b342-234f58b2383e;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=9a2c7e4f-7415-4e96-90d8-1884962004a6;pid=1479;cwd=/root\[root@kairos-76b0 ~]# echo BEG_"84"; hello-qa6406u.sh 2>&1; echo END_"84"
+]3008;start=41178026-fd18-428e-9cfe-6ec0b2caabbf;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=9a2c7e4f-7415-4e96-90d8-1884962004a6;pid=1479;cwd=/root\BEG_84
+Hello qa6406u
+END_84
+]3008;end=41178026-fd18-428e-9cfe-6ec0b2caabbf;exit=success\]3008;start=f73dc212-287a-4991-b342-234f58b2383e;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=9a2c7e4f-7415-4e96-90d8-1884962004a6;pid=1479;cwd=/root\[root@kairos-76b0 ~]# <rubenv set next_entry=fallback) 2>&1; echo END_"85"
+]3008;start=2ba63163-eb8d-481d-a224-55b7d7392c8b;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=9a2c7e4f-7415-4e96-90d8-1884962004a6;pid=1479;cwd=/root\BEG_85
+END_85
+]3008;end=2ba63163-eb8d-481d-a224-55b7d7392c8b;exit=success\sync; reboot
+]3008;start=f73dc212-287a-4991-b342-234f58b2383e;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=9a2c7e4f-7415-4e96-90d8-1884962004a6;pid=1479;cwd=/root\[ro[2[2J[001;001H[=3h[2J[001;001H[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;start=c77269bcb7c844bdb7a342fd5af24514;user=root;hostname=kairos-76b0;machineid=76b034ae603d4d26a3bdbf02b256f006;bootid=0f0b49c84cc64d92b5b54de0231ce122;pid=1373;pidfdid=713;comm=(agetty);servicename=serial-getty@ttyS0.service;invocationid=e10270398e2b457e9beafdd5f6812f8b;type=service\P+q6E616D65\
+kairos-76b0 login: kairos
+Password: 
+]3008;start=6134cecd173f474d8a283e1006d4cd01;user=root;hostname=kairos-76b0;machineid=76b034ae603d4d26a3bdbf02b256f006;bootid=0f0b49c84cc64d92b5b54de0231ce122;pid=1373;pidfdid=713;comm=login;targetuser=kairos;sessionid=1;type=session\Welcome to Kairos!
+
+Refer to https://kairos.io for documentation.
+]3008;start=9e92cf2342c44f1489ebdb518aff45e5;user=root;hostname=kairos-76b0;machineid=76b034ae603d4d26a3bdbf02b256f006;bootid=0f0b49c84cc64d92b5b54de0231ce122;pid=1373;pidfdid=713;comm=login;targetuser=kairos;sessionid=1;type=session\]3008;start=e0251098-2f71-4fd5-9568-a086d7972ce1;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=kairos;hostname=kairos-76b0;bootid=0f0b49c8-4cc6-4d92-b5b5-4de0231ce122;pid=1472;cwd=/home/kairos\[kairos@kairos-76b0 ~]$ sudo -i
+]3008;start=87baacf4-f901-415a-ad0d-8d544e6d72cd;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=kairos;hostname=kairos-76b0;bootid=0f0b49c8-4cc6-4d92-b5b5-4de0231ce122;pid=1472;cwd=/home/kairos\]3008;start=f8af525d-744d-4ead-8999-7b5ca9886405;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=0f0b49c8-4cc6-4d92-b5b5-4de0231ce122;pid=1483;cwd=/root\[root@kairos-76b0 ~]# <TERM=dumb SYSTEMD_COLORS=0 SYSTEMD_PAGER= PAGER=cat
+]3008;start=f061b2fe-3dda-4016-b74f-b894201364a1;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=0f0b49c8-4cc6-4d92-b5b5-4de0231ce122;pid=1483;cwd=/root\]3008;end=f061b2fe-3dda-4016-b74f-b894201364a1;exit=success\]3008;start=f8af525d-744d-4ead-8999-7b5ca9886405;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=0f0b49c8-4cc6-4d92-b5b5-4de0231ce122;pid=1483;cwd=/root\[root@kairos-76b0 ~]# <efi >/dev/null 2>&1 && echo efi-boot; echo END_"86"
+]3008;start=dea926f8-82cc-4bf7-a8be-4528e753e042;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=0f0b49c8-4cc6-4d92-b5b5-4de0231ce122;pid=1483;cwd=/root\BEG_86
+console=ttyS0
+console=tty1
+rd.cos.oemlabel=COS_OEM
+rd.cos.oemtimeout=10
+cos-img/filename=/cOS/passive.img
+rd.immucore.debug
+efi-boot
+END_86
+]3008;end=dea926f8-82cc-4bf7-a8be-4528e753e042;exit=success\]3008;start=f8af525d-744d-4ead-8999-7b5ca9886405;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=0f0b49c8-4cc6-4d92-b5b5-4de0231ce122;pid=1483;cwd=/root\[root@kairos-76b0 ~]# < kairos-agent version 2>&1 | head -2; echo END_"87"
+]3008;start=804bc57f-b922-416d-9070-7fecbde5998f;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=0f0b49c8-4cc6-4d92-b5b5-4de0231ce122;pid=1483;cwd=/root\BEG_87
+NAME="Hadron Linux"
+PRETTY_NAME="Hadron Linux"
+VERSION_ID="v0.7.1"
+systemd 262 (262.2)
++PAM -AUDIT -SELINUX -APPARMOR +IMA +IPE +SMACK +SECCOMP -GNUTLS +OPENSSL +ACL +BLKID -CURL -ELFUTILS -FIDO2 -IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK -PCRE2 -PWQUALITY -P11KIT -QRENCODE +TPM2 -BZIP2 +LZ4 +XZ +ZLIB +ZSTD -BPF_FRAMEWORK -BTF -XKBCOMMON -UTMP -LIBARCHIVE
+kairos v4.7.4-dev.1+g5d5f67c18
+kairos v4.7.4-dev.1+g5d5f67c18
+END_87
+]3008;end=804bc57f-b922-416d-9070-7fecbde5998f;exit=success\]3008;start=f8af525d-744d-4ead-8999-7b5ca9886405;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=0f0b49c8-4cc6-4d92-b5b5-4de0231ce122;pid=1483;cwd=/root\[root@kairos-76b0 ~]# <; lsmod | grep -E 'dm_verity|dm_mod'; echo END_"88"
+]3008;start=ff671869-f207-48ca-b398-67ee6b3f9107;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=0f0b49c8-4cc6-4d92-b5b5-4de0231ce122;pid=1483;cwd=/root\BEG_88
+require_signatures=N
+dm_verity              61440  2
+reed_solomon           20480  1 dm_verity
+END_88
+]3008;end=ff671869-f207-48ca-b398-67ee6b3f9107;exit=success\]3008;start=f8af525d-744d-4ead-8999-7b5ca9886405;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=0f0b49c8-4cc6-4d92-b5b5-4de0231ce122;pid=1483;cwd=/root\[root@kairos-76b0 ~]# <ssing stage|Skip |^ <' | cut -c1-300; echo END_"89"
+]3008;start=ac9a7a32-1d52-4103-ab14-05d7c6130d2b;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=0f0b49c8-4cc6-4d92-b5b5-4de0231ce122;pid=1483;cwd=/root\BEG_89
+2026-12-23T09:42:35Z DBG Write-protected media layout not enabled on the cmdline; not probing
+2026-12-23T09:42:35Z DBG extractEncryptOnBootPolicy: enabled=false partitions=[]
+2026-12-23T09:42:35Z DBG kcrypt.encrypt_on_boot not enabled; encrypt-pending is a no-op
+    "PERSISTENT_STATE_PATHS": "/etc/cni /etc/init.d /etc/iscsi /etc/k0s /etc/kubernetes /etc/modprobe.d /etc/pki/ca-trust/source/anchors /etc/pki/trust/anchors /etc/pwx /etc/rancher /etc/runlevels /etc/ssh /etc/ssl/certs /etc/ssl/private /etc/sysconfig /etc/systemd /etc/zfs /home /opt /root /var/cor
+2026-12-23T09:42:37Z DBG Mounting binds mounts=["/etc/cni","/etc/init.d","/etc/iscsi","/etc/k0s","/etc/kubernetes","/etc/modprobe.d","/etc/pki/ca-trust/source/anchors","/etc/pki/trust/anchors","/etc/pwx","/etc/rancher","/etc/runlevels","/etc/ssh","/etc/ssl/certs","/etc/ssl/private","/etc/sysconfig",
+2026-12-23T09:42:39Z DBG Bind mount start what=/var/lib/extensions
+2026-12-23T09:42:39Z DBG Bind mount what=/sysroot/usr/local/.state/var-lib-extensions.bind where=/sysroot/var/lib/extensions
+2026-12-23T09:42:39Z DBG Cleaning for sysroot new=/var/lib/extensions old=/var/lib/extensions
+2026-12-23T09:42:39Z DBG Cleaning for sysroot new=/usr/local/.state/var-lib-extensions.bind old=/sysroot/usr/local/.state/var-lib-extensions.bind
+2026-12-23T09:42:39Z DBG mount ready options=["bind"] type=overlay what=/sysroot/usr/local/.state/var-lib-extensions.bind where=/sysroot/var/lib/extensions
+2026-12-23T09:42:39Z DBG Bind mount end what=/var/lib/extensions
+2026-12-23T09:42:39Z DBG Adding line to fstab what="/usr/local/.state/var-lib-extensions.bind /var/lib/extensions overlay bind 0 0"
+2026-12-23T09:42:39Z DBG Enabling system extensions
+2026-12-23T09:42:39Z DBG Enabled sysext what=qa6406s.sysext.raw
+2026-12-23T09:42:39Z DBG Enabled sysext what=qa6406u.sysext.raw
+2026-12-23T09:42:39Z DBG Enabling config extensions
+2026-12-23T09:42:41Z DBG Generating op for stage 'Profile extensions.Set KUBECONFIG to access k9s and kubectl'
+2026-12-23T09:42:41Z DBG Generating op for stage 'sysext and confext configuration.systemd-sysext/confext uki config'
+2026-12-23T09:42:41Z DBG Generating op for stage 'sysext and confext configuration.systemd-sysext/confext config'
+2026-12-23T09:42:41Z DBG Generating op for stage 'sysext and confext configuration.systemd-sysext set hierarchy system-wide'
+2026-12-23T09:42:41Z DBG Generating op for stage 'sysext and confext configuration.systemd-sysext initramfs settings'
+2026-12-23T09:42:41Z DBG Generating op for stage 'sysext and confext configuration.systemd-confext initramfs settings'
+2026-12-23T09:42:42Z DBG Executing stage 'Profile extensions.Set KUBECONFIG to access k9s and kubectl'
+2026-12-23T09:42:42Z DBG Reading '/system/oem/99_sysext.yaml'
+2026-12-23T09:42:42Z DBG Executing stage 'sysext and confext configuration.systemd-sysext/confext uki config'
+2026-12-23T09:42:42Z DBG Reading '/system/oem/99_sysext.yaml'
+2026-12-23T09:42:42Z DBG Executing stage 'sysext and confext configuration.systemd-sysext/confext config'
+      Path: "/etc/systemd/system/systemd-sysext.service.d/kairos.conf",
+      Content: "[Service]\n# Make it timeout early to avoid blocking boot if keys are not in there to unlock sysext\nTimeoutStartSec=10\n# override exec and reload to set the image policy\nExecStart=\nExecStart=systemd-sysext refresh --image-policy=\"root=verity+absent:usr=verity+absent\"\nExecReloa
+      Content: "[Service]\n# Make it timeout early to avoid blocking boot if keys are not in there to unlock sysext\nTimeoutStartSec=10\n# override exec and reload to set the image policy\nExecStart=\nExecStart=systemd-confext refresh --image-policy=\"root=verity+absent:usr=verity+absent\"\nExecRelo
+  Name: "systemd-sysext/confext config",
+2026-12-23T09:42:42Z DBG Creating file /etc/systemd/system/systemd-sysext.service.d/kairos.conf
+2026-12-23T09:42:42Z DBG Reading '/system/oem/99_sysext.yaml'
+2026-12-23T09:42:42Z DBG Executing stage 'sysext and confext configuration.systemd-sysext set hierarchy system-wide'
+      Path: "/etc/profile.d/systemd-sysext.sh",
+      Content: "# Same list as the service drop-ins above, so that an interactive\n# `systemd-sysext status` reports on the hierarchies the boot\n# actually merged. /usr/local is deliberately absent: it is the\n# persistent partition mount and must stay writable.\nexport SYSTEMD_SYSEXT_HIERARCHIES=\
+  Name: "systemd-sysext set hierarchy system-wide",
+2026-12-23T09:42:42Z DBG Creating file /etc/profile.d/systemd-sysext.sh
+2026-12-23T09:42:42Z DBG Reading '/system/oem/99_sysext.yaml'
+2026-12-23T09:42:42Z DBG Executing stage 'sysext and confext configuration.systemd-sysext initramfs settings'
+  If: "[ -e /usr/lib/systemd/system/systemd-sysext.service ] || [ -e /lib/systemd/system/systemd-sysext.service ]",
+  Name: "systemd-sysext initramfs settings",
+      "systemd-sysext",
+2026-12-23T09:42:42Z DBG Reading '/system/oem/99_sysext.yaml'
+2026-12-23T09:42:42Z DBG Executing stage 'sysext and confext configuration.systemd-confext initramfs settings'
+9. <enable-sysext-confext> 24ms (ok)
+2026-12-23T09:42:42Z INF Boot timeline step duration=24.314445 rank=9 step=enable-sysext-confext
+END_89
+]3008;end=ac9a7a32-1d52-4103-ab14-05d7c6130d2b;exit=success\]3008;start=f8af525d-744d-4ead-8999-7b5ca9886405;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=0f0b49c8-4cc6-4d92-b5b5-4de0231ce122;pid=1483;cwd=/root\[root@kairos-76b0 ~]# <BEG_"90"; systemd-sysext status 2>&1; echo END_"90"
+]3008;start=a6c685ff-078b-474a-be34-5164085021c7;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=0f0b49c8-4cc6-4d92-b5b5-4de0231ce122;pid=1483;cwd=/root\BEG_90
+HIERARCHY  EXTENSIONS SINCE
+/usr/bin   qa6406s    Wed 2026-12-23 09:42:43 UTC
+           qa6406u    
+/usr/lib   qa6406s    Wed 2026-12-23 09:42:43 UTC
+           qa6406u    
+/usr/sbin  -          -
+/usr/share -          -
+/usr/src   -          -
+END_90
+]3008;end=a6c685ff-078b-474a-be34-5164085021c7;exit=success\echo BEG_"91"; systemctl is-active systemd-sysext 2>&1; journalctl -u systemd-sysext --no-pager -o short-precise 2>&1 | cut -c1-300 | tail -n 25; echo END_"91"
+]3008;start=f8af525d-744d-4ead-8999-7b5ca9886405;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=0f0b49c8-4cc6-4d92-b5b5-4de0231ce122;pid=1483;cwd=/root\[root@kairos-76b0 ~]# <cise 2>&1 | cut -c1-300 | tail -n 25; echo END_"91"
+]3008;start=ce304e6b-1be1-416f-a4f5-a3315014561c;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=0f0b49c8-4cc6-4d92-b5b5-4de0231ce122;pid=1483;cwd=/root\BEG_91
+active
+Dec 23 09:40:02.221559 kairos-76b0 (sd-merge)[1274]: Merged extensions into '/usr/lib'.
+Dec 23 09:40:02.223825 kairos-76b0 systemd[1]: Finished Merge System Extension Images into /usr/ and /opt/.
+Dec 23 09:40:12.563826 kairos-76b0 systemd[1]: Stopping Merge System Extension Images into /usr/ and /opt/...
+-- Boot 48e48addcc864227b1ea8564a7d23bd6 --
+Dec 23 09:40:55.533162 kairos-76b0 systemd[1]: Starting Merge System Extension Images into /usr/ and /opt/...
+Dec 23 09:40:55.549239 kairos-76b0 systemd-sysext[1268]: device-mapper: reload ioctl on loop1p1-20-verity (252:0) failed: Required key not available
+Dec 23 09:40:55.566801 kairos-76b0 systemd-sysext[1268]: Failed to read metadata for image qa6406u: Required key not available
+Dec 23 09:40:55.567662 kairos-76b0 systemd[1]: systemd-sysext.service: Main process exited, code=exited, status=1/FAILURE
+Dec 23 09:40:55.567734 kairos-76b0 systemd[1]: systemd-sysext.service: Failed with result 'exit-code'.
+Dec 23 09:40:55.567880 kairos-76b0 systemd[1]: Failed to start Merge System Extension Images into /usr/ and /opt/.
+-- Boot 9a2c7e4f74154e9690d81884962004a6 --
+Dec 23 09:41:48.403226 kairos-76b0 systemd[1]: Starting Merge System Extension Images into /usr/ and /opt/...
+Dec 23 09:41:48.510580 kairos-76b0 systemd-sysext[1250]: device-mapper: reload ioctl on loop1p1-24-verity (252:0) failed: Required key not available
+Dec 23 09:41:48.601995 kairos-76b0 (sd-merge)[1280]: Using extensions 'qa6406s.sysext.raw', 'qa6406u.sysext.raw'.
+Dec 23 09:41:48.605169 kairos-76b0 (sd-merge)[1280]: Merged extensions into '/usr/bin'.
+Dec 23 09:41:48.605187 kairos-76b0 (sd-merge)[1280]: Merged extensions into '/usr/lib'.
+Dec 23 09:41:48.606819 kairos-76b0 systemd[1]: Finished Merge System Extension Images into /usr/ and /opt/.
+Dec 23 09:41:58.977368 kairos-76b0 systemd[1]: Stopping Merge System Extension Images into /usr/ and /opt/...
+-- Boot 0f0b49c84cc64d92b5b54de0231ce122 --
+Dec 23 09:42:43.305808 kairos-76b0 systemd[1]: Starting Merge System Extension Images into /usr/ and /opt/...
+Dec 23 09:42:43.327266 kairos-76b0 systemd-sysext[1261]: device-mapper: reload ioctl on loop1p1-20-verity (252:0) failed: Required key not available
+Dec 23 09:42:43.489888 kairos-76b0 (sd-merge)[1290]: Using extensions 'qa6406s.sysext.raw', 'qa6406u.sysext.raw'.
+Dec 23 09:42:43.492487 kairos-76b0 (sd-merge)[1290]: Merged extensions into '/usr/bin'.
+Dec 23 09:42:43.492518 kairos-76b0 (sd-merge)[1290]: Merged extensions into '/usr/lib'.
+Dec 23 09:42:43.494842 kairos-76b0 systemd[1]: Finished Merge System Extension Images into /usr/ and /opt/.
+END_91
+]3008;end=ce304e6b-1be1-416f-a4f5-a3315014561c;exit=success\echo BEG_"92"; ls -l /run/extensions /var/lib/kairos/extensions/* 2>&1 | cut -c1-200; (dmsetup table 2>&1 || ls /dev/mapper) | cut -c1-200; echo END_"92"
+]3008;start=f8af525d-744d-4ead-8999-7b5ca9886405;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=0f0b49c8-4cc6-4d92-b5b5-4de0231ce122;pid=1483;cwd=/root\[root@kairos-76b0 ~]# <>&1 || ls /dev/mapper) | cut -c1-200; echo END_"92"
+]3008;start=1c078c65-1b04-40c2-b263-1b77952574fe;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=0f0b49c8-4cc6-4d92-b5b5-4de0231ce122;pid=1483;cwd=/root\BEG_92
+-rw-r----- 1 root root 1093632 Dec 23 09:37 /var/lib/kairos/extensions/qa6406s.sysext.raw
+-rw-r----- 1 root root 1077248 Dec 23 09:37 /var/lib/kairos/extensions/qa6406u.sysext.raw
+
+/run/extensions:
+total 0
+lrwxrwxrwx 1 root root 53 Dec 23 09:42 qa6406s.sysext.raw -> /var/lib/kairos/extensions/passive/qa6406s.sysext.raw
+lrwxrwxrwx 1 root root 53 Dec 23 09:42 qa6406u.sysext.raw -> /var/lib/kairos/extensions/passive/qa6406u.sysext.raw
+
+/var/lib/kairos/extensions/active:
+total 0
+lrwxrwxrwx 1 root root 21 Dec 23 09:41 qa6406s.sysext.raw -> ../qa6406s.sysext.raw
+lrwxrwxrwx 1 root root 21 Dec 23 09:41 qa6406u.sysext.raw -> ../qa6406u.sysext.raw
+
+/var/lib/kairos/extensions/common:
+total 0
+
+/var/lib/kairos/extensions/passive:
+total 0
+lrwxrwxrwx 1 root root 21 Dec 23 09:41 qa6406s.sysext.raw -> ../qa6406s.sysext.raw
+lrwxrwxrwx 1 root root 21 Dec 23 09:41 qa6406u.sysext.raw -> ../qa6406u.sysext.raw
+
+/var/lib/kairos/extensions/recovery:
+total 0
+loop1p1-29-verity: 0 8 verity 1 259:0 259:1 4096 4096 1 1 sha256 c5025321d5045b15374a92bec6200b3dda068d86e56913f851464bf479669f4e f86e5fc8e9685c5bdca3d4f2932017738ea78c546ffd8f6df32f1f3bf785d46d
+loop2p1-32-verity: 0 8 verity 1 259:3 259:4 4096 4096 1 1 sha256 05fceda8213ff80a97fe61ff2a337b955ceb9f8d81d28c4d43803c1e514eaf09 f86e5fc8e9685c5bdca3d4f2932017738ea78c546ffd8f6df32f1f3bf785d46d
+END_92
+]3008;end=1c078c65-1b04-40c2-b263-1b77952574fe;exit=success\]3008;start=f8af525d-744d-4ead-8999-7b5ca9886405;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=0f0b49c8-4cc6-4d92-b5b5-4de0231ce122;pid=1483;cwd=/root\[root@kairos-76b0 ~]# <e-mapper' | cut -c1-250 | head -n 15; echo END_"93"
+]3008;start=a520e28a-5b1c-436d-bfe5-bcd1345e7abd;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=0f0b49c8-4cc6-4d92-b5b5-4de0231ce122;pid=1483;cwd=/root\BEG_93
+Dec 23 09:42:34 localhost kernel: device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
+Dec 23 09:42:34 localhost kernel: device-mapper: uevent: version 1.0.3
+Dec 23 09:42:34 localhost kernel: device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+Dec 23 09:42:34 localhost kernel: Btrfs loaded, zoned=yes, fsverity=yes
+Dec 23 09:42:34 localhost systemd[1]: Reached target Local Verity Protected Volumes.
+Dec 23 09:42:34 localhost systemd[1]: Starting Device-Mapper Multipath Device Controller...
+Dec 23 09:42:34 localhost systemd[1]: Started Device-Mapper Multipath Device Controller.
+Dec 23 09:42:42 kairos-76b0 systemd[1]: Reached target Local Verity Protected Volumes.
+Dec 23 09:42:42 kairos-76b0 systemd[1]: Starting Device-Mapper Multipath Device Controller...
+Dec 23 09:42:43 kairos-76b0 kernel: device-mapper: table: 252:0: verity: Root hash verification failed (-ENOKEY)
+Dec 23 09:42:43 kairos-76b0 kernel: device-mapper: ioctl: error adding target to table
+END_93
+]3008;end=a520e28a-5b1c-436d-bfe5-bcd1345e7abd;exit=success\]3008;start=f8af525d-744d-4ead-8999-7b5ca9886405;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=0f0b49c8-4cc6-4d92-b5b5-4de0231ce122;pid=1483;cwd=/root\[root@kairos-76b0 ~]# echo BEG_"94"; hello-qa6406s.sh 2>&1; echo END_"94"
+]3008;start=f8875ffc-a5e8-4213-9deb-b4d4e47d4adf;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=0f0b49c8-4cc6-4d92-b5b5-4de0231ce122;pid=1483;cwd=/root\BEG_94
+Hello qa6406s
+END_94
+]3008;end=f8875ffc-a5e8-4213-9deb-b4d4e47d4adf;exit=success\]3008;start=f8af525d-744d-4ead-8999-7b5ca9886405;type=shell;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=0f0b49c8-4cc6-4d92-b5b5-4de0231ce122;pid=1483;cwd=/root\[root@kairos-76b0 ~]# echo BEG_"95"; hello-qa6406u.sh 2>&1; echo END_"95"
+]3008;start=6fe445df-0b16-4cd9-bc58-b0496de7f0ac;type=command;machineid=76b034ae603d4d26a3bdbf02b256f006;user=root;hostname=kairos-76b0;bootid=0f0b49c8-4cc6-4d92-b5b5-4de0231ce122;pid=1483;cwd=/root\BEG_95
+Hello qa6406u
+END_95

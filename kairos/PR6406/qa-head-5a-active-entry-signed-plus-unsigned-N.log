@@ -1,0 +1,19 @@
+##### head :: 5a-active-entry-signed-plus-unsigned-N
+systemd 262 (262.2)
+kairos v4.7.4-dev.1+g5d5f67c18
+kairos v4.7.4-dev.1+g5d5f67c18
+require_signatures=N
+2026-12-23T09:41:44Z DBG Enabled sysext what=qa6406s.sysext.raw
+2026-12-23T09:41:44Z DBG Enabled sysext what=qa6406u.sysext.raw
+# systemd-sysext status 2>&1
+HIERARCHY  EXTENSIONS SINCE
+/usr/bin   qa6406s    Wed 2026-12-23 09:41:48 UTC
+           qa6406u    
+/usr/lib   qa6406s    Wed 2026-12-23 09:41:48 UTC
+           qa6406u    
+/usr/sbin  -          -
+/usr/share -          -
+/usr/src   -          -
+Dec 23 09:40:55.549239 kairos-76b0 systemd-sysext[1268]: device-mapper: reload ioctl on loop1p1-20-verity (252:0) failed: Required key not available
+Dec 23 09:40:55.566801 kairos-76b0 systemd-sysext[1268]: Failed to read metadata for image qa6406u: Required key not available
+Dec 23 09:41:48.510580 kairos-76b0 systemd-sysext[1250]: device-mapper: reload ioctl on loop1p1-24-verity (252:0) failed: Required key not available

@@ -1,0 +1,17 @@
+##### base :: 5b-passive-entry-signed-plus-unsigned-N
+systemd 262 (262.2)
+kairos v4.7.3
+kairos v4.7.3
+require_signatures=N
+2026-12-23T09:42:43Z WRN Extension carries a verity signature this boot has no certificate to check, skipping src=/sysroot/var/lib/kairos/extensions/qa6406s.sysext.raw
+2026-12-23T09:42:43Z WRN sysext does not pass validation src=/sysroot/var/lib/kairos/extensions/qa6406s.sysext.raw
+2026-12-23T09:42:43Z DBG Enabled sysext what=qa6406u.sysext.raw
+# systemd-sysext status 2>&1
+HIERARCHY  EXTENSIONS SINCE
+/usr/bin   qa6406u    Wed 2026-12-23 09:42:47 UTC
+/usr/lib   qa6406u    Wed 2026-12-23 09:42:47 UTC
+/usr/sbin  -          -
+/usr/share -          -
+/usr/src   -          -
+Dec 23 09:40:58.558343 kairos-adb8 systemd-sysext[1249]: device-mapper: reload ioctl on loop1p1-20-verity (252:0) failed: Required key not available
+Dec 23 09:40:58.569500 kairos-adb8 systemd-sysext[1249]: Failed to read metadata for image qa6406u: Required key not available

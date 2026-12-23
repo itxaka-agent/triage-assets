@@ -1,0 +1,15 @@
+##### head :: 3-unsigned-only-N
+systemd 262 (262.2)
+kairos v4.7.4-dev.1+g5d5f67c18
+kairos v4.7.4-dev.1+g5d5f67c18
+require_signatures=N
+2026-12-23T09:39:58Z DBG Enabled sysext what=qa6406u.sysext.raw
+# systemd-sysext status 2>&1
+HIERARCHY  EXTENSIONS SINCE
+/usr/bin   qa6406u    Wed 2026-12-23 09:40:02 UTC
+/usr/lib   qa6406u    Wed 2026-12-23 09:40:02 UTC
+/usr/sbin  -          -
+/usr/share -          -
+/usr/src   -          -
+Dec 23 09:38:13.758594 kairos-76b0 systemd-sysext[1256]: device-mapper: reload ioctl on loop1p1-20-verity (252:0) failed: Required key not available
+Dec 23 09:39:07.184125 kairos-76b0 systemd-sysext[1268]: device-mapper: reload ioctl on loop1p1-20-verity (252:0) failed: Required key not available
