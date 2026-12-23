@@ -1,0 +1,4 @@
+go 1.27.5
+ok  	github.com/kairos-io/kairos/v4/immucore/pkg/state	3.795s
+--- arm64 build+vet:
+arm64-vet-rc=0

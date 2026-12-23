@@ -1,0 +1,80 @@
+##### upg-hadron063 :: 0-baseline-before-enable-reboot
+
+# cat /proc/cmdline | tr ' ' '\n' | grep -E '^(rd.immucore|kairos|dm_verity|console|cos|rd.cos)' ; ls /sys/firmware/efi >/dev/null 2>&1 && echo efi-boot
+console=ttyS0
+console=tty1
+rd.cos.oemlabel=COS_OEM
+rd.cos.oemtimeout=10
+cos-img/filename=/cOS/active.img
+efi-boot
+
+# grep -E '^(NAME|VERSION_ID|PRETTY_NAME)=' /etc/os-release; systemctl --version | head -2; immucore version 2>&1; kairos-agent version 2>&1 | head -2
+NAME="Hadron Linux"
+PRETTY_NAME="Hadron Linux"
+VERSION_ID="v0.6.3"
+systemd 262 (262.1)
++PAM -AUDIT -SELINUX -APPARMOR +IMA +IPE +SMACK +SECCOMP -GNUTLS +OPENSSL +ACL +BLKID -CURL -ELFUTILS -FIDO2 -IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK -PCRE2 -PWQUALITY -P11KIT -QRENCODE +TPM2 -BZIP2 +LZ4 +XZ +ZLIB +ZSTD -BPF_FRAMEWORK -BTF -XKBCOMMON -UTMP -LIBARCHIVE
+kairos v4.7.3
+kairos v4.7.3
+
+# echo require_signatures=$(cat /sys/module/dm_verity/parameters/require_signatures 2>&1); lsmod | grep -E 'dm_verity|dm_mod'
+require_signatures=cat: /sys/module/dm_verity/parameters/require_signatures: No such file or directory
+
+# grep -i -E 'sysext|extension|does not pass|cannot be resolved|valid|dm-verity|verity|signature|Enabled' /run/immucore/immucore.log | grep -v -E 'Processing stage|Skip |^ <' | cut -c1-300
+9. <enable-sysext-confext> 17ms (ok)
+2026-12-23T07:21:25Z INF Boot timeline step duration=16.841369 rank=9 step=enable-sysext-confext
+
+# systemd-sysext status 2>&1
+HIERARCHY  EXTENSIONS SINCE
+/usr/bin   -          -
+/usr/lib   -          -
+/usr/sbin  -          -
+/usr/share -          -
+/usr/src   -          -
+
+# systemctl is-active systemd-sysext 2>&1; journalctl -u systemd-sysext --no-pager -o short-precise 2>&1 | cut -c1-300 | tail -n 25
+inactive
+Dec 23 07:21:26.946293 kairos-8921 systemd[1]: Merge System Extension Images into /usr/ and /opt/ skipped, no trigger condition checks were met.
+
+# ls -l /run/extensions /var/lib/kairos/extensions/* 2>&1 | cut -c1-200; (dmsetup table 2>&1 || ls /dev/mapper) | cut -c1-200
+-rw-r----- 1 root root 1090048 Dec 23 07:21 /var/lib/kairos/extensions/qa6403badsig.sysext.raw
+-rw-r----- 1 root root 1090048 Dec 23 07:21 /var/lib/kairos/extensions/qa6403good1s.sysext.raw
+-rw-r----- 1 root root 1073664 Dec 23 07:21 /var/lib/kairos/extensions/qa6403good1u.sysext.raw
+
+/run/extensions:
+total 0
+
+/var/lib/kairos/extensions/active:
+total 0
+lrwxrwxrwx 1 root root 26 Dec 23 07:21 qa6403good1s.sysext.raw -> ../qa6403good1s.sysext.raw
+lrwxrwxrwx 1 root root 26 Dec 23 07:21 qa6403good1u.sysext.raw -> ../qa6403good1u.sysext.raw
+
+/var/lib/kairos/extensions/common:
+total 0
+
+/var/lib/kairos/extensions/passive:
+total 0
+
+/var/lib/kairos/extensions/recovery:
+total 0
+No devices found
+
+# journalctl -b -k --no-pager 2>&1 | grep -i -E 'verity|device-mapper' | cut -c1-250 | head -n 15
+Dec 23 07:21:16 localhost kernel: device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
+Dec 23 07:21:16 localhost kernel: device-mapper: uevent: version 1.0.3
+Dec 23 07:21:16 localhost kernel: device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+Dec 23 07:21:16 localhost kernel: Btrfs loaded, zoned=yes, fsverity=yes
+Dec 23 07:21:16 localhost systemd[1]: Reached target Local Verity Protected Volumes.
+Dec 23 07:21:16 localhost systemd[1]: Starting Device-Mapper Multipath Device Controller...
+Dec 23 07:21:16 localhost systemd[1]: Started Device-Mapper Multipath Device Controller.
+Dec 23 07:21:25 kairos-8921 systemd[1]: Reached target Local Verity Protected Volumes.
+Dec 23 07:21:25 kairos-8921 systemd[1]: Starting Device-Mapper Multipath Device Controller...
+
+# hello-qa6403good1s.sh 2>&1
+-bash: hello-qa6403good1s.sh: command not found
+
+# hello-qa6403good1u.sh 2>&1
+-bash: hello-qa6403good1u.sh: command not found
+
+# hello-qa6403badsig.sh 2>&1
+-bash: hello-qa6403badsig.sh: command not found

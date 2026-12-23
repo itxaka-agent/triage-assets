@@ -1,0 +1,25 @@
+[90m2026-12-23T07:22:35Z[0m [32mINF[0m [1mProcessing stage step 'Boot assessment and branding.umount state'. ( commands: 1, files: 0, ... )[0m
+[90m2026-12-23T07:22:35Z[0m [32mINF[0m [1mRunning layout plugin[0m
+[90m2026-12-23T07:22:35Z[0m [32mINF[0m [1mDone executing stage 'after-upgrade'
+[0m
+[90m2026-12-23T07:22:35Z[0m [32mINF[0m [1mRunning stage: after-upgrade.after
+[0m
+[90m2026-12-23T07:22:35Z[0m [32mINF[0m [1mDone executing stage 'after-upgrade.after'
+[0m
+[90m2026-12-23T07:22:35Z[0m [32mINF[0m [1mRunning stage: after-upgrade.before
+[0m
+[90m2026-12-23T07:22:35Z[0m [32mINF[0m [1mDone executing stage 'after-upgrade.before'
+[0m
+[90m2026-12-23T07:22:35Z[0m [32mINF[0m [1mRunning stage: after-upgrade
+[0m
+[90m2026-12-23T07:22:35Z[0m [32mINF[0m [1mDone executing stage 'after-upgrade'
+[0m
+[90m2026-12-23T07:22:35Z[0m [32mINF[0m [1mRunning stage: after-upgrade.after
+[0m
+[90m2026-12-23T07:22:35Z[0m [32mINF[0m [1mDone executing stage 'after-upgrade.after'
+[0m
+[90m2026-12-23T07:22:35Z[0m [32mINF[0m [1mUpgrade completed[0m
+[90m2026-12-23T07:22:35Z[0m [33mWRN[0m [1mRemember that recovery is upgraded separately by passing the --recovery flag to the upgrade command!
+See more info about this on https://kairos.io/docs/upgrade/[0m
+[90m2026-12-23T07:22:35Z[0m [32mINF[0m [1mSetting default boot entry to cos[0m
+[90m2026-12-23T07:22:35Z[0m [32mINF[0m [1mDefault boot entry set to cos[0m

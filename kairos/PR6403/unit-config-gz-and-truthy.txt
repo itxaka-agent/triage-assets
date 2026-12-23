@@ -1,0 +1,9 @@
+=== RUN   TestQAKernelConfigGz
+--- PASS: TestQAKernelConfigGz (0.00s)
+=== RUN   TestQAParamValueIsTrue
+--- PASS: TestQAParamValueIsTrue (0.00s)
+PASS
+ok  	github.com/kairos-io/kairos/v4/immucore/pkg/state	(cached)
+
+--- full package suite (head):
+ok  	github.com/kairos-io/kairos/v4/immucore/pkg/state	3.893s

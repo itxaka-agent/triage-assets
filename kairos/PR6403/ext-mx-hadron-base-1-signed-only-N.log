@@ -1,0 +1,139 @@
+##### mx-hadron-base :: 1-signed-only-N
+
+# cat /proc/cmdline | tr ' ' '\n' | grep -E '^(rd.immucore|kairos|dm_verity|console|cos|rd.cos)' ; ls /sys/firmware/efi >/dev/null 2>&1 && echo efi-boot
+console=ttyS0
+console=tty1
+rd.cos.oemlabel=COS_OEM
+rd.cos.oemtimeout=10
+cos-img/filename=/cOS/active.img
+rd.immucore.debug
+efi-boot
+
+# grep -E '^(NAME|VERSION_ID|PRETTY_NAME)=' /etc/os-release; systemctl --version | head -2; immucore version 2>&1; kairos-agent version 2>&1 | head -2
+NAME="Hadron Linux"
+PRETTY_NAME="Hadron Linux"
+VERSION_ID="v0.7.1"
+systemd 262 (262.2)
++PAM -AUDIT -SELINUX -APPARMOR +IMA +IPE +SMACK +SECCOMP -GNUTLS +OPENSSL +ACL +BLKID -CURL -ELFUTILS -FIDO2 -IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK -PCRE2 -PWQUALITY -P11KIT -QRENCODE +TPM2 -BZIP2 +LZ4 +XZ +ZLIB +ZSTD -BPF_FRAMEWORK -BTF -XKBCOMMON -UTMP -LIBARCHIVE
+kairos v4.9.4-dev.22+g039e7fbb8
+kairos v4.9.4-dev.22+g039e7fbb8
+
+# echo require_signatures=$(cat /sys/module/dm_verity/parameters/require_signatures 2>&1); lsmod | grep -E 'dm_verity|dm_mod'
+require_signatures=cat: /sys/module/dm_verity/parameters/require_signatures: No such file or directory
+
+# grep -i -E 'sysext|extension|does not pass|cannot be resolved|valid|dm-verity|verity|signature|Enabled' /run/immucore/immucore.log | grep -v -E 'Processing stage|Skip |^ <' | cut -c1-300
+2026-12-23T07:17:59Z DBG Write-protected media layout not enabled on the cmdline; not probing
+2026-12-23T07:17:59Z DBG extractEncryptOnBootPolicy: enabled=false partitions=[]
+2026-12-23T07:17:59Z DBG kcrypt.encrypt_on_boot not enabled; encrypt-pending is a no-op
+    "PERSISTENT_STATE_PATHS": "/etc/cni /etc/init.d /etc/iscsi /etc/k0s /etc/kubernetes /etc/modprobe.d /etc/pki/ca-trust/source/anchors /etc/pki/trust/anchors /etc/pwx /etc/rancher /etc/runlevels /etc/ssh /etc/ssl/certs /etc/ssl/private /etc/sysconfig /etc/systemd /etc/zfs /home /opt /root /var/cor
+2026-12-23T07:18:02Z DBG Mounting binds mounts=["/etc/cni","/etc/init.d","/etc/iscsi","/etc/k0s","/etc/kubernetes","/etc/modprobe.d","/etc/pki/ca-trust/source/anchors","/etc/pki/trust/anchors","/etc/pwx","/etc/rancher","/etc/runlevels","/etc/ssh","/etc/ssl/certs","/etc/ssl/private","/etc/sysconfig",
+2026-12-23T07:18:03Z DBG Bind mount start what=/var/lib/extensions
+2026-12-23T07:18:03Z DBG Bind mount what=/sysroot/usr/local/.state/var-lib-extensions.bind where=/sysroot/var/lib/extensions
+2026-12-23T07:18:03Z DBG Cleaning for sysroot new=/var/lib/extensions old=/var/lib/extensions
+2026-12-23T07:18:03Z DBG Cleaning for sysroot new=/usr/local/.state/var-lib-extensions.bind old=/sysroot/usr/local/.state/var-lib-extensions.bind
+2026-12-23T07:18:03Z DBG mount ready options=["bind"] type=overlay what=/sysroot/usr/local/.state/var-lib-extensions.bind where=/sysroot/var/lib/extensions
+2026-12-23T07:18:03Z DBG Bind mount end what=/var/lib/extensions
+2026-12-23T07:18:04Z DBG Adding line to fstab what="/usr/local/.state/var-lib-extensions.bind /var/lib/extensions overlay bind 0 0"
+2026-12-23T07:18:04Z DBG Enabling system extensions
+2026-12-23T07:18:04Z WRN Extension carries a verity signature this boot has no certificate to check, skipping src=/sysroot/var/lib/kairos/extensions/qa6403good1s.sysext.raw
+2026-12-23T07:18:04Z WRN sysext does not pass validation src=/sysroot/var/lib/kairos/extensions/qa6403good1s.sysext.raw
+2026-12-23T07:18:04Z DBG Enabling config extensions
+2026-12-23T07:18:07Z DBG Generating op for stage 'Profile extensions.Set KUBECONFIG to access k9s and kubectl'
+2026-12-23T07:18:07Z DBG Generating op for stage 'sysext and confext configuration.systemd-sysext/confext uki config'
+2026-12-23T07:18:07Z DBG Generating op for stage 'sysext and confext configuration.systemd-sysext/confext config'
+2026-12-23T07:18:07Z DBG Generating op for stage 'sysext and confext configuration.systemd-sysext set hierarchy system-wide'
+2026-12-23T07:18:07Z DBG Generating op for stage 'sysext and confext configuration.systemd-sysext initramfs settings'
+2026-12-23T07:18:07Z DBG Generating op for stage 'sysext and confext configuration.systemd-confext initramfs settings'
+2026-12-23T07:18:07Z DBG Executing stage 'Profile extensions.Set KUBECONFIG to access k9s and kubectl'
+2026-12-23T07:18:07Z DBG Reading '/system/oem/99_sysext.yaml'
+2026-12-23T07:18:07Z DBG Executing stage 'sysext and confext configuration.systemd-sysext/confext uki config'
+2026-12-23T07:18:07Z DBG Reading '/system/oem/99_sysext.yaml'
+2026-12-23T07:18:07Z DBG Executing stage 'sysext and confext configuration.systemd-sysext/confext config'
+      Path: "/etc/systemd/system/systemd-sysext.service.d/kairos.conf",
+      Content: "[Service]\n# Make it timeout early to avoid blocking boot if keys are not in there to unlock sysext\nTimeoutStartSec=10\n# override exec and reload to set the image policy\nExecStart=\nExecStart=systemd-sysext refresh --image-policy=\"root=verity+absent:usr=verity+absent\"\nExecReloa
+      Content: "[Service]\n# Make it timeout early to avoid blocking boot if keys are not in there to unlock sysext\nTimeoutStartSec=10\n# override exec and reload to set the image policy\nExecStart=\nExecStart=systemd-confext refresh --image-policy=\"root=verity+absent:usr=verity+absent\"\nExecRelo
+  Name: "systemd-sysext/confext config",
+2026-12-23T07:18:07Z DBG Creating file /etc/systemd/system/systemd-sysext.service.d/kairos.conf
+2026-12-23T07:18:07Z DBG Reading '/system/oem/99_sysext.yaml'
+2026-12-23T07:18:07Z DBG Executing stage 'sysext and confext configuration.systemd-sysext set hierarchy system-wide'
+      Path: "/etc/profile.d/systemd-sysext.sh",
+      Content: "# Same list as the service drop-ins above, so that an interactive\n# `systemd-sysext status` reports on the hierarchies the boot\n# actually merged. /usr/local is deliberately absent: it is the\n# persistent partition mount and must stay writable.\nexport SYSTEMD_SYSEXT_HIERARCHIES=\
+  Name: "systemd-sysext set hierarchy system-wide",
+2026-12-23T07:18:07Z DBG Creating file /etc/profile.d/systemd-sysext.sh
+2026-12-23T07:18:07Z DBG Reading '/system/oem/99_sysext.yaml'
+2026-12-23T07:18:07Z DBG Executing stage 'sysext and confext configuration.systemd-sysext initramfs settings'
+  If: "[ -e /usr/lib/systemd/system/systemd-sysext.service ] || [ -e /lib/systemd/system/systemd-sysext.service ]",
+  Name: "systemd-sysext initramfs settings",
+      "systemd-sysext",
+2026-12-23T07:18:07Z DBG Reading '/system/oem/99_sysext.yaml'
+2026-12-23T07:18:07Z DBG Executing stage 'sysext and confext configuration.systemd-confext initramfs settings'
+9. <enable-sysext-confext> 18ms (ok)
+2026-12-23T07:18:07Z INF Boot timeline step duration=18.097788 rank=9 step=enable-sysext-confext
+
+# systemd-sysext status 2>&1
+HIERARCHY  EXTENSIONS SINCE
+/usr/bin   -          -
+/usr/lib   -          -
+/usr/sbin  -          -
+/usr/share -          -
+/usr/src   -          -
+
+# systemctl is-active systemd-sysext 2>&1; journalctl -u systemd-sysext --no-pager -o short-precise 2>&1 | cut -c1-300 | tail -n 25
+inactive
+Dec 23 07:17:17.142266 kairos-da86 systemd[1]: Merge System Extension Images into /usr/ and /opt/ skipped, no trigger condition checks were met.
+-- Boot 22b9250318604353bec7343043d36012 --
+Dec 23 07:18:08.511420 kairos-da86 systemd[1]: Merge System Extension Images into /usr/ and /opt/ skipped, no trigger condition checks were met.
+
+# ls -l /run/extensions /var/lib/kairos/extensions/* 2>&1 | cut -c1-200; (dmsetup table 2>&1 || ls /dev/mapper) | cut -c1-200
+-rw-r----- 1 root root 1073664 Dec 23 07:17 /var/lib/kairos/extensions/qa6403baddata.sysext.raw
+-rw-r----- 1 root root 1090048 Dec 23 07:17 /var/lib/kairos/extensions/qa6403badhashs.sysext.raw
+-rw-r----- 1 root root 1073664 Dec 23 07:17 /var/lib/kairos/extensions/qa6403badhashu.sysext.raw
+-rw-r----- 1 root root 1090048 Dec 23 07:17 /var/lib/kairos/extensions/qa6403badsig.sysext.raw
+-rw-r----- 1 root root 1090048 Dec 23 07:17 /var/lib/kairos/extensions/qa6403good1s.sysext.raw
+-rw-r----- 1 root root 1073664 Dec 23 07:17 /var/lib/kairos/extensions/qa6403good1u.sysext.raw
+
+/run/extensions:
+total 0
+
+/var/lib/kairos/extensions/active:
+total 0
+lrwxrwxrwx 1 root root 26 Dec 23 07:17 qa6403good1s.sysext.raw -> ../qa6403good1s.sysext.raw
+
+/var/lib/kairos/extensions/common:
+total 0
+
+/var/lib/kairos/extensions/passive:
+total 0
+
+/var/lib/kairos/extensions/recovery:
+total 0
+No devices found
+
+# journalctl -b -k --no-pager 2>&1 | grep -i -E 'verity|device-mapper' | cut -c1-250 | head -n 15
+Dec 23 07:17:58 localhost kernel: device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
+Dec 23 07:17:58 localhost kernel: device-mapper: uevent: version 1.0.3
+Dec 23 07:17:58 localhost kernel: device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+Dec 23 07:17:58 localhost kernel: Btrfs loaded, zoned=yes, fsverity=yes
+Dec 23 07:17:58 localhost systemd[1]: Reached target Local Verity Protected Volumes.
+Dec 23 07:17:58 localhost systemd[1]: Starting Device-Mapper Multipath Device Controller...
+Dec 23 07:17:58 localhost systemd[1]: Started Device-Mapper Multipath Device Controller.
+Dec 23 07:18:07 kairos-da86 systemd[1]: Reached target Local Verity Protected Volumes.
+Dec 23 07:18:07 kairos-da86 systemd[1]: Starting Device-Mapper Multipath Device Controller...
+
+# hello-qa6403good1s.sh 2>&1
+-bash: hello-qa6403good1s.sh: command not found
+
+# hello-qa6403good1u.sh 2>&1
+-bash: hello-qa6403good1u.sh: command not found
+
+# hello-qa6403badsig.sh 2>&1
+-bash: hello-qa6403badsig.sh: command not found
+
+# hello-qa6403badhashs.sh 2>&1
+-bash: hello-qa6403badhashs.sh: command not found
+
+# hello-qa6403badhashu.sh 2>&1
+-bash: hello-qa6403badhashu.sh: command not found
+
+# hello-qa6403baddata.sh 2>&1
+-bash: hello-qa6403baddata.sh: command not found
