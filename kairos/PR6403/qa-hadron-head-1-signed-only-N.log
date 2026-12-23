@@ -1,0 +1,59 @@
+##### 1-signed-only-N
+
+# cat /proc/cmdline | tr ' ' '\n' | grep -E '^(rd.immucore|kairos|dm_verity|console)' ; ls /sys/firmware/efi >/dev/null 2>&1 && echo efi-boot
+console=ttyS0
+console=tty1
+rd.immucore.debug
+efi-boot
+
+# grep -E '^(NAME|VERSION_ID|PRETTY_NAME)=' /etc/os-release; systemctl --version | head -2; immucore version 2>&1; kairos-agent version 2>&1 | head -2
+NAME="Hadron Linux"
+PRETTY_NAME="Hadron Linux"
+VERSION_ID="v0.7.1"
+systemd 262 (262.2)
++PAM -AUDIT -SELINUX -APPARMOR +IMA +IPE +SMACK +SECCOMP -GNUTLS +OPENSSL +ACL +BLKID -CURL -ELFUTILS -FIDO2 -IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK -PCRE2 -PWQUALITY -P11KIT -QREN
+kairos v4.9.4-dev.23+gaeed6f0c7
+kairos v4.9.4-dev.23+gaeed6f0c7
+
+# echo require_signatures=$(cat /sys/module/dm_verity/parameters/require_signatures 2>&1); lsmod | grep -E 'dm_verity|dm_mod'
+require_signatures=N
+dm_verity              61440  1
+reed_solomon           20480  1 dm_verity
+
+2026-12-22T22:18:51Z DBG Mounting binds mounts=["/etc/cni","/etc/init.d","/etc/iscsi","/etc/k0s","/etc/kubernetes","/etc/modprobe.d","/etc/pki/ca-trust/source/anchors","/etc/pki/trust/anchors","/etc/p
+2026-12-22T22:18:52Z DBG Enabling system extensions
+2026-12-22T22:18:52Z DBG Enabled sysext what=qa6403signed.sysext.raw
+2026-12-22T22:18:52Z DBG Enabling config extensions
+
+# systemd-sysext status 2>&1
+HIERARCHY  EXTENSIONS   SINCE
+/usr/bin   qa6403signed Tue 2026-12-22 22:18:57 UTC
+/usr/lib   qa6403signed Tue 2026-12-22 22:18:57 UTC
+/usr/sbin  -            -
+/usr/share -            -
+/usr/src   -            -
+
+# journalctl -u systemd-sysext --no-pager -o short-precise 2>&1 | cut -c1-300 | tail -n 25
+Dec 22 22:18:02.310656 kairos-a209 systemd[1]: Merge System Extension Images into /usr/ and /opt/ skipped, no trigger condition checks were met.
+-- Boot dbdc9b11f0f44dd193deba4a4719b0b2 --
+Dec 22 22:18:57.749163 kairos-a209 systemd[1]: Starting Merge System Extension Images into /usr/ and /opt/...
+Dec 22 22:18:57.776087 kairos-a209 systemd-sysext[1242]: device-mapper: reload ioctl on loop1p1-20-verity (252:0) failed: Required key not available
+Dec 22 22:18:57.905667 kairos-a209 (sd-merge)[1276]: Using extensions 'qa6403signed.sysext.raw'.
+Dec 22 22:18:57.908132 kairos-a209 (sd-merge)[1276]: Merged extensions into '/usr/bin'.
+Dec 22 22:18:57.908200 kairos-a209 (sd-merge)[1276]: Merged extensions into '/usr/lib'.
+Dec 22 22:18:57.909545 kairos-a209 systemd[1]: Finished Merge System Extension Images into /usr/ and /opt/.
+
+# ls -l /run/extensions /var/lib/kairos/extensions/active 2>&1; (dmsetup table 2>&1 || ls /dev/mapper) | cut -c1-200
+/run/extensions:
+total 0
+lrwxrwxrwx 1 root root 57 Dec 22 22:18 qa6403signed.sysext.raw -> /var/lib/kairos/extensions/active/qa6403signed.sysext.raw
+
+/var/lib/kairos/extensions/active:
+total 0
+lrwxrwxrwx 1 root root 26 Dec 22 22:18 qa6403signed.sysext.raw -> ../qa6403signed.sysext.raw
+loop1p1-25-verity: 0 8 verity 1 259:0 259:1 4096 4096 1 1 sha256 1ac4d741e154139f602b66c9d5045365896e4933359ed2c64801f12b14d32ff2 f86e5fc8e9685c5bdca3d4f2932017738ea78c546ffd8f6df32f1f3bf785d46d
+
+# hello-signed.sh 2>&1; hello-unsigned.sh 2>&1
+Hello signed
+-bash: hello-unsigned.sh: command not found
+

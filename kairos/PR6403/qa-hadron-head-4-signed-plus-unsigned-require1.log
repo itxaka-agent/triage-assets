@@ -1,0 +1,81 @@
+##### 4-signed-plus-unsigned-require1
+
+# cat /proc/cmdline | tr ' ' '\n' | grep -E '^(rd.immucore|kairos|dm_verity|console)' ; ls /sys/firmware/efi >/dev/null 2>&1 && echo efi-boot
+console=ttyS0
+console=tty1
+rd.immucore.debug
+dm_verity.require_signatures=1
+efi-boot
+
+# grep -E '^(NAME|VERSION_ID|PRETTY_NAME)=' /etc/os-release; systemctl --version | head -2; immucore version 2>&1; kairos-agent version 2>&1 | head -2
+NAME="Hadron Linux"
+PRETTY_NAME="Hadron Linux"
+VERSION_ID="v0.7.1"
+systemd 262 (262.2)
++PAM -AUDIT -SELINUX -APPARMOR +IMA +IPE +SMACK +SECCOMP -GNUTLS +OPENSSL +ACL +BLKID -CURL -ELFUTILS -FIDO2 -IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK -PCRE2 -PWQUALITY -P11KIT -QREN
+kairos v4.9.4-dev.23+gaeed6f0c7
+kairos v4.9.4-dev.23+gaeed6f0c7
+
+# echo require_signatures=$(cat /sys/module/dm_verity/parameters/require_signatures 2>&1); lsmod | grep -E 'dm_verity|dm_mod'
+require_signatures=Y
+dm_verity              61440  0
+reed_solomon           20480  1 dm_verity
+
+2026-12-22T22:21:29Z DBG cmdline content="BOOT_IMAGE=(loop0)/boot/vmlinuz console=ttyS0 console=tty1 splash net.ifnames=1 rd.cos.oemlabel=COS_OEM rd.cos.oemtimeout=10 panic=5 rd.emergency=reboot rd.sh
+2026-12-22T22:21:32Z DBG Mounting binds mounts=["/etc/cni","/etc/init.d","/etc/iscsi","/etc/k0s","/etc/kubernetes","/etc/modprobe.d","/etc/pki/ca-trust/source/anchors","/etc/pki/trust/anchors","/etc/p
+2026-12-22T22:21:34Z DBG Enabling system extensions
+2026-12-22T22:21:34Z WRN Extension carries a verity signature and this kernel requires signatures, skipping src=/sysroot/var/lib/kairos/extensions/qa6403signed.sysext.raw
+2026-12-22T22:21:34Z WRN sysext does not pass validation src=/sysroot/var/lib/kairos/extensions/qa6403signed.sysext.raw
+2026-12-22T22:21:34Z DBG Enabled sysext what=qa6403unsigned.sysext.raw
+2026-12-22T22:21:34Z DBG Enabling config extensions
+
+# systemd-sysext status 2>&1
+HIERARCHY  EXTENSIONS SINCE
+/usr/bin   -          -
+/usr/lib   -          -
+/usr/sbin  -          -
+/usr/share -          -
+/usr/src   -          -
+
+# journalctl -u systemd-sysext --no-pager -o short-precise 2>&1 | cut -c1-300 | tail -n 25
+Dec 22 22:18:57.908200 kairos-a209 (sd-merge)[1276]: Merged extensions into '/usr/lib'.
+Dec 22 22:18:57.909545 kairos-a209 systemd[1]: Finished Merge System Extension Images into /usr/ and /opt/.
+Dec 22 22:19:08.223762 kairos-a209 systemd[1]: Stopping Merge System Extension Images into /usr/ and /opt/...
+-- Boot b80d307e4044425090fbee81fdd75673 --
+Dec 22 22:19:51.383471 kairos-a209 systemd[1]: Starting Merge System Extension Images into /usr/ and /opt/...
+Dec 22 22:19:51.486741 kairos-a209 systemd-sysext[1252]: device-mapper: reload ioctl on loop1p1-24-verity (252:0) failed: Required key not available
+Dec 22 22:19:51.571951 kairos-a209 (sd-merge)[1282]: Using extensions 'qa6403signed.sysext.raw', 'qa6403unsigned.sysext.raw'.
+Dec 22 22:19:51.574711 kairos-a209 (sd-merge)[1282]: Merged extensions into '/usr/bin'.
+Dec 22 22:19:51.574805 kairos-a209 (sd-merge)[1282]: Merged extensions into '/usr/lib'.
+Dec 22 22:19:51.577265 kairos-a209 systemd[1]: Finished Merge System Extension Images into /usr/ and /opt/.
+Dec 22 22:20:01.985575 kairos-a209 systemd[1]: Stopping Merge System Extension Images into /usr/ and /opt/...
+-- Boot c5f3219ab30a4cf586bfc49cc2ad2a85 --
+Dec 22 22:20:44.900970 kairos-a209 systemd[1]: Starting Merge System Extension Images into /usr/ and /opt/...
+Dec 22 22:20:45.022637 kairos-a209 (sd-merge)[1261]: Using extensions 'qa6403unsigned.sysext.raw'.
+Dec 22 22:20:45.024966 kairos-a209 (sd-merge)[1261]: Merged extensions into '/usr/bin'.
+Dec 22 22:20:45.024985 kairos-a209 (sd-merge)[1261]: Merged extensions into '/usr/lib'.
+Dec 22 22:20:45.027071 kairos-a209 systemd[1]: Finished Merge System Extension Images into /usr/ and /opt/.
+Dec 22 22:20:55.397429 kairos-a209 systemd[1]: Stopping Merge System Extension Images into /usr/ and /opt/...
+-- Boot 3f896b87408f41b9b7262659861653d6 --
+Dec 22 22:21:37.798076 kairos-a209 systemd[1]: Starting Merge System Extension Images into /usr/ and /opt/...
+Dec 22 22:21:37.817797 kairos-a209 systemd-sysext[1254]: device-mapper: reload ioctl on loop1p1-20-verity (252:0) failed: Required key not available
+Dec 22 22:21:37.830774 kairos-a209 systemd-sysext[1254]: Failed to read metadata for image qa6403unsigned: Required key not available
+Dec 22 22:21:37.831386 kairos-a209 systemd[1]: systemd-sysext.service: Main process exited, code=exited, status=1/FAILURE
+Dec 22 22:21:37.831508 kairos-a209 systemd[1]: systemd-sysext.service: Failed with result 'exit-code'.
+Dec 22 22:21:37.832046 kairos-a209 systemd[1]: Failed to start Merge System Extension Images into /usr/ and /opt/.
+
+# ls -l /run/extensions /var/lib/kairos/extensions/active 2>&1; (dmsetup table 2>&1 || ls /dev/mapper) | cut -c1-200
+/run/extensions:
+total 0
+lrwxrwxrwx 1 root root 59 Dec 22 22:21 qa6403unsigned.sysext.raw -> /var/lib/kairos/extensions/active/qa6403unsigned.sysext.raw
+
+/var/lib/kairos/extensions/active:
+total 0
+lrwxrwxrwx 1 root root 26 Dec 22 22:20 qa6403signed.sysext.raw -> ../qa6403signed.sysext.raw
+lrwxrwxrwx 1 root root 28 Dec 22 22:19 qa6403unsigned.sysext.raw -> ../qa6403unsigned.sysext.raw
+No devices found
+
+# hello-signed.sh 2>&1; hello-unsigned.sh 2>&1
+-bash: hello-signed.sh: command not found
+-bash: hello-unsigned.sh: command not found
+

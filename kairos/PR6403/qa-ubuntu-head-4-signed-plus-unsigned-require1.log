@@ -1,0 +1,82 @@
+##### 4-signed-plus-unsigned-require1
+
+# cat /proc/cmdline | tr ' ' '\n' | grep -E '^(rd.immucore|kairos|dm_verity|console)' ; ls /sys/firmware/efi >/dev/null 2>&1 && echo efi-boot
+console=ttyS0
+console=tty1
+rd.immucore.debug
+dm_verity.require_signatures=1
+efi-boot
+
+# grep -E '^(NAME|VERSION_ID|PRETTY_NAME)=' /etc/os-release; systemctl --version | head -2; immucore version 2>&1; kairos-agent version 2>&1 | head -2
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+systemd 255 (255.4-1ubuntu8.19)
++PAM +AUDIT +SELINUX +APPARMOR +IMA +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBFDISK +PCRE2 -PWQUALITY +P11KIT +QRENCODE +TPM
+kairos v4.9.4-dev.23+gaeed6f0c7
+kairos v4.9.4-dev.23+gaeed6f0c7
+
+# echo require_signatures=$(cat /sys/module/dm_verity/parameters/require_signatures 2>&1); lsmod | grep -E 'dm_verity|dm_mod'
+require_signatures=Y
+dm_verity              45056  0
+dm_bufio               57344  1 dm_verity
+
+2026-12-22T22:27:01Z DBG cmdline content="BOOT_IMAGE=(loop0)/boot/vmlinuz console=ttyS0 console=tty1 splash net.ifnames=1 rd.cos.oemlabel=COS_OEM rd.cos.oemtimeout=10 panic=5 rd.emergency=reboot rd.sh
+2026-12-22T22:27:01Z DBG Mounting binds mounts=["/etc/cni","/etc/init.d","/etc/iscsi","/etc/k0s","/etc/kubernetes","/etc/modprobe.d","/etc/pki/ca-trust/source/anchors","/etc/pki/trust/anchors","/etc/p
+2026-12-22T22:27:04Z DBG Enabling system extensions
+2026-12-22T22:27:04Z WRN Extension carries a verity signature and this kernel requires signatures, skipping src=/sysroot/var/lib/kairos/extensions/qa6403signed.sysext.raw
+2026-12-22T22:27:04Z WRN sysext does not pass validation src=/sysroot/var/lib/kairos/extensions/qa6403signed.sysext.raw
+2026-12-22T22:27:04Z DBG Enabled sysext what=qa6403unsigned.sysext.raw
+2026-12-22T22:27:04Z DBG Enabling config extensions
+
+# systemd-sysext status 2>&1
+HIERARCHY    EXTENSIONS     SINCE
+/usr/bin     qa6403unsigned Tue 2026-12-22 22:27:06 UTC
+/usr/include none           -
+/usr/lib     qa6403unsigned Tue 2026-12-22 22:27:06 UTC
+/usr/sbin    none           -
+/usr/share   none           -
+/usr/src     none           -
+
+# journalctl -u systemd-sysext --no-pager -o short-precise 2>&1 | cut -c1-300 | tail -n 25
+Dec 22 22:24:54.431898 kairos-cc2b systemd[1]: Stopping systemd-sysext.service - Merge System Extension Images into /usr/ and /opt/...
+-- Boot 2fbf1c87c576467b9b1275eaa6f71640 --
+Dec 22 22:25:26.817482 localhost systemd[1]: systemd-sysext.service - Merge System Extension Images into /usr/ and /opt/ was skipped because no trigger condition checks were met.
+Dec 22 22:25:32.110749 kairos-cc2b systemd[1]: Starting systemd-sysext.service - Merge System Extension Images into /usr/ and /opt/...
+Dec 22 22:25:32.356473 kairos-cc2b (sd-merge)[1704]: Using extensions 'qa6403signed', 'qa6403unsigned'.
+Dec 22 22:25:32.357985 kairos-cc2b (sd-merge)[1704]: Merged extensions into '/usr/bin'.
+Dec 22 22:25:32.357999 kairos-cc2b (sd-merge)[1704]: Merged extensions into '/usr/lib'.
+Dec 22 22:25:32.362485 kairos-cc2b systemd[1]: Finished systemd-sysext.service - Merge System Extension Images into /usr/ and /opt/.
+Dec 22 22:25:41.467347 kairos-cc2b systemd[1]: Stopping systemd-sysext.service - Merge System Extension Images into /usr/ and /opt/...
+-- Boot f8060558bbf14e6398eb470cb26964c5 --
+Dec 22 22:26:13.809621 localhost systemd[1]: systemd-sysext.service - Merge System Extension Images into /usr/ and /opt/ was skipped because no trigger condition checks were met.
+Dec 22 22:26:19.215333 kairos-cc2b systemd[1]: Starting systemd-sysext.service - Merge System Extension Images into /usr/ and /opt/...
+Dec 22 22:26:19.432990 kairos-cc2b (sd-merge)[1641]: Using extensions 'qa6403unsigned'.
+Dec 22 22:26:19.433419 kairos-cc2b (sd-merge)[1641]: Merged extensions into '/usr/bin'.
+Dec 22 22:26:19.433433 kairos-cc2b (sd-merge)[1641]: Merged extensions into '/usr/lib'.
+Dec 22 22:26:19.437432 kairos-cc2b systemd[1]: Finished systemd-sysext.service - Merge System Extension Images into /usr/ and /opt/.
+Dec 22 22:26:28.310712 kairos-cc2b systemd[1]: Stopping systemd-sysext.service - Merge System Extension Images into /usr/ and /opt/...
+-- Boot 22af1766de904716a576f6cb34799f7e --
+Dec 22 22:27:00.816868 localhost systemd[1]: systemd-sysext.service - Merge System Extension Images into /usr/ and /opt/ was skipped because no trigger condition checks were met.
+Dec 22 22:27:00.816868 localhost systemd[1]: systemd-sysext.service - Merge System Extension Images into /usr/ and /opt/ was skipped because no trigger condition checks were met.
+Dec 22 22:27:06.074547 kairos-cc2b systemd[1]: Starting systemd-sysext.service - Merge System Extension Images into /usr/ and /opt/...
+Dec 22 22:27:06.278808 kairos-cc2b (sd-merge)[1641]: Using extensions 'qa6403unsigned'.
+Dec 22 22:27:06.282846 kairos-cc2b (sd-merge)[1641]: Merged extensions into '/usr/bin'.
+Dec 22 22:27:06.282860 kairos-cc2b (sd-merge)[1641]: Merged extensions into '/usr/lib'.
+Dec 22 22:27:06.290897 kairos-cc2b systemd[1]: Finished systemd-sysext.service - Merge System Extension Images into /usr/ and /opt/.
+
+# ls -l /run/extensions /var/lib/kairos/extensions/active 2>&1; (dmsetup table 2>&1 || ls /dev/mapper) | cut -c1-200
+/run/extensions:
+total 0
+lrwxrwxrwx 1 root root 59 Dec 22 22:27 qa6403unsigned.sysext.raw -> /var/lib/kairos/extensions/active/qa6403unsigned.sysext.raw
+
+/var/lib/kairos/extensions/active:
+total 0
+lrwxrwxrwx 1 root root 26 Dec 22 22:26 qa6403signed.sysext.raw -> ../qa6403signed.sysext.raw
+lrwxrwxrwx 1 root root 28 Dec 22 22:24 qa6403unsigned.sysext.raw -> ../qa6403unsigned.sysext.raw
+No devices found
+
+# hello-signed.sh 2>&1; hello-unsigned.sh 2>&1
+-bash: hello-signed.sh: command not found
+Hello unsigned
+

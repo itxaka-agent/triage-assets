@@ -1,0 +1,52 @@
+##### 1-signed-only-N
+
+# cat /proc/cmdline | tr ' ' '\n' | grep -E '^(rd.immucore|kairos|dm_verity|console)' ; ls /sys/firmware/efi >/dev/null 2>&1 && echo efi-boot
+console=ttyS0
+console=tty1
+rd.immucore.debug
+efi-boot
+
+# grep -E '^(NAME|VERSION_ID|PRETTY_NAME)=' /etc/os-release; systemctl --version | head -2; immucore version 2>&1; kairos-agent version 2>&1 | head -2
+NAME="Hadron Linux"
+PRETTY_NAME="Hadron Linux"
+VERSION_ID="v0.7.1"
+systemd 262 (262.2)
++PAM -AUDIT -SELINUX -APPARMOR +IMA +IPE +SMACK +SECCOMP -GNUTLS +OPENSSL +ACL +BLKID -CURL -ELFUTILS -FIDO2 -IDN2 +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK -PCRE2 -PWQUALITY -P11KIT -QREN
+kairos v4.9.4-dev.22+g039e7fbb8
+kairos v4.9.4-dev.22+g039e7fbb8
+
+# echo require_signatures=$(cat /sys/module/dm_verity/parameters/require_signatures 2>&1); lsmod | grep -E 'dm_verity|dm_mod'
+require_signatures=cat: /sys/module/dm_verity/parameters/require_signatures: No such file or directory
+
+2026-12-22T22:18:52Z DBG Mounting binds mounts=["/etc/cni","/etc/init.d","/etc/iscsi","/etc/k0s","/etc/kubernetes","/etc/modprobe.d","/etc/pki/ca-trust/source/anchors","/etc/pki/trust/anchors","/etc/p
+2026-12-22T22:18:53Z DBG Enabling system extensions
+2026-12-22T22:18:53Z WRN Extension carries a verity signature this boot has no certificate to check, skipping src=/sysroot/var/lib/kairos/extensions/qa6403signed.sysext.raw
+2026-12-22T22:18:53Z WRN sysext does not pass validation src=/sysroot/var/lib/kairos/extensions/qa6403signed.sysext.raw
+2026-12-22T22:18:53Z DBG Enabling config extensions
+
+# systemd-sysext status 2>&1
+HIERARCHY  EXTENSIONS SINCE
+/usr/bin   -          -
+/usr/lib   -          -
+/usr/sbin  -          -
+/usr/share -          -
+/usr/src   -          -
+
+# journalctl -u systemd-sysext --no-pager -o short-precise 2>&1 | cut -c1-300 | tail -n 25
+Dec 22 22:18:04.341776 kairos-854f systemd[1]: Merge System Extension Images into /usr/ and /opt/ skipped, no trigger condition checks were met.
+-- Boot cc7c7a711d274a1daa6a060096ac5c2a --
+Dec 22 22:18:58.191065 kairos-854f systemd[1]: Merge System Extension Images into /usr/ and /opt/ skipped, no trigger condition checks were met.
+
+# ls -l /run/extensions /var/lib/kairos/extensions/active 2>&1; (dmsetup table 2>&1 || ls /dev/mapper) | cut -c1-200
+/run/extensions:
+total 0
+
+/var/lib/kairos/extensions/active:
+total 0
+lrwxrwxrwx 1 root root 26 Dec 22 22:18 qa6403signed.sysext.raw -> ../qa6403signed.sysext.raw
+No devices found
+
+# hello-signed.sh 2>&1; hello-unsigned.sh 2>&1
+-bash: hello-signed.sh: command not found
+-bash: hello-unsigned.sh: command not found
+
