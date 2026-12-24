@@ -1,0 +1,49 @@
+kairos-docs#874 @ 6ea498da928139d400d2c5c879550166eacb5855 (node:22 container)
+--- versions
+node_modules/http-cache-semantics 4.3.0
+node_modules/@babel/core/node_modules/semver 6.3.2
+node_modules/@babel/helper-compilation-targets/node_modules/semver 6.3.2
+node_modules/@babel/helper-create-class-features-plugin/node_modules/semver 6.3.2
+node_modules/@babel/helper-create-regexp-features-plugin/node_modules/semver 6.3.2
+node_modules/@babel/plugin-transform-runtime/node_modules/semver 6.3.2
+node_modules/@babel/preset-env/node_modules/semver 6.3.2
+node_modules/babel-plugin-polyfill-corejs2/node_modules/semver 6.3.2
+node_modules/semver 7.8.6
+node_modules/@csstools/postcss-cascade-layers/node_modules/postcss-selector-parser 7.2.1
+node_modules/@csstools/postcss-is-pseudo-class/node_modules/postcss-selector-parser 7.2.1
+node_modules/@csstools/postcss-scope-pseudo-class/node_modules/postcss-selector-parser 7.2.1
+node_modules/css-blank-pseudo/node_modules/postcss-selector-parser 7.2.1
+node_modules/css-has-pseudo/node_modules/postcss-selector-parser 7.2.1
+node_modules/postcss-attribute-case-insensitive/node_modules/postcss-selector-parser 7.2.1
+node_modules/postcss-custom-selectors/node_modules/postcss-selector-parser 7.2.1
+node_modules/postcss-dir-pseudo-class/node_modules/postcss-selector-parser 7.2.1
+node_modules/postcss-focus-visible/node_modules/postcss-selector-parser 7.2.1
+node_modules/postcss-focus-within/node_modules/postcss-selector-parser 7.2.1
+node_modules/postcss-modules-local-by-default/node_modules/postcss-selector-parser 7.2.1
+node_modules/postcss-modules-scope/node_modules/postcss-selector-parser 7.2.1
+node_modules/postcss-nesting/node_modules/postcss-selector-parser 7.2.1
+node_modules/postcss-pseudo-class-any-link/node_modules/postcss-selector-parser 7.2.1
+node_modules/postcss-selector-not/node_modules/postcss-selector-parser 7.2.1
+node_modules/postcss-selector-parser 6.1.6
+node_modules/dompurify 3.5.1
+node_modules/ajv 8.20.0
+node_modules/file-loader/node_modules/ajv 6.15.0
+node_modules/null-loader/node_modules/ajv 6.15.0
+node_modules/url-loader/node_modules/ajv 6.15.0
+node_modules/follow-redirects 1.16.3
+node_modules/webpack-dev-server 5.2.7
+node_modules/@babel/core 7.29.17
+--- test
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 59.20503
+--- build (npm run build, tail)
+assets
+blog
+cluster-api-docs
+60M	build
