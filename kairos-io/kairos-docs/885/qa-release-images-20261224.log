@@ -1,0 +1,10 @@
+$ date -Iseconds
+2026-12-24T12:18:45+01:00
+$ docker manifest inspect quay.io/kairos/kairos-init:v4.9.3 (first digest)
+sha256:dd312af6f521bd8182657e028c7d59a08cfdc85339e6734fd0fa78ce81245e76
+$ docker manifest inspect quay.io/kairos/kairos-init:v4.7.0 (first digest)
+sha256:218946fe857b92311dfc8b2d153a8e1ab38dbf95e84949c051979d0d0899b4b3
+$ docker run --rm --entrypoint grep quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.3 KAIROS_INIT_VERSION /etc/kairos-release
+KAIROS_INIT_VERSION="v4.9.3"
+$ docker run --rm --entrypoint grep quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.7.0 KAIROS_INIT_VERSION /etc/kairos-release
+KAIROS_INIT_VERSION="v4.7.0"
