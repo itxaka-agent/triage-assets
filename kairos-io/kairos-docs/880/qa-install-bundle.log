@@ -1,0 +1,28 @@
+2026-12-24T10:15:54+00:00
+kairos v4.9.3
+$ kairos-agent install-bundle container:quay.io/kairos/x:y
+1 error occurred:
+	* bundle "container:quay.io/kairos/x:y": invalid target
+exit=1
+$ kairos-agent install-bundle run:quay.io/kairos/x:y
+1 error occurred:
+	* bundle "run:quay.io/kairos/x:y": invalid target
+exit=1
+$ kairos-agent install-bundle luet://foo/bar
+1 error occurred:
+	* bundle "luet://foo/bar": unsupported bundle target scheme "luet" in "luet://foo/bar", use one of: container://, docker://, run://, package://
+exit=1
+$ kairos-agent install-bundle package://foo/bar
+1 error occurred:
+	* bundle "package://foo/bar": could not add repository: exit status 127 - /bin/sh: line 1: luet: command not found
+exit=1
+$ kairos-agent install-bundle --local-file --root-path /r1 container:///b/bundle.tar
+exit=0
+$ cat /r1/etc/qa-bundle/hello.txt
+hi-from-bundle
+$ kairos-agent install-bundle --local-file --root-path /r2 docker:///b/bundle.tar
+exit=0
+$ cat /r2/etc/qa-bundle/hello.txt
+hi-from-bundle
+$ command -v luet
+(not found)
