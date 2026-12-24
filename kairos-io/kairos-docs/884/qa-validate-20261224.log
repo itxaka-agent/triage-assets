@@ -1,0 +1,8 @@
+$ date -Iseconds; image quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.3
+2026-12-24T12:18:32+01:00
+sha256:28d6d31481f089812b0f06fec740caed2953a138e8972d7fb8e8136c04cbcc0f
+$ kairos-agent validate /c/884-efi.yaml
+exit=0
+$ kairos-agent validate /c/884-bad.yaml
+jsonschema: '/install/partitions/efi/size' does not validate with https://kairos.io/cloud-config.json#/properties/install/anyOf/0/$ref/properties/partitions/anyOf/0/$ref/properties/efi/anyOf/0/$ref/properties/size/type: expected integer or null, but got string
+exit=1
