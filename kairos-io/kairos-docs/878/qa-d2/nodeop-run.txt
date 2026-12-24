@@ -1,0 +1,17 @@
++ docker run busybox:latest sh -c <NodeOp command from docs/advanced/after-install.md>
+exit=0
++ ls /host/oem
+10_swapfile.yaml
++ cat /host/oem/10_swapfile.yaml
+stages:
+ boot:
+   - name: "Setup swapfile"
+     if: "[ ! -e /usr/local/swapfile ]"
+     commands:
+     - dd if=/dev/zero of=/usr/local/swapfile bs=1M count=3K
+     - mkswap /usr/local/swapfile
+   - name: "Enable swapfile"
+     if: "[ -e /usr/local/swapfile ]"
+     commands:
+     - swapon /usr/local/swapfile
+parsed: ['Setup swapfile', 'Enable swapfile']

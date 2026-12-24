@@ -1,0 +1,9 @@
+build-878/docs/advanced/after-install.md: 2 yaml block(s)
+  block 1: OK top-level keys [['stages', 'name']]
+  block 2: OK top-level keys [['apiVersion', 'kind', 'metadata', 'spec']]
+build-878/versioned_docs/version-v4.9.3/advanced/after-install.md: 2 yaml block(s)
+  block 1: OK top-level keys [['stages', 'name']]
+  block 2: OK top-level keys [['apiVersion', 'kind', 'metadata', 'spec']]
+build-878/versioned_docs/version-v4.7.0/advanced/after-install.md: 2 yaml block(s)
+  block 1: OK top-level keys [['stages', 'name']]
+  block 2: OK top-level keys [['apiVersion', 'kind', 'metadata', 'spec']]

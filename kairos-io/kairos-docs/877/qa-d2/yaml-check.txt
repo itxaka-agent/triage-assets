@@ -1,0 +1,15 @@
+build-877/docs/advanced/networking.md: 4 yaml block(s)
+  block 1: OK top-level keys [['stages']]
+  block 2: OK top-level keys [['stages']]
+  block 3: OK top-level keys [['name', 'stages', 'k3s-agent']]
+  block 4: OK top-level keys [['stages']]
+build-877/versioned_docs/version-v4.9.3/advanced/networking.md: 4 yaml block(s)
+  block 1: OK top-level keys [['stages']]
+  block 2: OK top-level keys [['stages']]
+  block 3: OK top-level keys [['name', 'stages', 'k3s-agent']]
+  block 4: OK top-level keys [['stages']]
+build-877/versioned_docs/version-v4.7.0/advanced/networking.md: 4 yaml block(s)
+  block 1: OK top-level keys [['stages']]
+  block 2: OK top-level keys [['stages']]
+  block 3: OK top-level keys [['name', 'stages', 'k3s-agent']]
+  block 4: OK top-level keys [['stages']]
