@@ -1,0 +1,25 @@
+sha=83ed4434da8ecf1bf33ef93485961b28d80d8059 (kairos v4.9.3)
+2026-12-24T10:20:04+00:00
+=== RUN   TestElementalSuite
+Running Suite: Elemental test suite - /src/agent/pkg/elemental
+==============================================================
+Random Seed: 1798107617
+
+Will run 2 of 110 specs
+[skipped specs]
+------------------------------
+Elemental CloudConfig Copies the cloud config file [elemental, CloudConfig, cloud-config]
+/src/agent/pkg/elemental/elemental_test.go:1681
+• [0.001 seconds]
+------------------------------
+Elemental CloudConfig names the last cloud config so it sorts last with ten or more entries [elemental, CloudConfig, cloud-config]
+/src/agent/pkg/elemental/elemental_test.go:1699
+• [0.001 seconds]
+------------------------------
+[skipped specs]
+
+Ran 2 of 110 Specs in 0.003 seconds
+SUCCESS! -- 2 Passed | 0 Failed | 0 Pending | 108 Skipped
+--- PASS: TestElementalSuite (0.01s)
+PASS
+ok  	github.com/kairos-io/kairos/v4/agent/pkg/elemental	0.016s

@@ -1,0 +1,8 @@
+2026-12-24T10:22:40+00:00
+/etc/os-release:NAME="Hadron Linux"
+/etc/kairos-release:KAIROS_VERSION="v4.9.3"
+$ ls /etc/systemd/system/multi-user.target.wants/ | grep -i network
+systemd-networkd.service
+$ ls /usr/sbin/NetworkManager /usr/lib/systemd/systemd-networkd
+ls: cannot access '/usr/sbin/NetworkManager': No such file or directory
+/usr/lib/systemd/systemd-networkd

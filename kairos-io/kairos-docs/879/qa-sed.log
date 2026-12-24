@@ -1,0 +1,8 @@
+# file the installer writes for one cloud-config: /host/oem/90_custom.yaml
+$ set -e; sed -i "s/c3os/kairos/g" /host/oem/90_custom.yaml   (PR head)
+exit=0
+#cloud-config
+hostname: kairos-node
+$ set -e; sed -i "s/c3os/kairos/g" /host/oem/99_custom.yaml   (before the PR)
+sed: /host/oem/99_custom.yaml: No such file or directory
+exit=1
