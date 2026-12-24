@@ -1,0 +1,11 @@
+$ date -Iseconds
+2026-12-24T12:20:06+01:00
+$ bash 886-base.sh
+ERROR: failed to build: failed to solve: dockerfile parse error on line 5: FROM requires either one or three arguments
+exit=1
+$ bash 886-mid.sh
+# upstream/main text with only the heredoc quoted
+#8 0.348 Error: error parsing version: malformed version: 
+#8 ERROR: process "/bin/sh -c /kairos-init -l debug -s install -m \"${MODEL}\" -t \"${TRUSTED_BOOT}\" --provider \"${PROVIDER_NAME}\" --provider-\"${PROVIDER_NAME}\"-version \"${PROVIDER_VERSION}\" --version \"${VERSION}\"" did not complete successfully: exit code: 1
+ERROR: failed to build: failed to solve: process "/bin/sh -c /kairos-init -l debug -s install -m \"${MODEL}\" -t \"${TRUSTED_BOOT}\" --provider \"${PROVIDER_NAME}\" --provider-\"${PROVIDER_NAME}\"-version \"${PROVIDER_VERSION}\" --version \"${VERSION}\"" did not complete successfully: exit code: 1
+exit=1
