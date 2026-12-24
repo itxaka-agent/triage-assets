@@ -1,0 +1,15 @@
+$ date -Iseconds
+2026-12-24T12:20:36+01:00
+$ bash 886-head-nocache.sh   # Step 1 from pr-886 (780ae72), docker build --no-cache
+docker build --no-cache -t d2-qa-886-head - <<'EOF'
+CACHED steps: 2
+#11 unpacking to docker.io/library/d2-qa-886-head:latest
+#11 unpacking to docker.io/library/d2-qa-886-head:latest 4.6s done
+#11 DONE 48.9s
+exit=0
+$ docker run --rm --entrypoint sh d2-qa-886-head -c "ls -l /usr/bin/kairos-agent /usr/bin/k3s; grep -E ^KAIROS_(VERSION|INIT_VERSION|FAMILY)= /etc/kairos-release"
+-rwxr-xr-x 1 root root 81477794 Dec 24 11:24 /usr/bin/k3s
+lrwxrwxrwx 1 root root       15 Dec 24 11:24 /usr/bin/kairos-agent -> /usr/bin/kairos
+KAIROS_FAMILY="debian"
+KAIROS_INIT_VERSION="v4.9.3"
+KAIROS_VERSION="v1.0.0"
