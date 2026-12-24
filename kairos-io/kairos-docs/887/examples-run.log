@@ -1,0 +1,6 @@
+== FROM quay.io/kairos/hadron:v0.6.3-standard-amd64-generic-v4.9.3-k3s-v1.37.3-k3s1
+#9 DONE 0.3s
+jq-1.8.1
+== FROM quay.io/kairos/hadron:v0.6.3-standard-amd64-generic-v4.7.0-k3s-v1.37.2-k3s1
+#8 DONE 0.3s
+jq-1.8.1
