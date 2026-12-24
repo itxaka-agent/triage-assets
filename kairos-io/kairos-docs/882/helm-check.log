@@ -1,0 +1,23 @@
+### helm v3.16.4+g7877b45, values main_null: helm template coco confidential-containers (0.23.0) -f coco-hadron.yaml
+        - name: SNAPSHOTTER_HANDLER_MAPPING_X86_64
+          value: "qemu-coco-dev:nydus,qemu-coco-dev-runtime-rs:nydus,qemu-nvidia-gpu-snp:nydus,qemu-nvidia-gpu-snp-runtime-rs:nydus,qemu-nvidia-gpu-tdx:nydus,qemu-nvidia-gpu-tdx-runtime-rs:nydus,qemu-snp:nydus,qemu-tdx:nydus"
+--
+        - name: EXPERIMENTAL_FORCE_GUEST_PULL_X86_64
+          value: "qemu-coco-dev,qemu-coco-dev-runtime-rs,qemu-nvidia-gpu-snp,qemu-nvidia-gpu-snp-runtime-rs,qemu-nvidia-gpu-tdx,qemu-nvidia-gpu-tdx-runtime-rs,qemu-snp,qemu-tdx"
+
+### helm v3.16.4+g7877b45, values PR_empty: helm template coco confidential-containers (0.23.0) -f coco-hadron-pr.yaml
+        - name: EXPERIMENTAL_FORCE_GUEST_PULL_X86_64
+          value: "qemu-coco-dev,qemu-coco-dev-runtime-rs,qemu-nvidia-gpu-snp,qemu-nvidia-gpu-snp-runtime-rs,qemu-nvidia-gpu-tdx,qemu-nvidia-gpu-tdx-runtime-rs,qemu-snp,qemu-tdx"
+
+### helm v3.17.3+ge4da497, values main_null: helm template coco confidential-containers (0.23.0) -f coco-hadron.yaml
+        - name: EXPERIMENTAL_FORCE_GUEST_PULL_X86_64
+          value: "qemu-coco-dev,qemu-coco-dev-runtime-rs,qemu-nvidia-gpu-snp,qemu-nvidia-gpu-snp-runtime-rs,qemu-nvidia-gpu-tdx,qemu-nvidia-gpu-tdx-runtime-rs,qemu-snp,qemu-tdx"
+
+### helm v3.17.3+ge4da497, values PR_empty: helm template coco confidential-containers (0.23.0) -f coco-hadron-pr.yaml
+        - name: EXPERIMENTAL_FORCE_GUEST_PULL_X86_64
+          value: "qemu-coco-dev,qemu-coco-dev-runtime-rs,qemu-nvidia-gpu-snp,qemu-nvidia-gpu-snp-runtime-rs,qemu-nvidia-gpu-tdx,qemu-nvidia-gpu-tdx-runtime-rs,qemu-snp,qemu-tdx"
+
+### helm v4.3.1+gc0d08d0, values PR_empty: helm template coco confidential-containers (0.23.0) -f coco-hadron-pr.yaml
+        - name: EXPERIMENTAL_FORCE_GUEST_PULL_X86_64
+          value: "qemu-coco-dev,qemu-coco-dev-runtime-rs,qemu-nvidia-gpu-snp,qemu-nvidia-gpu-snp-runtime-rs,qemu-nvidia-gpu-tdx,qemu-nvidia-gpu-tdx-runtime-rs,qemu-snp,qemu-tdx"
+

@@ -1,0 +1,13 @@
+# yip v1.27.2, golang:1.25 container, stage from docs/advanced/coco.md
+--- yip -s boot fuse-stage.yaml
+time="2026-12-24T10:17:48Z" level=info msg="Processing stage step '/w/fuse-stage.yaml.0'. ( commands: 0, files: 0, ... )"
+time="2026-12-24T10:17:48Z" level=info msg="Running layout plugin"
+time="2026-12-24T10:17:48Z" level=info msg="Processing stage step '/w/fuse-stage.yaml.mount.fuse stand-in for nydus-overlayfs'. ( commands: 0, files: 1, ... )"
+time="2026-12-24T10:17:48Z" level=info msg="Running layout plugin"
+time="2026-12-24T10:17:48Z" level=info msg="Done executing stage 'boot'\n"
+-rwxr-xr-x 1 root root 366 Dec 24 10:17 /usr/local/sbin/mount.fuse
+--- containerd-style call
+helper argv: overlay /run/target -o lowerdir=/a:/b,upperdir=/u,workdir=/wk
+--- missing -t
+mount.fuse: missing -t
+exit=1
