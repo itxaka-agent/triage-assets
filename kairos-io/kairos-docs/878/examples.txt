@@ -1,0 +1,21 @@
+sha: cd05e4b8d214678b1b584c13750aca1876092329 (+ working tree diff)
+2026-12-24T10:35:21+01:00
+block 0: ok, top keys=['stages', 'name']
+block 1: ok, top keys=['apiVersion', 'kind', 'metadata', 'spec']
+NodeOp image: busybox:latest
+$ docker run --rm --user 1000:1000 -v .../host:/host busybox:latest sh -c "<spec.command[2]>"
+exit=0
+total 4
+-rw-r--r--    1 1000     1000           309 Dec 24 09:35 10_swapfile.yaml
+stages:
+ boot:
+   - name: "Setup swapfile"
+     if: "[ ! -e /usr/local/swapfile ]"
+     commands:
+     - dd if=/dev/zero of=/usr/local/swapfile bs=1M count=3K
+     - mkswap /usr/local/swapfile
+   - name: "Enable swapfile"
+     if: "[ -e /usr/local/swapfile ]"
+     commands:
+     - swapon /usr/local/swapfile
+10_swapfile.yaml parses, stages: ['boot'] steps: ['Setup swapfile', 'Enable swapfile']
