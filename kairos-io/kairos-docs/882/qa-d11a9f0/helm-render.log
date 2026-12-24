@@ -1,0 +1,88 @@
+# chart confidential-containers 0.23.0 digest sha256:b6e12a2a8f310155c38a969bce7d58df86f8eef7098a0775ae9458ee63344686
+# values-base.yaml = coco-hadron.yaml from upstream/main, values-head.yaml = same block at PR head d11a9f0
+2026-12-24T11:36:30+01:00
+== helm v3.16.4+g7877b45 values-base.yaml
+exit 0
+        - name: SNAPSHOTTER_HANDLER_MAPPING_X86_64
+          value: "qemu-coco-dev:nydus,qemu-coco-dev-runtime-rs:nydus,qemu-nvidia-gpu-snp:nydus,qemu-nvidia-gpu-snp-runtime-rs:nydus,qemu-nvidia-gpu-tdx:nydus,qemu-nvidia-gpu-tdx-runtime-rs:nydus,qemu-snp:nydus,qemu-tdx:nydus"
+        - name: SNAPSHOTTER_HANDLER_MAPPING_S390X
+          value: "qemu-coco-dev:nydus,qemu-coco-dev-runtime-rs:nydus"
+        - name: EXPERIMENTAL_FORCE_GUEST_PULL_X86_64
+          value: "qemu-coco-dev,qemu-coco-dev-runtime-rs,qemu-nvidia-gpu-snp,qemu-nvidia-gpu-snp-runtime-rs,qemu-nvidia-gpu-tdx,qemu-nvidia-gpu-tdx-runtime-rs,qemu-snp,qemu-tdx"
+        - name: EXPERIMENTAL_FORCE_GUEST_PULL_S390X
+          value: "qemu-coco-dev,qemu-coco-dev-runtime-rs"
+RuntimeClass count: 15
+kata-qemu-snp present
+== helm v3.16.4+g7877b45 values-head.yaml
+exit 0
+        - name: EXPERIMENTAL_FORCE_GUEST_PULL_X86_64
+          value: "qemu-coco-dev,qemu-coco-dev-runtime-rs,qemu-nvidia-gpu-snp,qemu-nvidia-gpu-snp-runtime-rs,qemu-nvidia-gpu-tdx,qemu-nvidia-gpu-tdx-runtime-rs,qemu-snp,qemu-tdx"
+        - name: EXPERIMENTAL_FORCE_GUEST_PULL_S390X
+          value: "qemu-coco-dev,qemu-coco-dev-runtime-rs"
+RuntimeClass count: 15
+kata-qemu-snp present
+== helm v3.17.3+ge4da497 values-base.yaml
+exit 0
+        - name: EXPERIMENTAL_FORCE_GUEST_PULL_X86_64
+          value: "qemu-coco-dev,qemu-coco-dev-runtime-rs,qemu-nvidia-gpu-snp,qemu-nvidia-gpu-snp-runtime-rs,qemu-nvidia-gpu-tdx,qemu-nvidia-gpu-tdx-runtime-rs,qemu-snp,qemu-tdx"
+        - name: EXPERIMENTAL_FORCE_GUEST_PULL_S390X
+          value: "qemu-coco-dev,qemu-coco-dev-runtime-rs"
+RuntimeClass count: 15
+kata-qemu-snp present
+== helm v3.17.3+ge4da497 values-head.yaml
+exit 0
+        - name: EXPERIMENTAL_FORCE_GUEST_PULL_X86_64
+          value: "qemu-coco-dev,qemu-coco-dev-runtime-rs,qemu-nvidia-gpu-snp,qemu-nvidia-gpu-snp-runtime-rs,qemu-nvidia-gpu-tdx,qemu-nvidia-gpu-tdx-runtime-rs,qemu-snp,qemu-tdx"
+        - name: EXPERIMENTAL_FORCE_GUEST_PULL_S390X
+          value: "qemu-coco-dev,qemu-coco-dev-runtime-rs"
+RuntimeClass count: 15
+kata-qemu-snp present
+== helm v3.19.0+g3d8990f values-base.yaml
+exit 0
+        - name: EXPERIMENTAL_FORCE_GUEST_PULL_X86_64
+          value: "qemu-coco-dev,qemu-coco-dev-runtime-rs,qemu-nvidia-gpu-snp,qemu-nvidia-gpu-snp-runtime-rs,qemu-nvidia-gpu-tdx,qemu-nvidia-gpu-tdx-runtime-rs,qemu-snp,qemu-tdx"
+        - name: EXPERIMENTAL_FORCE_GUEST_PULL_S390X
+          value: "qemu-coco-dev,qemu-coco-dev-runtime-rs"
+RuntimeClass count: 15
+kata-qemu-snp present
+== helm v3.19.0+g3d8990f values-head.yaml
+exit 0
+        - name: EXPERIMENTAL_FORCE_GUEST_PULL_X86_64
+          value: "qemu-coco-dev,qemu-coco-dev-runtime-rs,qemu-nvidia-gpu-snp,qemu-nvidia-gpu-snp-runtime-rs,qemu-nvidia-gpu-tdx,qemu-nvidia-gpu-tdx-runtime-rs,qemu-snp,qemu-tdx"
+        - name: EXPERIMENTAL_FORCE_GUEST_PULL_S390X
+          value: "qemu-coco-dev,qemu-coco-dev-runtime-rs"
+RuntimeClass count: 15
+kata-qemu-snp present
+== helm v4.3.1+gc0d08d0 values-base.yaml
+exit 0
+        - name: EXPERIMENTAL_FORCE_GUEST_PULL_X86_64
+          value: "qemu-coco-dev,qemu-coco-dev-runtime-rs,qemu-nvidia-gpu-snp,qemu-nvidia-gpu-snp-runtime-rs,qemu-nvidia-gpu-tdx,qemu-nvidia-gpu-tdx-runtime-rs,qemu-snp,qemu-tdx"
+        - name: EXPERIMENTAL_FORCE_GUEST_PULL_S390X
+          value: "qemu-coco-dev,qemu-coco-dev-runtime-rs"
+RuntimeClass count: 15
+kata-qemu-snp present
+== helm v4.3.1+gc0d08d0 values-head.yaml
+exit 0
+        - name: EXPERIMENTAL_FORCE_GUEST_PULL_X86_64
+          value: "qemu-coco-dev,qemu-coco-dev-runtime-rs,qemu-nvidia-gpu-snp,qemu-nvidia-gpu-snp-runtime-rs,qemu-nvidia-gpu-tdx,qemu-nvidia-gpu-tdx-runtime-rs,qemu-snp,qemu-tdx"
+        - name: EXPERIMENTAL_FORCE_GUEST_PULL_S390X
+          value: "qemu-coco-dev,qemu-coco-dev-runtime-rs"
+RuntimeClass count: 15
+kata-qemu-snp present
+== diff base vs head, helm 3.17.3: identical
+== diff base vs head, helm 3.19.0: identical
+== diff base vs head, helm latest: identical
+== snapshotter setup env at head (3.16.4):
+(none)
+== nydus anywhere in 3.16.4 head render: 0
+== nydus anywhere in 3.16.4 base render: 2
+== DaemonSet name:
+  name: kata-as-coco-runtime
+== shims the chart maps to nydus: ['qemu-coco-dev', 'qemu-coco-dev-runtime-rs', 'qemu-nvidia-gpu-snp', 'qemu-nvidia-gpu-snp-runtime-rs', 'qemu-nvidia-gpu-tdx', 'qemu-nvidia-gpu-tdx-runtime-rs', 'qemu-se', 'qemu-se-runtime-rs', 'qemu-snp', 'qemu-snp-runtime-rs', 'qemu-tdx', 'qemu-tdx-runtime-rs', 'remote']
+== shims in page values: ['qemu-coco-dev', 'qemu-coco-dev-runtime-rs', 'qemu-nvidia-gpu-snp', 'qemu-nvidia-gpu-snp-runtime-rs', 'qemu-nvidia-gpu-tdx', 'qemu-nvidia-gpu-tdx-runtime-rs', 'qemu-snp', 'qemu-tdx']
+== match: False | page snapshotter values: {''}
+== qemu-se: parent enabled=False subchart enabled=None
+== qemu-se-runtime-rs: parent enabled=False subchart enabled=None
+== qemu-snp-runtime-rs: parent enabled=False subchart enabled=None
+== qemu-tdx-runtime-rs: parent enabled=False subchart enabled=None
+== remote: parent enabled=False subchart enabled=False
