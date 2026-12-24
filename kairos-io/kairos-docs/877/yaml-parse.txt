@@ -1,0 +1,4 @@
+block 0: ok, top keys=['stages']
+block 1: ok, top keys=['stages']
+block 2: ok, top keys=['name', 'stages', 'k3s-agent']
+block 3: ok, top keys=['stages']
