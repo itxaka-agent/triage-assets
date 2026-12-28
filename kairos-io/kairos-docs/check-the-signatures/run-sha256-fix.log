@@ -1,0 +1,24 @@
+### 2026-12-28T15:57:51+00:00 ISO from github.com/kairos-io/kairos/releases/download/v4.9.3
+$ cat kairos-hadron-v0.6.3-core-amd64-generic-v4.9.3.iso.sha256
+eb1569982438ab0e6c16d4092b437fd5cea43da53b736c80eb755225ce1daf1c  artifacts/kairos-hadron-v0.6.3-core-amd64-generic-v4.9.3.iso
+--- before (page as written), alpine sh
+$ sha256sum -c kairos-hadron-v0.6.3-core-amd64-generic-v4.9.3.iso.sha256
+sha256sum: can't open 'artifacts/kairos-hadron-v0.6.3-core-amd64-generic-v4.9.3.iso': No such file or directory
+sha256sum: WARNING: 1 of 1 computed checksums did NOT match
+artifacts/kairos-hadron-v0.6.3-core-amd64-generic-v4.9.3.iso: FAILED
+rc=1
+--- after, alpine sh
+$ sed 's|artifacts/||' kairos-hadron-v0.6.3-core-amd64-generic-v4.9.3.iso.sha256 | sha256sum -c
+kairos-hadron-v0.6.3-core-amd64-generic-v4.9.3.iso: OK
+rc=0
+--- after, ubuntu:24.04 bash (coreutils)
+kairos-hadron-v0.6.3-core-amd64-generic-v4.9.3.iso: OK
+rc=0
+--- after, a file with a bare name (as kairos#6412 writes from the next release on)
+eb1569982438ab0e6c16d4092b437fd5cea43da53b736c80eb755225ce1daf1c  kairos-hadron-v0.6.3-core-amd64-generic-v4.9.3.iso
+kairos-hadron-v0.6.3-core-amd64-generic-v4.9.3.iso: OK
+rc=0
+--- after, wrong checksum
+kairos-hadron-v0.6.3-core-amd64-generic-v4.9.3.iso: FAILED
+sha256sum: WARNING: 1 computed checksum did NOT match
+rc=1
