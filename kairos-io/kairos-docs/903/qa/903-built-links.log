@@ -1,0 +1,9 @@
+== upgrade/boot_assessment/index.html
+      2 https://github.com/kairos-io/kairos/blob/v4.9.3/auroraboot/pkg/constants/constants.go#L158
+aurorabootk: 0  'option are': 0
+== v4.9.3/upgrade/boot_assessment/index.html
+      2 https://github.com/kairos-io/kairos/blob/v4.9.3/auroraboot/pkg/constants/constants.go#L158
+aurorabootk: 0  'option are': 0
+== v4.7.0/upgrade/boot_assessment/index.html
+      2 https://github.com/kairos-io/kairos/blob/v4.7.0/auroraboot/pkg/constants/constants.go#L158
+aurorabootk: 0  'option are': 0
