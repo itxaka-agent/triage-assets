@@ -1,0 +1,8 @@
+=== RUN   TestQAProbe4919
+QAPROBE config="#cloud-config bind-pcrs: [7] bind-public-pcrs: [11, 12] " bindPCRs=[] bindPublicPCRs=[] err=<nil>
+  -> --tpm2-public-key-pcrs= --tpm2-pcrs=
+QAPROBE config="#cloud-config bind-pcrs: [\"7\"] bind-public-pcrs: [\"11\", \"12\"] " bindPCRs=["7"] bindPublicPCRs=["11" "12"] err=<nil>
+  -> --tpm2-public-key-pcrs=11+12 --tpm2-pcrs=7
+--- PASS: TestQAProbe4919 (0.00s)
+PASS
+ok  	github.com/kairos-io/kairos/v4/sdk/kcrypt	0.006s
