@@ -1,0 +1,44 @@
+Unable to find image 'alpine/helm:3.17.3' locally
+3.17.3: Pulling from alpine/helm
+cffcffcdb5b6: Pulling fs layer
+f18232174bc9: Pulling fs layer
+e28936c39bac: Pulling fs layer
+cffcffcdb5b6: Download complete
+c0f9431dd204: Download complete
+f18232174bc9: Download complete
+f18232174bc9: Pull complete
+f9a130de04f7: Download complete
+e28936c39bac: Download complete
+cffcffcdb5b6: Pull complete
+e28936c39bac: Pull complete
+Digest: sha256:d899e6316789fec04ee95300a18e454b7942539cbb3d89bde3e0655d6ca2e895
+Status: Downloaded newer image for alpine/helm:3.17.3
+date: 2026-12-28T11:15:27+00:00
+$ helm show chart oci://ghcr.io/kairos-io/helm-charts/kairos-operator --version 0.5.0
+appVersion: v0.5.0
+name: kairos-operator
+version: 0.5.0
+$ helm show chart ... --version 0.5.1
+Error: ghcr.io/kairos-io/helm-charts/kairos-operator:0.5.1: not found
+$ helm template kairos-operator oci://ghcr.io/kairos-io/helm-charts/kairos-operator --version 0.5.0 --namespace kairos-operator --include-crds --set leaderElect=false --set toolImage=my-registry.example.com/auroraboot:v4.9.1 --set sentinelImage=my-registry.example.com/busybox:latest
+Pulled: ghcr.io/kairos-io/helm-charts/kairos-operator:0.5.0
+Digest: sha256:2d1587325fa24e187fefeaaeb08732981f4109c0c15038563805c72515cfb074
+rc=0 kinds:       2 kind: ClusterRole       1 kind: ClusterRoleBinding       3 kind: CustomResourceDefinition       1 kind: Deployment       1 kind: Role       1 kind: RoleBinding       1 kind: Service       1 kind: ServiceAccount 
+images:  image: quay.io/kairos/operator:v0.5.0 
+values set:
+7534:  name: kairos-operator-leader-election-role
+7555:  name: kairos-operator-leader-election-rolebinding
+7564:  name: kairos-operator-leader-election-role
+7642:          - --tool-image=my-registry.example.com/auroraboot:v4.9.1
+7657:          value: "my-registry.example.com/busybox:latest"
+https://github.com/kairos-io/kairos-operator/releases/download/v0.5.0/install.yaml -> 200
+https://github.com/kairos-io/kairos-operator/releases/download/v0.5.0/crds.yaml -> 200
+https://github.com/kairos-io/kairos-operator/releases/download/v0.5.1/install.yaml -> 404
+https://github.com/kairos-io/kairos-operator/releases/latest/download/install.yaml -> 404
+install.yaml v0.5.0 kinds:       8 kind: ClusterRole       2 kind: ClusterRoleBinding       3 kind: CustomResourceDefinition       1 kind: Deployment       1 kind: Namespace       1 kind: Role       1 kind: RoleBinding       1 kind: Service       1 kind: ServiceAccount 
+install.yaml CRDs: 
+install.yaml images:  image: quay.io/kairos/operator:v0.5.0 
+$ git ls-remote --tags https://github.com/kairos-io/kairos-operator v0.5.0
+4e6b2e41b8c300f029c2af8acb66b9299217918b	refs/tags/v0.5.0
+$ crane digest quay.io/kairos/operator:v0.5.0
+sha256:28d43034a0219ee95d704cb6240d02c75c4699953b0858d8f82e7819e4bbb088
