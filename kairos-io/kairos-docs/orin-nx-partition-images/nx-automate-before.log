@@ -1,0 +1,10 @@
+# BEFORE: upstream/main page block and template, same three images AuroraBoot disk.partitions writes
+stat: cannot statx 'bootloader/state_partition.img': No such file or directory
+stat: cannot statx 'bootloader/persistent.img': No such file or directory
+exit=0
+$ grep @ tools/kernel_flash/flash_l4t_t234_nvme_kairos.xml
+      <size> @ESP_SIZE@ </size>
+      <size> @RECOVERY_SIZE@ </size>
+      <size> @OEM_SIZE@ </size>
+      <size> @STATE_SIZE@ </size>
+      <size> @PERSISTENT_SIZE@ </size>
