@@ -1,0 +1,72 @@
+
+> kairos-docs@0.0.0 test:components
+> node --test 'src/**/*.test.mjs'
+
+(node:28) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///src/src/components/ShortcodeCodeBlock.render.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /src/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ renderTemplate replaces {{< OperatorVersion >}} with the resolved operator version (0.896096ms)
+✔ renderTemplate leaves other shortcodes intact when replacing OperatorVersion (0.086332ms)
+✔ renderTemplate substitutes OperatorVersion in older-version contexts (0.056575ms)
+✔ renderTemplate strips the leading v for OperatorChartVersion (0.039209ms)
+✔ renderTemplate leaves OperatorChartVersion unchanged if the operator version has no v prefix (0.049426ms)
+✔ renderTemplate replaces {{< GoogleImage >}} with the image name the pipeline publishes (0.095359ms)
+✔ renderTemplate leaves no shortcode behind for GoogleImage (0.094002ms)
+✔ renderTemplate tracks the hadron version of each docs version for GoogleImage (0.057338ms)
+✔ renderTemplate ignores the flavor selector for GoogleImage (0.061632ms)
+✔ renderTemplate leaves GoogleImage untouched for a docs version predating hadron (0.087412ms)
+✔ renderTemplate renders GoogleImage and KairosVersion differently in one template (0.054579ms)
+✔ renderTemplate substitutes every GoogleImage occurrence, not just the first (0.044844ms)
+✔ renderTemplate replaces OCITag with the tag half of the OCI reference (0.201778ms)
+✔ renderTemplate renders OCITag and OCI consistently in one template (0.08525ms)
+✔ renderTemplate leaves OCITag alone when no variant is given (0.030844ms)
+✔ renderTemplate substitutes every OCITag occurrence, not just the first (0.031437ms)
+✔ renderTemplate does not let the OCI rule swallow OCITag (0.02696ms)
+(node:29) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///src/src/components/kairos-image-name.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /src/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ buildKairosImageName builds standard ISO filename with k3s segment (0.494604ms)
+✔ buildKairosImageName omits k3s segment for non-standard variant (0.068883ms)
+✔ buildKairosOciImageName builds a pullable standard OCI reference (0.085445ms)
+✔ buildKairosOciImageName omits k3s segment for non-standard variant (0.046015ms)
+✔ buildKairosOciImageName appends an optional suffix (0.05145ms)
+✔ buildGoogleImageName matches what upload-image-to-gcp.sh creates (0.051694ms)
+✔ buildGoogleImageName leaves no dots for GCE to reject (0.08401ms)
+✔ buildGoogleImageName never adds a k3s segment (0.039648ms)
+✔ buildKairosOciImageTag returns the tag half of the OCI reference (0.06053ms)
+✔ buildKairosOciImageTag drops the k3s segment outside the standard variant (0.095121ms)
+✔ buildKairosOciImageTag honours arch, model and suffix (0.05218ms)
+(node:30) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///src/src/utils/versionedCustomFields.helpers.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /src/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ getDocsVersionFromPath returns the version for /docs/vX.Y.Z/ paths (0.590728ms)
+✔ getDocsVersionFromPath returns null for the current (unversioned) docs path (0.078357ms)
+✔ getDocsVersionFromPath returns null for non-docs paths, including operator-docs (0.049709ms)
+✔ getOperatorVersionFromPath returns the version for /operator-docs/vX.Y.Z/ paths (0.096863ms)
+✔ getOperatorVersionFromPath returns null for the current (unversioned) operator-docs path (0.080611ms)
+✔ getOperatorVersionFromPath returns null for the development operator-docs path (0.055365ms)
+✔ getOperatorVersionFromPath returns null for non-operator paths (0.044808ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 67.479603
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 55.598579
