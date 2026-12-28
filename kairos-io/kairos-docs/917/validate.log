@@ -1,0 +1,14 @@
++ k0s version
+v1.37.4+k0s.0
++ provider list
+agent-provider-kairos
++ kairos-agent validate ex1.yaml
+VALID ex1.yaml
++ kairos-agent validate ex2.yaml
+(fragment, no header)
+missing #cloud-config header
+INVALID ex2.yaml
++ kairos-agent validate ex3.yaml
+VALID ex3.yaml
++ kairos-agent validate ex4.yaml
+VALID ex4.yaml
