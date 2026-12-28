@@ -1,0 +1,53 @@
+# PR 909 head 4c00fb7: versioned copies of docs/development/nvidia.md
+$ grep -n prepare_nvidia_orin_images versioned_docs/version-*/development/nvidia.md
+pr/909:versioned_docs/version-v4.7.0/development/nvidia.md:165:docker run --privileged -e container_image=$IMAGE -v $PWD/bootloader:/bootloader --entrypoint /prepare_nvidia_orin_images.sh -ti --rm quay.io/kairos/auroraboot:{{< AuroraBootVersion  >}}
+pr/909:versioned_docs/version-v4.7.0/installation/edge-devices/nvidia_orin_nx.md:92:        -v $PWD/bootloader:/bootloader --entrypoint /prepare_nvidia_orin_images.sh -ti --rm quay.io/kairos/auroraboot:{{< AuroraBootVersion  >}}
+pr/909:versioned_docs/version-v4.7.0/installation/edge-devices/nvidia_orin_nx.md:107:        -v $PWD/bootloader:/bootloader --entrypoint /prepare_nvidia_orin_images.sh -ti --rm quay.io/kairos/auroraboot:{{< AuroraBootVersion  >}}
+pr/909:versioned_docs/version-v4.7.0/installation/edge-devices/nvidia_orin_nx.md:280:        -v $PWD/bootloader:/bootloader --entrypoint /prepare_nvidia_orin_images.sh -ti --rm quay.io/kairos/auroraboot:{{< AuroraBootVersion  >}}
+pr/909:versioned_docs/version-v4.9.3/development/nvidia.md:165:docker run --privileged -e container_image=$IMAGE -v $PWD/bootloader:/bootloader --entrypoint /prepare_nvidia_orin_images.sh -ti --rm quay.io/kairos/auroraboot:{{< AuroraBootVersion  >}}
+pr/909:versioned_docs/version-v4.9.3/installation/edge-devices/nvidia_orin_nx.md:92:        -v $PWD/bootloader:/bootloader --entrypoint /prepare_nvidia_orin_images.sh -ti --rm quay.io/kairos/auroraboot:{{< AuroraBootVersion  >}}
+pr/909:versioned_docs/version-v4.9.3/installation/edge-devices/nvidia_orin_nx.md:107:        -v $PWD/bootloader:/bootloader --entrypoint /prepare_nvidia_orin_images.sh -ti --rm quay.io/kairos/auroraboot:{{< AuroraBootVersion  >}}
+pr/909:versioned_docs/version-v4.9.3/installation/edge-devices/nvidia_orin_nx.md:280:        -v $PWD/bootloader:/bootloader --entrypoint /prepare_nvidia_orin_images.sh -ti --rm quay.io/kairos/auroraboot:{{< AuroraBootVersion  >}}
+
+$ grep -n auroraBootVersion docusaurus.config.ts
+137:    auroraBootVersion: 'v4.9.3',
+147:    auroraBootVersion: 'v4.7.0',
+281:    auroraBootVersion: latestVersionCustomFields.auroraBootVersion,
+
+$ docker run --rm --entrypoint /bin/sh quay.io/kairos/auroraboot:v4.9.3 -c 'auroraboot --version; ls -la /prepare_nvidia_orin_images.sh'
+AuroraBoot version v4.9.3
+ls: cannot access '/prepare_nvidia_orin_images.sh': No such file or directory
+exit=2
+
+$ docker run --rm --entrypoint /bin/sh quay.io/kairos/auroraboot:v4.7.0 -c 'auroraboot --version; ls -la /prepare_nvidia_orin_images.sh'
+AuroraBoot version v4.7.0
+ls: cannot access '/prepare_nvidia_orin_images.sh': No such file or directory
+exit=2
+
+$ git -C kairos show v4.9.3:auroraboot/pkg/ops/rawDiskGeneration.go | sed -n 757,766p
+// flashing convention (efi.img, oem.img, recovery_partition.img). It is used in
+// partitions mode instead of merging the partitions into a single .raw disk.
+func (r *RawImage) emitPartitionImages(bootImagePath, oemImagePath, recoveryImagePath string) error {
+	outputs := []struct {
+		src, dst string
+	}{
+		{bootImagePath, filepath.Join(r.Output, "efi.img")},
+		{oemImagePath, filepath.Join(r.Output, "oem.img")},
+		{recoveryImagePath, filepath.Join(r.Output, "recovery_partition.img")},
+	}
+$ git -C kairos grep -n prepare_nvidia_orin v4.9.3 -- auroraboot
+(no match)
+
+$ git -C kairos show v4.7.0:auroraboot/pkg/ops/rawDiskGeneration.go | sed -n 757,766p
+// flashing convention (efi.img, oem.img, recovery_partition.img). It is used in
+// partitions mode instead of merging the partitions into a single .raw disk.
+func (r *RawImage) emitPartitionImages(bootImagePath, oemImagePath, recoveryImagePath string) error {
+	outputs := []struct {
+		src, dst string
+	}{
+		{bootImagePath, filepath.Join(r.Output, "efi.img")},
+		{oemImagePath, filepath.Join(r.Output, "oem.img")},
+		{recoveryImagePath, filepath.Join(r.Output, "recovery_partition.img")},
+	}
+$ git -C kairos grep -n prepare_nvidia_orin v4.7.0 -- auroraboot
+(no match)
