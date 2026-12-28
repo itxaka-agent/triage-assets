@@ -1,0 +1,221 @@
+npm warn deprecated whatwg-encoding@3.1.1: Use @exodus/bytes instead for a more spec-conformant and faster implementation
+
+added 1463 packages in 5s
+npm notice
+npm notice New major version of npm available! 10.9.9 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+> kairos-docs@0.0.0 test
+> npm run test:scripts && npm run test:components && npm run test:plugins
+
+
+> kairos-docs@0.0.0 test:scripts
+> node --test scripts/*.test.mjs
+
+TAP version 13
+# Subtest: a scheduled run asks for verbose output and nothing else
+ok 1 - a scheduled run asks for verbose output and nothing else
+  ---
+  duration_ms: 5.25097
+  type: 'test'
+  ...
+# Subtest: a dispatch with a version passes the version as its own argument
+ok 2 - a dispatch with a version passes the version as its own argument
+  ---
+  duration_ms: 2.579235
+  type: 'test'
+  ...
+# Subtest: a dispatch with a version and a dry run passes four separate arguments
+ok 3 - a dispatch with a version and a dry run passes four separate arguments
+  ---
+  duration_ms: 2.46711
+  type: 'test'
+  ...
+# Subtest: a dispatch with blank inputs is the scheduled argument vector
+ok 4 - a dispatch with blank inputs is the scheduled argument vector
+  ---
+  duration_ms: 2.444859
+  type: 'test'
+  ...
+# Subtest: a version holding a space stays one argument
+ok 5 - a version holding a space stays one argument
+  ---
+  duration_ms: 2.21791
+  type: 'test'
+  ...
+# Subtest: release-automation.sh rejects every flag collapsed into one argument
+ok 6 - release-automation.sh rejects every flag collapsed into one argument
+  ---
+  duration_ms: 4.652587
+  type: 'test'
+  ...
+# Subtest: updates hadronFlavorRelease for the target version
+ok 7 - updates hadronFlavorRelease for the target version
+  ---
+  duration_ms: 27.749097
+  type: 'test'
+  ...
+# Subtest: leaves the OS-flavor curated list (v3.7.2) untouched
+ok 8 - leaves the OS-flavor curated list (v3.7.2) untouched
+  ---
+  duration_ms: 22.783448
+  type: 'test'
+  ...
+# Subtest: refreshes the announcement banner to the target version
+ok 9 - refreshes the announcement banner to the target version
+  ---
+  duration_ms: 23.141563
+  type: 'test'
+  ...
+# Subtest: generates a per-version hadron flavor const matching hadronFlavorRelease
+ok 10 - generates a per-version hadron flavor const matching hadronFlavorRelease
+  ---
+  duration_ms: 24.020738
+  type: 'test'
+  ...
+# Subtest: is idempotent across repeated runs
+ok 11 - is idempotent across repeated runs
+  ---
+  duration_ms: 48.250257
+  type: 'test'
+  ...
+# Subtest: falls back to the template flavorOptions when there is no hadron release
+ok 12 - falls back to the template flavorOptions when there is no hadron release
+  ---
+  duration_ms: 23.59096
+  type: 'test'
+  ...
+# Subtest: a release that ships the components is documented with its own version
+not ok 13 - a release that ships the components is documented with its own version
+  ---
+  duration_ms: 4.778641
+  type: 'test'
+  location: '/src/scripts/utils.test.mjs:41:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///src/scripts/utils.test.mjs:43:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: a release that ships the components needs no kairos-init Makefile
+not ok 14 - a release that ships the components needs no kairos-init Makefile
+  ---
+  duration_ms: 3.405867
+  type: 'test'
+  location: '/src/scripts/utils.test.mjs:50:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///src/scripts/utils.test.mjs:52:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: an earlier release reads the versions from the kairos-init Makefile
+not ok 15 - an earlier release reads the versions from the kairos-init Makefile
+  ---
+  duration_ms: 9.26421
+  type: 'test'
+  location: '/src/scripts/utils.test.mjs:55:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///src/scripts/utils.test.mjs:57:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: an earlier release without a Makefile is an error
+ok 16 - an earlier release without a Makefile is an error
+  ---
+  duration_ms: 3.336869
+  type: 'test'
+  ...
+1..16
+# tests 16
+# suites 0
+# pass 13
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 227.00411
+TEST_EXIT=1
+
+> kairos-docs@0.0.0 build
+> docusaurus build
+
+[INFO] [en] Creating an optimized production build...
+[Local Search] [INFO]: Gathering documents
+[Local Search] [INFO]: Parsing documents
+[Local Search] [WARN]: Page has no <main>, therefore no content was indexed for this page. (url: /community/)
+[Local Search] [INFO]: 14 indexes will be created.
+[Local Search] [INFO]: Building index default (274 documents)
+[Local Search] [INFO]: Building index blog_posts_list (63 documents)
+[Local Search] [INFO]: Building index docs-cluster-api-docs-current (64 documents)
+[Local Search] [INFO]: Building index docs-cluster-api-fleet-docs-current (42 documents)
+[Local Search] [INFO]: Building index docs-default-v4.7.0 (929 documents)
+[Local Search] [INFO]: Building index docs-default-v4.9.3 (963 documents)
+[Local Search] [INFO]: Building index docs-default-current (971 documents)
+[Local Search] [INFO]: Building index docs-hadron-docs-current (58 documents)
+[Local Search] [INFO]: Building index docs-operator-docs-current (134 documents)
+[Local Search] [INFO]: Building index docs-operator-docs-v0.0.7 (54 documents)
+[Local Search] [INFO]: Building index docs-operator-docs-v0.2.2 (123 documents)
+[Local Search] [INFO]: Building index docs-operator-docs-v0.3.0 (131 documents)
+[Local Search] [INFO]: Building index docs-provider-kubernetes-docs-current (105 documents)
+[Local Search] [INFO]: Building index docs-quickstart-current (49 documents)
+[Local Search] [INFO]: Index blog_posts_list written to disk
+[Local Search] [INFO]: Index docs-cluster-api-fleet-docs-current written to disk
+[Local Search] [INFO]: Index docs-cluster-api-docs-current written to disk
+[Local Search] [INFO]: Index default written to disk
+[Local Search] [INFO]: Index docs-hadron-docs-current written to disk
+[Local Search] [INFO]: Index docs-operator-docs-current written to disk
+[Local Search] [INFO]: Index docs-default-v4.7.0 written to disk
+[Local Search] [INFO]: Index docs-operator-docs-v0.0.7 written to disk
+[Local Search] [INFO]: Index docs-default-v4.9.3 written to disk
+[Local Search] [INFO]: Index docs-operator-docs-v0.2.2 written to disk
+[Local Search] [INFO]: Index docs-quickstart-current written to disk
+[Local Search] [INFO]: Index docs-provider-kubernetes-docs-current written to disk
+[Local Search] [INFO]: Index docs-operator-docs-v0.3.0 written to disk
+[Local Search] [INFO]: Index docs-default-current written to disk
+[SUCCESS] Generated static files in "build".
+[INFO] Use `npm run serve` command to test your build locally.
+BUILD_EXIT=0

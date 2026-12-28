@@ -1,0 +1,4 @@
+kairos/community-bundles:openamt_latest 404
+kairos/community-bundles:openamt-main 404
+kairos/community-bundles:metallb_latest 200
+kairos/packages:k9s-utils-0.26.7 200

@@ -1,0 +1,41 @@
+Unable to find image 'debian:stable-slim' locally
+stable-slim: Pulling from library/debian
+3b4e7de172e5: Pulling fs layer
+3b4e7de172e5: Download complete
+a6525a9ab3b4: Download complete
+3b4e7de172e5: Pull complete
+Digest: sha256:09afc6087a444deec19abd798c3329eb75ced50e45e37455e4fe638ef4bc84db
+Status: Downloaded newer image for debian:stable-slim
+$ kairos-agent-v4.9.3 validate docs_examples_openamt.after.yaml
+    exit=0
+$ kairos-agent-v4.9.3 validate docs_examples_openamt.before.yaml
+    jsonschema: '/install/bundles/0' does not validate with https://kairos.io/cloud-config.json#/properties/install/anyOf/0/$ref/properties/bundles/items/$ref/type: expected object, but got string
+    exit=1
+$ kairos-agent-v4.9.3 validate docs_installation_automated.after.yaml
+    exit=0
+$ kairos-agent-v4.9.3 validate docs_installation_automated.before.yaml
+    jsonschema: '/install/bundles/0' does not validate with https://kairos.io/cloud-config.json#/properties/install/anyOf/0/$ref/properties/bundles/items/$ref/type: expected object, but got string
+    exit=1
+$ kairos-agent-v4.9.3 validate versioned_docs_version-v4.9.3_examples_openamt.after.yaml
+    exit=0
+$ kairos-agent-v4.9.3 validate versioned_docs_version-v4.9.3_examples_openamt.before.yaml
+    jsonschema: '/install/bundles/0' does not validate with https://kairos.io/cloud-config.json#/properties/install/anyOf/0/$ref/properties/bundles/items/$ref/type: expected object, but got string
+    exit=1
+$ kairos-agent-v4.9.3 validate versioned_docs_version-v4.9.3_installation_automated.after.yaml
+    exit=0
+$ kairos-agent-v4.9.3 validate versioned_docs_version-v4.9.3_installation_automated.before.yaml
+    jsonschema: '/install/bundles/0' does not validate with https://kairos.io/cloud-config.json#/properties/install/anyOf/0/$ref/properties/bundles/items/$ref/type: expected object, but got string
+    exit=1
+$ kairos-agent-v4.7.0 validate versioned_docs_version-v4.7.0_examples_openamt.after.yaml
+    exit=0
+$ kairos-agent-v4.7.0 validate versioned_docs_version-v4.7.0_examples_openamt.before.yaml
+    jsonschema: '/install/bundles/0' does not validate with https://kairos.io/cloud-config.json#/properties/install/anyOf/0/$ref/properties/bundles/items/$ref/type: expected object, but got string
+    exit=1
+$ kairos-agent-v4.7.0 validate versioned_docs_version-v4.7.0_installation_automated.after.yaml
+    exit=0
+$ kairos-agent-v4.7.0 validate versioned_docs_version-v4.7.0_installation_automated.before.yaml
+    jsonschema: '/install/bundles/0' does not validate with https://kairos.io/cloud-config.json#/properties/install/anyOf/0/$ref/properties/bundles/items/$ref/type: expected object, but got string
+    exit=1
+$ kairos-agent-v4.9.3 validate docs_installation_automated.bundlefix-only.yaml  # bundle fixed, poweroff: true kept
+    jsonschema: '/install/poweroff' does not validate with https://kairos.io/cloud-config.json#/properties/install/anyOf/0/$ref/oneOf/0/$ref/properties/poweroff/const: value must be false
+    exit=1

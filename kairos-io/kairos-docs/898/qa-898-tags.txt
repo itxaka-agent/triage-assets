@@ -1,0 +1,6 @@
+quay.io/kairos/hadron:v0.6.3-standard-amd64-generic-v4.9.3-k3s-v1.37.3-k3s1 200
+quay.io/kairos/hadron:v0.6.3-standard-amd64-generic-v4.7.0-k3s-v1.37.2-k3s1 200
+
+live kairos.io today (main):
+https://kairos.io/docs/reference/reset/: ['version: "{{< OCITag variant=\"']
+https://kairos.io/docs/v4.7.0/reference/reset/: ['version: "{{< OCITag variant=\"']
