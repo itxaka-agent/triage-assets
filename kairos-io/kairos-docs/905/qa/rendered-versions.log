@@ -1,0 +1,19 @@
+head: cd1770935365ea9bacf388ea42c8f93bb93f1bb3  built site, tags stripped
+== /operator-docs/installation/
+      1 download/v0.5.0/install.yaml
+      1 tag: "0.5.0"
+      1 tag: v0.5.0
+      1 targetRevision: v0.5.0
+      3 --version 0.5.0
+== /operator-docs/v0.3.0/installation/
+      1 download/v0.3.0/install.yaml
+      1 tag: "0.3.0"
+      1 tag: v0.3.0
+      1 targetRevision: v0.3.0
+      3 --version 0.3.0
+== /operator-docs/next/installation/
+      1 download/v0.5.0/install.yaml
+      1 tag: "0.5.0"
+      1 tag: v0.5.0
+      1 targetRevision: v0.5.0
+      3 --version 0.5.0
