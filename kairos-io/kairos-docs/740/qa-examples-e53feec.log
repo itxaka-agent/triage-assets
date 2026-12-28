@@ -1,0 +1,67 @@
+## kairos master 94cdf164f, auroraboot web, 2026-12-28T09:09:06+01:00
+$ docker compose exec auroraboot cat /data/secrets/admin-password   (run as: docker exec, no compose)
+<redacted, 32 chars>
+$ cat /data/secrets/registration-token
+<redacted, 32 chars>
+
+$ curl -sSL $U/api/v1/install-agent | head  (script that writes /oem/phonehome.yaml)
+3:# Usage: curl -sSL http://127.0.0.1:19099/api/v1/install-agent | AURORABOOT_GROUP=mygroup sh
+8:REG_TOKEN="${REGISTRATION_TOKEN:-}"
+15:    echo "Error: REGISTRATION_TOKEN is required"
+18:GROUP="${AURORABOOT_GROUP:-}"
+23:# Set AURORABOOT_ALLOWED_COMMANDS="" explicitly and you will get the safe
+25:ALLOWED_RAW="${AURORABOOT_ALLOWED_COMMANDS:-upgrade,upgrade-recovery,reboot,unregister}"
+52:cat > /oem/phonehome.yaml << EOF
+62:echo "Config written to /oem/phonehome.yaml"
+
+## register a fake node so commands have a target
+registered node id: <id>
+set labels -> 200
+set group -> 200
+
+$ # one node (doc example)
+{"id":"<id>","managedNodeID":"<id>","command":"upgrade","args":{"source":"oci:quay.io/kairos/hadron:v0.6.3"},"phase":"Pending","result":"","expiresAt":null,"deliveredAt":null,"completedAt":null,"createdAt":"2026-12-28T08:09:06.839912866
+
+-> 201
+$ # a whole group (doc example)
+{"error":"nodes are already in a running batch","nodeIDs":["<id>"]}
+
+-> 409
+$ # a selection by label (doc example)
+{"error":"nodes are already in a running batch","nodeIDs":["<id>"]}
+
+-> 409
+
+## claim: upgrade without source is refused
+{"id":"<id>","managedNodeID":"<id>","command":"upgrade","args":null,"phase":"Pending","result":"","expiresAt":null,"deliveredAt":null,"c
+
+-> 201
+## claim: registration token only reaches register (token as bearer on admin route)
+GET /api/v1/nodes with reg token -> 401
+## fresh nodes, 2026-12-28T09:09:33+01:00
+node m2 into group -> 200
+node m3 label role=worker2 -> 200
+$ # a whole group (doc example)
+{"id":"<id>","command":"upgrade-recovery","args":{"source":"oci:quay.io/kairos/hadron:v0.6.3"},"selection":"group qa740b","groupID":"<id>","concurrency":0,"stopOnFailure":true,"rebootTimeoutSecond
+
+-> 201
+$ # a selection by label (doc example, label role=worker2 so it only matches m3)
+{"id":"<id>","command":"reboot","args":null,"selection":"label role=worker2","groupID":null,"concurrency":0,"stopOnFailure":true,"rebootTimeoutSeconds":600,"phase":"completed","createdAt":"2026-12-28T08:09:33.503630185Z","finish
+
+-> 201
+$ # same selection again while its batch runs: doc says 409
+{"id":"<id>","command":"reboot","args":null,"selection":"label role=worker2","groupID":null,"concurrency":0,"stopOnFailure":true,"rebootTimeoutSeconds":600,"phase":"com
+
+-> 201
+## auroraboot web --help (kairos master 94cdf164f)
+   --listen value                                             HTTP listen address (default: ":8080")
+   --data-dir value                                           Base directory for all AuroraBoot data (db, artifacts, keys) (default: "./data")
+   --db value                                                 Database DSN (default: <data-dir>/auroraboot.db)
+   --admin-password value                                     Admin password for UI access [$AURORABOOT_ADMIN_PASSWORD]
+   --registration-token value                                 Registration token for node enrollment [$AURORABOOT_REG_TOKEN]
+   --url value                                                External URL of this AuroraBoot instance (for cloud-config injection) [$AURORABOOT_URL]
+   --redfish-serve-url value                                  Advertised base URL a BMC fetches an artifact ISO from for Redfish deploys (default: --url). The BMC management network may differ from the UI network [$AURORABOOT_REDFISH_SERVE_URL]
+   --builder-upload-url value                                 URL exporter pods PUT built artifacts to. Only needs cluster-internal reachability, so a Service DNS name is appropriate. Defaults to --url. Used only when --builder=operator [$AURORABOOT_BUILDER_UPLOAD_URL]
+kairos tag v4.9.3, 2026-12-28T08:10:08+00:00
+/src/d2cfg/fleet0.yaml: valid
+/src/d2cfg/fleet1.yaml: valid

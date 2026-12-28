@@ -1,0 +1,6 @@
+go: downloading github.com/santhosh-tekuri/jsonschema/v5 v5.3.1
+go: downloading github.com/swaggest/jsonschema-go v0.3.79
+go: downloading github.com/swaggest/refl v1.4.0
+/src/d2cfg/passphrase.yaml: valid
+/src/d2cfg/fallback.yaml: valid
+/src/d2cfg/bad.yaml: INVALID: jsonschema: '/kcrypt/passphrase_timeout' does not validate with https://kairos.io/cloud-config.json#/properties/kcrypt/anyOf/0/$ref/properties/passphrase_timeout/type: expected integer or null, but got string
