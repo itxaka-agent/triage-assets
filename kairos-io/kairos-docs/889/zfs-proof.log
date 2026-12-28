@@ -1,0 +1,55 @@
+2026-12-28T08:54:42+01:00
+===== old
+FROM ghcr.io/kairos-io/hadron-layers/zfs:2.4.4 AS zfs
+FROM quay.io/kairos/hadron:v0.5.3-core-amd64-generic-v4.4.0-rc2
+COPY --from=zfs / /
+RUN for k in /usr/lib/modules/*; do depmod -a "$(basename "$k")"; done && \
+    systemctl enable zfs.target zfs-import.target zfs-import-cache.service \
+      zfs-import-scan.service zfs-mount.service
+#9 exporting manifest list sha256:415defecf15419e839e2277a1cbb00a59f307905328d7454c5eba2ebc7763ec1 0.0s done
+#9 naming to docker.io/library/d1-zfs-074347:old done
+#9 unpacking to docker.io/library/d1-zfs-074347:old done
+#9 DONE 0.1s
+--- image check
+boot kernel: /boot/vmlinuz-7.2.6-hadron
+module dirs: 7.2.11-hadron 7.2.6-hadron 
+zfs.ko: /usr/lib/modules/7.2.11-hadron/updates/zfs.ko.zst
+modinfo -k 7.2.6-hadron zfs: NOT FOUND for the boot kernel
+zfs-import.target
+zfs-mount.service
+===== v493
+FROM ghcr.io/kairos-io/hadron-layers/zfs:2.4.5-k7.3.0 AS zfs
+FROM quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.3
+COPY --from=zfs / /
+RUN for k in /usr/lib/modules/*; do depmod -a "$(basename "$k")"; done && \
+    systemctl enable zfs.target zfs-import.target zfs-import-cache.service \
+      zfs-import-scan.service zfs-mount.service
+#10 exporting manifest list sha256:6ece1a5423a68364dd7f7d23ca3e38af58701490d166195c4956236e382b5fea 0.0s done
+#10 naming to docker.io/library/d1-zfs-074347:v493 done
+#10 unpacking to docker.io/library/d1-zfs-074347:v493 0.0s done
+#10 DONE 0.1s
+--- image check
+boot kernel: /boot/vmlinuz-7.3.0-hadron
+module dirs: 7.3.0-hadron 
+zfs.ko: /usr/lib/modules/7.3.0-hadron/updates/zfs.ko.zst
+modinfo -k 7.3.0-hadron zfs: found, 7.3.0-hadron SMP preempt mod_unload 
+zfs-import.target
+zfs-mount.service
+===== v470
+FROM ghcr.io/kairos-io/hadron-layers/zfs:2.4.5-k7.3.0 AS zfs
+FROM quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.7.0
+COPY --from=zfs / /
+RUN for k in /usr/lib/modules/*; do depmod -a "$(basename "$k")"; done && \
+    systemctl enable zfs.target zfs-import.target zfs-import-cache.service \
+      zfs-import-scan.service zfs-mount.service
+#9 exporting manifest list sha256:2b9f25a899f02a6bc001ad9b0906e83e82686ccb5f348ec3747fc449184bf778 0.0s done
+#9 naming to docker.io/library/d1-zfs-074347:v470 done
+#9 unpacking to docker.io/library/d1-zfs-074347:v470 0.1s done
+#9 DONE 1.0s
+--- image check
+boot kernel: /boot/vmlinuz-7.3.0-hadron
+module dirs: 7.3.0-hadron 
+zfs.ko: /usr/lib/modules/7.3.0-hadron/updates/zfs.ko.zst
+modinfo -k 7.3.0-hadron zfs: found, 7.3.0-hadron SMP preempt mod_unload 
+zfs-import.target
+zfs-mount.service
