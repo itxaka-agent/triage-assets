@@ -1,0 +1,6 @@
+page-docs.md embedded toml ok /etc/k0s/containerd.d/spegel.toml
+page-docs.md 10/10 yaml/toml blocks parse
+page-versioned_docs_version-v4.7.0.md embedded toml ok /etc/k0s/containerd.d/spegel.toml
+page-versioned_docs_version-v4.7.0.md 10/10 yaml/toml blocks parse
+page-versioned_docs_version-v4.9.3.md embedded toml ok /etc/k0s/containerd.d/spegel.toml
+page-versioned_docs_version-v4.9.3.md 10/10 yaml/toml blocks parse
