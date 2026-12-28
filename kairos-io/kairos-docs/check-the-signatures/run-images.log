@@ -1,0 +1,40 @@
+### 2026-12-28T15:55:27+00:00 gh gh version 2.108.0 (2026-12-16)
+$ gh attestation verify kairos-init-v4.9.3-linux-amd64.tar.gz --owner kairos-io --signer-workflow kairos-io/kairos/.github/workflows/_upload-release.yaml
+rc=0
+$ cosign verify quay.io/kairos/kairos-init:v4.9.3 --certificate-identity https://github.com/kairos-io/kairos/.github/workflows/_attest-image.yaml@refs/tags/v4.9.3 --certificate-oidc-issuer https://token.actions.githubusercontent.com
+
+Verification for quay.io/kairos/kairos-init:v4.9.3 --
+The following checks were performed on each of these signatures:
+  - The cosign claims were validated
+  - Existence of the claims in the transparency log was verified offline
+  - The code-signing certificate was verified using trusted certificate authority certificates
+rc=0
+$ gh attestation verify oci://quay.io/kairos/kairos-init:v4.9.3 --owner kairos-io --signer-workflow kairos-io/kairos/.github/workflows/_attest-image.yaml
+$ cosign verify quay.io/kairos/kcrypt-challenger:v4.9.3 --certificate-identity https://github.com/kairos-io/kairos/.github/workflows/_attest-image.yaml@refs/tags/v4.9.3 --certificate-oidc-issuer https://token.actions.githubusercontent.com
+
+Verification for quay.io/kairos/kcrypt-challenger:v4.9.3 --
+The following checks were performed on each of these signatures:
+  - The cosign claims were validated
+  - Existence of the claims in the transparency log was verified offline
+  - The code-signing certificate was verified using trusted certificate authority certificates
+rc=0
+$ gh attestation verify oci://quay.io/kairos/kcrypt-challenger:v4.9.3 --owner kairos-io --signer-workflow kairos-io/kairos/.github/workflows/_attest-image.yaml
+$ cosign verify quay.io/kairos/auroraboot:v4.9.3 --certificate-identity https://github.com/kairos-io/kairos/.github/workflows/_attest-image.yaml@refs/tags/v4.9.3 --certificate-oidc-issuer https://token.actions.githubusercontent.com
+
+Verification for quay.io/kairos/auroraboot:v4.9.3 --
+The following checks were performed on each of these signatures:
+  - The cosign claims were validated
+  - Existence of the claims in the transparency log was verified offline
+  - The code-signing certificate was verified using trusted certificate authority certificates
+rc=0
+$ gh attestation verify oci://quay.io/kairos/auroraboot:v4.9.3 --owner kairos-io --signer-workflow kairos-io/kairos/.github/workflows/_attest-image.yaml
+$ cosign verify quay.io/kairos/auroraboot:v4.9.3-amd64 (single-arch tag)
+Error: no signatures found
+error during command execution: no signatures found
+$ docker buildx imagetools inspect quay.io/kairos/auroraboot:v4.9.3 --format '{{json .SBOM}}' | jq -r 'keys[]'
+linux/amd64
+linux/arm64
+  Platform:    linux/amd64
+  Platform:    linux/arm64
+  Platform:    linux/riscv64
+  Platform:    unknown/unknown
