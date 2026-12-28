@@ -1,0 +1,47 @@
+## 2026-12-28T16:34:32+01:00 docs head 7bd3530 (+ uncommitted edit)
+### docker build -f Dockerfile.493
+#1 [internal] load build definition from Dockerfile.493
+#1 DONE 0.0s
+#2 [internal] load metadata for quay.io/kairos/hadron:v0.6.3-standard-amd64-generic-v4.9.3-k3s-v1.37.3-k3s1
+#2 DONE 0.0s
+#3 [internal] load .dockerignore
+#3 DONE 0.0s
+#4 [1/3] FROM quay.io/kairos/hadron:v0.6.3-standard-amd64-generic-v4.9.3-k3s-v1.37.3-k3s1@sha256:1d47bb201c4d051386f717fcb3f389f117e7ac5b5a85ee1152a4e9aac0b1cbb8
+#4 DONE 0.0s
+#5 [2/3] RUN <<EOF cat >> /etc/systemd/system/k3s-ready.service
+#5 DONE 0.1s
+#6 [3/3] RUN systemctl enable k3s-ready.service
+#6 0.196 Created symlink '/etc/systemd/system/k3s.service.wants/k3s-ready.service' → '/etc/systemd/system/k3s-ready.service'.
+#6 DONE 0.2s
+#7 naming to docker.io/library/d1-k3s-stage:493 done
+#7 DONE 0.1s
+rc=
+total 0
+lrwxrwxrwx 1 root root 37 Dec 28 15:34 k3s-ready.service -> /etc/systemd/system/k3s-ready.service
+enabled
+/usr/bin/kairos-agent
+### docker build -f Dockerfile.470
+#1 [internal] load build definition from Dockerfile.470
+#1 DONE 0.0s
+#2 [internal] load metadata for quay.io/kairos/hadron:v0.6.3-standard-amd64-generic-v4.7.0-k3s-v1.37.2-k3s1
+#2 DONE 0.0s
+#3 [internal] load .dockerignore
+#3 DONE 0.0s
+#4 [1/3] FROM quay.io/kairos/hadron:v0.6.3-standard-amd64-generic-v4.7.0-k3s-v1.37.2-k3s1@sha256:e0804495c1956e62868250c2a750d99e47e20e4b8599b10484fe7d6ef5185d00
+#4 DONE 0.0s
+#5 [2/3] RUN <<EOF cat >> /etc/systemd/system/k3s-ready.service
+#5 DONE 0.1s
+#6 [3/3] RUN systemctl enable k3s-ready.service
+#6 0.210 Created symlink '/etc/systemd/system/k3s.service.wants/k3s-ready.service' → '/etc/systemd/system/k3s-ready.service'.
+#6 DONE 0.2s
+#7 naming to docker.io/library/d1-k3s-stage:470 done
+#7 DONE 0.2s
+rc=
+total 0
+lrwxrwxrwx 1 root root 37 Dec 28 15:34 k3s-ready.service -> /etc/systemd/system/k3s-ready.service
+enabled
+/usr/bin/kairos-agent
+### cloud-config + run-stage in d1-k3s-stage:493
+VALID
+rc=0
+-rw-r--r-- 1 root root 0 Dec 28 15:34 /tmp/k3s-ready
