@@ -1,0 +1,77 @@
+package main
+
+import (
+	"bufio"
+	"bytes"
+	"fmt"
+	"os"
+	"path/filepath"
+	"strings"
+
+	"github.com/mudler/yip/pkg/schema"
+	"gopkg.in/yaml.v3"
+)
+
+func blocks(path string) []string {
+	f, _ := os.Open(path)
+	defer f.Close()
+	var out []string
+	var cur []string
+	in := false
+	sc := bufio.NewScanner(f)
+	for sc.Scan() {
+		l := sc.Text()
+		t := strings.TrimSpace(l)
+		if !in && (strings.HasPrefix(t, "```yaml") || strings.HasPrefix(t, "```yml")) {
+			in = true
+			cur = nil
+			continue
+		}
+		if in && strings.HasPrefix(t, "```") {
+			in = false
+			out = append(out, strings.Join(cur, "\n"))
+			continue
+		}
+		if in {
+			cur = append(cur, l)
+		}
+	}
+	return out
+}
+
+func main() {
+	files, _ := filepath.Glob("/pages/*.md")
+	for _, p := range files {
+		bs := blocks(p)
+		fail, unknown := 0, 0
+		for i, b := range bs {
+			c, err := schema.Load(b, nil, nil, nil)
+			if err != nil {
+				fail++
+				fmt.Printf("  %s block %d: LOAD ERROR %v\n", filepath.Base(p), i+1, err)
+				continue
+			}
+			var y schema.YipConfig
+			d := yaml.NewDecoder(bytes.NewReader([]byte(b)))
+			d.KnownFields(true)
+			if err := d.Decode(&y); err != nil {
+				unknown++
+				fmt.Printf("  %s block %d: strict decode: %v\n", filepath.Base(p), i+1, err)
+			}
+			for sn, st := range c.Stages {
+				for _, s := range st {
+					for _, f := range s.Files {
+						fmt.Printf("  %s block %d stage %s files %s OwnerString=%q\n", filepath.Base(p), i+1, sn, f.Path, f.OwnerString)
+					}
+					for _, dl := range s.Downloads {
+						fmt.Printf("  %s block %d stage %s downloads %s OwnerString=%q\n", filepath.Base(p), i+1, sn, dl.Path, dl.OwnerString)
+					}
+					for un, u := range s.Users {
+						fmt.Printf("  %s block %d stage %s users %s Homedir=%q\n", filepath.Base(p), i+1, sn, un, u.Homedir)
+					}
+				}
+			}
+		}
+		fmt.Printf("%s: %d yaml blocks, %d fail to load, %d with unknown keys (strict)\n", filepath.Base(p), len(bs), fail, unknown)
+	}
+}
