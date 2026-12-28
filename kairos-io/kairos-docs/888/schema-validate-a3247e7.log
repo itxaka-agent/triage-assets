@@ -1,0 +1,12 @@
+Unable to find image 'golang:1.27.5' locally
+1.27.5: Pulling from library/golang
+Digest: sha256:3e9fdd830830e9c6005d172aefd8a14aa1fd193c9975c6cb244b7810173f6d1a
+Status: Downloaded newer image for golang:1.27.5
+go: downloading gopkg.in/yaml.v3 v3.0.1
+go: downloading github.com/santhosh-tekuri/jsonschema/v5 v5.3.1
+go: downloading github.com/swaggest/jsonschema-go v0.3.79
+go: downloading github.com/swaggest/refl v1.4.0
+/cfg/passphrase.yaml: valid
+/cfg/fallback.yaml: valid
+/cfg/bad.yaml: INVALID: jsonschema: '/kcrypt/passphrase_timeout' does not validate with https://kairos.io/cloud-config.json#/properties/kcrypt/anyOf/0/$ref/properties/passphrase_timeout/type: expected integer or null, but got string
+exit status 1

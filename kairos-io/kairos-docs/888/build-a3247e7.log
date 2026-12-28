@@ -1,0 +1,69 @@
+Unable to find image 'node:22' locally
+22: Pulling from library/node
+7a0f09ed50fc: Pulling fs layer
+149b9d96e22c: Pulling fs layer
+a676935e70d5: Pulling fs layer
+947a1ddac059: Pulling fs layer
+ed3691e25b33: Pulling fs layer
+d55abb2a91a4: Pulling fs layer
+241a103bf556: Pulling fs layer
+b6368a1eefe8: Pulling fs layer
+149b9d96e22c: Download complete
+a676935e70d5: Download complete
+947a1ddac059: Download complete
+241a103bf556: Download complete
+b6368a1eefe8: Download complete
+7a0f09ed50fc: Download complete
+ed3691e25b33: Download complete
+0bc114554cfb: Download complete
+c63951372cdf: Download complete
+7a0f09ed50fc: Pull complete
+947a1ddac059: Pull complete
+ed3691e25b33: Pull complete
+d55abb2a91a4: Download complete
+149b9d96e22c: Pull complete
+d55abb2a91a4: Pull complete
+241a103bf556: Pull complete
+a676935e70d5: Pull complete
+b6368a1eefe8: Pull complete
+Digest: sha256:9e8b1147e80ab337b0f2f41bfac690fea276ca07260da6131096cee403152d63
+Status: Downloaded newer image for node:22
+
+> kairos-docs@0.0.0 build
+> docusaurus build
+
+[INFO] [en] Creating an optimized production build...
+[Local Search] [INFO]: Gathering documents
+[Local Search] [INFO]: Parsing documents
+[Local Search] [WARN]: Page has no <main>, therefore no content was indexed for this page. (url: /community/)
+[Local Search] [INFO]: 14 indexes will be created.
+[Local Search] [INFO]: Building index default (274 documents)
+[Local Search] [INFO]: Building index blog_posts_list (63 documents)
+[Local Search] [INFO]: Building index docs-cluster-api-docs-current (64 documents)
+[Local Search] [INFO]: Building index docs-cluster-api-fleet-docs-current (42 documents)
+[Local Search] [INFO]: Building index docs-default-v4.7.0 (931 documents)
+[Local Search] [INFO]: Building index docs-default-v4.9.3 (965 documents)
+[Local Search] [INFO]: Building index docs-default-current (973 documents)
+[Local Search] [INFO]: Building index docs-hadron-docs-current (58 documents)
+[Local Search] [INFO]: Building index docs-operator-docs-current (134 documents)
+[Local Search] [INFO]: Building index docs-operator-docs-v0.0.7 (54 documents)
+[Local Search] [INFO]: Building index docs-operator-docs-v0.2.2 (123 documents)
+[Local Search] [INFO]: Building index docs-operator-docs-v0.3.0 (131 documents)
+[Local Search] [INFO]: Building index docs-provider-kubernetes-docs-current (105 documents)
+[Local Search] [INFO]: Building index docs-quickstart-current (49 documents)
+[Local Search] [INFO]: Index docs-cluster-api-fleet-docs-current written to disk
+[Local Search] [INFO]: Index docs-cluster-api-docs-current written to disk
+[Local Search] [INFO]: Index blog_posts_list written to disk
+[Local Search] [INFO]: Index default written to disk
+[Local Search] [INFO]: Index docs-hadron-docs-current written to disk
+[Local Search] [INFO]: Index docs-operator-docs-current written to disk
+[Local Search] [INFO]: Index docs-operator-docs-v0.0.7 written to disk
+[Local Search] [INFO]: Index docs-operator-docs-v0.2.2 written to disk
+[Local Search] [INFO]: Index docs-default-v4.7.0 written to disk
+[Local Search] [INFO]: Index docs-operator-docs-v0.3.0 written to disk
+[Local Search] [INFO]: Index docs-provider-kubernetes-docs-current written to disk
+[Local Search] [INFO]: Index docs-quickstart-current written to disk
+[Local Search] [INFO]: Index docs-default-v4.9.3 written to disk
+[Local Search] [INFO]: Index docs-default-current written to disk
+[SUCCESS] Generated static files in "build".
+[INFO] Use `npm run serve` command to test your build locally.
