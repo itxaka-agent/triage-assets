@@ -1,0 +1,11 @@
+version: v4.9.3, compiled with: go1.27.5
+===== ./provider-kairos validate new-0.yaml
+exit=0
+===== ./provider-kairos validate new-1.yaml
+exit=0
+===== ./provider-kairos validate old-0.yaml
+missing #cloud-config header
+exit=1
+===== ./provider-kairos validate old-1.yaml
+missing #cloud-config header
+exit=1
