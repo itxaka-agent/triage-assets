@@ -1,0 +1,13 @@
+### 2026-12-28T15:56:22+00:00
+$ gh attestation verify kairos-init-v4.9.3-linux-amd64.tar.gz --owner kairos-io --signer-workflow kairos-io/kairos/.github/workflows/_upload-release.yaml
+rc=0
+$ gh attestation verify oci://quay.io/kairos/auroraboot:v4.9.3 --owner kairos-io --signer-workflow kairos-io/kairos/.github/workflows/_attest-image.yaml
+rc=0
+$ gh attestation verify kairos-init-v4.9.3-linux-amd64.tar.gz --owner kairos-io --signer-workflow kairos-io/kairos/.github/workflows/_upload-release.yaml --format json | jq (summary)
+rc=ok buildConfig=https://github.com/kairos-io/kairos/.github/workflows/release.yaml@refs/tags/v4.9.3 signer=https://github.com/kairos-io/kairos/.github/workflows/_upload-release.yaml@refs/tags/v4.9.3
+$ gh attestation verify oci://quay.io/kairos/kairos-init:v4.9.3 --owner kairos-io --signer-workflow kairos-io/kairos/.github/workflows/_attest-image.yaml --format json | jq (summary)
+rc=ok buildConfig=https://github.com/kairos-io/kairos/.github/workflows/release.yaml@refs/tags/v4.9.3 signer=https://github.com/kairos-io/kairos/.github/workflows/_attest-image.yaml@refs/tags/v4.9.3
+$ gh attestation verify oci://quay.io/kairos/kcrypt-challenger:v4.9.3 --owner kairos-io --signer-workflow kairos-io/kairos/.github/workflows/_attest-image.yaml --format json | jq (summary)
+rc=ok buildConfig=https://github.com/kairos-io/kairos/.github/workflows/release.yaml@refs/tags/v4.9.3 signer=https://github.com/kairos-io/kairos/.github/workflows/_attest-image.yaml@refs/tags/v4.9.3
+$ gh attestation verify oci://quay.io/kairos/auroraboot:v4.9.3 --owner kairos-io --signer-workflow kairos-io/kairos/.github/workflows/_attest-image.yaml --format json | jq (summary)
+rc=ok buildConfig=https://github.com/kairos-io/kairos/.github/workflows/release.yaml@refs/tags/v4.9.3 signer=https://github.com/kairos-io/kairos/.github/workflows/_attest-image.yaml@refs/tags/v4.9.3
