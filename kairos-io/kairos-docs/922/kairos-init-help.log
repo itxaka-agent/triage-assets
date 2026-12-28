@@ -1,0 +1,11 @@
+=== quay.io/kairos/kairos-init:v4.9.3
+Usage:
+Available Commands:
+      --dry-run[=true|false]            print the resolved yip stages to stdout and exit without running yip stages, copying configs/binaries, or invoking provider hooks (logs may still be written)
+  -l, --level string                    set the log level (debug, info, warn, error, trace) (default "info")
+      --skip-check[=true|false]         do not check first that the system can become a Kairos system (see 'kairos-init check')
+=== quay.io/kairos/kairos-init:v4.7.0
+Usage:
+Available Commands:
+      --dry-run[=true|false]            print the resolved yip stages to stdout and exit without running yip stages, copying configs/binaries, or invoking provider hooks (logs may still be written)
+  -l, --level string                    set the log level (debug, info, warn, error, trace) (default "info")
