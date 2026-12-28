@@ -1,0 +1,43 @@
+Unable to find image 'golang:1.25-alpine' locally
+1.25-alpine: Pulling from library/golang
+55afa1ecc21d: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+91ca672d117c: Pulling fs layer
+fbbf4aee6bbb: Pulling fs layer
+2129e38f8eb9: Pulling fs layer
+4f4fb700ef54: Already exists
+2129e38f8eb9: Already exists
+4f4fb700ef54: Pull complete
+55afa1ecc21d: Download complete
+91ca672d117c: Download complete
+fbbf4aee6bbb: Download complete
+55afa1ecc21d: Pull complete
+fbbf4aee6bbb: Pull complete
+3c3f89a6cbd8: Download complete
+311687a911db: Download complete
+2129e38f8eb9: Pull complete
+2129e38f8eb9: Pull complete
+91ca672d117c: Pull complete
+Digest: sha256:1ae0735f00daffa3aaf1363a5184c0d2dc55c78e3db4ec70241cdac97bf84b59
+Status: Downloaded newer image for golang:1.25-alpine
+$ go get -u github.com/Foxboron/go-uefi/cmd/goverify
+go: go.mod file not found in current directory or any parent directory.
+	'go get' is no longer supported outside a module.
+	To build and install a command, use 'go install' with a version,
+	like 'go install example.com/cmd@latest'
+	For more information, see https://golang.org/doc/go-get-install-deprecation
+	or run 'go help get' or 'go help install'.
+exit=1
+$ go install github.com/Foxboron/go-uefi/cmd/goverify@latest
+go: github.com/Foxboron/go-uefi/cmd/goverify@latest: version constraints conflict:
+	github.com/Foxboron/go-uefi@v0.0.0-20261004203234-c7f1f57bdc6e: parsing go.mod:
+	module declares its path as: github.com/foxboron/go-uefi
+	        but was required as: github.com/Foxboron/go-uefi
+exit=1
+ls: /tmp/go/bin/: No such file or directory
+$ go install github.com/foxboron/go-uefi/cmd/goverify@latest
+exit=0
+goverify
+Usage of /tmp/go/bin/goverify:
+  -cert string
+    	Certificate
