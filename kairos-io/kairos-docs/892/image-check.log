@@ -1,0 +1,49 @@
+## cat /etc/kairos-release
+KAIROS_ARCH="amd64"
+KAIROS_BUG_REPORT_URL="https://github.com/kairos-io/kairos/issues"
+KAIROS_FAMILY="hadron"
+KAIROS_FIPS="false"
+KAIROS_FLAVOR="hadron"
+KAIROS_FLAVOR_RELEASE="v0.6.3"
+KAIROS_HOME_URL="https://github.com/kairos-io/kairos"
+KAIROS_ID="kairos"
+KAIROS_ID_LIKE="kairos-core-hadron-v0.6.3"
+KAIROS_INIT_VERSION="v4.9.3"
+KAIROS_MODEL="generic"
+KAIROS_NAME="kairos-core-hadron-v0.6.3"
+KAIROS_RELEASE="v4.9.3"
+KAIROS_TARGETARCH="amd64"
+KAIROS_TRUSTED_BOOT="false"
+KAIROS_VARIANT="core"
+KAIROS_VERSION="v4.9.3"
+## grep KAIROS /etc/os-release
+0
+## ls -liah /boot/
+total 73M
+196227773 drwxr-xr-x 1 root root 4.0K Dec 14 12:10 .
+197402726 drwxr-xr-x 1 root root 4.0K Dec 28 08:47 ..
+196227774 -rw------- 1 root root  55M Dec 14 12:10 initrd
+196216206 -rw-r--r-- 1 root root   13 Oct 22 12:41 kernel-release
+196216231 -rw-r--r-- 1 root root    6 Oct 22 12:41 kernel-version
+196227779 lrwxrwxrwx 1 root root   26 Dec 14 12:10 vmlinuz -> /boot/vmlinuz-7.3.0-hadron
+196216289 -rw-r--r-- 1 root root  18M Oct 22 12:41 vmlinuz-7.3.0-hadron
+## quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.7.0: cat /etc/kairos-release; grep -c KAIROS /etc/os-release
+Unable to find image 'quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.7.0' locally
+KAIROS_ARCH="amd64"
+KAIROS_BUG_REPORT_URL="https://github.com/kairos-io/kairos/issues"
+KAIROS_FAMILY="hadron"
+KAIROS_FIPS="false"
+KAIROS_FLAVOR="hadron"
+KAIROS_FLAVOR_RELEASE="v0.6.3"
+KAIROS_HOME_URL="https://github.com/kairos-io/kairos"
+KAIROS_ID="kairos"
+KAIROS_ID_LIKE="kairos-core-hadron-v0.6.3"
+KAIROS_INIT_VERSION="v4.7.0"
+KAIROS_MODEL="generic"
+KAIROS_NAME="kairos-core-hadron-v0.6.3"
+KAIROS_RELEASE="v4.7.0"
+KAIROS_TARGETARCH="amd64"
+KAIROS_TRUSTED_BOOT="false"
+KAIROS_VARIANT="core"
+KAIROS_VERSION="v4.7.0"
+0
