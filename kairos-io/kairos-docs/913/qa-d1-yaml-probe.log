@@ -1,0 +1,63 @@
+  pr_913--docs_reference_stage_modules.md block 2 stage boot downloads /tmp/out OwnerString="root"
+  pr_913--docs_reference_stage_modules.md block 2 stage boot downloads /tmp/out OwnerString="root"
+  pr_913--docs_reference_stage_modules.md block 6 stage boot files /tmp/bar OwnerString=""
+  pr_913--docs_reference_stage_modules.md block 11 stage boot users bastion Homedir="/home/foo"
+  pr_913--docs_reference_stage_modules.md block 18: strict decode: yaml: unmarshal errors:
+  line 3: field debug not found in type schema.YipConfig
+  pr_913--docs_reference_stage_modules.md block 21: strict decode: yaml: unmarshal errors:
+  line 1: field add_partitions not found in type schema.YipConfig
+pr_913--docs_reference_stage_modules.md: 21 yaml blocks, 0 fail to load, 2 with unknown keys (strict)
+  pr_913--versioned_docs_version-v4.7.0_reference_stage_modules.md block 2 stage boot downloads /tmp/out OwnerString="root"
+  pr_913--versioned_docs_version-v4.7.0_reference_stage_modules.md block 2 stage boot downloads /tmp/out OwnerString="root"
+  pr_913--versioned_docs_version-v4.7.0_reference_stage_modules.md block 6 stage boot files /tmp/bar OwnerString=""
+  pr_913--versioned_docs_version-v4.7.0_reference_stage_modules.md block 11 stage boot users bastion Homedir="/home/foo"
+  pr_913--versioned_docs_version-v4.7.0_reference_stage_modules.md block 18: strict decode: yaml: unmarshal errors:
+  line 3: field debug not found in type schema.YipConfig
+  pr_913--versioned_docs_version-v4.7.0_reference_stage_modules.md block 21: strict decode: yaml: unmarshal errors:
+  line 1: field add_partitions not found in type schema.YipConfig
+pr_913--versioned_docs_version-v4.7.0_reference_stage_modules.md: 21 yaml blocks, 0 fail to load, 2 with unknown keys (strict)
+  pr_913--versioned_docs_version-v4.9.3_reference_stage_modules.md block 2 stage boot downloads /tmp/out OwnerString="root"
+  pr_913--versioned_docs_version-v4.9.3_reference_stage_modules.md block 2 stage boot downloads /tmp/out OwnerString="root"
+  pr_913--versioned_docs_version-v4.9.3_reference_stage_modules.md block 6 stage boot files /tmp/bar OwnerString=""
+  pr_913--versioned_docs_version-v4.9.3_reference_stage_modules.md block 11 stage boot users bastion Homedir="/home/foo"
+  pr_913--versioned_docs_version-v4.9.3_reference_stage_modules.md block 18: strict decode: yaml: unmarshal errors:
+  line 3: field debug not found in type schema.YipConfig
+  pr_913--versioned_docs_version-v4.9.3_reference_stage_modules.md block 21: strict decode: yaml: unmarshal errors:
+  line 1: field add_partitions not found in type schema.YipConfig
+pr_913--versioned_docs_version-v4.9.3_reference_stage_modules.md: 21 yaml blocks, 0 fail to load, 2 with unknown keys (strict)
+  upstream_main--docs_reference_stage_modules.md block 2: strict decode: yaml: unmarshal errors:
+  line 12: field owner_string not found in type schema.Download
+  line 19: field owner_string not found in type schema.Download
+  upstream_main--docs_reference_stage_modules.md block 2 stage boot downloads /tmp/out OwnerString=""
+  upstream_main--docs_reference_stage_modules.md block 2 stage boot downloads /tmp/out OwnerString=""
+  upstream_main--docs_reference_stage_modules.md block 6 stage boot files /tmp/bar OwnerString=""
+  upstream_main--docs_reference_stage_modules.md block 11: LOAD ERROR yaml: line 9: found unexpected end of stream
+  upstream_main--docs_reference_stage_modules.md block 18: strict decode: yaml: unmarshal errors:
+  line 3: field debug not found in type schema.YipConfig
+  upstream_main--docs_reference_stage_modules.md block 21: strict decode: yaml: unmarshal errors:
+  line 1: field add_partitions not found in type schema.YipConfig
+upstream_main--docs_reference_stage_modules.md: 21 yaml blocks, 1 fail to load, 3 with unknown keys (strict)
+  upstream_main--versioned_docs_version-v4.7.0_reference_stage_modules.md block 2: strict decode: yaml: unmarshal errors:
+  line 12: field owner_string not found in type schema.Download
+  line 19: field owner_string not found in type schema.Download
+  upstream_main--versioned_docs_version-v4.7.0_reference_stage_modules.md block 2 stage boot downloads /tmp/out OwnerString=""
+  upstream_main--versioned_docs_version-v4.7.0_reference_stage_modules.md block 2 stage boot downloads /tmp/out OwnerString=""
+  upstream_main--versioned_docs_version-v4.7.0_reference_stage_modules.md block 6 stage boot files /tmp/bar OwnerString=""
+  upstream_main--versioned_docs_version-v4.7.0_reference_stage_modules.md block 11: LOAD ERROR yaml: line 9: found unexpected end of stream
+  upstream_main--versioned_docs_version-v4.7.0_reference_stage_modules.md block 18: strict decode: yaml: unmarshal errors:
+  line 3: field debug not found in type schema.YipConfig
+  upstream_main--versioned_docs_version-v4.7.0_reference_stage_modules.md block 21: strict decode: yaml: unmarshal errors:
+  line 1: field add_partitions not found in type schema.YipConfig
+upstream_main--versioned_docs_version-v4.7.0_reference_stage_modules.md: 21 yaml blocks, 1 fail to load, 3 with unknown keys (strict)
+  upstream_main--versioned_docs_version-v4.9.3_reference_stage_modules.md block 2: strict decode: yaml: unmarshal errors:
+  line 12: field owner_string not found in type schema.Download
+  line 19: field owner_string not found in type schema.Download
+  upstream_main--versioned_docs_version-v4.9.3_reference_stage_modules.md block 2 stage boot downloads /tmp/out OwnerString=""
+  upstream_main--versioned_docs_version-v4.9.3_reference_stage_modules.md block 2 stage boot downloads /tmp/out OwnerString=""
+  upstream_main--versioned_docs_version-v4.9.3_reference_stage_modules.md block 6 stage boot files /tmp/bar OwnerString=""
+  upstream_main--versioned_docs_version-v4.9.3_reference_stage_modules.md block 11: LOAD ERROR yaml: line 9: found unexpected end of stream
+  upstream_main--versioned_docs_version-v4.9.3_reference_stage_modules.md block 18: strict decode: yaml: unmarshal errors:
+  line 3: field debug not found in type schema.YipConfig
+  upstream_main--versioned_docs_version-v4.9.3_reference_stage_modules.md block 21: strict decode: yaml: unmarshal errors:
+  line 1: field add_partitions not found in type schema.YipConfig
+upstream_main--versioned_docs_version-v4.9.3_reference_stage_modules.md: 21 yaml blocks, 1 fail to load, 3 with unknown keys (strict)
