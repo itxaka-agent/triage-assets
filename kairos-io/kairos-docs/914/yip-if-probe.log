@@ -1,0 +1,8 @@
+date: 2026-12-28T14:27:00+01:00
+page.yaml = 2nd yaml block of docs/examples/boot_assessment_trusted_boot.md on upstream/main 7bd3530c; fixed.yaml = same block on this branch; <service-name> replaced by demo
++ docker run --rm golang:1.27 sh run.sh
+yip built from mudler/yip tag v1.27.1 (e8a2711)
+example=page boot=active_mode -> override.conf: no FailureAction (no auto reboot)
+example=page boot=passive_mode -> override.conf: FailureAction=reboot (auto reboot)
+example=fixed boot=active_mode -> override.conf: FailureAction=reboot (auto reboot)
+example=fixed boot=passive_mode -> override.conf: no FailureAction (no auto reboot)
