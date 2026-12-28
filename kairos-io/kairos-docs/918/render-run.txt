@@ -1,0 +1,28 @@
+  data-theme=light
+light next-multi-node: Manual Multi-Node Cluster | Kairos -> 1 k0s token block(s)
+    - --token-file /etc/k0s/token | - path: /etc/k0s/token | permissions: 0600 | # Generate the token on your master node with `k0s token create --role=worker` | <TOKEN>
+  data-theme=light
+light next-ha: Manual Multi-Node High Availability Cluster | Kairos -> 2 k0s token block(s)
+    - --token-file /etc/k0s/token | - path: /etc/k0s/token | permissions: 0600 | # Generate the token on your cluster init node with `k0s token create --role=controller` | <TOKEN>
+    - --token-file /etc/k0s/token | - path: /etc/k0s/token | permissions: 0600 | # Generate the token on your master node with `k0s token create --role=worker` | <TOKEN>
+  data-theme=light
+light v4.9.3-multi-node: Manual Multi-Node Cluster | Kairos -> 1 k0s token block(s)
+    - --token-file /etc/k0s/token | - path: /etc/k0s/token | permissions: 0600 | # Generate the token on your master node with `k0s token create --role=worker` | <TOKEN>
+  data-theme=light
+light v4.9.3-ha: Manual Multi-Node High Availability Cluster | Kairos -> 2 k0s token block(s)
+    - --token-file /etc/k0s/token | - path: /etc/k0s/token | permissions: 0600 | # Generate the token on your cluster init node with `k0s token create --role=controller` | <TOKEN>
+    - --token-file /etc/k0s/token | - path: /etc/k0s/token | permissions: 0600 | # Generate the token on your master node with `k0s token create --role=worker` | <TOKEN>
+  data-theme=light
+light v4.7.0-multi-node: Manual Multi-Node Cluster | Kairos -> 1 k0s token block(s)
+    - --token-file /etc/k0s/token | - path: /etc/k0s/token | permissions: 0600 | # Generate the token on your master node with `k0s token create --role=worker` | <TOKEN>
+  data-theme=light
+light v4.7.0-ha: Manual Multi-Node High Availability Cluster | Kairos -> 2 k0s token block(s)
+    - --token-file /etc/k0s/token | - path: /etc/k0s/token | permissions: 0600 | # Generate the token on your cluster init node with `k0s token create --role=controller` | <TOKEN>
+    - --token-file /etc/k0s/token | - path: /etc/k0s/token | permissions: 0600 | # Generate the token on your master node with `k0s token create --role=worker` | <TOKEN>
+  data-theme=dark
+dark next-multi-node: Manual Multi-Node Cluster | Kairos -> 1 k0s token block(s)
+    - --token-file /etc/k0s/token | - path: /etc/k0s/token | permissions: 0600 | # Generate the token on your master node with `k0s token create --role=worker` | <TOKEN>
+  data-theme=dark
+dark next-ha: Manual Multi-Node High Availability Cluster | Kairos -> 2 k0s token block(s)
+    - --token-file /etc/k0s/token | - path: /etc/k0s/token | permissions: 0600 | # Generate the token on your cluster init node with `k0s token create --role=controller` | <TOKEN>
+    - --token-file /etc/k0s/token | - path: /etc/k0s/token | permissions: 0600 | # Generate the token on your master node with `k0s token create --role=worker` | <TOKEN>
