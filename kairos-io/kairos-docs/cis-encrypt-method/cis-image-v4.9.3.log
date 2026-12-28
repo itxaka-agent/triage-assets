@@ -1,0 +1,45 @@
+KAIROS_VERSION="v4.9.3"
+## 99-kairos-cis.conf
+kernel.randomize_va_space = 2
+
+net.ipv4.conf.all.rp_filter = 2
+net.ipv4.conf.default.rp_filter = 2
+net.ipv4.tcp_syncookies = 1
+net.ipv4.conf.all.accept_source_route = 0
+net.ipv4.conf.all.accept_redirects = 0
+net.ipv4.conf.all.send_redirects = 0
+
+net.ipv4.conf.all.secure_redirects = 0
+net.ipv4.conf.default.secure_redirects = 0
+
+net.ipv6.conf.all.accept_ra = 0
+net.ipv6.conf.all.accept_redirects = 0
+
+fs.suid_dumpable = 0
+## cis-blocklist.conf
+
+install cramfs /bin/false
+install freevxfs /bin/false
+install jffs2 /bin/false
+install hfs /bin/false
+install hfsplus /bin/false
+install udf /bin/false
+## limits
+# Managed by kairos-init. CIS 1.5.1: no core dumps.
+* hard core 0
+## login.defs
+UMASK		077
+PASS_MAX_DAYS	60
+PASS_MIN_DAYS	1
+PASS_WARN_AGE	7
+ENCRYPT_METHOD	SHA512
+## modes
+644 root:root /etc/passwd
+644 root:root /etc/group
+0 root:root /etc/shadow
+400 root:root /etc/gshadow
+stat: cannot statx '/etc/crontab': No such file or directory
+stat: cannot statx '/etc/cron.*': No such file or directory
+stat: cannot statx '/etc/at.*': No such file or directory
+## audit
+50-kairos.rules
