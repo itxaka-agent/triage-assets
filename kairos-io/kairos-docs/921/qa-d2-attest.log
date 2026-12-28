@@ -1,0 +1,17 @@
+gh version 2.106.0 (2026-11-26)
+### gh attestation verify oci://quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.3 --owner kairos-io --signer-workflow kairos-io/kairos/.github/workflows/reusable-factory.yaml --source-ref refs/tags/v4.9.3
+exit=0
+predicate=https://slsa.dev/provenance/v1 signer=https://github.com/kairos-io/kairos/.github/workflows/reusable-factory.yaml@refs/tags/v4.9.3
+### gh attestation verify oci://quay.io/kairos/hadron:v0.6.3-standard-amd64-generic-v4.9.3-k3s-v1.37.3-k3s1 --owner kairos-io --signer-workflow kairos-io/kairos/.github/workflows/reusable-factory.yaml --source-ref refs/tags/v4.9.3
+exit=0
+predicate=https://slsa.dev/provenance/v1 signer=https://github.com/kairos-io/kairos/.github/workflows/reusable-factory.yaml@refs/tags/v4.9.3
+### gh attestation verify oci://quay.io/kairos/hadron:v0.6.3-core-arm64-rpi4-v4.9.3-img --owner kairos-io --signer-workflow kairos-io/kairos/.github/workflows/reusable-factory.yaml --source-ref refs/tags/v4.9.3
+exit=0
+predicate=https://slsa.dev/provenance/v1 signer=https://github.com/kairos-io/kairos/.github/workflows/reusable-factory.yaml@refs/tags/v4.9.3
+### gh attestation verify oci://quay.io/kairos/ubuntu:22.04-core-arm64-nvidia-jetson-agx-orin-v4.9.3 --owner kairos-io --signer-workflow kairos-io/kairos/.github/workflows/reusable-factory.yaml --source-ref refs/tags/v4.9.3
+exit=0
+predicate=https://slsa.dev/provenance/v1 signer=https://github.com/kairos-io/kairos/.github/workflows/reusable-factory.yaml@refs/tags/v4.9.3
+### negative: old release.yaml signer
+exit=1
+
+Error: verifying with issuer "sigstore.dev"
