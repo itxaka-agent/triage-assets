@@ -1,0 +1,12 @@
+head: cd1770935365ea9bacf388ea42c8f93bb93f1bb3  date: 2026-12-28T12:16:37+01:00
+$ diff -r operator-docs operator-docs_versioned_docs/version-v0.5.0 && echo IDENTICAL
+IDENTICAL
+$ diff operator-docs_versioned_sidebars/version-v0.3.0-sidebars.json operator-docs_versioned_sidebars/version-v0.5.0-sidebars.json && echo SAME
+SAME
+$ cat operator-docs_versions.json
+[
+  "v0.5.0",
+  "v0.3.0",
+  "v0.2.2",
+  "v0.0.7"
+]
