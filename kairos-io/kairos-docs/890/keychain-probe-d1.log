@@ -1,0 +1,5 @@
+github.com/google/go-containerregistry v0.22.1
+github.com/docker/cli v29.7.2+incompatible
+no home file, DOCKER_CONFIG=/empty: podman-runtime
+home file, DOCKER_CONFIG=/empty:    anonymous
+home file, DOCKER_CONFIG unset:     home-docker
