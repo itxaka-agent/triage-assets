@@ -1,0 +1,15 @@
+search-index-blog_posts_list.json: documents base=63 head=63 same-content-ignoring-ids=True
+search-index-default.json: documents base=274 head=274 same-content-ignoring-ids=True
+search-index-docs-cluster-api-docs-current.json: documents base=64 head=64 same-content-ignoring-ids=True
+search-index-docs-cluster-api-fleet-docs-current.json: documents base=42 head=42 same-content-ignoring-ids=True
+search-index-docs-default-current.json: documents base=971 head=971 same-content-ignoring-ids=True
+search-index-docs-default-v4.7.0.json: documents base=929 head=929 same-content-ignoring-ids=True
+search-index-docs-default-v4.9.3.json: documents base=963 head=963 same-content-ignoring-ids=True
+search-index-docs-hadron-docs-current.json: documents base=58 head=58 same-content-ignoring-ids=True
+search-index-docs-operator-docs-current.json: documents base=134 head=134 same-content-ignoring-ids=True
+search-index-docs-operator-docs-v0.0.7.json: documents base=54 head=54 same-content-ignoring-ids=True
+search-index-docs-operator-docs-v0.2.2.json: documents base=123 head=123 same-content-ignoring-ids=True
+search-index-docs-operator-docs-v0.3.0.json: documents base=131 head=131 same-content-ignoring-ids=True
+search-index-docs-provider-kubernetes-docs-current.json: documents base=105 head=105 same-content-ignoring-ids=True
+search-index-docs-quickstart-current.json: documents base=49 head=49 same-content-ignoring-ids=True
+14/14 search indexes have the same documents (only numeric ids differ)

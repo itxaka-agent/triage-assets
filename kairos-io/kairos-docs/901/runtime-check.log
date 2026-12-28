@@ -1,0 +1,5 @@
+dev title: Multi-disk installation with dynamic device selection | Kairos
+dev websockets: ["ws://qa901-dev:3000/ws"]
+search elements: ["<button type=\"button\" class=\"aa-DetachedSearchButton\" title=\"Search\" id=\"autocomplete-0-label\"><div class=\"aa-DetachedSearchButtonIcon\" aria-label=\"Search\"><svg"]
+search hits for pick-disk: 8
+page errors: []

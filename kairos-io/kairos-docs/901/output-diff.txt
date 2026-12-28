@@ -1,0 +1,16 @@
+# normalized text diff, base 7bd3530 vs head 411fb34 (asset hashes stripped)
+compared 566 .html/.xml/.json/.txt files, 0 html differ; differing files:
+./search-index-blog_posts_list.json
+./search-index-default.json
+./search-index-docs-cluster-api-docs-current.json
+./search-index-docs-cluster-api-fleet-docs-current.json
+./search-index-docs-default-current.json
+./search-index-docs-default-v4.7.0.json
+./search-index-docs-default-v4.9.3.json
+./search-index-docs-hadron-docs-current.json
+./search-index-docs-operator-docs-current.json
+./search-index-docs-operator-docs-v0.0.7.json
+./search-index-docs-operator-docs-v0.2.2.json
+./search-index-docs-operator-docs-v0.3.0.json
+./search-index-docs-provider-kubernetes-docs-current.json
+./search-index-docs-quickstart-current.json
