@@ -1,0 +1,14 @@
+stat: cannot statx 'bootloader/state_partition.img': No such file or directory
+block exit=1
+--- placeholders left:
+52:      <size> @ESP_SIZE@ </size>
+63:      <size> @RECOVERY_SIZE@ </size>
+71:      <size> @OEM_SIZE@ </size>
+79:      <size> @STATE_SIZE@ </size>
+87:      <size> @PERSISTENT_SIZE@ </size>
+esp @ESP_SIZE@ efi.img
+COS_RECOVERY @RECOVERY_SIZE@ recovery_partition.img
+COS_OEM @OEM_SIZE@ oem.img
+COS_STATE @STATE_SIZE@ state_partition.img
+COS_PERSISTENT @PERSISTENT_SIZE@ persistent.img
+all partitions: ['master_boot_record', 'primary_gpt', 'reserved', 'esp', 'COS_RECOVERY', 'COS_OEM', 'COS_STATE', 'COS_PERSISTENT', 'secondary_gpt']
