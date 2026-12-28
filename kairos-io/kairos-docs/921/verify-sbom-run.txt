@@ -1,0 +1,25 @@
+$ git rev-parse HEAD
+7bd3530c3622b8bec80fbb246201a9090c28a3cf
+$ date -Iseconds
+2026-12-28T15:55:57+01:00
+$ docker run --rm --name d2-im-sbom docker:cli sh -c docker buildx version; echo '+ docker buildx imagetools inspect quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.3 --format {{ json .SBOM }} | head -14'; docker buildx imagetools inspect quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.3 --format '{{ json .SBOM }}' > /s.json; echo exit=$?; head -14 /s.json; echo ...; echo "SBOM size: $(wc -c < /s.json) bytes, packages: $(grep -c '"SPDXID": "SPDXRef-Package' /s.json)"
+github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25
++ docker buildx imagetools inspect quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.3 --format {{ json .SBOM }} | head -14
+exit=0
+{
+  "SPDX": {
+    "SPDXID": "SPDXRef-DOCUMENT",
+    "creationInfo": {
+      "created": "2026-12-14T12:10:56Z",
+      "creators": [
+        "Organization: Anchore, Inc",
+        "Tool: syft-v1.57.2",
+        "Tool: buildkit-v0.35.2"
+      ],
+      "licenseListVersion": "3.29"
+    },
+    "dataLicense": "CC0-1.0",
+    "documentNamespace": "https://anchore.com/syft/dir/sbom-8abb805e-8762-4f62-b006-938648b7ffb6",
+...
+SBOM size: 19018745 bytes, packages: 5201
+exit=0
