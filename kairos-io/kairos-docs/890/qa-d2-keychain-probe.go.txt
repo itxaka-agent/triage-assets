@@ -1,0 +1,80 @@
+package main
+
+import (
+	"encoding/base64"
+	"fmt"
+	"os"
+	"path/filepath"
+
+	"github.com/google/go-containerregistry/pkg/authn"
+	"github.com/google/go-containerregistry/pkg/name"
+)
+
+// Each location gets a different username so we can see which one won.
+func write(path, user string) {
+	os.MkdirAll(filepath.Dir(path), 0o755)
+	a := base64.StdEncoding.EncodeToString([]byte(user + ":x"))
+	os.WriteFile(path, []byte(`{"auths":{"reg.example":{"auth":"`+a+`"}}}`), 0o600)
+}
+
+func main() {
+	root, _ := os.MkdirTemp("", "kc")
+	home := filepath.Join(root, "home")
+	xdgc := filepath.Join(root, "xdgconfig")
+	xdgr := filepath.Join(root, "xdgrun")
+	dcfg := filepath.Join(root, "dockercfg")
+	raf := filepath.Join(root, "raf", "auth.json")
+	locs := map[string]string{
+		"xdg-config-docker":  filepath.Join(xdgc, ".docker", "config.json"),
+		"home-docker":        filepath.Join(home, ".docker", "config.json"),
+		"docker-config-env":  filepath.Join(dcfg, "config.json"),
+		"registry-auth-file": raf,
+		"xdg-runtime-podman": filepath.Join(xdgr, "containers", "auth.json"),
+		"xdg-config-podman":  filepath.Join(xdgc, "containers", "auth.json"),
+		"home-config-podman": filepath.Join(home, ".config", "containers", "auth.json"),
+	}
+	cases := [][]string{
+		{"xdg-config-docker"},
+		{"home-docker", "docker-config-env", "registry-auth-file", "xdg-runtime-podman", "xdg-config-podman"},
+		{"docker-config-env", "registry-auth-file", "xdg-runtime-podman", "xdg-config-podman"},
+		{"registry-auth-file", "xdg-runtime-podman", "xdg-config-podman"},
+		{"xdg-runtime-podman", "xdg-config-podman"},
+		{"xdg-config-podman"},
+		{"home-config-podman", "unset-xdg-config"},
+		{"home-docker", "unset-docker-config"},
+		{"home-docker", "docker-config-env", "unset-docker-config"},
+		{"home-docker", "xdg-runtime-podman"},
+	}
+	ref, _ := name.ParseReference("reg.example/img:tag")
+	for _, c := range cases {
+		os.RemoveAll(root)
+		os.Setenv("HOME", home)
+		os.Setenv("XDG_CONFIG_HOME", xdgc)
+		os.Setenv("XDG_RUNTIME_DIR", xdgr)
+		os.Setenv("DOCKER_CONFIG", dcfg)
+		os.Setenv("REGISTRY_AUTH_FILE", raf)
+		for _, l := range c {
+			if l == "unset-docker-config" {
+				os.Unsetenv("DOCKER_CONFIG")
+				continue
+			}
+			if l == "unset-xdg-config" {
+				os.Unsetenv("XDG_CONFIG_HOME")
+				continue
+			}
+			write(locs[l], l)
+		}
+		a, err := authn.DefaultKeychain.Resolve(ref.Context())
+		if err != nil {
+			fmt.Println("error:", err)
+			continue
+		}
+		cfg, _ := a.Authorization()
+		got := cfg.Username
+		if got == "" {
+			got = "anonymous"
+		}
+		dc := os.Getenv("DOCKER_CONFIG"); if dc == "" { dc = "(unset)" } else { dc = "(set)" }
+		fmt.Printf("files: %v, DOCKER_CONFIG %s\n  picked: %s\n", c, dc, got)
+	}
+}
