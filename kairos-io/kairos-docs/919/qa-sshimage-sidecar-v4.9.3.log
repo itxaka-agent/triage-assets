@@ -1,0 +1,70 @@
+$ git rev-parse HEAD
+83ed4434da8ecf1bf33ef93485961b28d80d8059
+$ date -Iseconds
+2026-12-28T15:45:58+01:00
+$ docker run --rm --name d1-919-gotest -v /home/itxaka/projects/kairos-triage-agent/workspace/.scratch/kairos-io-kairos-docs-919-20261228T144327Z-D1/kairos:/src -w /src golang:1.27.5 go test ./agent/pkg/sshimage/ -count=1 -v -args -ginkgo.v -ginkgo.no-color -ginkgo.focus=checksum|digest
+go: downloading github.com/onsi/gomega v1.44.0
+go: downloading golang.org/x/crypto v0.60.0
+go: downloading github.com/onsi/ginkgo/v2 v2.34.0
+go: downloading github.com/twpayne/go-vfs/v5 v5.0.5
+go: downloading gopkg.in/yaml.v3 v3.0.1
+go: downloading github.com/distribution/reference v0.6.0
+go: downloading github.com/opencontainers/go-digest v1.0.0
+go: downloading github.com/google/go-cmp v0.7.0
+go: downloading golang.org/x/net v0.64.0
+go: downloading go.yaml.in/yaml/v3 v3.0.5
+go: downloading github.com/go-logr/logr v1.4.4
+go: downloading golang.org/x/sys v0.50.0
+go: downloading golang.org/x/tools v0.52.0
+go: downloading github.com/Masterminds/semver/v3 v3.5.0
+go: downloading golang.org/x/text v0.44.0
+go: downloading golang.org/x/mod v0.43.0
+go: downloading golang.org/x/sync v0.25.0
+=== RUN   TestSSHImage
+Running Suite: SSH image source Suite - /src/agent/pkg/sshimage
+===============================================================
+Random Seed: 1798469164
+
+Will run 8 of 49 specs
+SSSSSSSSSSSSSSSSSSSSSS
+------------------------------
+fetching over ssh computes the digest on the node
+/src/agent/pkg/sshimage/sshimage_test.go:219
+• [0.442 seconds]
+------------------------------
+fetching over ssh the checksum file next to the image is used instead of hashing the image when it is fresh
+/src/agent/pkg/sshimage/sshimage_test.go:257
+• [0.491 seconds]
+------------------------------
+fetching over ssh the checksum file next to the image still lets the transfer resume after the connection drops
+/src/agent/pkg/sshimage/sshimage_test.go:267
+• [0.604 seconds]
+------------------------------
+fetching over ssh the checksum file next to the image fails verification when a fresh one does not match the image
+/src/agent/pkg/sshimage/sshimage_test.go:276
+• [0.424 seconds]
+------------------------------
+fetching over ssh the checksum file next to the image falls back to hashing when there is none
+/src/agent/pkg/sshimage/sshimage_test.go:282
+• [0.506 seconds]
+------------------------------
+fetching over ssh the checksum file next to the image falls back to hashing when it is stale
+/src/agent/pkg/sshimage/sshimage_test.go:290
+• [0.523 seconds]
+------------------------------
+fetching over ssh the checksum file next to the image falls back to hashing when it records no size and mtime
+/src/agent/pkg/sshimage/sshimage_test.go:301
+• [0.387 seconds]
+------------------------------
+fetching over ssh the checksum file next to the image falls back to hashing when it cannot be parsed
+/src/agent/pkg/sshimage/sshimage_test.go:309
+• [0.477 seconds]
+------------------------------
+SSSSSSSSSSSSSSSSSSS
+
+Ran 8 of 49 Specs in 3.856 seconds
+SUCCESS! -- 8 Passed | 0 Failed | 0 Pending | 41 Skipped
+--- PASS: TestSSHImage (3.86s)
+PASS
+ok  	github.com/kairos-io/kairos/v4/agent/pkg/sshimage	3.862s
+exit=0
