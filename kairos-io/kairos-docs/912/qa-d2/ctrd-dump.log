@@ -1,0 +1,17 @@
+===== containerd 2.3.8 config dump, main config version=3 importing v3/spegel.toml
+exit=0
+    discard_unpacked_layers = false
+    [plugins.'io.containerd.cri.v1.images'.registry]
+      config_path = '/etc/containerd/certs.d'
+    plugin_config_path = '/etc/nri/conf.d'
+    config_path = ''
+===== containerd 1.7.36 config dump, main config version=2 importing v2/spegel.toml
+exit=0
+      discard_unpacked_layers = false
+    [plugins."io.containerd.grpc.v1.cri".registry]
+      config_path = "/etc/containerd/certs.d"
+    plugin_config_path = "/etc/nri/conf.d"
+    config_path = ""
+  [plugins.'io.containerd.cri.v1.images'] ->     discard_unpacked_layers = false
+    [plugins.'io.containerd.cri.v1.images'.registry] ->       config_path = '/etc/containerd/certs.d'
+  [plugins.'io.containerd.nri.v1.nri'] ->     plugin_config_path = '/etc/nri/conf.d'
