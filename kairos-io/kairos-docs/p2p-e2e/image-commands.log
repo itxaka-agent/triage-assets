@@ -1,0 +1,23 @@
+$ git rev-parse HEAD
+d5c6282278d5d3c79d5671aead48d25b80c2b7fc
+$ date -Iseconds
+2026-12-28T15:52:27+01:00
+$ docker run --rm --name d1-p2pe2e-probe --entrypoint /bin/sh quay.io/kairos/hadron:v0.6.3-standard-amd64-generic-v4.9.3-k3s-v1.37.3-k3s1 -c set -x; kairos --version; command -v k9s || echo "k9s: not in image"; ls -l /usr/bin/kubectl; kairos get-kubeconfig >/dev/null 2>&1; echo "kairos get-kubeconfig rc=$?"; kairos provider --help | grep get-kubeconfig; kairos provider get-kubeconfig --help | head -2
++ kairos --version
+kairos v4.9.3
++ command -v k9s
++ echo 'k9s: not in image'
+k9s: not in image
++ ls -l /usr/bin/kubectl
+lrwxrwxrwx 1 root root 3 Dec 14 12:10 /usr/bin/kubectl -> k3s
++ kairos get-kubeconfig
++ echo 'kairos get-kubeconfig rc=2'
+kairos get-kubeconfig rc=2
++ kairos provider --help
++ grep get-kubeconfig
+   get-kubeconfig       Return a deployment kubeconfig
++ kairos provider get-kubeconfig --help
++ head -2
+NAME:
+   kairos provider get-kubeconfig - Return a deployment kubeconfig
+exit=0
