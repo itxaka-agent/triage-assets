@@ -1,0 +1,84 @@
+github.com/docker/buildx v0.39.1 334b63fe2bb0f0e89a8fd067704a0d113f57ec25
+### docker buildx imagetools inspect quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.3 --format '{{ json .SBOM }}'
+exit=0
+{
+  "SPDX": {
+    "SPDXID": "SPDXRef-DOCUMENT",
+    "creationInfo": {
+      "created": "2026-12-14T12:10:56Z",
+      "creators": [
+        "Organization: Anchore, Inc",
+        "Tool: syft-v1.57.2",
+        "Tool: buildkit-v0.35.2"
+      ],
+      "licenseListVersion": "3.29"
+    },
+    "dataLicense"
+spdxVersion/packages: SPDX-2.3 packages=5202
+
+### docker buildx imagetools inspect quay.io/kairos/hadron:v0.6.3-standard-amd64-generic-v4.9.3-k3s-v1.37.3-k3s1 --format '{{ json .SBOM }}'
+exit=0
+{
+  "SPDX": {
+    "SPDXID": "SPDXRef-DOCUMENT",
+    "creationInfo": {
+      "created": "2026-12-14T12:10:56Z",
+      "creators": [
+        "Organization: Anchore, Inc",
+        "Tool: syft-v1.57.2",
+        "Tool: buildkit-v0.35.2"
+      ],
+      "licenseListVersion": "3.29"
+    },
+    "dataLicense"
+spdxVersion/packages: SPDX-2.3 packages=5657
+
+### docker buildx imagetools inspect quay.io/kairos/hadron:v0.6.3-standard-amd64-generic-v4.9.3-k0s-v1.37.4-k0s.0 --format '{{ json .SBOM }}'
+exit=0
+{
+  "SPDX": {
+    "SPDXID": "SPDXRef-DOCUMENT",
+    "creationInfo": {
+      "created": "2026-12-14T12:11:02Z",
+      "creators": [
+        "Organization: Anchore, Inc",
+        "Tool: syft-v1.57.2",
+        "Tool: buildkit-v0.35.2"
+      ],
+      "licenseListVersion": "3.29"
+    },
+    "dataLicense"
+spdxVersion/packages: SPDX-2.3 packages=5904
+
+### docker buildx imagetools inspect quay.io/kairos/hadron:v0.6.3-core-arm64-rpi4-v4.9.3 --format '{{ json .SBOM }}'
+exit=0
+{
+  "SPDX": {
+    "SPDXID": "SPDXRef-DOCUMENT",
+    "creationInfo": {
+      "created": "2026-12-14T12:10:44Z",
+      "creators": [
+        "Organization: Anchore, Inc",
+        "Tool: syft-v1.57.2",
+        "Tool: buildkit-v0.35.2"
+      ],
+      "licenseListVersion": "3.29"
+    },
+    "dataLicense"
+spdxVersion/packages: SPDX-2.3 packages=4671
+
+### docker buildx imagetools inspect quay.io/kairos/hadron:v0.6.3-core-arm64-rpi4-v4.9.3-img --format '{{ json .SBOM }}'
+exit=0
+{}
+
+spdxVersion/packages: 
+### docker buildx imagetools inspect quay.io/kairos/ubuntu:22.04-core-arm64-nvidia-jetson-agx-orin-v4.9.3 --format '{{ json .SBOM }}'
+exit=0
+{}
+
+spdxVersion/packages: 
+### docker buildx imagetools inspect quay.io/kairos/ubuntu:22.04-core-arm64-nvidia-jetson-orin-nx-v4.9.3 --format '{{ json .SBOM }}'
+exit=0
+{}
+
+spdxVersion/packages: 
