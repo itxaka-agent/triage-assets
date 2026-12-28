@@ -1,0 +1,24 @@
+# fake images: efi 20971520, recovery 7340032000, oem 67108864 bytes
+# page block from docs/installation/edge-devices/nvidia_orin_nx.md, wget replaced by a copy of the branch template:
+    wget 'https://kairos.io/examples/board-configs/flash_l4t_t234_nvme_kairos.tmpl' -O flash_l4t_t234_nvme_kairos.tmpl
+    cp flash_l4t_t234_nvme_kairos.tmpl tools/kernel_flash/flash_l4t_t234_nvme_kairos.xml
+    
+    EFI_IMG_SIZE=`stat -c %s bootloader/efi.img`
+    RECOVERY_IMG_SIZE=`stat -c %s bootloader/recovery_partition.img`
+    OEM_IMG_SIZE=`stat -c %s bootloader/oem.img`
+    
+    sed -i -e "s/@ESP_SIZE@/${EFI_IMG_SIZE}/" \
+        -e "s/@RECOVERY_SIZE@/${RECOVERY_IMG_SIZE}/" \
+        -e "s/@OEM_SIZE@/${OEM_IMG_SIZE}/" \
+        tools/kernel_flash/flash_l4t_t234_nvme_kairos.xml
+exit=0
+$ grep -c @ tools/kernel_flash/flash_l4t_t234_nvme_kairos.xml
+0
+$ python3: parse the XML, list partitions of the external device
+external master_boot_record 512 
+external primary_gpt 19968 
+external reserved 922222592 
+external esp 20971520 efi.img
+external COS_RECOVERY 7340032000 recovery_partition.img
+external COS_OEM 67108864 oem.img
+external secondary_gpt 0xFFFFFFFFFFFFFFFF 
