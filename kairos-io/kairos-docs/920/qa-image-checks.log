@@ -1,0 +1,97 @@
+## image: quay.io/kairos/hadron:v0.6.3-standard-amd64-generic-v4.9.3-k3s-v1.37.3-k3s1
+$ cat /etc/kairos-release | grep -E "VERSION|FLAVOR"
+KAIROS_FLAVOR="hadron"
+KAIROS_FLAVOR_RELEASE="v0.6.3"
+KAIROS_VERSION="v4.9.3"
+$ command -v k9s
+exit=1
+$ ls -l /usr/bin/kubectl
+lrwxrwxrwx 1 root root 3 Dec 14 12:10 /usr/bin/kubectl -> k3s
+$ kubectl version --client
+time="2026-12-28T15:05:51Z" level=info msg="Acquiring lock file /var/lib/rancher/k3s/data/.lock"
+time="2026-12-28T15:05:51Z" level=info msg="Preparing data dir /var/lib/rancher/k3s/data/9b779e45234d65764c0185097cc027c83f97e5cd08c2680371574750d0246b09"
+Client Version: v1.37.3+k3s1
+$ kairos get-kubeconfig
+exit=2
+kairos: unknown sub-tool "get-kubeconfig"
+Usage:
+  kairos [flags]
+$ kairos provider get-kubeconfig --help
+NAME:
+   kairos provider get-kubeconfig - Return a deployment kubeconfig
+
+USAGE:
+   Retrieve a kairos network kubeconfig (only for automated deployments)
+
+DESCRIPTION:
+   
+       Retrieve a network kubeconfig and prints out to screen.
+       
+       If a deployment was bootstrapped with a network token, you can use this command to retrieve the master node kubeconfig of a network id.
+       
+exit=0
+$ systemctl unit file for kairos-agent
+ls: cannot access '/etc/systemd/system/kairos-agent.service': No such file or directory
+ls: cannot access '/usr/lib/systemd/system/kairos-agent.service': No such file or directory
+$ simulate master: mkdir -p /etc/rancher/k3s && touch k3s.yaml; login shell KUBECONFIG
+(note: /etc/profile.d/kairos.sh is written by yip at initramfs boot; reproduce its content from the cloud-config)
+
+## image: quay.io/kairos/hadron:v0.6.3-standard-amd64-generic-v4.7.0-k3s-v1.37.2-k3s1
+$ cat /etc/kairos-release | grep -E "VERSION|FLAVOR"
+KAIROS_FLAVOR="hadron"
+KAIROS_FLAVOR_RELEASE="v0.6.3"
+KAIROS_VERSION="v4.7.0"
+$ command -v k9s
+exit=1
+$ ls -l /usr/bin/kubectl
+lrwxrwxrwx 1 root root 3 Nov 23 06:19 /usr/bin/kubectl -> k3s
+$ kubectl version --client
+time="2026-12-28T15:06:23Z" level=info msg="Acquiring lock file /var/lib/rancher/k3s/data/.lock"
+time="2026-12-28T15:06:23Z" level=info msg="Preparing data dir /var/lib/rancher/k3s/data/342d21a06834327c49d125902586b5c58038e4decca01ba829aa819ce4d1b586"
+Client Version: v1.37.2+k3s1
+$ kairos get-kubeconfig
+exit=2
+kairos: unknown sub-tool "get-kubeconfig"
+Usage:
+  kairos [flags]
+$ kairos provider get-kubeconfig --help
+NAME:
+   kairos provider get-kubeconfig - Return a deployment kubeconfig
+
+USAGE:
+   Retrieve a kairos network kubeconfig (only for automated deployments)
+
+DESCRIPTION:
+   
+       Retrieve a network kubeconfig and prints out to screen.
+       
+       If a deployment was bootstrapped with a network token, you can use this command to retrieve the master node kubeconfig of a network id.
+       
+exit=0
+$ systemctl unit file for kairos-agent
+ls: cannot access '/etc/systemd/system/kairos-agent.service': No such file or directory
+ls: cannot access '/usr/lib/systemd/system/kairos-agent.service': No such file or directory
+$ simulate master: mkdir -p /etc/rancher/k3s && touch k3s.yaml; login shell KUBECONFIG
+(note: /etc/profile.d/kairos.sh is written by yip at initramfs boot; reproduce its content from the cloud-config)
+
+/system/oem/32_profile.yaml
+file=/system/oem/32_profile.yaml
+name: "Profile extensions"
+stages:
+  initramfs:
+    - name: "Set KUBECONFIG to access k9s and kubectl"
+      files:
+        - path: /etc/profile.d/kairos.sh
+          permissions: 0644
+          owner: 0
+          group: 0
+          content: |
+            if [ -z "$KUBECONFIG" ]; then
+                if [ -e /etc/rancher/k3s/k3s.yaml ]; then
+                    export KUBECONFIG="/etc/rancher/k3s/k3s.yaml"
+                fi
+            fi
+## master (k3s.yaml present)
+KUBECONFIG=/etc/rancher/k3s/k3s.yaml
+## worker (no k3s.yaml)
+KUBECONFIG=unset
