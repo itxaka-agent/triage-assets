@@ -1,0 +1,39 @@
+Unable to find image 'ubuntu:24.04' locally
+24.04: Pulling from library/ubuntu
+Digest: sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
+Status: Downloaded newer image for ubuntu:24.04
+== Ubuntu 24.04.5 LTS, base value:
+ENCRYPT_METHOD SHA512
+after:
+ENCRYPT_METHOD SHA512
+== same base with the key removed
+after:
+ENCRYPT_METHOD	SHA512
+Unable to find image 'debian:12' locally
+12: Pulling from library/debian
+7a0f09ed50fc: Pulling fs layer
+7a0f09ed50fc: Already exists
+f585701d295d: Download complete
+Digest: sha256:b67460dbc208490b4a9bc304fbf64bdbba683ac535343686e2fe5639eeffd9e6
+Status: Downloaded newer image for debian:12
+== Debian GNU/Linux 12 (bookworm), base value:
+ENCRYPT_METHOD SHA512
+after:
+ENCRYPT_METHOD SHA512
+== same base with the key removed
+after:
+ENCRYPT_METHOD	SHA512
+== Fedora Linux 41 (Container Image), base value:
+ENCRYPT_METHOD YESCRYPT
+after:
+ENCRYPT_METHOD YESCRYPT
+== same base with the key removed
+after:
+ENCRYPT_METHOD	SHA512
+== openSUSE Leap 15.6, base value:
+ENCRYPT_METHOD SHA512
+after:
+ENCRYPT_METHOD SHA512
+== same base with the key removed
+after:
+ENCRYPT_METHOD	SHA512
