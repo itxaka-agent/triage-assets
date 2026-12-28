@@ -1,0 +1,1595 @@
+# PR 900 head 444f62d, 2026-12-28T11:32:24+01:00
+$ docker build --progress=plain --no-cache -t qa900-multidisk:test ctx
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 437B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for quay.io/kairos/kairos-init:v4.5.0
+#2 DONE 0.4s
+
+#3 [auth] kairos-io/hadron:pull token for ghcr.io
+#3 DONE 0.0s
+
+#4 [internal] load metadata for ghcr.io/kairos-io/hadron:latest
+#4 DONE 1.0s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 FROM quay.io/kairos/kairos-init:v4.5.0@sha256:6116e42730a79e7b2ff378c4d4b78e7c085a39a4d89419bc764d20f505bc0d2d
+#6 resolve quay.io/kairos/kairos-init:v4.5.0@sha256:6116e42730a79e7b2ff378c4d4b78e7c085a39a4d89419bc764d20f505bc0d2d 0.0s done
+#6 CACHED
+
+#7 [stage-0 1/4] FROM ghcr.io/kairos-io/hadron:latest@sha256:d2107aecbd03d42d282983c80a2a7a8b0960251fba0f3454e13369a0a642751e
+#7 resolve ghcr.io/kairos-io/hadron:latest@sha256:d2107aecbd03d42d282983c80a2a7a8b0960251fba0f3454e13369a0a642751e 0.0s done
+#7 CACHED
+
+#8 [internal] load build context
+#8 transferring context: 1.41kB done
+#8 DONE 0.0s
+
+#9 [stage-0 2/4] RUN --mount=type=bind,from=quay.io/kairos/kairos-init:v4.5.0,src=/kairos-init,dst=/kairos-init     /kairos-init -l debug -s install --version "v0.0.0-dev" &&     /kairos-init -l debug -s init --version "v0.0.0-dev"
+#9 0.153 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1m[7] Starting kairos-init version v4.5.0[0m
+#9 0.153 [90m2026-12-28T10:32:26Z[0m DBG [7] values.BuildInfo{
+#9 0.153   Version: "v4.5.0",
+#9 0.153   GoVersion: "go1.27.4",
+#9 0.153 }
+#9 0.153 [90m2026-12-28T10:32:26Z[0m DBG [7] config.Config{
+#9 0.153   Model: "generic",
+#9 0.153   Variant: "core",
+#9 0.153   TrustedBoot: false,
+#9 0.153   Fips: false,
+#9 0.153   Providers: []config.Provider{},
+#9 0.153   KairosVersion: version.Version{
+#9 0.153     metadata: "",
+#9 0.153     pre: "dev",
+#9 0.153     segments: []int64{
+#9 0.153       0,
+#9 0.153       0,
+#9 0.153       0,
+#9 0.153     },
+#9 0.153     si: 3,
+#9 0.153     original: "v0.0.0-dev",
+#9 0.153     prefix: "",
+#9 0.153   },
+#9 0.153   Extensions: false,
+#9 0.153   VersionOverrides: config.VersionOverrides{
+#9 0.153     Agent: "",
+#9 0.153     Immucore: "",
+#9 0.153     KcryptChallenger: "",
+#9 0.153     Provider: "",
+#9 0.153     EdgeVpn: "",
+#9 0.153   },
+#9 0.153   SkipSteps: []string{},
+#9 0.153   DryRun: false,
+#9 0.153 }
+#9 0.153 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1m[7] Running stage install[0m
+#9 0.153 [90m2026-12-28T10:32:26Z[0m DBG [7] Detected system: values.System{
+#9 0.153   Name: "Hadron Linux",
+#9 0.153   Distro: "hadron",
+#9 0.153   Family: "hadron",
+#9 0.153   Version: "v0.9.2",
+#9 0.153   Arch: "amd64",
+#9 0.153 }
+#9 0.153 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1mHadron Linux does not require package installation[0m
+#9 0.153 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1mHadron Linux does not require kernel installation[0m
+#9 0.153 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1m[7] Running stage: before-install
+#9 0.153 [0m
+#9 0.154 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1m[7] Done executing stage 'before-install'
+#9 0.154 [0m
+#9 0.154 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1m[7] Running stage: install
+#9 0.154 [0m
+#9 0.154 [90m2026-12-28T10:32:26Z[0m DBG [7] Generating op for stage '<STDIN>.Create branding files'
+#9 0.154 [90m2026-12-28T10:32:26Z[0m DBG [7] Generating op for stage '<STDIN>.Install grub configs'
+#9 0.154 [90m2026-12-28T10:32:26Z[0m DBG [7] Generating op for stage '<STDIN>.Create kairos welcome message'
+#9 0.154 [90m2026-12-28T10:32:26Z[0m DBG [7] Generating op for stage '<STDIN>.Install logrotate config'
+#9 0.155 [90m2026-12-28T10:32:26Z[0m DBG [7] Reading '<STDIN>'
+#9 0.155 [90m2026-12-28T10:32:26Z[0m DBG [7] Executing stage '<STDIN>.Create branding files'
+#9 0.155 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1m[7] Processing stage step '<STDIN>.Create branding files'. ( commands: 0, files: 5, ... )[0m
+#9 0.155 [90m2026-12-28T10:32:26Z[0m DBG [7] Stage: schema.Stage{
+#9 0.155   Files: []schema.File{
+#9 0.155     schema.File{
+#9 0.155       Path: "/etc/kairos/branding/grubmenu.cfg",
+#9 0.155       Permissions: 420,
+#9 0.155       Content: "# Drop your own menuentry blocks in here. This file is copied to the state\n# partition as /grubmenu and sourced by the Kairos grub.cfg, so entries added\n# here show up in the boot menu and survive an upgrade.\n#\n# Kairos ships no entries of its own in this file.\n",
+#9 0.155     },
+#9 0.155     schema.File{
+#9 0.155       Path: "/etc/kairos/branding/interactive_install_text",
+#9 0.155       Permissions: 420,
+#9 0.155       Content: "Welcome to the Interactive installation.\nDocumentation is available at https://kairos.io.\n",
+#9 0.155     },
+#9 0.155     schema.File{
+#9 0.155       Path: "/etc/kairos/branding/recovery_text",
+#9 0.155       Permissions: 420,
+#9 0.155       Content: "Welcome to kairos recovery mode!\nP2P device recovery mode is starting.\nA QR code with a generated network token will be displayed below that can be used to connect \nover with \"kairos bridge --qr-code-image /path/to/image.jpg\" from another machine, \nfurther instruction will appear on the bridge CLI to connect over via SSH.\nIF the qrcode is not displaying correctly,\ntry booting with another vga option from the boot cmdline (e.g. vga=791).\n\nPress any key to abort recovery. To restart the process run 'kairos recovery'.\n",
+#9 0.155     },
+#9 0.155     schema.File{
+#9 0.155       Path: "/etc/kairos/branding/reset_text",
+#9 0.155       Permissions: 420,
+#9 0.155       Content: "Welcome to kairos!\nThe node will automatically reset its state in a few.\n\nPress any key to abort this process. To restart run 'kairos reset'.\n\nStarting in 60 seconds...\n",
+#9 0.155     },
+#9 0.155     schema.File{
+#9 0.155       Path: "/etc/kairos/branding/install_text",
+#9 0.155       Permissions: 420,
+#9 0.155       Content: "Welcome to Kairos!\nP2P device installation enrollment is starting.\nA QR code will be displayed below.\nIn another machine, run \"kairos register\" with the QR code visible on screen,\nor \"kairos register <file>\" to register the machine from a photo.\nIF the qrcode is not displaying correctly,\ntry booting with another vga option from the boot cmdline (e.g. vga=791).\n\nPress any key to abort pairing. To restart run 'kairos install'.\n\nStarting in 5 seconds...\n",
+#9 0.155     },
+#9 0.155   },
+#9 0.155   Name: "Create branding files",
+#9 0.155 }
+#9 0.155 [90m2026-12-28T10:32:26Z[0m DBG [7] Creating file /etc/kairos/branding/grubmenu.cfg
+#9 0.155 [90m2026-12-28T10:32:26Z[0m DBG [7] Creating parent directories
+#9 0.155 [90m2026-12-28T10:32:26Z[0m DBG [7] Adding execution bit to parent directory
+#9 0.155 [90m2026-12-28T10:32:26Z[0m DBG [7] Creating directory /etc/kairos
+#9 0.155 [90m2026-12-28T10:32:26Z[0m DBG [7] Creating directory /etc/kairos/branding
+#9 0.155 [90m2026-12-28T10:32:26Z[0m DBG [7] Creating file /etc/kairos/branding/interactive_install_text
+#9 0.155 [90m2026-12-28T10:32:26Z[0m DBG [7] Creating file /etc/kairos/branding/recovery_text
+#9 0.155 [90m2026-12-28T10:32:26Z[0m DBG [7] Creating file /etc/kairos/branding/reset_text
+#9 0.155 [90m2026-12-28T10:32:26Z[0m DBG [7] Creating file /etc/kairos/branding/install_text
+#9 0.155 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1m[7] Running layout plugin[0m
+#9 0.155 [90m2026-12-28T10:32:26Z[0m DBG [7] Device field empty, skipping layout plugin
+#9 0.155 [90m2026-12-28T10:32:26Z[0m DBG [7] Reading '<STDIN>'
+#9 0.155 [90m2026-12-28T10:32:26Z[0m DBG [7] Executing stage '<STDIN>.Install grub configs'
+#9 0.155 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1m[7] Processing stage step '<STDIN>.Install grub configs'. ( commands: 0, files: 2, ... )[0m
+#9 0.156 [90m2026-12-28T10:32:26Z[0m DBG [7] Stage: schema.Stage{
+#9 0.156   Files: []schema.File{
+#9 0.156     schema.File{
+#9 0.156       Path: "/etc/cos/grub.cfg",
+#9 0.156       Permissions: 420,
+#9 0.156       Content: "set timeout=10\n\n# set default values for kernel, initramfs\n# Other files can still override this\nset kernel=/boot/vmlinuz\nset initramfs=/boot/initrd\n\n# Load custom env file\nset env_file=\"/grubenv\"\nsearch --no-floppy --file --set=env_blk \"${env_file}\"\n\n# Load custom env file\nset oem_env_file=\"/grub_oem_env\"\nsearch --no-floppy --file --set=oem_blk \"${oem_env_file}\"\n\n# Load custom config file\nset custom_menu=\"/grubmenu\"\nsearch --no-floppy --file --set=menu_blk \"${custom_menu}\"\n\n# Load custom config file\nset custom=\"/grubcustom\"\nsearch --no-floppy --file --set=custom_blk \"${custom}\"\n\nif [ \"${oem_blk}\" ] ; then\n  load_env -f \"(${oem_blk})${oem_env_file}\"\nfi\n\nif [ \"${env_blk}\" ] ; then\n  load_env -f \"(${env_blk})${env_file}\"\nfi\n\n# Save default\nif [ \"${next_entry}\" ]; then\n  set default=\"${next_entry}\"\n  set selected_entry=\"${next_entry}\"\n  set next_entry=\n  save_env -f \"(${env_blk})${env_file}\" next_entry\nelse\n  set default=\"${saved_entry}\"\nfi\n\n## Display a default menu entry if set\nif [ \"${default_menu_entry}\" ]; then\n  set display_name=\"${default_menu_entry}\"\nelse\n  set display_name=\"Kairos\"\nfi\n\n## Set a default fallback if set\nif [ \"${default_fallback}\" ]; then\n  set fallback=\"${default_fallback}\"\nelse\n  set fallback=\"0 1 2\"\nfi\n\n# Some GRUB builds compile the video drivers into the core image and ship no\n# all_video.mod. Loading the module there prints \"file not found\" on every\n# boot, so only load it when the file is present.\nif [ -f \"${prefix}/${grub_cpu}-${grub_platform}/all_video.mod\" ]; then\n  insmod all_video\nfi\ninsmod loopback\ninsmod squash4\ninsmod serial\n\nloadfont unicode\n# rmmod lives in the minicmd module. Some GRUB builds, such as Hadron's, do not\n# embed it, and a missing command prints \"can't find command\" on every boot.\n# GRUB looks up a built-in command before a script function, so this no-op\n# only runs where the real rmmod does not exist. Such builds do not embed tpm\n# either, so there is nothing to remove.\n# The body has to be a command that every build has. true and echo live in\n# modules a build can leave out, the same way this one left out minicmd. set is\n# registered by the GRUB kernel itself, so it is there in every image.\nfunction rmmod {\n  set kairos_rmmod_noop=1\n}\nif [ \"${grub_platform}\" = \"efi\" ]; then\n    ## workaround for grub2-efi bug: https://bugs.launchpad.net/ubuntu/+source/grub2/+bug/1851311\n    rmmod tpm\nfi\n\nmenuentry \"${display_name}\" --id cos {\n  search --no-floppy --label --set=root COS_STATE\n  set img=/cOS/active.img\n  set label=COS_ACTIVE\n  if [ -d (loop0) ]; then\n    loopback -d loop0\n  fi\n  loopback loop0 /$img\n  set root=($root)\n  source (loop0)/etc/cos/bootargs.cfg\n  linux (loop0)$kernel $kernelcmd ${extra_cmdline} ${extra_active_cmdline}\n  initrd (loop0)$initramfs\n}\n\nmenuentry \"${display_name} (fallback)\" --id fallback {\n  search --no-floppy --label --set=root COS_STATE\n  set img=/cOS/passive.img\n  set label=COS_PASSIVE\n  if [ -d (loop0) ]; then\n    loopback -d loop0\n  fi\n  loopback loop0 /$img\n  set root=($root)\n  source (loop0)/etc/cos/bootargs.cfg\n  linux (loop0)$kernel $kernelcmd ${extra_cmdline} ${extra_passive_cmdline}\n  initrd (loop0)$initramfs\n}\n\nmenuentry \"${display_name} recovery\" --id recovery {\n  search --no-floppy --label --set=root COS_RECOVERY\n  if [ test -s /cOS/recovery.squashfs ]; then\n    set img=/cOS/recovery.squashfs\n    set recoverylabel=COS_RECOVERY\n  else\n    set img=/cOS/recovery.img\n  fi\n  set label=COS_SYSTEM\n  if [ -d (loop0) ]; then\n    loopback -d loop0\n  fi\n  loopback loop0 /$img\n  set root=($root)\n  source (loop0)/etc/cos/bootargs.cfg\n  linux (loop0)$kernel $kernelcmd ${extra_cmdline} ${extra_recovery_cmdline}\n  initrd (loop0)$initramfs\n}\n\nmenuentry \"${display_name} state reset (auto)\" --id statereset {\n  search --no-floppy --label --set=root COS_RECOVERY\n  if [ test -s /cOS/recovery.squashfs ]; then\n    set img=/cOS/recovery.squashfs\n    set recoverylabel=COS_RECOVERY\n  else\n    set img=/cOS/recovery.img\n  fi\n  set label=COS_SYSTEM\n  if [ -d (loop0) ]; then\n    loopback -d loop0\n  fi\n  loopback loop0 /$img\n  set root=($root)\n  source (loop0)/etc/cos/bootargs.cfg\n  linux (loop0)$kernel $kernelcmd ${extra_cmdline} ${extra_recovery_cmdline} vga=795 nomodeset kairos.reset\n  initrd (loop0)$initramfs\n}\n\nif [ \"${menu_blk}\" ]; then\n  source \"(${menu_blk})${custom_menu}\"\nfi\n\nif [ \"${custom_blk}\" ]; then\n  source \"(${custom_blk})${custom}\"\nfi\n",
+#9 0.156     },
+#9 0.156     schema.File{
+#9 0.156       Path: "/etc/cos/bootargs.cfg",
+#9 0.156       Permissions: 420,
+#9 0.156       Content: "function setSelinux {\n    source (loop0)/etc/os-release\n    if [ -f (loop0)/etc/kairos-release ]; then\n        source (loop0)/etc/kairos-release\n    fi\n\n    if test \"${KAIROS_FAMILY}\" == \"redhat\" -o test \"${KAIROS_FAMILY}\" == \"suse\"; then\n        if test \"${label}\" != \"COS_SYSTEM\" -a \"${selinux_enabled}\" == \"true\"; then\n            set baseSelinuxCmd=\"security=selinux selinux=1 enforcing=0 rd.cos.selinux=${selinux_mode}\"\n        else\n            set baseSelinuxCmd=\"selinux=0\"\n        fi\n    else\n        set baseSelinuxCmd=\"selinux=0\"\n    fi\n}\n\nfunction setExtraConsole {\n    source (loop0)/etc/os-release\n    if [ -f (loop0)/etc/kairos-release ]; then\n        source (loop0)/etc/kairos-release\n    fi\n    set baseExtraConsole=\"console=ttyS0\"\n    # rpi\n    if test $KAIROS_MODEL == \"rpi3\" -o test $KAIROS_MODEL == \"rpi4\"; then\n\t\techo \"Found rpi model\"\n        set baseExtraConsole=\"console=ttyS0,115200\"\n    fi\n    # nvidia agx orin\n    if test $KAIROS_MODEL == \"nvidia-jetson-agx-orin\"; then\n\t\techo \"Found agx-orin model\"\n        set baseExtraConsole=\"console=ttyTCU0,115200\"\n    fi\n    # nvidia orin nx - we set the terga TCU serial console and the ARM PL011 UART\n    if test $KAIROS_MODEL == \"nvidia-jetson-orin-nx\"; then\n\t\techo \"Found orin-nx model\"\n        set baseExtraConsole=\"console=ttyTCU0,115200 console=ttyAMA0,115200\"\n    fi\n    if test $KAIROS_MODEL == \"nvidia-jetson-thor\"; then\n\t\techo \"Found Thor model, setting console options\"\n\t\tset baseExtraConsole=\"console=ttyUTC0,115200 earlycon=tegra_utc,mmio32,0xc5a0000\"\n\tfi\n    # nvidia dgx spark (GB10) - standard SBSA serial console\n    if test $KAIROS_MODEL == \"nvidia-dgx-spark\"; then\n\t\techo \"Found DGX Spark model, setting console options\"\n\t\tset baseExtraConsole=\"console=ttyS0,921600\"\n\tfi\n}\n\nfunction setExtraArgs {\n    source (loop0)/etc/os-release\n    if [ -f (loop0)/etc/kairos-release ]; then\n        source (loop0)/etc/kairos-release\n    fi\n    set baseExtraArgs=\"\"\n    # rpi\n    if test $KAIROS_MODEL == \"rpi3\" -o test $KAIROS_MODEL == \"rpi4\"; then\n        # on rpi we need to enable memory cgroup for docker/k3s to work\n        set baseExtraArgs=\"modprobe.blacklist=vc4 8250.nr_uarts=1 cgroup_enable=memory\"\n    fi\n    if test $KAIROS_MODEL == \"nvidia-jetson-thor\"; then\n\t\techo \"Found Thor model, setting ignore unused options\"\n\t\t# on Thor we need to set the ignore unused so devices don't die during booting\n\t\tset baseExtraArgs=\"pd_ignore_unused clk_ignore_unused fbcon=map:0 nospectre_bhb efi=runtime\"\n\tfi\n    # nvidia dgx spark (GB10) - platform args from the nvidia-spark-* grub.d drop-ins\n    # on the stock DGX OS (Kairos uses its own grub template, so set them explicitly)\n    if test $KAIROS_MODEL == \"nvidia-dgx-spark\"; then\n\t\techo \"Found DGX Spark model, setting platform options\"\n\t\tset baseExtraArgs=\"initcall_blacklist=tegra234_cbb_init pci=pcie_bus_safe iommu.passthrough=0\"\n\tfi\n}\n\nfunction setKernelCmd {\n    # At this point we have the system mounted under (loop0)\n    #\n    # baseCmd -> Shared between all entries\n    # baseRootCmd -> specific bits that immucore uses to mount the boot devices and identify the image to mount\n    # baseSelinuxCmd -> selinux enabled/disabled\n    # baseExtraConsole -> extra console to set\n    # baseExtraArgs -> extra needed args\n    # splash asks for the animated boot logo. It is the token both splash\n    # units gate on (ConditionKernelCommandLine=splash), so dropping it here,\n    # or adding kairos.splash=0 at the boot menu, turns the animation off\n    # without touching a unit file.\n    set baseCmd=\"console=tty1 splash net.ifnames=1 rd.cos.oemlabel=COS_OEM rd.cos.oemtimeout=10 panic=5 rd.emergency=reboot rd.shell=0 systemd.crash_reboot=yes\"\n    # quiet goes on the entries that animate, and only on those. Most of the\n    # text the splash exists to replace is printed before it can draw at all:\n    # the kernel prints from its first line, and systemd prints unit status\n    # from the moment it starts, while the initramfs unit has to wait for udev\n    # to make /dev/tty1. No unit ordering closes that window, so the command\n    # line has to.\n    #\n    # This is not silence. quiet lowers the kernel console level to\n    # CONSOLE_LOGLEVEL_QUIET, 4 in a stock build, so KERN_ERR and worse still\n    # reach tty1 and the serial console, and systemd reads it as\n    # SHOW_STATUS_ERROR, which still prints a unit that fails. The journal is\n    # untouched, and anything after $kernelcmd in the menuentry still wins, so\n    # adding loglevel=7 at the boot menu brings the full log back.\n    #\n    # Recovery and the automatic state reset stay verbose: they are where an\n    # operator goes to read the boot, and the booted-system animation that\n    # would otherwise hide it is already refused there by SplashService, which\n    # tests the /run/cos recovery_mode and autoreset_mode sentinels. They are\n    # also the two entries that set label=COS_SYSTEM, which is what tells them\n    # apart here.\n    if test \"${label}\" != \"COS_SYSTEM\"; then\n        set baseCmd=\"$baseCmd quiet\"\n    fi\n    if [ -n \"$recoverylabel\" ]; then\n        set baseRootCmd=\"root=live:LABEL=$recoverylabel rd.live.dir=/ rd.live.squashimg=$img\"\n    else\n        set baseRootCmd=\"root=LABEL=$label cos-img/filename=$img\"\n    fi\n    setSelinux\n    setExtraConsole\n    setExtraArgs\n    # finally set the full cmdline\n    set kernelcmd=\"$baseExtraConsole $baseCmd $baseRootCmd $baseSelinuxCmd $baseExtraArgs\"\n}\n\n# grub.cfg now ships this but during upgrades we do not update the COS_GRUB partition, so no new grub.cfg is copied over there\n# We need to keep it for upgrades to work.\n# TODO: Deprecate in v2.8-v3.0\nset kernel=/boot/vmlinuz\nset initramfs=/boot/initrd\n# set the kernelcmd dynamically\nsetKernelCmd\n",
+#9 0.156     },
+#9 0.156   },
+#9 0.156   Name: "Install grub configs",
+#9 0.156 }
+#9 0.156 [90m2026-12-28T10:32:26Z[0m DBG [7] Creating file /etc/cos/grub.cfg
+#9 0.156 [90m2026-12-28T10:32:26Z[0m DBG [7] Creating parent directories
+#9 0.156 [90m2026-12-28T10:32:26Z[0m DBG [7] Adding execution bit to parent directory
+#9 0.156 [90m2026-12-28T10:32:26Z[0m DBG [7] Creating directory /etc/cos
+#9 0.156 [90m2026-12-28T10:32:26Z[0m DBG [7] Creating file /etc/cos/bootargs.cfg
+#9 0.156 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1m[7] Running layout plugin[0m
+#9 0.156 [90m2026-12-28T10:32:26Z[0m DBG [7] Device field empty, skipping layout plugin
+#9 0.156 [90m2026-12-28T10:32:26Z[0m DBG [7] Reading '<STDIN>'
+#9 0.157 [90m2026-12-28T10:32:26Z[0m DBG [7] Executing stage '<STDIN>.Create kairos welcome message'
+#9 0.157 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1m[7] Processing stage step '<STDIN>.Create kairos welcome message'. ( commands: 0, files: 2, ... )[0m
+#9 0.157 [90m2026-12-28T10:32:26Z[0m DBG [7] Stage: schema.Stage{
+#9 0.157   Files: []schema.File{
+#9 0.157     schema.File{
+#9 0.157       Path: "/etc/issue.d/01-KAIROS",
+#9 0.157       Permissions: 420,
+#9 0.157       Content: "                                                          \n    _/    _/            _/                                \n   _/  _/      _/_/_/      _/  _/_/    _/_/      _/_/_/   \n  _/_/      _/    _/  _/  _/_/      _/    _/  _/_/        \n _/  _/    _/    _/  _/  _/        _/    _/      _/_/     \n_/    _/    _/_/_/  _/  _/          _/_/    _/_/_/        \n                                                          \n                         \n",
+#9 0.157     },
+#9 0.157     schema.File{
+#9 0.157       Path: "/etc/motd",
+#9 0.157       Permissions: 420,
+#9 0.157       Content: "Welcome to Kairos!\n\nRefer to https://kairos.io for documentation.\n",
+#9 0.157     },
+#9 0.157   },
+#9 0.157   Name: "Create kairos welcome message",
+#9 0.157 }
+#9 0.157 [90m2026-12-28T10:32:26Z[0m DBG [7] Creating file /etc/issue.d/01-KAIROS
+#9 0.157 [90m2026-12-28T10:32:26Z[0m DBG [7] Creating parent directories
+#9 0.157 [90m2026-12-28T10:32:26Z[0m DBG [7] Adding execution bit to parent directory
+#9 0.157 [90m2026-12-28T10:32:26Z[0m DBG [7] Creating directory /etc/issue.d
+#9 0.157 [90m2026-12-28T10:32:26Z[0m DBG [7] Creating file /etc/motd
+#9 0.157 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1m[7] Running layout plugin[0m
+#9 0.157 [90m2026-12-28T10:32:26Z[0m DBG [7] Device field empty, skipping layout plugin
+#9 0.157 [90m2026-12-28T10:32:26Z[0m DBG [7] Reading '<STDIN>'
+#9 0.157 [90m2026-12-28T10:32:26Z[0m DBG [7] Executing stage '<STDIN>.Install logrotate config'
+#9 0.157 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1m[7] Processing stage step '<STDIN>.Install logrotate config'. ( commands: 0, files: 1, ... )[0m
+#9 0.157 [90m2026-12-28T10:32:26Z[0m DBG [7] Stage: schema.Stage{
+#9 0.157   Files: []schema.File{
+#9 0.157     schema.File{
+#9 0.157       Path: "/etc/logrotate.d/kairos",
+#9 0.157       Permissions: 420,
+#9 0.157       Content: "/var/log/kairos/*.log {\n    create\n    daily\n    compress\n    copytruncate\n    missingok\n    rotate 3\n}",
+#9 0.157     },
+#9 0.157   },
+#9 0.157   Name: "Install logrotate config",
+#9 0.157 }
+#9 0.157 [90m2026-12-28T10:32:26Z[0m DBG [7] Creating file /etc/logrotate.d/kairos
+#9 0.158 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1m[7] Running layout plugin[0m
+#9 0.158 [90m2026-12-28T10:32:26Z[0m DBG [7] Device field empty, skipping layout plugin
+#9 0.158 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1m[7] Done executing stage 'install'
+#9 0.158 [0m
+#9 0.158 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1m[7] Running stage: after-install
+#9 0.158 [0m
+#9 0.158 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1m[7] Done executing stage 'after-install'
+#9 0.158 [0m
+#9 0.158 [90m2026-12-28T10:32:26Z[0m DBG Wrote cloud config [36mfile=[0m/system/oem/00_datasource.yaml
+#9 0.158 [90m2026-12-28T10:32:26Z[0m DBG Wrote cloud config [36mfile=[0m/system/oem/00_home_dir_owner_fix.yaml
+#9 0.158 [90m2026-12-28T10:32:26Z[0m DBG Wrote cloud config [36mfile=[0m/system/oem/00_rootfs.yaml
+#9 0.158 [90m2026-12-28T10:32:26Z[0m DBG Wrote cloud config [36mfile=[0m/system/oem/01_ca_anchors.yaml
+#9 0.158 [90m2026-12-28T10:32:26Z[0m DBG Wrote cloud config [36mfile=[0m/system/oem/01_extra_binds.yaml
+#9 0.158 [90m2026-12-28T10:32:26Z[0m DBG Wrote cloud config [36mfile=[0m/system/oem/01_ssl_private_perms.yaml
+#9 0.158 [90m2026-12-28T10:32:26Z[0m DBG Wrote cloud config [36mfile=[0m/system/oem/02_agent.yaml
+#9 0.158 [90m2026-12-28T10:32:26Z[0m DBG Wrote cloud config [36mfile=[0m/system/oem/02_notify.yaml
+#9 0.158 [90m2026-12-28T10:32:26Z[0m DBG Wrote cloud config [36mfile=[0m/system/oem/03-setupcon.yaml
+#9 0.158 [90m2026-12-28T10:32:26Z[0m DBG Wrote cloud config [36mfile=[0m/system/oem/05_network.yaml
+#9 0.158 [90m2026-12-28T10:32:26Z[0m DBG Wrote cloud config [36mfile=[0m/system/oem/08_efi_assessment.yaml
+#9 0.158 [90m2026-12-28T10:32:26Z[0m DBG Wrote cloud config [36mfile=[0m/system/oem/08_grub.yaml
+#9 0.158 [90m2026-12-28T10:32:26Z[0m DBG Wrote cloud config [36mfile=[0m/system/oem/08_ssh.yaml
+#9 0.159 [90m2026-12-28T10:32:26Z[0m DBG Wrote cloud config [36mfile=[0m/system/oem/09_openrc_services.yaml
+#9 0.159 [90m2026-12-28T10:32:26Z[0m DBG Wrote cloud config [36mfile=[0m/system/oem/09_systemd_services.yaml
+#9 0.159 [90m2026-12-28T10:32:26Z[0m DBG Wrote cloud config [36mfile=[0m/system/oem/10_accounting.yaml
+#9 0.159 [90m2026-12-28T10:32:26Z[0m DBG Wrote cloud config [36mfile=[0m/system/oem/11_RPI.yaml
+#9 0.159 [90m2026-12-28T10:32:26Z[0m DBG Wrote cloud config [36mfile=[0m/system/oem/12_nvidia.yaml
+#9 0.159 [90m2026-12-28T10:32:26Z[0m DBG Wrote cloud config [36mfile=[0m/system/oem/13_nvidia_qspi.yaml
+#9 0.159 [90m2026-12-28T10:32:26Z[0m DBG Wrote cloud config [36mfile=[0m/system/oem/23_c3os.yaml
+#9 0.159 [90m2026-12-28T10:32:26Z[0m DBG Wrote cloud config [36mfile=[0m/system/oem/25_autologin.yaml
+#9 0.159 [90m2026-12-28T10:32:26Z[0m DBG Wrote cloud config [36mfile=[0m/system/oem/26_selinux.yaml
+#9 0.159 [90m2026-12-28T10:32:26Z[0m DBG Wrote cloud config [36mfile=[0m/system/oem/26_vm.yaml
+#9 0.159 [90m2026-12-28T10:32:26Z[0m DBG Wrote cloud config [36mfile=[0m/system/oem/29_blacklist.yaml
+#9 0.159 [90m2026-12-28T10:32:26Z[0m DBG Wrote cloud config [36mfile=[0m/system/oem/30-prepare-l4t-rootfs.yaml
+#9 0.159 [90m2026-12-28T10:32:26Z[0m DBG Wrote cloud config [36mfile=[0m/system/oem/30_ulimit.yaml
+#9 0.159 [90m2026-12-28T10:32:26Z[0m DBG Wrote cloud config [36mfile=[0m/system/oem/31_hosts.yaml
+#9 0.159 [90m2026-12-28T10:32:26Z[0m DBG Wrote cloud config [36mfile=[0m/system/oem/32_profile.yaml
+#9 0.159 [90m2026-12-28T10:32:26Z[0m DBG Wrote cloud config [36mfile=[0m/system/oem/50_recovery.yaml
+#9 0.159 [90m2026-12-28T10:32:26Z[0m DBG Wrote cloud config [36mfile=[0m/system/oem/51_reset.yaml
+#9 0.159 [90m2026-12-28T10:32:26Z[0m DBG Wrote cloud config [36mfile=[0m/system/oem/52_installer.yaml
+#9 0.159 [90m2026-12-28T10:32:26Z[0m DBG Wrote cloud config [36mfile=[0m/system/oem/99_sysext.yaml
+#9 0.177 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1mNo providers configured, skipping provider install event[0m
+#9 0.181 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1m[1] Starting kairos-init version v4.5.0[0m
+#9 0.181 [90m2026-12-28T10:32:26Z[0m DBG [1] values.BuildInfo{
+#9 0.181   Version: "v4.5.0",
+#9 0.181   GoVersion: "go1.27.4",
+#9 0.181 }
+#9 0.181 [90m2026-12-28T10:32:26Z[0m DBG [1] config.Config{
+#9 0.181   Model: "generic",
+#9 0.181   Variant: "core",
+#9 0.181   TrustedBoot: false,
+#9 0.181   Fips: false,
+#9 0.181   Providers: []config.Provider{},
+#9 0.181   KairosVersion: version.Version{
+#9 0.181     metadata: "",
+#9 0.181     pre: "dev",
+#9 0.181     segments: []int64{
+#9 0.181       0,
+#9 0.181       0,
+#9 0.181       0,
+#9 0.181     },
+#9 0.181     si: 3,
+#9 0.181     original: "v0.0.0-dev",
+#9 0.181     prefix: "",
+#9 0.181   },
+#9 0.181   Extensions: false,
+#9 0.181   VersionOverrides: config.VersionOverrides{
+#9 0.181     Agent: "",
+#9 0.181     Immucore: "",
+#9 0.181     KcryptChallenger: "",
+#9 0.181     Provider: "",
+#9 0.181     EdgeVpn: "",
+#9 0.181   },
+#9 0.181   SkipSteps: []string{},
+#9 0.181   DryRun: false,
+#9 0.181 }
+#9 0.181 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1m[1] Running stage init[0m
+#9 0.181 [90m2026-12-28T10:32:26Z[0m DBG [1] Detected system: values.System{
+#9 0.181   Name: "Hadron Linux",
+#9 0.181   Distro: "hadron",
+#9 0.181   Family: "hadron",
+#9 0.181   Version: "v0.9.2",
+#9 0.181   Arch: "amd64",
+#9 0.181 }
+#9 0.181 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1mTriggering provider info event[0m
+#9 0.182 [90m2026-12-28T10:32:26Z[0m DBG Bus initialized with options [36mbus=[0m{"Bus":{},"Events":["init.provider.info"],"Plugins":null}
+#9 0.182 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1mNo plugins found, skipping provider install event[0m
+#9 0.182 [90m2026-12-28T10:32:26Z[0m DBG Kairos release stage [36menv=[0m{"KAIROS_ARCH":"amd64","KAIROS_BUG_REPORT_URL":"https://github.com/kairos-io/kairos/issues","KAIROS_FAMILY":"hadron","KAIROS_FIPS":"false","KAIROS_FLAVOR":"hadron","KAIROS_FLAVOR_RELEASE":"v0.9.2","KAIROS_HOME_URL":"https://github.com/kairos-io/kairos","KAIROS_ID":"kairos","KAIROS_ID_LIKE":"kairos-core-hadron-v0.9.2","KAIROS_INIT_VERSION":"v4.5.0","KAIROS_MODEL":"generic","KAIROS_NAME":"kairos-core-hadron-v0.9.2","KAIROS_RELEASE":"v0.0.0-dev","KAIROS_TARGETARCH":"amd64","KAIROS_TRUSTED_BOOT":"false","KAIROS_VARIANT":"core","KAIROS_VERSION":"v0.0.0-dev"}
+#9 0.182 [90m2026-12-28T10:32:26Z[0m DBG Adding the systemd-resolved module [36mdistro=[0mhadron [36mversion=[0mv0.9.2
+#9 0.182 [90m2026-12-28T10:32:26Z[0m DBG Adding dracut modules to initramfs [36mnetworkModule=[0m"systemd-networkd systemd-resolved" [36msysextModule=[0mtrue
+#9 0.202 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1m[1] Running stage: before-init
+#9 0.202 [0m
+#9 0.205 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1m[1] Done executing stage 'before-init'
+#9 0.205 [0m
+#9 0.210 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1m[1] Running stage: init
+#9 0.210 [0m
+#9 0.215 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Write kairos-release.0'
+#9 0.215 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Create dir if not exists.1'
+#9 0.215 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Clean current kernel link.2'
+#9 0.215 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Clean current kernel link if its a symlink.3'
+#9 0.215 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Clean old kernel link.4'
+#9 0.215 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Clean debug kernel.5'
+#9 0.215 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Clean debug kernel.6'
+#9 0.215 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Link kernel for Nvidia AGX Orin.7'
+#9 0.215 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Copy kernel for Trusted Boot.8'
+#9 0.215 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Link kernel.9'
+#9 0.215 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Link kernel.10'
+#9 0.215 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Remove any existing hmac symlinks.11'
+#9 0.215 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Link .hmac if any.12'
+#9 0.215 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Link kernel.13'
+#9 0.215 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Link kernel for Alpine.14'
+#9 0.215 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Link kernel for Alpine RPI.15'
+#9 0.215 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Add pmem modules to initramfs.16'
+#9 0.215 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Add xhci_pci_renesas module to initramfs.17'
+#9 0.215 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Add sysext module to initramfs.18'
+#9 0.215 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Add network module to initramfs.19'
+#9 0.215 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Add immucore module to initramfs.20'
+#9 0.215 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Add splash module to initramfs.21'
+#9 0.215 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Add Multipath module to initramfs for Ubuntu 21.04 and above.22'
+#9 0.215 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Add Multipath module to initramfs.23'
+#9 0.215 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Disable ISCSI for NVIDIA devices.24'
+#9 0.215 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Omit iscsi from initramfs on Ubuntu 20.25'
+#9 0.215 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Omit nvidia drivers loading in the initramfs.26'
+#9 0.215 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Remove all initrds.27'
+#9 0.215 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Create new initrd.28'
+#9 0.215 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Create new initrd for Alpine.29'
+#9 0.215 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Configure default systemd services.30'
+#9 0.215 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Enable fail2ban service for RHEL family.31'
+#9 0.215 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Enable fail2ban service.32'
+#9 0.215 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Install the boot splash service.33'
+#9 0.215 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Enable timesyncd service.34'
+#9 0.215 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Enable chronyd service for RHEL family and Fedora.35'
+#9 0.215 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Enable services for Debian family.36'
+#9 0.215 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Disable Wicked for SUSE family (excluding SLE Micro Rancher/Tumbleweed).37'
+#9 0.215 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Enable services for SUSE family (excluding SLE Micro Rancher).38'
+#9 0.215 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Disable services for SLE Micro Rancher.39'
+#9 0.215 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Enable services for SLE Micro Rancher.40'
+#9 0.215 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Enable services for RHEL family.41'
+#9 0.215 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Enable services for RHEL.42'
+#9 0.215 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Enable networkd for RHEL family if binary is available.43'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Enable NetworkManager for RHEL if binary is available.44'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Enable services for Alpine family.45'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Enable services for Hadron.46'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Install sshd hardening drop-in.47'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Warn: sshd hardening drop-in skipped (OpenSSH < 8.5).48'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Filter weak Diffie-Hellman moduli.49'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Link grub-editenv to grub2-editenv.50'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Fixup sudo perms.51'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Create snap dir in rootfs.52'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Link nvidia-smi into the expected place.53'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Remove dbus machine-id.54'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.truncate machine-id.55'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.truncate hostname.56'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Remove host ssh keys.57'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Cleanup.58'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Cleanup.59'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Cleanup.60'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Cleanup.61'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Blocklist uncommon filesystem modules.62'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Install the remote login warning banner.63'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Install CIS kernel and network sysctl hardening.64'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Install CIS baseline audit rules.65'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Enable auditd service.66'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Point Alpine openrc auditd at the CIS rules drop-in.67'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Create /etc/gshadow.68'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Create missing account database backups.69'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Tighten permissions on /etc/passwd.70'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Tighten permissions on /etc/group.71'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Tighten permissions on /etc/shadow.72'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Tighten permissions on /etc/gshadow.73'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Tighten permissions on /etc/passwd-.74'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Tighten permissions on /etc/group-.75'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Tighten permissions on /etc/shadow-.76'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Tighten permissions on /etc/gshadow-.77'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Install CIS pwquality password policy.78'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Install CIS faillock lockout policy.79'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Install the faillock tally reset for first-boot provisioning.80'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Wire pam_faillock into the Debian/Ubuntu PAM stack.81'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Wire pam_pwquality into the Debian/Ubuntu PAM stack.82'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Wire pam_faillock into the RHEL-family PAM stack with authselect.83'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Wire pam_faillock into the RHEL-family PAM stack without authselect.84'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Wire pam_pwquality into the SUSE PAM stack with pam-config.85'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Set CIS password aging and umask defaults in /etc/login.defs.86'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Tighten permissions on /etc/crontab.87'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Tighten permissions on /etc/cron.hourly.88'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Tighten permissions on /etc/cron.daily.89'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Tighten permissions on /etc/cron.weekly.90'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Tighten permissions on /etc/cron.monthly.91'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Tighten permissions on /etc/cron.d.92'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Tighten permissions on /etc/cron.allow.93'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Tighten permissions on /etc/cron.deny.94'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Tighten permissions on /etc/at.allow.95'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Tighten permissions on /etc/at.deny.96'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Install the CIS core dump limit.97'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Set CIS journald compression and persistent storage.98'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Restrict log file permissions.99'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Remember previous passwords in the Hadron PAM stack.100'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Single-space the pam_pwquality arguments in the Hadron PAM stack.101'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Set the CIS default umask for shells.102'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Restrict su to the wheel group.103'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Give the dbus launch helper its messagebus group.104'
+#9 0.216 [90m2026-12-28T10:32:26Z[0m DBG [1] Generating op for stage '<STDIN>.Install the CIS boot-time hardening config.105'
+#9 0.219 [90m2026-12-28T10:32:26Z[0m DBG [1] Reading '<STDIN>'
+#9 0.219 [90m2026-12-28T10:32:26Z[0m DBG [1] Executing stage '<STDIN>.Write kairos-release.0'
+#9 0.219 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Write kairos-release.0'. ( commands: 0, files: 0, ... )[0m
+#9 0.219 [90m2026-12-28T10:32:26Z[0m DBG [1] Stage: schema.Stage{
+#9 0.219   Name: "Write kairos-release",
+#9 0.219   Environment: map[string]string{
+#9 0.219     "KAIROS_ARCH": "amd64",
+#9 0.219     "KAIROS_BUG_REPORT_URL": "https://github.com/kairos-io/kairos/issues",
+#9 0.219     "KAIROS_FAMILY": "hadron",
+#9 0.219     "KAIROS_FIPS": "false",
+#9 0.219     "KAIROS_FLAVOR": "hadron",
+#9 0.219     "KAIROS_FLAVOR_RELEASE": "v0.9.2",
+#9 0.219     "KAIROS_HOME_URL": "https://github.com/kairos-io/kairos",
+#9 0.219     "KAIROS_ID": "kairos",
+#9 0.219     "KAIROS_ID_LIKE": "kairos-core-hadron-v0.9.2",
+#9 0.219     "KAIROS_INIT_VERSION": "v4.5.0",
+#9 0.219     "KAIROS_MODEL": "generic",
+#9 0.219     "KAIROS_NAME": "kairos-core-hadron-v0.9.2",
+#9 0.219     "KAIROS_RELEASE": "v0.0.0-dev",
+#9 0.219     "KAIROS_TARGETARCH": "amd64",
+#9 0.219     "KAIROS_TRUSTED_BOOT": "false",
+#9 0.219     "KAIROS_VARIANT": "core",
+#9 0.219     "KAIROS_VERSION": "v0.0.0-dev",
+#9 0.219   },
+#9 0.219   EnvironmentFile: "/etc/kairos-release",
+#9 0.219 }
+#9 0.224 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 0.224 [90m2026-12-28T10:32:26Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 0.224 [90m2026-12-28T10:32:26Z[0m DBG [1] Reading '<STDIN>'
+#9 0.224 [90m2026-12-28T10:32:26Z[0m DBG [1] Executing stage '<STDIN>.Create dir if not exists.1'
+#9 0.225 [90m2026-12-28T10:32:26Z[0m DBG [1] running command `test ! -d /boot`
+#9 0.226 [90m2026-12-28T10:32:26Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'Skipping stage (if statement error: failed to run test ! -d /boot: exit status 1)' stage name: <STDIN>.Create dir if not exists.1[0m
+#9 0.226 [90m2026-12-28T10:32:26Z[0m DBG [1] Reading '<STDIN>'
+#9 0.226 [90m2026-12-28T10:32:26Z[0m DBG [1] Executing stage '<STDIN>.Clean current kernel link.2'
+#9 0.226 [90m2026-12-28T10:32:26Z[0m DBG [1] running command `test -L /boot/vmlinuz`
+#9 0.227 [90m2026-12-28T10:32:26Z[0m DBG [1] If statement result 
+#9 0.227 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Clean current kernel link.2'. ( commands: 1, files: 0, ... )[0m
+#9 0.228 [90m2026-12-28T10:32:26Z[0m DBG [1] Stage: schema.Stage{
+#9 0.228   Commands: []string{
+#9 0.228     "rm /boot/vmlinuz",
+#9 0.228   },
+#9 0.228   If: "test -L /boot/vmlinuz",
+#9 0.228   Name: "Clean current kernel link",
+#9 0.228 }
+#9 0.228 [90m2026-12-28T10:32:26Z[0m DBG [1] running command `rm /boot/vmlinuz`
+#9 0.232 [90m2026-12-28T10:32:26Z[0m DBG [1] Empty command output
+#9 0.232 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 0.232 [90m2026-12-28T10:32:26Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 0.232 [90m2026-12-28T10:32:26Z[0m DBG [1] Reading '<STDIN>'
+#9 0.232 [90m2026-12-28T10:32:26Z[0m DBG [1] Executing stage '<STDIN>.Clean current kernel link if its a symlink.3'
+#9 0.232 [90m2026-12-28T10:32:26Z[0m DBG [1] running command `test -L /boot/Image`
+#9 0.233 [90m2026-12-28T10:32:26Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'Skipping stage (if statement error: failed to run test -L /boot/Image: exit status 1)' stage name: <STDIN>.Clean current kernel link if its a symlink.3[0m
+#9 0.233 [90m2026-12-28T10:32:26Z[0m DBG [1] Reading '<STDIN>'
+#9 0.234 [90m2026-12-28T10:32:26Z[0m DBG [1] Executing stage '<STDIN>.Clean old kernel link.4'
+#9 0.234 [90m2026-12-28T10:32:26Z[0m DBG [1] running command `test -f /boot/vmlinuz.old`
+#9 0.235 [90m2026-12-28T10:32:26Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'Skipping stage (if statement error: failed to run test -f /boot/vmlinuz.old: exit status 1)' stage name: <STDIN>.Clean old kernel link.4[0m
+#9 0.235 [90m2026-12-28T10:32:26Z[0m DBG [1] Reading '<STDIN>'
+#9 0.235 [90m2026-12-28T10:32:26Z[0m DBG [1] Executing stage '<STDIN>.Clean debug kernel.5'
+#9 0.235 [90m2026-12-28T10:32:26Z[0m DBG [1] running command `test -f /boot/vmlinux-7.4.0-hadron`
+#9 0.236 [90m2026-12-28T10:32:26Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'Skipping stage (if statement error: failed to run test -f /boot/vmlinux-7.4.0-hadron: exit status 1)' stage name: <STDIN>.Clean debug kernel.5[0m
+#9 0.236 [90m2026-12-28T10:32:26Z[0m DBG [1] Reading '<STDIN>'
+#9 0.236 [90m2026-12-28T10:32:26Z[0m DBG [1] Executing stage '<STDIN>.Clean debug kernel.6'
+#9 0.236 [90m2026-12-28T10:32:26Z[0m DBG [1] running command `test -f /boot/vmlinux-7.4.0-hadron`
+#9 0.237 [90m2026-12-28T10:32:26Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'Skipping stage (if statement error: failed to run test -f /boot/vmlinux-7.4.0-hadron: exit status 1)' stage name: <STDIN>.Clean debug kernel.6[0m
+#9 0.237 [90m2026-12-28T10:32:26Z[0m DBG [1] Reading '<STDIN>'
+#9 0.237 [90m2026-12-28T10:32:26Z[0m DBG [1] Executing stage '<STDIN>.Link kernel for Nvidia AGX Orin.7'
+#9 0.237 [90m2026-12-28T10:32:26Z[0m DBG [1] running command `test -e /boot/Image && test ! -L /boot/Image`
+#9 0.238 [90m2026-12-28T10:32:26Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'Skipping stage (if statement error: failed to run test -e /boot/Image && test ! -L /boot/Image: exit status 1)' stage name: <STDIN>.Link kernel for Nvidia AGX Orin.7[0m
+#9 0.238 [90m2026-12-28T10:32:26Z[0m DBG [1] Reading '<STDIN>'
+#9 0.238 [90m2026-12-28T10:32:26Z[0m DBG [1] Executing stage '<STDIN>.Copy kernel for Trusted Boot.8'
+#9 0.239 [90m2026-12-28T10:32:26Z[0m DBG [1] running command `test ! -f /boot/vmlinuz-7.4.0-hadron && test -f /usr/lib/modules/7.4.0-hadron/vmlinuz`
+#9 0.239 [90m2026-12-28T10:32:26Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'Skipping stage (if statement error: failed to run test ! -f /boot/vmlinuz-7.4.0-hadron && test -f /usr/lib/modules/7.4.0-hadron/vmlinuz: exit status 1)' stage name: <STDIN>.Copy kernel for Trusted Boot.8[0m
+#9 0.239 [90m2026-12-28T10:32:26Z[0m DBG [1] Reading '<STDIN>'
+#9 0.239 [90m2026-12-28T10:32:26Z[0m DBG [1] Executing stage '<STDIN>.Link kernel.9'
+#9 0.239 [90m2026-12-28T10:32:26Z[0m DBG [1] running command `test -f /boot/vmlinuz-7.4.0-hadron`
+#9 0.240 [90m2026-12-28T10:32:26Z[0m DBG [1] If statement result 
+#9 0.240 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Link kernel.9'. ( commands: 1, files: 0, ... )[0m
+#9 0.240 [90m2026-12-28T10:32:26Z[0m DBG [1] Stage: schema.Stage{
+#9 0.240   Commands: []string{
+#9 0.240     "ln -s /boot/vmlinuz-7.4.0-hadron /boot/vmlinuz",
+#9 0.240   },
+#9 0.240   If: "test -f /boot/vmlinuz-7.4.0-hadron",
+#9 0.240   Name: "Link kernel",
+#9 0.240 }
+#9 0.240 [90m2026-12-28T10:32:26Z[0m DBG [1] running command `ln -s /boot/vmlinuz-7.4.0-hadron /boot/vmlinuz`
+#9 0.242 [90m2026-12-28T10:32:26Z[0m DBG [1] Empty command output
+#9 0.242 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 0.242 [90m2026-12-28T10:32:26Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 0.242 [90m2026-12-28T10:32:26Z[0m DBG [1] Reading '<STDIN>'
+#9 0.242 [90m2026-12-28T10:32:26Z[0m DBG [1] Executing stage '<STDIN>.Link kernel.10'
+#9 0.242 [90m2026-12-28T10:32:26Z[0m DBG [1] running command `test -f /boot/vmlinux-7.4.0-hadron`
+#9 0.242 [90m2026-12-28T10:32:26Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'Skipping stage (if statement error: failed to run test -f /boot/vmlinux-7.4.0-hadron: exit status 1)' stage name: <STDIN>.Link kernel.10[0m
+#9 0.242 [90m2026-12-28T10:32:26Z[0m DBG [1] Reading '<STDIN>'
+#9 0.242 [90m2026-12-28T10:32:26Z[0m DBG [1] Executing stage '<STDIN>.Remove any existing hmac symlinks.11'
+#9 0.242 [90m2026-12-28T10:32:26Z[0m DBG [1] running command `test -L /boot/.vmlinuz.hmac`
+#9 0.243 [90m2026-12-28T10:32:26Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'Skipping stage (if statement error: failed to run test -L /boot/.vmlinuz.hmac: exit status 1)' stage name: <STDIN>.Remove any existing hmac symlinks.11[0m
+#9 0.243 [90m2026-12-28T10:32:26Z[0m DBG [1] Reading '<STDIN>'
+#9 0.243 [90m2026-12-28T10:32:26Z[0m DBG [1] Executing stage '<STDIN>.Link .hmac if any.12'
+#9 0.243 [90m2026-12-28T10:32:26Z[0m DBG [1] running command `test -f /boot/.vmlinuz-7.4.0-hadron.hmac`
+#9 0.244 [90m2026-12-28T10:32:26Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'Skipping stage (if statement error: failed to run test -f /boot/.vmlinuz-7.4.0-hadron.hmac: exit status 1)' stage name: <STDIN>.Link .hmac if any.12[0m
+#9 0.244 [90m2026-12-28T10:32:26Z[0m DBG [1] Reading '<STDIN>'
+#9 0.244 [90m2026-12-28T10:32:26Z[0m DBG [1] Executing stage '<STDIN>.Link kernel.13'
+#9 0.244 [90m2026-12-28T10:32:26Z[0m DBG [1] running command `test -f /boot/Image-7.4.0-hadron`
+#9 0.245 [90m2026-12-28T10:32:26Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'Skipping stage (if statement error: failed to run test -f /boot/Image-7.4.0-hadron: exit status 1)' stage name: <STDIN>.Link kernel.13[0m
+#9 0.245 [90m2026-12-28T10:32:26Z[0m DBG [1] Reading '<STDIN>'
+#9 0.245 [90m2026-12-28T10:32:26Z[0m DBG [1] Executing stage '<STDIN>.Link kernel for Alpine.14'
+#9 0.245 [90m2026-12-28T10:32:26Z[0m DBG [1] running command `test -f /boot/vmlinuz-lts`
+#9 0.246 [90m2026-12-28T10:32:26Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'Skipping stage (if statement error: failed to run test -f /boot/vmlinuz-lts: exit status 1)' stage name: <STDIN>.Link kernel for Alpine.14[0m
+#9 0.246 [90m2026-12-28T10:32:26Z[0m DBG [1] Reading '<STDIN>'
+#9 0.246 [90m2026-12-28T10:32:26Z[0m DBG [1] Executing stage '<STDIN>.Link kernel for Alpine RPI.15'
+#9 0.247 [90m2026-12-28T10:32:26Z[0m DBG [1] running command `test -f /boot/vmlinuz-rpi`
+#9 0.248 [90m2026-12-28T10:32:26Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'Skipping stage (if statement error: failed to run test -f /boot/vmlinuz-rpi: exit status 1)' stage name: <STDIN>.Link kernel for Alpine RPI.15[0m
+#9 0.248 [90m2026-12-28T10:32:26Z[0m DBG [1] Reading '<STDIN>'
+#9 0.248 [90m2026-12-28T10:32:26Z[0m DBG [1] Executing stage '<STDIN>.Add pmem modules to initramfs.16'
+#9 0.249 [90m2026-12-28T10:32:26Z[0m DBG [1] running stage (OnlyIfOs regex (Ubuntu.*|Debian.*|Fedora.*|CentOS.*|Red\sHat.*|Rocky.*|AlmaLinux.*|Oracle\sLinux.*|[Oo]penSUSE.*|SUSE.*|Hadron.*) matches os name 'Hadron Linux
+#9 0.249 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Add pmem modules to initramfs.16'. ( commands: 0, files: 1, ... )[0m
+#9 0.249 [90m2026-12-28T10:32:26Z[0m DBG [1] Stage: schema.Stage{
+#9 0.249   Files: []schema.File{
+#9 0.249     schema.File{
+#9 0.249       Path: "/etc/dracut.conf.d/kairos-pmem.conf",
+#9 0.249       Permissions: 420,
+#9 0.249       Content: "add_drivers+=\" nfit libnvdimm nd_pmem dax_pmem \"",
+#9 0.249     },
+#9 0.249   },
+#9 0.249   Name: "Add pmem modules to initramfs",
+#9 0.249   OnlyIfOs: "Ubuntu.*|Debian.*|Fedora.*|CentOS.*|Red\\sHat.*|Rocky.*|AlmaLinux.*|Oracle\\sLinux.*|[Oo]penSUSE.*|SUSE.*|Hadron.*",
+#9 0.249 }
+#9 0.249 [90m2026-12-28T10:32:26Z[0m DBG [1] Creating file /etc/dracut.conf.d/kairos-pmem.conf
+#9 0.249 [90m2026-12-28T10:32:26Z[0m DBG [1] Creating parent directories
+#9 0.249 [90m2026-12-28T10:32:26Z[0m DBG [1] Adding execution bit to parent directory
+#9 0.249 [90m2026-12-28T10:32:26Z[0m DBG [1] Creating directory /etc/dracut.conf.d
+#9 0.250 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 0.250 [90m2026-12-28T10:32:26Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 0.250 [90m2026-12-28T10:32:26Z[0m DBG [1] Reading '<STDIN>'
+#9 0.250 [90m2026-12-28T10:32:26Z[0m DBG [1] Executing stage '<STDIN>.Add xhci_pci_renesas module to initramfs.17'
+#9 0.251 [90m2026-12-28T10:32:26Z[0m DBG [1] running stage (OnlyIfOs regex (Ubuntu.*|Debian.*|Fedora.*|CentOS.*|Red\sHat.*|Rocky.*|AlmaLinux.*|Oracle\sLinux.*|[Oo]penSUSE.*|SUSE.*|Hadron.*) matches os name 'Hadron Linux
+#9 0.251 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Add xhci_pci_renesas module to initramfs.17'. ( commands: 0, files: 1, ... )[0m
+#9 0.251 [90m2026-12-28T10:32:26Z[0m DBG [1] Stage: schema.Stage{
+#9 0.251   Files: []schema.File{
+#9 0.251     schema.File{
+#9 0.251       Path: "/etc/dracut.conf.d/kairos-xhci-renesas.conf",
+#9 0.251       Permissions: 420,
+#9 0.251       Content: "# Force-include the Renesas xHCI USB 3.0 driver (uPD720201/uPD720202).\n# Required for server BMC virtual media (vCD, vUSB, virtual keyboard) to work during\n# the initramfs phase. This affects all major server brands — HPE ProLiant (iLO),\n# Dell PowerEdge (iDRAC), Supermicro (BMC/IPMI) — because the dependency is on the\n# BMC controller hardware/firmware exposing a Renesas xHCI USB device to the host,\n# not on the server's chipset. Kairos runs dracut with hostonly=no, but dracut's\n# generic mode still filters drivers and does not auto-include this uncommon USB\n# host controller, so it must be listed explicitly. The module itself lives in the\n# kernel \"extras\" package (kernel-modules-extra / linux-modules-extra-*); this\n# config assumes it is installed. Do not remove without confirming BMC-remoted\n# installs still work on affected server generations.\nadd_drivers+=\" xhci_pci_renesas \"\n",
+#9 0.251     },
+#9 0.251   },
+#9 0.251   Name: "Add xhci_pci_renesas module to initramfs",
+#9 0.251   OnlyIfOs: "Ubuntu.*|Debian.*|Fedora.*|CentOS.*|Red\\sHat.*|Rocky.*|AlmaLinux.*|Oracle\\sLinux.*|[Oo]penSUSE.*|SUSE.*|Hadron.*",
+#9 0.251 }
+#9 0.251 [90m2026-12-28T10:32:26Z[0m DBG [1] Creating file /etc/dracut.conf.d/kairos-xhci-renesas.conf
+#9 0.251 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 0.251 [90m2026-12-28T10:32:26Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 0.251 [90m2026-12-28T10:32:26Z[0m DBG [1] Reading '<STDIN>'
+#9 0.251 [90m2026-12-28T10:32:26Z[0m DBG [1] Executing stage '<STDIN>.Add sysext module to initramfs.18'
+#9 0.251 [90m2026-12-28T10:32:26Z[0m DBG [1] running command `true`
+#9 0.252 [90m2026-12-28T10:32:26Z[0m DBG [1] If statement result 
+#9 0.254 [90m2026-12-28T10:32:26Z[0m DBG [1] running stage (OnlyIfOs regex (Ubuntu.*|Debian.*|Fedora.*|CentOS.*|Red\sHat.*|Rocky.*|AlmaLinux.*|Oracle\sLinux.*|[Oo]penSUSE.*|SUSE.*|Hadron.*) matches os name 'Hadron Linux
+#9 0.254 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Add sysext module to initramfs.18'. ( commands: 0, files: 1, ... )[0m
+#9 0.254 [90m2026-12-28T10:32:26Z[0m DBG [1] Stage: schema.Stage{
+#9 0.254   Files: []schema.File{
+#9 0.254     schema.File{
+#9 0.254       Path: "/etc/dracut.conf.d/kairos-sysext.conf",
+#9 0.254       Permissions: 420,
+#9 0.254       Content: "add_dracutmodules+=\" systemd-sysext \"",
+#9 0.254     },
+#9 0.254   },
+#9 0.254   If: "true",
+#9 0.254   Name: "Add sysext module to initramfs",
+#9 0.254   OnlyIfOs: "Ubuntu.*|Debian.*|Fedora.*|CentOS.*|Red\\sHat.*|Rocky.*|AlmaLinux.*|Oracle\\sLinux.*|[Oo]penSUSE.*|SUSE.*|Hadron.*",
+#9 0.254 }
+#9 0.255 [90m2026-12-28T10:32:26Z[0m DBG [1] Creating file /etc/dracut.conf.d/kairos-sysext.conf
+#9 0.255 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 0.255 [90m2026-12-28T10:32:26Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 0.255 [90m2026-12-28T10:32:26Z[0m DBG [1] Reading '<STDIN>'
+#9 0.255 [90m2026-12-28T10:32:26Z[0m DBG [1] Executing stage '<STDIN>.Add network module to initramfs.19'
+#9 0.257 [90m2026-12-28T10:32:26Z[0m DBG [1] running stage (OnlyIfOs regex (Ubuntu.*|Debian.*|Fedora.*|CentOS.*|Red\sHat.*|Rocky.*|AlmaLinux.*|Oracle\sLinux.*|[Oo]penSUSE.*|SUSE.*|Hadron.*) matches os name 'Hadron Linux
+#9 0.257 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Add network module to initramfs.19'. ( commands: 0, files: 1, ... )[0m
+#9 0.257 [90m2026-12-28T10:32:26Z[0m DBG [1] Stage: schema.Stage{
+#9 0.257   Files: []schema.File{
+#9 0.257     schema.File{
+#9 0.257       Path: "/etc/dracut.conf.d/kairos-network.conf",
+#9 0.257       Permissions: 420,
+#9 0.257       Content: "add_dracutmodules+=\" systemd-networkd systemd-resolved \"",
+#9 0.257     },
+#9 0.257   },
+#9 0.257   Name: "Add network module to initramfs",
+#9 0.257   OnlyIfOs: "Ubuntu.*|Debian.*|Fedora.*|CentOS.*|Red\\sHat.*|Rocky.*|AlmaLinux.*|Oracle\\sLinux.*|[Oo]penSUSE.*|SUSE.*|Hadron.*",
+#9 0.257 }
+#9 0.257 [90m2026-12-28T10:32:26Z[0m DBG [1] Creating file /etc/dracut.conf.d/kairos-network.conf
+#9 0.258 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 0.258 [90m2026-12-28T10:32:26Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 0.258 [90m2026-12-28T10:32:26Z[0m DBG [1] Reading '<STDIN>'
+#9 0.258 [90m2026-12-28T10:32:26Z[0m DBG [1] Executing stage '<STDIN>.Add immucore module to initramfs.20'
+#9 0.259 [90m2026-12-28T10:32:26Z[0m DBG [1] running stage (OnlyIfOs regex (Ubuntu.*|Debian.*|Fedora.*|CentOS.*|Red\sHat.*|Rocky.*|AlmaLinux.*|Oracle\sLinux.*|[Oo]penSUSE.*|SUSE.*|Hadron.*) matches os name 'Hadron Linux
+#9 0.259 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Add immucore module to initramfs.20'. ( commands: 0, files: 4, ... )[0m
+#9 0.260 [90m2026-12-28T10:32:26Z[0m DBG [1] Stage: schema.Stage{
+#9 0.260   Files: []schema.File{
+#9 0.260     schema.File{
+#9 0.260       Path: "/etc/dracut.conf.d/99-immucore.conf",
+#9 0.260       Permissions: 420,
+#9 0.260       Content: "hostonly_cmdline=\"no\"\nhostonly=\"no\"\ncompress=\"xz\"\ni18n_install_all=\"yes\"\nshow_modules=\"yes\"\ninstall_items+=\" /etc/hosts \"\nadd_dracutmodules+=\" livenet dmsquash-live immucore network \"\nadd_drivers+=\" dm_snapshot \"\n",
+#9 0.260     },
+#9 0.260     schema.File{
+#9 0.260       Path: "/usr/lib/dracut/modules.d/28immucore/module-setup.sh",
+#9 0.260       Permissions: 493,
+#9 0.260       Content: "#!/bin/bash\n\n# check() is called by dracut to evaluate the inclusion of a dracut module in the initramfs.\n# we always want to have this module so we return 0\ncheck() {\n    return 0\n}\n\n# The function depends() should echo all other dracut module names the module depends on\ndepends() {\n    echo rootfs-block dm fs-lib lvm\n    return 0\n}\n\n# In installkernel() all kernel related files should be installed\ninstallkernel() {\n    instmods overlay\n}\n\n# custom function to check if binaries exist before calling inst_multiple\ninst_check_multiple() {\n    for bin in \"$@\"; do\n        if ! command -v \"$bin\" >/dev/null 2>&1; then\n            derror \"Required binary $bin not found!\"\n            exit 1\n        fi\n    done\n    inst_multiple \"$@\"\n}\n\n\n# The install() function is called to install everything non-kernel related.\ninstall() {\n    declare moddir=${moddir}\n    declare systemdutildir=${systemdutildir}\n    declare systemdsystemunitdir=${systemdsystemunitdir}\n\n    inst_check_multiple immucore\n    # add utils used by yip stages\n    inst_check_multiple sync udevadm blkid lsblk e2fsck mount umount rsync cryptsetup gawk awk mkfs.ext2 mkfs.ext3 mkfs.ext4 mkfs.vfat\n    # immucore validates a system extension image against the image policy the\n    # systemd-sysext drop-in enforces before it links the image into\n    # /run/extensions, and systemd-dissect is what evaluates that policy. The\n    # 11systemd-sysext dracut module installs systemd-sysext and\n    # systemd-confext but not systemd-dissect, so without this line the check\n    # has no tool to run and immucore enables every image unvalidated.\n    # Optional, because image policies and systemd-dissect --validate both\n    # arrived in systemd 254 and Kairos builds on flavors older than that.\n    inst_multiple -o systemd-dissect\n    # add mkfs.fat using inst_multiple which doesnt check for existence\n    # we should remove this as soon as Hadron supports mkfs.fat\n    inst_multiple mkfs.fat\n\n    # Install libraries needed by gawk\n    inst_libdir_file \"libsigsegv.so*\"\n    inst_libdir_file \"libmpfr.so*\"\n\n    # missing mkfs.xfs xfs_growfs in image?\n    inst_script \"${moddir}/generator.sh\" \"${systemdutildir}/system-generators/immucore-generator\"\n    # SERVICES FOR SYSTEMD-BASED SYSTEMS\n    inst_simple \"${moddir}/immucore.service\" \"${systemdsystemunitdir}/immucore.service\"\n    mkdir -p \"${initdir}/${systemdsystemunitdir}/initrd.target.requires\"\n    ln_r \"../immucore.service\" \"${systemdsystemunitdir}/initrd.target.requires/immucore.service\"\n    # END SYSTEMD SERVICES\n\n    dracut_need_initqueue\n}\n",
+#9 0.260     },
+#9 0.260     schema.File{
+#9 0.260       Path: "/usr/lib/dracut/modules.d/28immucore/generator.sh",
+#9 0.260       Permissions: 493,
+#9 0.260       Content: "#!/bin/bash\n\nset +x\n\ntype getarg >/dev/null 2>&1 || . /lib/dracut-lib.sh\n\nGENERATOR_DIR=\"$2\"\n[ -z \"$GENERATOR_DIR\" ] && exit 1\n[ -d \"$GENERATOR_DIR\" ] || mkdir \"$GENERATOR_DIR\"\n\n# Add a timeout to the sysroot so it waits a bit for immucore to mount it properly\nmkdir -p \"$GENERATOR_DIR\"/sysroot.mount.d\n{\n    echo \"[Mount]\"\n    echo \"TimeoutSec=300\"\n} > \"$GENERATOR_DIR\"/sysroot.mount.d/timeout.conf\n\n# Make sure initrd-root-fs.target depends on sysroot.mount\n# This seems to affect mainly ubuntu-22 where initrd-usr-fs depends on sysroot, but it has a broken link to it as sysroot.mount\n# is generated under the generator.early dir but the link points to the generator dir.\n# So it makes everything else a bit broken if you insert deps in the middle.\n# By default other distros seem to do this as it shows on the map page https://man7.org/linux/man-pages/man7/dracut.bootup.7.html\nif ! [ -L \"$GENERATOR_DIR\"/initrd-root-fs.target.wants/sysroot.mount ]; then\n  [ -d \"$GENERATOR_DIR\"/initrd-root-fs.target.wants ] || mkdir -p \"$GENERATOR_DIR\"/initrd-root-fs.target.wants\n  ln -s ../sysroot.mount \"$GENERATOR_DIR\"/initrd-root-fs.target.wants/sysroot.mount\nfi",
+#9 0.260     },
+#9 0.260     schema.File{
+#9 0.260       Path: "/usr/lib/dracut/modules.d/28immucore/immucore.service",
+#9 0.260       Permissions: 420,
+#9 0.260       Content: "[Unit]\nDescription=immucore\nDefaultDependencies=no\nAfter=systemd-udev-settle.service\nWants=systemd-udev-settle.service\nBefore=initrd-fs.target\nBefore=initrd-switch-root.target\nConflicts=initrd-switch-root.target\n\n[Service]\nType=oneshot\nRemainAfterExit=yes\nStandardOutput=journal+console\nTimeoutStopSec=180s\nExecStart=/usr/bin/immucore",
+#9 0.260     },
+#9 0.260   },
+#9 0.260   Name: "Add immucore module to initramfs",
+#9 0.260   OnlyIfOs: "Ubuntu.*|Debian.*|Fedora.*|CentOS.*|Red\\sHat.*|Rocky.*|AlmaLinux.*|Oracle\\sLinux.*|[Oo]penSUSE.*|SUSE.*|Hadron.*",
+#9 0.260 }
+#9 0.260 [90m2026-12-28T10:32:26Z[0m DBG [1] Creating file /etc/dracut.conf.d/99-immucore.conf
+#9 0.260 [90m2026-12-28T10:32:26Z[0m DBG [1] Creating file /usr/lib/dracut/modules.d/28immucore/module-setup.sh
+#9 0.260 [90m2026-12-28T10:32:26Z[0m DBG [1] Creating parent directories
+#9 0.260 [90m2026-12-28T10:32:26Z[0m DBG [1] Creating directory /usr/lib/dracut/modules.d/28immucore
+#9 0.260 [90m2026-12-28T10:32:26Z[0m DBG [1] Creating file /usr/lib/dracut/modules.d/28immucore/generator.sh
+#9 0.261 [90m2026-12-28T10:32:26Z[0m DBG [1] Creating file /usr/lib/dracut/modules.d/28immucore/immucore.service
+#9 0.261 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 0.261 [90m2026-12-28T10:32:26Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 0.261 [90m2026-12-28T10:32:26Z[0m DBG [1] Reading '<STDIN>'
+#9 0.261 [90m2026-12-28T10:32:26Z[0m DBG [1] Executing stage '<STDIN>.Add splash module to initramfs.21'
+#9 0.262 [90m2026-12-28T10:32:26Z[0m DBG [1] running stage (OnlyIfOs regex (Ubuntu.*|Debian.*|Fedora.*|CentOS.*|Red\sHat.*|Rocky.*|AlmaLinux.*|Oracle\sLinux.*|[Oo]penSUSE.*|SUSE.*|Hadron.*) matches os name 'Hadron Linux
+#9 0.262 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Add splash module to initramfs.21'. ( commands: 0, files: 4, ... )[0m
+#9 0.262 [90m2026-12-28T10:32:26Z[0m DBG [1] Stage: schema.Stage{
+#9 0.262   Files: []schema.File{
+#9 0.262     schema.File{
+#9 0.262       Path: "/etc/dracut.conf.d/50-kairos-splash.conf",
+#9 0.262       Permissions: 420,
+#9 0.262       Content: "add_dracutmodules+=\" kairos-splash \"\nomit_dracutmodules+=\" plymouth \"",
+#9 0.262     },
+#9 0.262     schema.File{
+#9 0.262       Path: "/usr/lib/dracut/modules.d/50kairos-splash/module-setup.sh",
+#9 0.262       Permissions: 493,
+#9 0.262       Content: "#!/bin/bash\n\n# check() decides whether dracut pulls this module in. The kairos-splash.conf\n# drop-in adds it to the module set, but the check still runs, so an image\n# with no /usr/bin/kairos-splash (every binary pinned through\n# --version-overrides, so the multi-call binary the default symlink points at\n# was never written) gets no module instead of a unit that cannot exec.\n#\n# The check is on /usr/bin/kairos-splash and not on the multi-call binary on\n# purpose: that path is the replacement seam, so an image whose splash is a\n# downstream executable rather than a symlink to kairos passes it too.\ncheck() {\n    require_binaries /usr/bin/kairos-splash || return 1\n    return 0\n}\n\n# No other dracut module is needed: the binary draws on /dev/tty1 and reads\n# /dev/kmsg, both of which systemd and the kernel provide.\ndepends() {\n    return 0\n}\n\n# Without a KMS driver the initramfs has no framebuffer, so /dev/tty1 is the\n# firmware text console: 80x25 cells on a BIOS VGA machine. The booted system\n# binds a real driver and fbcon switches to the panel resolution, 160x50 on the\n# same screen, so the second half of the animation is drawn into cells less than\n# half the size and the logo visibly shrinks at switch-root. Pulling a driver in\n# here gives both halves the same console geometry.\n#\n# dracut's own drm module is not the way to do that. Kairos builds with\n# hostonly=\"no\" (see ImmucoreConfigDracut), and with no host to narrow it down\n# that module installs every KMS driver under drivers/gpu/drm: tens of megabytes\n# of initramfs for a logo. The three below are the small drivers that cover the\n# displays an image is most often watched on: a firmware framebuffer and the two\n# emulated adapters QEMU offers. Hardware with a native driver keeps it in the\n# root filesystem and takes the console over after switch-root, which is the\n# handover simpledrm exists for.\n#\n#   - simpledrm, for the framebuffer EFI hands over.\n#   - bochs, for QEMU -vga std. bochs-drm is the same driver's name before\n#     Linux 6.4, listed as well because kairos-init builds on base images whose\n#     kernels straddle the rename.\n#   - virtio-gpu, for QEMU and the cloud hypervisors that use virtio.\n#\n# instmods is optional unless called with -c, so a kernel built without one of\n# these skips it instead of failing the image build. hostonly='' keeps that\n# decision independent of the hardware the image happens to be built on, the\n# same way dracut's own simpledrm module does it.\ninstallkernel() {\n    hostonly='' instmods simpledrm bochs bochs-drm virtio-gpu\n}\n\ninstall() {\n    declare initdir=${initdir}\n    declare moddir=${moddir}\n    declare systemdsystemunitdir=${systemdsystemunitdir}\n\n    # inst_multiple, not inst_simple: it pulls the shared libraries the binary\n    # needs in with it. inst_simple would copy the ELF on its own and it would\n    # fail to exec. It also resolves a symlink and installs the link plus its\n    # target, which is what carries the default /usr/bin/kairos-splash ->\n    # /usr/bin/kairos indirection into the initramfs intact; the unit execs\n    # the link, so the argv[0] alias is what selects the splash sub-tool.\n    inst_multiple /usr/bin/kairos-splash\n\n    # Branding is data, so a downstream that dropped its own wordmark in\n    # /etc/kairos/branding/splash gets it in the initramfs too. Absent or\n    # partial, the binary falls back to the built-in Kairos artwork. The\n    # directory is a variable so a test can point the glob somewhere it is\n    # allowed to write.\n    declare splash_branding_dir=${splash_branding_dir:-/etc/kairos/branding/splash}\n    for artwork in \"${splash_branding_dir}\"/*; do\n        [ -f \"${artwork}\" ] || continue\n        inst_simple \"${artwork}\"\n    done\n\n    inst_simple \"${moddir}/kairos-splash.service\" \"${systemdsystemunitdir}/kairos-splash.service\"\n\n    # initrd.target.wants, NOT initrd.target.requires, and deliberately unlike\n    # 28immucore. A .requires entry is a hard dependency: if the splash fails\n    # to activate, most plausibly TTYPath=/dev/tty1 failing to open on a\n    # serial-only console or a kernel built without CONFIG_VT, then\n    # initrd.target never activates and the boot stalls in the initramfs.\n    # immucore is allowed to fail a boot because it mounts the root\n    # filesystem. A logo is not. With .wants the successful case is identical\n    # and the failing case degrades to \"no animation\".\n    mkdir -p \"${initdir}/${systemdsystemunitdir}/initrd.target.wants\"\n    ln_r \"../kairos-splash.service\" \"${systemdsystemunitdir}/initrd.target.wants/kairos-splash.service\"\n\n    # Drop-in only, so it does not matter whether 28immucore installed\n    # immucore.service before or after this module ran.\n    mkdir -p \"${initdir}/${systemdsystemunitdir}/immucore.service.d\"\n    inst_simple \"${moddir}/immucore-quiet.conf\" \"${systemdsystemunitdir}/immucore.service.d/10-quiet.conf\"\n}\n",
+#9 0.262     },
+#9 0.262     schema.File{
+#9 0.262       Path: "/usr/lib/dracut/modules.d/50kairos-splash/kairos-splash.service",
+#9 0.262       Permissions: 420,
+#9 0.262       Content: "[Unit]\nDescription=Kairos boot splash (initramfs)\nDefaultDependencies=no\nAfter=systemd-udev-trigger.service\nBefore=initrd.target\nConflicts=initrd-switch-root.target\nConflicts=emergency.target\nConditionKernelCommandLine=splash\nConditionKernelCommandLine=!root=LABEL=COS_SYSTEM\nConditionKernelCommandLine=!root=live:LABEL=COS_RECOVERY\nConditionKernelCommandLine=!kairos.reset\nConditionPathExists=/usr/bin/kairos-splash\n\n[Service]\nType=simple\nStandardInput=tty\nStandardOutput=tty\nTTYPath=/dev/tty1\nTTYReset=yes\nExecStart=/usr/bin/kairos-splash\nKillSignal=SIGTERM\nTimeoutStopSec=5s",
+#9 0.262     },
+#9 0.262     schema.File{
+#9 0.262       Path: "/usr/lib/dracut/modules.d/50kairos-splash/immucore-quiet.conf",
+#9 0.262       Permissions: 420,
+#9 0.262       Content: "[Service]\nStandardOutput=journal\nStandardError=journal+console",
+#9 0.262     },
+#9 0.262   },
+#9 0.262   Name: "Add splash module to initramfs",
+#9 0.262   OnlyIfOs: "Ubuntu.*|Debian.*|Fedora.*|CentOS.*|Red\\sHat.*|Rocky.*|AlmaLinux.*|Oracle\\sLinux.*|[Oo]penSUSE.*|SUSE.*|Hadron.*",
+#9 0.262 }
+#9 0.262 [90m2026-12-28T10:32:26Z[0m DBG [1] Creating file /etc/dracut.conf.d/50-kairos-splash.conf
+#9 0.263 [90m2026-12-28T10:32:26Z[0m DBG [1] Creating file /usr/lib/dracut/modules.d/50kairos-splash/module-setup.sh
+#9 0.263 [90m2026-12-28T10:32:26Z[0m DBG [1] Creating parent directories
+#9 0.263 [90m2026-12-28T10:32:26Z[0m DBG [1] Creating directory /usr/lib/dracut/modules.d/50kairos-splash
+#9 0.263 [90m2026-12-28T10:32:26Z[0m DBG [1] Creating file /usr/lib/dracut/modules.d/50kairos-splash/kairos-splash.service
+#9 0.263 [90m2026-12-28T10:32:26Z[0m DBG [1] Creating file /usr/lib/dracut/modules.d/50kairos-splash/immucore-quiet.conf
+#9 0.264 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 0.264 [90m2026-12-28T10:32:26Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 0.264 [90m2026-12-28T10:32:26Z[0m DBG [1] Reading '<STDIN>'
+#9 0.264 [90m2026-12-28T10:32:26Z[0m DBG [1] Executing stage '<STDIN>.Add Multipath module to initramfs for Ubuntu 21.04 and above.22'
+#9 0.266 [90m2026-12-28T10:32:26Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'OnlyIfOs regex (Ubuntu.*) doesn't match os name Hadron Linux' stage name: <STDIN>.Add Multipath module to initramfs for Ubuntu 21.04 and above.22[0m
+#9 0.266 [90m2026-12-28T10:32:26Z[0m DBG [1] Reading '<STDIN>'
+#9 0.266 [90m2026-12-28T10:32:26Z[0m DBG [1] Executing stage '<STDIN>.Add Multipath module to initramfs.23'
+#9 0.267 [90m2026-12-28T10:32:26Z[0m DBG [1] running stage (OnlyIfOs regex (Debian.*|Fedora.*|CentOS.*|Red\sHat.*|Rocky.*|AlmaLinux.*|Oracle\sLinux.*|[Oo]penSUSE.*|SUSE.*|Hadron.*) matches os name 'Hadron Linux
+#9 0.267 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Add Multipath module to initramfs.23'. ( commands: 0, files: 1, ... )[0m
+#9 0.267 [90m2026-12-28T10:32:26Z[0m DBG [1] Stage: schema.Stage{
+#9 0.267   Files: []schema.File{
+#9 0.267     schema.File{
+#9 0.267       Path: "/etc/dracut.conf.d/kairos-multipath.conf",
+#9 0.267       Permissions: 420,
+#9 0.267       Content: "add_dracutmodules+=\" multipath \"",
+#9 0.267     },
+#9 0.267   },
+#9 0.267   Name: "Add Multipath module to initramfs",
+#9 0.267   OnlyIfOs: "Debian.*|Fedora.*|CentOS.*|Red\\sHat.*|Rocky.*|AlmaLinux.*|Oracle\\sLinux.*|[Oo]penSUSE.*|SUSE.*|Hadron.*",
+#9 0.267 }
+#9 0.267 [90m2026-12-28T10:32:26Z[0m DBG [1] Creating file /etc/dracut.conf.d/kairos-multipath.conf
+#9 0.267 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 0.267 [90m2026-12-28T10:32:26Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 0.267 [90m2026-12-28T10:32:26Z[0m DBG [1] Reading '<STDIN>'
+#9 0.267 [90m2026-12-28T10:32:26Z[0m DBG [1] Executing stage '<STDIN>.Disable ISCSI for NVIDIA devices.24'
+#9 0.268 [90m2026-12-28T10:32:26Z[0m DBG [1] running command `[ "generic" = "nvidia-jetson-agx-orin" ] || [ "generic" = "nvidia-jetson-orin-nx" ]`
+#9 0.269 [90m2026-12-28T10:32:26Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'Skipping stage (if statement error: failed to run [ "generic" = "nvidia-jetson-agx-orin" ] || [ "generic" = "nvidia-jetson-orin-nx" ]: exit status 1)' stage name: <STDIN>.Disable ISCSI for NVIDIA devices.24[0m
+#9 0.269 [90m2026-12-28T10:32:26Z[0m DBG [1] Reading '<STDIN>'
+#9 0.269 [90m2026-12-28T10:32:26Z[0m DBG [1] Executing stage '<STDIN>.Omit iscsi from initramfs on Ubuntu 20.25'
+#9 0.270 [90m2026-12-28T10:32:26Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'OnlyIfOs regex (Ubuntu.*) doesn't match os name Hadron Linux' stage name: <STDIN>.Omit iscsi from initramfs on Ubuntu 20.25[0m
+#9 0.270 [90m2026-12-28T10:32:26Z[0m DBG [1] Reading '<STDIN>'
+#9 0.270 [90m2026-12-28T10:32:26Z[0m DBG [1] Executing stage '<STDIN>.Omit nvidia drivers loading in the initramfs.26'
+#9 0.270 [90m2026-12-28T10:32:26Z[0m DBG [1] running command `[ "generic" = "nvidia-jetson-thor" ]`
+#9 0.272 [90m2026-12-28T10:32:26Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'Skipping stage (if statement error: failed to run [ "generic" = "nvidia-jetson-thor" ]: exit status 1)' stage name: <STDIN>.Omit nvidia drivers loading in the initramfs.26[0m
+#9 0.272 [90m2026-12-28T10:32:26Z[0m DBG [1] Reading '<STDIN>'
+#9 0.272 [90m2026-12-28T10:32:26Z[0m DBG [1] Executing stage '<STDIN>.Remove all initrds.27'
+#9 0.272 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Remove all initrds.27'. ( commands: 2, files: 0, ... )[0m
+#9 0.272 [90m2026-12-28T10:32:26Z[0m DBG [1] Stage: schema.Stage{
+#9 0.272   Commands: []string{
+#9 0.272     "rm -f /boot/initrd*",
+#9 0.272     "rm -f /boot/initramfs*",
+#9 0.272   },
+#9 0.272   Name: "Remove all initrds",
+#9 0.272 }
+#9 0.272 [90m2026-12-28T10:32:26Z[0m DBG [1] running command `rm -f /boot/initrd*`
+#9 0.275 [90m2026-12-28T10:32:26Z[0m DBG [1] Empty command output
+#9 0.275 [90m2026-12-28T10:32:26Z[0m DBG [1] running command `rm -f /boot/initramfs*`
+#9 0.281 [90m2026-12-28T10:32:26Z[0m DBG [1] Empty command output
+#9 0.281 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 0.281 [90m2026-12-28T10:32:26Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 0.281 [90m2026-12-28T10:32:26Z[0m DBG [1] Reading '<STDIN>'
+#9 0.281 [90m2026-12-28T10:32:26Z[0m DBG [1] Executing stage '<STDIN>.Create new initrd.28'
+#9 0.284 [90m2026-12-28T10:32:26Z[0m DBG [1] running stage (OnlyIfOs regex (Ubuntu.*|Debian.*|Fedora.*|CentOS.*|Red\sHat.*|Rocky.*|AlmaLinux.*|Oracle\sLinux.*|SLES.*|[Oo]penSUSE.*|SUSE.*|Hadron.*) matches os name 'Hadron Linux
+#9 0.284 [90m2026-12-28T10:32:26Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Create new initrd.28'. ( commands: 2, files: 0, ... )[0m
+#9 0.284 [90m2026-12-28T10:32:26Z[0m DBG [1] Stage: schema.Stage{
+#9 0.284   Commands: []string{
+#9 0.284     "depmod -a 7.4.0-hadron",
+#9 0.284     "dracut -f /boot/initrd 7.4.0-hadron",
+#9 0.284   },
+#9 0.284   Name: "Create new initrd",
+#9 0.284   OnlyIfOs: "Ubuntu.*|Debian.*|Fedora.*|CentOS.*|Red\\sHat.*|Rocky.*|AlmaLinux.*|Oracle\\sLinux.*|SLES.*|[Oo]penSUSE.*|SUSE.*|Hadron.*",
+#9 0.284 }
+#9 0.285 [90m2026-12-28T10:32:26Z[0m DBG [1] running command `depmod -a 7.4.0-hadron`
+#9 1.236 [90m2026-12-28T10:32:27Z[0m DBG [1] Empty command output
+#9 1.237 [90m2026-12-28T10:32:27Z[0m DBG [1] running command `dracut -f /boot/initrd 7.4.0-hadron`
+#9 8.728 [90m2026-12-28T10:32:34Z[0m DBG [1] Command output: bash
+#9 8.728 systemd
+#9 8.728 systemd-ask-password
+#9 8.728 systemd-initrd
+#9 8.728 systemd-journald
+#9 8.728 systemd-modules-load
+#9 8.728 systemd-networkd
+#9 8.728 systemd-pcrextend
+#9 8.728 systemd-resolved
+#9 8.728 systemd-sysctl
+#9 8.728 systemd-sysext
+#9 8.728 systemd-tmpfiles
+#9 8.728 systemd-udevd
+#9 8.728 systemd-veritysetup
+#9 8.728 modsign
+#9 8.728 i18n
+#9 8.728 immucore
+#9 8.728 network
+#9 8.728 net-lib
+#9 8.728 url-lib
+#9 8.728 kairos-splash
+#9 8.728 /usr/lib/dracut/modules.d/50kairos-splash/module-setup.sh: line 54: declare: initdir: readonly variable
+#9 8.728 crypt
+#9 8.728 crypt-lib
+#9 8.728 dm
+#9 8.728 dmsquash-live
+#9 8.728 fs-lib
+#9 8.728 img-lib
+#9 8.728 kernel-modules
+#9 8.728 kernel-modules-extra
+#9 8.728 kernel-network-modules
+#9 8.728 livenet
+#9 8.728 lvm
+#9 8.728 multipath
+#9 8.728 nvdimm
+#9 8.728 overlayfs
+#9 8.728 qemu
+#9 8.728 qemu-net
+#9 8.728 systemd-cryptsetup
+#9 8.728 fido2
+#9 8.728 pkcs11
+#9 8.728 cifs
+#9 8.728 hwdb
+#9 8.728 iscsi
+#9 8.728 lunmask
+#9 8.728 resume
+#9 8.728 rootfs-block
+#9 8.728 terminfo
+#9 8.728 udev-rules
+#9 8.728 virtfs
+#9 8.728 virtiofs
+#9 8.728 dracut-systemd
+#9 8.728 initqueue
+#9 8.728 usrmount
+#9 8.728 systemd-sysusers
+#9 8.728 base
+#9 8.728 shell-interpreter
+#9 8.728 shutdown
+#9 8.728 /usr/bin/dracut: line 1632: ldconfig: command not found
+#9 8.728 dracut[E]: ldconfig exited ungracefully
+#9 8.728 
+#9 8.728 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 8.728 [90m2026-12-28T10:32:34Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 8.728 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.729 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Create new initrd for Alpine.29'
+#9 8.730 [90m2026-12-28T10:32:34Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'OnlyIfOs regex (Alpine.*) doesn't match os name Hadron Linux' stage name: <STDIN>.Create new initrd for Alpine.29[0m
+#9 8.730 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.730 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Configure default systemd services.30'
+#9 8.730 [90m2026-12-28T10:32:34Z[0m DBG [1] Found systemd at /bin/systemctl
+#9 8.730 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Configure default systemd services.30'. ( commands: 0, files: 0, ... )[0m
+#9 8.731 [90m2026-12-28T10:32:34Z[0m DBG [1] Stage: schema.Stage{
+#9 8.731   Name: "Configure default systemd services",
+#9 8.731   Systemctl: schema.Systemctl{
+#9 8.731     Mask: []string{
+#9 8.731       "systemd-firstboot.service",
+#9 8.731     },
+#9 8.731     Overrides: []schema.SystemctlOverride{
+#9 8.731       schema.SystemctlOverride{
+#9 8.731         Service: "systemd-networkd-wait-online",
+#9 8.731         Content: "[Service]\nExecStart=\nExecStart=/usr/lib/systemd/systemd-networkd-wait-online --any",
+#9 8.731       },
+#9 8.731     },
+#9 8.731   },
+#9 8.731   OnlyIfServiceManager: "systemd",
+#9 8.731 }
+#9 8.731 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `systemctl mask systemd-firstboot.service`
+#9 8.733 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 8.733 [90m2026-12-28T10:32:34Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 8.733 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.733 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Enable fail2ban service for RHEL family.31'
+#9 8.733 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `test -f /usr/bin/fail2ban-server`
+#9 8.734 [90m2026-12-28T10:32:34Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'Skipping stage (if statement error: failed to run test -f /usr/bin/fail2ban-server: exit status 1)' stage name: <STDIN>.Enable fail2ban service for RHEL family.31[0m
+#9 8.734 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.734 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Enable fail2ban service.32'
+#9 8.735 [90m2026-12-28T10:32:34Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'OnlyIfOs regex (Ubuntu.*|Debian.*|SLES.*|[Oo]penSUSE.*|Fedora.*) doesn't match os name Hadron Linux' stage name: <STDIN>.Enable fail2ban service.32[0m
+#9 8.735 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.735 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Install the boot splash service.33'
+#9 8.735 [90m2026-12-28T10:32:34Z[0m DBG [1] Found systemd at /bin/systemctl
+#9 8.735 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Install the boot splash service.33'. ( commands: 0, files: 1, ... )[0m
+#9 8.735 [90m2026-12-28T10:32:34Z[0m DBG [1] Stage: schema.Stage{
+#9 8.735   Files: []schema.File{
+#9 8.735     schema.File{
+#9 8.735       Path: "/usr/lib/systemd/system/kairos-splash.service",
+#9 8.735       Permissions: 420,
+#9 8.735       Content: "[Unit]\nDescription=Kairos boot splash\nDefaultDependencies=no\nAfter=systemd-vconsole-setup.service\nAfter=systemd-sysctl.service\nConflicts=shutdown.target\nBefore=shutdown.target\nBefore=getty.target\nBefore=getty@tty1.service\nConditionKernelCommandLine=splash\nConditionPathExists=/usr/bin/kairos-splash\nConditionPathExists=!/run/cos/live_mode\nConditionPathExists=!/run/cos/autoreset_mode\nConditionPathExists=!/run/cos/recovery_mode\n\n[Service]\nType=oneshot\nRemainAfterExit=yes\nStandardInput=tty\nStandardOutput=tty\nTTYPath=/dev/tty1\nTTYReset=yes\nExecStart=/usr/bin/kairos-splash --duration=3s\nTimeoutStartSec=10s\n\n[Install]\nWantedBy=multi-user.target\n",
+#9 8.735     },
+#9 8.735   },
+#9 8.735   Name: "Install the boot splash service",
+#9 8.735   Systemctl: schema.Systemctl{
+#9 8.735     Enable: []string{
+#9 8.735       "kairos-splash",
+#9 8.735     },
+#9 8.735   },
+#9 8.735   OnlyIfServiceManager: "systemd",
+#9 8.735 }
+#9 8.735 [90m2026-12-28T10:32:34Z[0m DBG [1] Creating file /usr/lib/systemd/system/kairos-splash.service
+#9 8.735 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `systemctl enable kairos-splash`
+#9 8.737 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 8.737 [90m2026-12-28T10:32:34Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 8.737 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.737 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Enable timesyncd service.34'
+#9 8.738 [90m2026-12-28T10:32:34Z[0m DBG [1] running stage (OnlyIfOs regex (Ubuntu.*|Debian.*|SLES.*|[Oo]penSUSE.*|Hadron.*) matches os name 'Hadron Linux
+#9 8.738 [90m2026-12-28T10:32:34Z[0m DBG [1] Found systemd at /bin/systemctl
+#9 8.738 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Enable timesyncd service.34'. ( commands: 0, files: 0, ... )[0m
+#9 8.738 [90m2026-12-28T10:32:34Z[0m DBG [1] Stage: schema.Stage{
+#9 8.738   Name: "Enable timesyncd service",
+#9 8.738   Systemctl: schema.Systemctl{
+#9 8.738     Enable: []string{
+#9 8.738       "systemd-timesyncd",
+#9 8.738     },
+#9 8.738   },
+#9 8.738   OnlyIfOs: "Ubuntu.*|Debian.*|SLES.*|[Oo]penSUSE.*|Hadron.*",
+#9 8.738   OnlyIfServiceManager: "systemd",
+#9 8.738 }
+#9 8.738 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `systemctl enable systemd-timesyncd`
+#9 8.741 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 8.741 [90m2026-12-28T10:32:34Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 8.741 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.741 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Enable chronyd service for RHEL family and Fedora.35'
+#9 8.742 [90m2026-12-28T10:32:34Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'OnlyIfOs regex (Fedora.*|CentOS.*|Red\sHat.*|Rocky.*|AlmaLinux.*|Oracle\sLinux.*) doesn't match os name Hadron Linux' stage name: <STDIN>.Enable chronyd service for RHEL family and Fedora.35[0m
+#9 8.742 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.742 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Enable services for Debian family.36'
+#9 8.743 [90m2026-12-28T10:32:34Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'OnlyIfOs regex (Ubuntu.*|Debian.*) doesn't match os name Hadron Linux' stage name: <STDIN>.Enable services for Debian family.36[0m
+#9 8.743 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.743 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Disable Wicked for SUSE family (excluding SLE Micro Rancher/Tumbleweed).37'
+#9 8.744 [90m2026-12-28T10:32:34Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'OnlyIfOs regex (^(?:SLES.*|SUSE Linux Enterprise Server.*|[Oo]penSUSE Leap.*)$) doesn't match os name Hadron Linux' stage name: <STDIN>.Disable Wicked for SUSE family (excluding SLE Micro Rancher/Tumbleweed).37[0m
+#9 8.744 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.744 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Enable services for SUSE family (excluding SLE Micro Rancher).38'
+#9 8.745 [90m2026-12-28T10:32:34Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'OnlyIfOs regex (^(?:SLES.*|[Oo]penSUSE.*|SUSE Linux Enterprise Server.*)$) doesn't match os name Hadron Linux' stage name: <STDIN>.Enable services for SUSE family (excluding SLE Micro Rancher).38[0m
+#9 8.745 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.745 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Disable services for SLE Micro Rancher.39'
+#9 8.745 [90m2026-12-28T10:32:34Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'OnlyIfOs regex (SUSE Linux Enterprise Micro for Rancher.*) doesn't match os name Hadron Linux' stage name: <STDIN>.Disable services for SLE Micro Rancher.39[0m
+#9 8.745 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.745 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Enable services for SLE Micro Rancher.40'
+#9 8.746 [90m2026-12-28T10:32:34Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'OnlyIfOs regex (SUSE Linux Enterprise Micro for Rancher.*) doesn't match os name Hadron Linux' stage name: <STDIN>.Enable services for SLE Micro Rancher.40[0m
+#9 8.746 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.746 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Enable services for RHEL family.41'
+#9 8.746 [90m2026-12-28T10:32:34Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'OnlyIfOs regex (Fedora.*|CentOS.*|Rocky.*|AlmaLinux.*|Oracle\sLinux.*) doesn't match os name Hadron Linux' stage name: <STDIN>.Enable services for RHEL family.41[0m
+#9 8.746 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.746 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Enable services for RHEL.42'
+#9 8.747 [90m2026-12-28T10:32:34Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'OnlyIfOs regex (Red\sHat.*) doesn't match os name Hadron Linux' stage name: <STDIN>.Enable services for RHEL.42[0m
+#9 8.747 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.747 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Enable networkd for RHEL family if binary is available.43'
+#9 8.748 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `test -f /usr/lib/systemd/systemd-networkd`
+#9 8.749 [90m2026-12-28T10:32:34Z[0m DBG [1] If statement result 
+#9 8.749 [90m2026-12-28T10:32:34Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'OnlyIfOs regex (Fedora.*|CentOS.*|Rocky.*|AlmaLinux.*|Oracle\sLinux.*|Red\sHat.*) doesn't match os name Hadron Linux' stage name: <STDIN>.Enable networkd for RHEL family if binary is available.43[0m
+#9 8.749 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.749 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Enable NetworkManager for RHEL if binary is available.44'
+#9 8.750 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `test -f /usr/sbin/NetworkManager`
+#9 8.751 [90m2026-12-28T10:32:34Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'Skipping stage (if statement error: failed to run test -f /usr/sbin/NetworkManager: exit status 1)' stage name: <STDIN>.Enable NetworkManager for RHEL if binary is available.44[0m
+#9 8.751 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.751 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Enable services for Alpine family.45'
+#9 8.752 [90m2026-12-28T10:32:34Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'OnlyIfOs regex (Alpine.*) doesn't match os name Hadron Linux' stage name: <STDIN>.Enable services for Alpine family.45[0m
+#9 8.752 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.752 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Enable services for Hadron.46'
+#9 8.752 [90m2026-12-28T10:32:34Z[0m DBG [1] running stage (OnlyIfOs regex (Hadron.*) matches os name 'Hadron Linux
+#9 8.752 [90m2026-12-28T10:32:34Z[0m DBG [1] Found systemd at /bin/systemctl
+#9 8.752 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Enable services for Hadron.46'. ( commands: 0, files: 0, ... )[0m
+#9 8.752 [90m2026-12-28T10:32:34Z[0m DBG [1] Stage: schema.Stage{
+#9 8.752   Name: "Enable services for Hadron",
+#9 8.752   Systemctl: schema.Systemctl{
+#9 8.752     Enable: []string{
+#9 8.752       "sshd",
+#9 8.752       "systemd-networkd",
+#9 8.752       "systemd-resolved",
+#9 8.752     },
+#9 8.752   },
+#9 8.752   OnlyIfOs: "Hadron.*",
+#9 8.752   OnlyIfServiceManager: "systemd",
+#9 8.752 }
+#9 8.752 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `systemctl enable sshd`
+#9 8.755 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `systemctl enable systemd-networkd`
+#9 8.759 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `systemctl enable systemd-resolved`
+#9 8.762 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 8.762 [90m2026-12-28T10:32:34Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 8.762 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.762 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Install sshd hardening drop-in.47'
+#9 8.762 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `test -d /etc/ssh && [ "$(printf '8.5\n%s\n' "$(sshd -h 2>&1 | grep -oE 'OpenSSH_[0-9]+\.[0-9]+' | head -1 | cut -d_ -f2)" | sort -V | head -1)" = "8.5" ]`
+#9 8.764 [90m2026-12-28T10:32:34Z[0m DBG [1] If statement result 
+#9 8.764 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Install sshd hardening drop-in.47'. ( commands: 0, files: 1, ... )[0m
+#9 8.765 [90m2026-12-28T10:32:34Z[0m DBG [1] Stage: schema.Stage{
+#9 8.765   Files: []schema.File{
+#9 8.765     schema.File{
+#9 8.765       Path: "/etc/ssh/sshd_config.d/05-kairos-hardening.conf",
+#9 8.765       Permissions: 420,
+#9 8.765       Content: "# Managed by kairos-init. Baseline sshd hardening for every Kairos base\n# image. Draws on the DevSec ssh-baseline (https://github.com/dev-sec/ssh-baseline)\n# for the general shape, tightened where CIS Distribution Independent Linux\n# v2.0.0 L1 asks for more, and lined up with the Hadron STIG values so a\n# Hadron image's own acceptance tests keep passing whichever of the two\n# drop-ins ends up owning a directive.\n\nProtocol 2\n\n# --- Crypto (post-quantum first for OpenSSH 10.x) ---\nCiphers aes256-gcm@openssh.com,chacha20-poly1305@openssh.com,aes256-ctr,aes128-gcm@openssh.com,aes128-ctr\nKexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,diffie-hellman-group14-sha256\nMACs hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-256,hmac-sha2-512,umac-128@openssh.com\nHostKeyAlgorithms ssh-ed25519,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,rsa-sha2-512,rsa-sha2-256\n\n# --- Access control ---\nPermitRootLogin prohibit-password\nPermitEmptyPasswords no\nPermitUserEnvironment no\nIgnoreRhosts yes\nIgnoreUserKnownHosts yes\nHostbasedAuthentication no\n\n# --- Session / forwarding ---\nX11Forwarding no\nAllowTcpForwarding no\nAllowAgentForwarding no\nGatewayPorts no\nPermitTunnel no\nCompression no\nStrictModes yes\nTCPKeepAlive no\n\n# --- Login policy ---\nMaxAuthTries 4\nMaxSessions 10\nMaxStartups 10:30:60\nLoginGraceTime 60\nClientAliveInterval 600\nClientAliveCountMax 1\n\n# --- Logging ---\nSyslogFacility AUTH\nLogLevel VERBOSE\n\n# --- Rekey ---\nRekeyLimit 1G 1h\n\n# --- Misc ---\nUseDNS no\nUsePAM yes\nPrintMotd no\n\n# CIS Distribution Independent Linux v2.0.0 L1 section 5.2.19 (remote\n# login warning banner). The banner file itself is written by the CIS\n# hardening stage.\nBanner /etc/issue.net\n",
+#9 8.765     },
+#9 8.765   },
+#9 8.765   If: "test -d /etc/ssh && [ \"$(printf '8.5\\n%s\\n' \"$(sshd -h 2>&1 | grep -oE 'OpenSSH_[0-9]+\\.[0-9]+' | head -1 | cut -d_ -f2)\" | sort -V | head -1)\" = \"8.5\" ]",
+#9 8.765   Name: "Install sshd hardening drop-in",
+#9 8.765 }
+#9 8.765 [90m2026-12-28T10:32:34Z[0m DBG [1] Creating file /etc/ssh/sshd_config.d/05-kairos-hardening.conf
+#9 8.765 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 8.765 [90m2026-12-28T10:32:34Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 8.765 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.765 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Warn: sshd hardening drop-in skipped (OpenSSH < 8.5).48'
+#9 8.765 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `test -d /etc/ssh && ! [ "$(printf '8.5\n%s\n' "$(sshd -h 2>&1 | grep -oE 'OpenSSH_[0-9]+\.[0-9]+' | head -1 | cut -d_ -f2)" | sort -V | head -1)" = "8.5" ]`
+#9 8.767 [90m2026-12-28T10:32:34Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'Skipping stage (if statement error: failed to run test -d /etc/ssh && ! [ "$(printf '8.5\n%s\n' "$(sshd -h 2>&1 | grep -oE 'OpenSSH_[0-9]+\.[0-9]+' | head -1 | cut -d_ -f2)" | sort -V | head -1)" = "8.5" ]: exit status 1)' stage name: <STDIN>.Warn: sshd hardening drop-in skipped (OpenSSH < 8.5).48[0m
+#9 8.767 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.767 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Filter weak Diffie-Hellman moduli.49'
+#9 8.768 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `test -f /etc/ssh/moduli`
+#9 8.768 [90m2026-12-28T10:32:34Z[0m DBG [1] If statement result 
+#9 8.768 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Filter weak Diffie-Hellman moduli.49'. ( commands: 1, files: 0, ... )[0m
+#9 8.768 [90m2026-12-28T10:32:34Z[0m DBG [1] Stage: schema.Stage{
+#9 8.768   Commands: []string{
+#9 8.768     "awk '$5 >= 2047' /etc/ssh/moduli > /etc/ssh/moduli.strong && [ -s /etc/ssh/moduli.strong ] && mv /etc/ssh/moduli.strong /etc/ssh/moduli || { rm -f /etc/ssh/moduli.strong; false; }",
+#9 8.768   },
+#9 8.768   If: "test -f /etc/ssh/moduli",
+#9 8.768   Name: "Filter weak Diffie-Hellman moduli",
+#9 8.768 }
+#9 8.769 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `awk '$5 >= 2047' /etc/ssh/moduli > /etc/ssh/moduli.strong && [ -s /etc/ssh/moduli.strong ] && mv /etc/ssh/moduli.strong /etc/ssh/moduli || { rm -f /etc/ssh/moduli.strong; false; }`
+#9 8.772 [90m2026-12-28T10:32:34Z[0m DBG [1] Empty command output
+#9 8.772 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 8.772 [90m2026-12-28T10:32:34Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 8.772 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.772 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Link grub-editenv to grub2-editenv.50'
+#9 8.772 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `test -f /usr/bin/grub-editenv && ! test -e /usr/bin/grub2-editenv`
+#9 8.773 [90m2026-12-28T10:32:34Z[0m DBG [1] If statement result 
+#9 8.773 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Link grub-editenv to grub2-editenv.50'. ( commands: 1, files: 0, ... )[0m
+#9 8.773 [90m2026-12-28T10:32:34Z[0m DBG [1] Stage: schema.Stage{
+#9 8.773   Commands: []string{
+#9 8.773     "ln -s /usr/bin/grub-editenv /usr/bin/grub2-editenv",
+#9 8.773   },
+#9 8.773   If: "test -f /usr/bin/grub-editenv && ! test -e /usr/bin/grub2-editenv",
+#9 8.773   Name: "Link grub-editenv to grub2-editenv",
+#9 8.773 }
+#9 8.773 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `ln -s /usr/bin/grub-editenv /usr/bin/grub2-editenv`
+#9 8.776 [90m2026-12-28T10:32:34Z[0m DBG [1] Empty command output
+#9 8.776 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 8.776 [90m2026-12-28T10:32:34Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 8.776 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.776 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Fixup sudo perms.51'
+#9 8.776 [90m2026-12-28T10:32:34Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'OnlyIfOs regex (Ubuntu.*|Debian.*) doesn't match os name Hadron Linux' stage name: <STDIN>.Fixup sudo perms.51[0m
+#9 8.776 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.776 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Create snap dir in rootfs.52'
+#9 8.777 [90m2026-12-28T10:32:34Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'OnlyIfOs regex (Ubuntu.*|Debian.*) doesn't match os name Hadron Linux' stage name: <STDIN>.Create snap dir in rootfs.52[0m
+#9 8.777 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.777 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Link nvidia-smi into the expected place.53'
+#9 8.777 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `test -f /usr/sbin/nvidia-smi && ! test -e /usr/bin/nvidia-smi`
+#9 8.778 [90m2026-12-28T10:32:34Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'Skipping stage (if statement error: failed to run test -f /usr/sbin/nvidia-smi && ! test -e /usr/bin/nvidia-smi: exit status 1)' stage name: <STDIN>.Link nvidia-smi into the expected place.53[0m
+#9 8.778 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.778 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Remove dbus machine-id.54'
+#9 8.779 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `test -f /var/lib/dbus/machine-id`
+#9 8.780 [90m2026-12-28T10:32:34Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'Skipping stage (if statement error: failed to run test -f /var/lib/dbus/machine-id: exit status 1)' stage name: <STDIN>.Remove dbus machine-id.54[0m
+#9 8.780 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.780 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.truncate machine-id.55'
+#9 8.780 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `test -f /etc/machine-id`
+#9 8.781 [90m2026-12-28T10:32:34Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'Skipping stage (if statement error: failed to run test -f /etc/machine-id: exit status 1)' stage name: <STDIN>.truncate machine-id.55[0m
+#9 8.781 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.781 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.truncate hostname.56'
+#9 8.781 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `test -f /etc/hostname`
+#9 8.782 [90m2026-12-28T10:32:34Z[0m DBG [1] If statement result 
+#9 8.782 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.truncate hostname.56'. ( commands: 1, files: 0, ... )[0m
+#9 8.782 [90m2026-12-28T10:32:34Z[0m DBG [1] Stage: schema.Stage{
+#9 8.782   Commands: []string{
+#9 8.782     "truncate -s 0 /etc/hostname",
+#9 8.782   },
+#9 8.782   If: "test -f /etc/hostname",
+#9 8.782   Name: "truncate hostname",
+#9 8.782 }
+#9 8.782 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `truncate -s 0 /etc/hostname`
+#9 8.784 [90m2026-12-28T10:32:34Z[0m DBG [1] Empty command output
+#9 8.784 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 8.784 [90m2026-12-28T10:32:34Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 8.784 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.784 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Remove host ssh keys.57'
+#9 8.784 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `test -d /etc/ssh`
+#9 8.785 [90m2026-12-28T10:32:34Z[0m DBG [1] If statement result 
+#9 8.785 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Remove host ssh keys.57'. ( commands: 1, files: 0, ... )[0m
+#9 8.785 [90m2026-12-28T10:32:34Z[0m DBG [1] Stage: schema.Stage{
+#9 8.785   Commands: []string{
+#9 8.785     "rm -f /etc/ssh/ssh_host_*_key*",
+#9 8.785   },
+#9 8.785   If: "test -d /etc/ssh",
+#9 8.785   Name: "Remove host ssh keys",
+#9 8.785 }
+#9 8.785 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `rm -f /etc/ssh/ssh_host_*_key*`
+#9 8.787 [90m2026-12-28T10:32:34Z[0m DBG [1] Empty command output
+#9 8.787 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 8.787 [90m2026-12-28T10:32:34Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 8.787 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.787 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Cleanup.58'
+#9 8.788 [90m2026-12-28T10:32:34Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'OnlyIfOs regex (Ubuntu.*|Debian.*) doesn't match os name Hadron Linux' stage name: <STDIN>.Cleanup.58[0m
+#9 8.789 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.789 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Cleanup.59'
+#9 8.790 [90m2026-12-28T10:32:34Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'OnlyIfOs regex (Fedora.*|CentOS.*|Red\sHat.*|Rocky.*|AlmaLinux.*|Oracle\sLinux.*) doesn't match os name Hadron Linux' stage name: <STDIN>.Cleanup.59[0m
+#9 8.790 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.790 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Cleanup.60'
+#9 8.791 [90m2026-12-28T10:32:34Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'OnlyIfOs regex (Alpine.*) doesn't match os name Hadron Linux' stage name: <STDIN>.Cleanup.60[0m
+#9 8.791 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.791 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Cleanup.61'
+#9 8.792 [90m2026-12-28T10:32:34Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'OnlyIfOs regex (SLES.*|[Oo]penSUSE.*|SUSE.*) doesn't match os name Hadron Linux' stage name: <STDIN>.Cleanup.61[0m
+#9 8.792 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.792 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Blocklist uncommon filesystem modules.62'
+#9 8.792 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Blocklist uncommon filesystem modules.62'. ( commands: 0, files: 1, ... )[0m
+#9 8.792 [90m2026-12-28T10:32:34Z[0m DBG [1] Stage: schema.Stage{
+#9 8.792   Files: []schema.File{
+#9 8.792     schema.File{
+#9 8.792       Path: "/etc/modprobe.d/cis-blocklist.conf",
+#9 8.792       Permissions: 420,
+#9 8.792       Content: "# Managed by kairos-init. Filesystem modules required to be unavailable by\n# CIS Distribution Independent Linux v2.0.0 L1, sections 1.1.1.1-1.1.1.6.\n\ninstall cramfs /bin/false\ninstall freevxfs /bin/false\ninstall jffs2 /bin/false\ninstall hfs /bin/false\ninstall hfsplus /bin/false\ninstall udf /bin/false\n",
+#9 8.792     },
+#9 8.792   },
+#9 8.792   Name: "Blocklist uncommon filesystem modules",
+#9 8.792 }
+#9 8.792 [90m2026-12-28T10:32:34Z[0m DBG [1] Creating file /etc/modprobe.d/cis-blocklist.conf
+#9 8.793 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 8.793 [90m2026-12-28T10:32:34Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 8.793 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.793 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Install the remote login warning banner.63'
+#9 8.793 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Install the remote login warning banner.63'. ( commands: 0, files: 1, ... )[0m
+#9 8.793 [90m2026-12-28T10:32:34Z[0m DBG [1] Stage: schema.Stage{
+#9 8.793   Files: []schema.File{
+#9 8.793     schema.File{
+#9 8.793       Path: "/etc/issue.net",
+#9 8.793       Permissions: 420,
+#9 8.793       Content: "#############################################################################\n#                                                                           #\n#                               NOTICE                                      #\n#                                                                           #\n#  This system is for the use of authorized users only. Individuals using   #\n#  this system without authority, or in excess of their authority, are      #\n#  subject to having all of their activities on this system monitored and   #\n#  recorded by system personnel.                                            #\n#                                                                           #\n#  Anyone using this system expressly consents to such monitoring and is    #\n#  advised that if such monitoring reveals possible evidence of criminal    #\n#  activity, system personnel may provide the evidence to law enforcement   #\n#  officials.                                                               #\n#                                                                           #\n#############################################################################\n",
+#9 8.793     },
+#9 8.793   },
+#9 8.793   Name: "Install the remote login warning banner",
+#9 8.793 }
+#9 8.793 [90m2026-12-28T10:32:34Z[0m DBG [1] Creating file /etc/issue.net
+#9 8.794 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 8.794 [90m2026-12-28T10:32:34Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 8.794 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.794 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Install CIS kernel and network sysctl hardening.64'
+#9 8.794 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Install CIS kernel and network sysctl hardening.64'. ( commands: 0, files: 1, ... )[0m
+#9 8.794 [90m2026-12-28T10:32:34Z[0m DBG [1] Stage: schema.Stage{
+#9 8.794   Files: []schema.File{
+#9 8.794     schema.File{
+#9 8.794       Path: "/etc/sysctl.d/99-kairos-cis.conf",
+#9 8.794       Permissions: 420,
+#9 8.794       Content: "kernel.randomize_va_space = 2\n\nnet.ipv4.conf.all.rp_filter = 2\nnet.ipv4.conf.default.rp_filter = 2\nnet.ipv4.tcp_syncookies = 1\nnet.ipv4.conf.all.accept_source_route = 0\nnet.ipv4.conf.all.accept_redirects = 0\nnet.ipv4.conf.all.send_redirects = 0\n\nnet.ipv4.conf.all.secure_redirects = 0\nnet.ipv4.conf.default.secure_redirects = 0\n\nnet.ipv6.conf.all.accept_ra = 0\nnet.ipv6.conf.all.accept_redirects = 0\n\nfs.suid_dumpable = 0\n",
+#9 8.794     },
+#9 8.794   },
+#9 8.794   Name: "Install CIS kernel and network sysctl hardening",
+#9 8.794 }
+#9 8.794 [90m2026-12-28T10:32:34Z[0m DBG [1] Creating file /etc/sysctl.d/99-kairos-cis.conf
+#9 8.794 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 8.794 [90m2026-12-28T10:32:34Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 8.795 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.795 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Install CIS baseline audit rules.65'
+#9 8.795 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Install CIS baseline audit rules.65'. ( commands: 0, files: 1, ... )[0m
+#9 8.795 [90m2026-12-28T10:32:34Z[0m DBG [1] Stage: schema.Stage{
+#9 8.795   Files: []schema.File{
+#9 8.795     schema.File{
+#9 8.795       Path: "/etc/audit/rules.d/50-kairos.rules",
+#9 8.795       Permissions: 416,
+#9 8.795       Content: "-D\n-b 8192\n--backlog_wait_time 60000\n-f 1\n\n-a always,exit -F arch=b64 -S adjtimex,settimeofday,clock_settime -k time-change\n-a always,exit -F arch=b32 -S adjtimex,settimeofday,clock_settime -k time-change\n-w /etc/localtime -p wa -k time-change\n\n-w /etc/group -p wa -k identity\n-w /etc/passwd -p wa -k identity\n-w /etc/gshadow -p wa -k identity\n-w /etc/shadow -p wa -k identity\n-w /etc/security/opasswd -p wa -k identity\n\n-a always,exit -F arch=b64 -S sethostname,setdomainname -k system-locale\n-a always,exit -F arch=b32 -S sethostname,setdomainname -k system-locale\n-w /etc/issue -p wa -k system-locale\n-w /etc/issue.net -p wa -k system-locale\n-w /etc/hosts -p wa -k system-locale\n-w /etc/networks -p wa -k system-locale\n\n-w /etc/selinux/ -p wa -k MAC-policy\n-w /usr/share/selinux/ -p wa -k MAC-policy\n\n-w /var/log/faillog -p wa -k logins\n-w /var/log/lastlog -p wa -k logins\n-w /var/log/tallylog -p wa -k logins\n\n-w /var/run/utmp -p wa -k session\n-w /var/log/wtmp -p wa -k session\n-w /var/log/btmp -p wa -k session\n\n-a always,exit -F arch=b64 -S chmod,fchmod,fchmodat -F auid>=1000 -F auid!=unset -F key=perm_mod\n-a always,exit -F arch=b32 -S chmod,fchmod,fchmodat -F auid>=1000 -F auid!=unset -F key=perm_mod\n-a always,exit -F arch=b64 -S chown,fchown,lchown,fchownat -F auid>=1000 -F auid!=unset -F key=perm_mod\n-a always,exit -F arch=b32 -S chown,fchown,lchown,fchownat -F auid>=1000 -F auid!=unset -F key=perm_mod\n-a always,exit -F arch=b64 -S setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr -F auid>=1000 -F auid!=unset -F key=perm_mod\n-a always,exit -F arch=b32 -S setxattr,lsetxattr,fsetxattr,removexattr,lremovexattr,fremovexattr -F auid>=1000 -F auid!=unset -F key=perm_mod\n\n-a always,exit -F arch=b64 -S creat,open,openat,truncate,ftruncate -F exit=-EACCES -F auid>=1000 -F auid!=unset -F key=access\n-a always,exit -F arch=b32 -S creat,open,openat,truncate,ftruncate -F exit=-EACCES -F auid>=1000 -F auid!=unset -F key=access\n-a always,exit -F arch=b64 -S creat,open,openat,truncate,ftruncate -F exit=-EPERM -F auid>=1000 -F auid!=unset -F key=access\n-a always,exit -F arch=b32 -S creat,open,openat,truncate,ftruncate -F exit=-EPERM -F auid>=1000 -F auid!=unset -F key=access\n\n-a always,exit -F arch=b64 -S mount -F auid>=1000 -F auid!=unset -F key=mounts\n-a always,exit -F arch=b32 -S mount -F auid>=1000 -F auid!=unset -F key=mounts\n\n-a always,exit -F arch=b64 -S unlink,unlinkat,rename,renameat -F auid>=1000 -F auid!=unset -F key=delete\n-a always,exit -F arch=b32 -S unlink,unlinkat,rename,renameat -F auid>=1000 -F auid!=unset -F key=delete\n\n-w /etc/sudoers -p wa -k scope\n-w /etc/sudoers.d/ -p wa -k scope\n\n-a always,exit -F arch=b64 -S init_module,delete_module,finit_module -F auid>=1000 -F auid!=unset -F key=modules\n-a always,exit -F arch=b32 -S init_module,delete_module,finit_module -F auid>=1000 -F auid!=unset -F key=modules\n\n-e 2\n",
+#9 8.795     },
+#9 8.795   },
+#9 8.795   Name: "Install CIS baseline audit rules",
+#9 8.795 }
+#9 8.795 [90m2026-12-28T10:32:34Z[0m DBG [1] Creating file /etc/audit/rules.d/50-kairos.rules
+#9 8.795 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 8.795 [90m2026-12-28T10:32:34Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 8.795 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.795 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Enable auditd service.66'
+#9 8.796 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `test -f /usr/lib/systemd/system/auditd.service -o -f /lib/systemd/system/auditd.service`
+#9 8.798 [90m2026-12-28T10:32:34Z[0m DBG [1] If statement result 
+#9 8.798 [90m2026-12-28T10:32:34Z[0m DBG [1] Found systemd at /bin/systemctl
+#9 8.798 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Enable auditd service.66'. ( commands: 0, files: 0, ... )[0m
+#9 8.798 [90m2026-12-28T10:32:34Z[0m DBG [1] Stage: schema.Stage{
+#9 8.798   If: "test -f /usr/lib/systemd/system/auditd.service -o -f /lib/systemd/system/auditd.service",
+#9 8.798   Name: "Enable auditd service",
+#9 8.798   Systemctl: schema.Systemctl{
+#9 8.798     Enable: []string{
+#9 8.798       "auditd",
+#9 8.798     },
+#9 8.798   },
+#9 8.798   OnlyIfServiceManager: "systemd",
+#9 8.798 }
+#9 8.798 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `systemctl enable auditd`
+#9 8.802 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 8.802 [90m2026-12-28T10:32:34Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 8.802 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.802 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Point Alpine openrc auditd at the CIS rules drop-in.67'
+#9 8.804 [90m2026-12-28T10:32:34Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'OnlyIfOs regex (Alpine.*) doesn't match os name Hadron Linux' stage name: <STDIN>.Point Alpine openrc auditd at the CIS rules drop-in.67[0m
+#9 8.804 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.804 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Create /etc/gshadow.68'
+#9 8.804 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `test ! -e /etc/gshadow && command -v grpconv >/dev/null`
+#9 8.805 [90m2026-12-28T10:32:34Z[0m DBG [1] If statement result 
+#9 8.805 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Create /etc/gshadow.68'. ( commands: 1, files: 0, ... )[0m
+#9 8.805 [90m2026-12-28T10:32:34Z[0m DBG [1] Stage: schema.Stage{
+#9 8.805   Commands: []string{
+#9 8.805     "grpconv",
+#9 8.805   },
+#9 8.805   If: "test ! -e /etc/gshadow && command -v grpconv >/dev/null",
+#9 8.805   Name: "Create /etc/gshadow",
+#9 8.805 }
+#9 8.805 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `grpconv`
+#9 8.812 [90m2026-12-28T10:32:34Z[0m DBG [1] Empty command output
+#9 8.812 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 8.812 [90m2026-12-28T10:32:34Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 8.812 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.812 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Create missing account database backups.69'
+#9 8.812 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Create missing account database backups.69'. ( commands: 1, files: 0, ... )[0m
+#9 8.812 [90m2026-12-28T10:32:34Z[0m DBG [1] Stage: schema.Stage{
+#9 8.812   Commands: []string{
+#9 8.812     "for f in passwd group shadow gshadow; do [ -e /etc/$f- ] || [ ! -e /etc/$f ] || cp -p /etc/$f /etc/$f-; done",
+#9 8.812   },
+#9 8.812   Name: "Create missing account database backups",
+#9 8.812 }
+#9 8.812 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `for f in passwd group shadow gshadow; do [ -e /etc/$f- ] || [ ! -e /etc/$f ] || cp -p /etc/$f /etc/$f-; done`
+#9 8.816 [90m2026-12-28T10:32:34Z[0m DBG [1] Empty command output
+#9 8.816 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 8.816 [90m2026-12-28T10:32:34Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 8.816 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.816 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Tighten permissions on /etc/passwd.70'
+#9 8.816 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `test -f /etc/passwd`
+#9 8.816 [90m2026-12-28T10:32:34Z[0m DBG [1] If statement result 
+#9 8.816 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Tighten permissions on /etc/passwd.70'. ( commands: 1, files: 0, ... )[0m
+#9 8.816 [90m2026-12-28T10:32:34Z[0m DBG [1] Stage: schema.Stage{
+#9 8.816   Commands: []string{
+#9 8.816     "chmod u-x,go-wx /etc/passwd",
+#9 8.816   },
+#9 8.816   If: "test -f /etc/passwd",
+#9 8.816   Name: "Tighten permissions on /etc/passwd",
+#9 8.816 }
+#9 8.816 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `chmod u-x,go-wx /etc/passwd`
+#9 8.818 [90m2026-12-28T10:32:34Z[0m DBG [1] Empty command output
+#9 8.818 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 8.818 [90m2026-12-28T10:32:34Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 8.818 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.818 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Tighten permissions on /etc/group.71'
+#9 8.818 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `test -f /etc/group`
+#9 8.819 [90m2026-12-28T10:32:34Z[0m DBG [1] If statement result 
+#9 8.819 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Tighten permissions on /etc/group.71'. ( commands: 1, files: 0, ... )[0m
+#9 8.819 [90m2026-12-28T10:32:34Z[0m DBG [1] Stage: schema.Stage{
+#9 8.819   Commands: []string{
+#9 8.819     "chmod u-x,go-wx /etc/group",
+#9 8.819   },
+#9 8.819   If: "test -f /etc/group",
+#9 8.819   Name: "Tighten permissions on /etc/group",
+#9 8.819 }
+#9 8.819 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `chmod u-x,go-wx /etc/group`
+#9 8.820 [90m2026-12-28T10:32:34Z[0m DBG [1] Empty command output
+#9 8.820 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 8.820 [90m2026-12-28T10:32:34Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 8.820 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.820 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Tighten permissions on /etc/shadow.72'
+#9 8.821 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `test -f /etc/shadow`
+#9 8.821 [90m2026-12-28T10:32:34Z[0m DBG [1] If statement result 
+#9 8.821 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Tighten permissions on /etc/shadow.72'. ( commands: 1, files: 0, ... )[0m
+#9 8.821 [90m2026-12-28T10:32:34Z[0m DBG [1] Stage: schema.Stage{
+#9 8.821   Commands: []string{
+#9 8.821     "chmod u-x,g-wx,o-rwx /etc/shadow",
+#9 8.821   },
+#9 8.821   If: "test -f /etc/shadow",
+#9 8.821   Name: "Tighten permissions on /etc/shadow",
+#9 8.821 }
+#9 8.821 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `chmod u-x,g-wx,o-rwx /etc/shadow`
+#9 8.823 [90m2026-12-28T10:32:34Z[0m DBG [1] Empty command output
+#9 8.823 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 8.823 [90m2026-12-28T10:32:34Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 8.823 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.823 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Tighten permissions on /etc/gshadow.73'
+#9 8.824 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `test -f /etc/gshadow`
+#9 8.824 [90m2026-12-28T10:32:34Z[0m DBG [1] If statement result 
+#9 8.824 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Tighten permissions on /etc/gshadow.73'. ( commands: 1, files: 0, ... )[0m
+#9 8.824 [90m2026-12-28T10:32:34Z[0m DBG [1] Stage: schema.Stage{
+#9 8.824   Commands: []string{
+#9 8.824     "chmod u-x,g-wx,o-rwx /etc/gshadow",
+#9 8.824   },
+#9 8.824   If: "test -f /etc/gshadow",
+#9 8.824   Name: "Tighten permissions on /etc/gshadow",
+#9 8.824 }
+#9 8.824 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `chmod u-x,g-wx,o-rwx /etc/gshadow`
+#9 8.826 [90m2026-12-28T10:32:34Z[0m DBG [1] Empty command output
+#9 8.826 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 8.826 [90m2026-12-28T10:32:34Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 8.826 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.826 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Tighten permissions on /etc/passwd-.74'
+#9 8.826 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `test -f /etc/passwd-`
+#9 8.827 [90m2026-12-28T10:32:34Z[0m DBG [1] If statement result 
+#9 8.827 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Tighten permissions on /etc/passwd-.74'. ( commands: 1, files: 0, ... )[0m
+#9 8.827 [90m2026-12-28T10:32:34Z[0m DBG [1] Stage: schema.Stage{
+#9 8.827   Commands: []string{
+#9 8.827     "chmod u-x,go-rwx /etc/passwd-",
+#9 8.827   },
+#9 8.827   If: "test -f /etc/passwd-",
+#9 8.827   Name: "Tighten permissions on /etc/passwd-",
+#9 8.827 }
+#9 8.827 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `chmod u-x,go-rwx /etc/passwd-`
+#9 8.829 [90m2026-12-28T10:32:34Z[0m DBG [1] Empty command output
+#9 8.829 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 8.829 [90m2026-12-28T10:32:34Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 8.829 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.829 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Tighten permissions on /etc/group-.75'
+#9 8.829 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `test -f /etc/group-`
+#9 8.830 [90m2026-12-28T10:32:34Z[0m DBG [1] If statement result 
+#9 8.830 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Tighten permissions on /etc/group-.75'. ( commands: 1, files: 0, ... )[0m
+#9 8.830 [90m2026-12-28T10:32:34Z[0m DBG [1] Stage: schema.Stage{
+#9 8.830   Commands: []string{
+#9 8.830     "chmod u-x,go-rwx /etc/group-",
+#9 8.830   },
+#9 8.830   If: "test -f /etc/group-",
+#9 8.830   Name: "Tighten permissions on /etc/group-",
+#9 8.830 }
+#9 8.831 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `chmod u-x,go-rwx /etc/group-`
+#9 8.832 [90m2026-12-28T10:32:34Z[0m DBG [1] Empty command output
+#9 8.832 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 8.832 [90m2026-12-28T10:32:34Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 8.832 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.832 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Tighten permissions on /etc/shadow-.76'
+#9 8.832 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `test -f /etc/shadow-`
+#9 8.833 [90m2026-12-28T10:32:34Z[0m DBG [1] If statement result 
+#9 8.833 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Tighten permissions on /etc/shadow-.76'. ( commands: 1, files: 0, ... )[0m
+#9 8.834 [90m2026-12-28T10:32:34Z[0m DBG [1] Stage: schema.Stage{
+#9 8.834   Commands: []string{
+#9 8.834     "chmod u-x,go-rwx /etc/shadow-",
+#9 8.834   },
+#9 8.834   If: "test -f /etc/shadow-",
+#9 8.834   Name: "Tighten permissions on /etc/shadow-",
+#9 8.834 }
+#9 8.834 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `chmod u-x,go-rwx /etc/shadow-`
+#9 8.836 [90m2026-12-28T10:32:34Z[0m DBG [1] Empty command output
+#9 8.836 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 8.836 [90m2026-12-28T10:32:34Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 8.836 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.836 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Tighten permissions on /etc/gshadow-.77'
+#9 8.836 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `test -f /etc/gshadow-`
+#9 8.837 [90m2026-12-28T10:32:34Z[0m DBG [1] If statement result 
+#9 8.838 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Tighten permissions on /etc/gshadow-.77'. ( commands: 1, files: 0, ... )[0m
+#9 8.838 [90m2026-12-28T10:32:34Z[0m DBG [1] Stage: schema.Stage{
+#9 8.838   Commands: []string{
+#9 8.838     "chmod u-x,go-rwx /etc/gshadow-",
+#9 8.838   },
+#9 8.838   If: "test -f /etc/gshadow-",
+#9 8.838   Name: "Tighten permissions on /etc/gshadow-",
+#9 8.838 }
+#9 8.838 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `chmod u-x,go-rwx /etc/gshadow-`
+#9 8.841 [90m2026-12-28T10:32:34Z[0m DBG [1] Empty command output
+#9 8.841 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 8.841 [90m2026-12-28T10:32:34Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 8.841 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.841 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Install CIS pwquality password policy.78'
+#9 8.841 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Install CIS pwquality password policy.78'. ( commands: 0, files: 1, ... )[0m
+#9 8.841 [90m2026-12-28T10:32:34Z[0m DBG [1] Stage: schema.Stage{
+#9 8.841   Files: []schema.File{
+#9 8.841     schema.File{
+#9 8.841       Path: "/etc/security/pwquality.conf",
+#9 8.841       Permissions: 420,
+#9 8.841       Content: "# Managed by kairos-init.\n#\n# CIS Distribution Independent Linux v2.0.0 L1, section 5.4.1\n# (password creation requirements). Read by pam_pwquality.so on any PAM\n# stack that includes the module (password type) and by passwd on distros\n# that link libpwquality directly. Only affects password *changes*; a\n# stricter policy here cannot lock out an existing operator, it just\n# refuses a weak new password.\n#\n# minlen  = minimum accepted length in characters\n# dcredit = digit credit (negative = at least |N| digits required)\n# ucredit = uppercase letter credit (negative = at least |N| required)\n# ocredit = other/symbol credit (negative = at least |N| required)\n# lcredit = lowercase letter credit (negative = at least |N| required)\n# difok   = minimum number of characters that must differ from the old\n#           password\n#\n# kairos-init wires pam_pwquality into the password stack with the\n# distro's own tool: pam-auth-update on Debian/Ubuntu (libpam-pwquality\n# profile), authselect on the RHEL family (the local/minimal profiles\n# load it), pam-config on SUSE releases whose pam-config knows the\n# module. Hadron's system-auth loads it directly. Alpine images do not\n# authenticate through PAM, so this file is inert there.\nminlen = 14\ndcredit = -1\nucredit = -1\nocredit = -1\nlcredit = -1\ndifok = 4\n",
+#9 8.841     },
+#9 8.841   },
+#9 8.841   Name: "Install CIS pwquality password policy",
+#9 8.841 }
+#9 8.841 [90m2026-12-28T10:32:34Z[0m DBG [1] Creating file /etc/security/pwquality.conf
+#9 8.842 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 8.842 [90m2026-12-28T10:32:34Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 8.842 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.842 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Install CIS faillock lockout policy.79'
+#9 8.842 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Install CIS faillock lockout policy.79'. ( commands: 0, files: 1, ... )[0m
+#9 8.842 [90m2026-12-28T10:32:34Z[0m DBG [1] Stage: schema.Stage{
+#9 8.842   Files: []schema.File{
+#9 8.842     schema.File{
+#9 8.842       Path: "/etc/security/faillock.conf",
+#9 8.842       Permissions: 420,
+#9 8.842       Content: "# Managed by kairos-init.\n#\n# CIS Distribution Independent Linux v2.0.0 L1, section 5.4.2 (lockout on\n# failed authentication). Read by pam_faillock.so.\n#\n# kairos-init wires pam_faillock into the auth stack on Hadron,\n# Debian/Ubuntu (pam-auth-update) and the RHEL family (authselect\n# with-faillock). On SUSE (pam-config has no faillock module) and Alpine\n# (no PAM in the login path) this file is inert.\n#\n# deny           = failed attempts before the account is locked\n# unlock_time    = seconds the lock lasts (0 would mean forever)\n# fail_interval  = seconds during which failed attempts are counted\n# even_deny_root = apply the lockout to the root account too; the\n#                  control exists for network-facing brute force and\n#                  console recovery is still possible via single-user\n#                  mode\ndeny = 5\nunlock_time = 900\nfail_interval = 900\neven_deny_root\n",
+#9 8.842     },
+#9 8.842   },
+#9 8.842   Name: "Install CIS faillock lockout policy",
+#9 8.842 }
+#9 8.842 [90m2026-12-28T10:32:34Z[0m DBG [1] Creating file /etc/security/faillock.conf
+#9 8.842 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 8.842 [90m2026-12-28T10:32:34Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 8.842 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.842 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Install the faillock tally reset for first-boot provisioning.80'
+#9 8.842 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Install the faillock tally reset for first-boot provisioning.80'. ( commands: 0, files: 1, ... )[0m
+#9 8.843 [90m2026-12-28T10:32:34Z[0m DBG [1] Stage: schema.Stage{
+#9 8.843   Files: []schema.File{
+#9 8.843     schema.File{
+#9 8.843       Path: "/system/oem/34_cis_faillock_reset.yaml",
+#9 8.843       Permissions: 420,
+#9 8.843       Content: "#cloud-config\n# Managed by kairos-init. See CISFaillockResetCloudConfigPath in\n# kairos-init/pkg/bundled/cis.go for why this runs at boot.after.\nname: \"CIS faillock tally reset\"\nstages:\n  boot.after:\n    - name: \"Drop faillock tally collected before users were provisioned\"\n      if: '[ -d /run/faillock ]'\n      commands:\n        - find /run/faillock -mindepth 1 -maxdepth 1 -type f -delete\n",
+#9 8.843     },
+#9 8.843   },
+#9 8.843   Name: "Install the faillock tally reset for first-boot provisioning",
+#9 8.843 }
+#9 8.843 [90m2026-12-28T10:32:34Z[0m DBG [1] Creating file /system/oem/34_cis_faillock_reset.yaml
+#9 8.843 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 8.843 [90m2026-12-28T10:32:34Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 8.843 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.843 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Wire pam_faillock into the Debian/Ubuntu PAM stack.81'
+#9 8.843 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `command -v pam-auth-update >/dev/null && ls /usr/lib/*/security/pam_faillock.so /lib/*/security/pam_faillock.so /usr/lib64/security/pam_faillock.so /lib64/security/pam_faillock.so /usr/lib/security/pam_faillock.so /lib/security/pam_faillock.so 2>/dev/null | grep -q .`
+#9 8.845 [90m2026-12-28T10:32:34Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'Skipping stage (if statement error: failed to run command -v pam-auth-update >/dev/null && ls /usr/lib/*/security/pam_faillock.so /lib/*/security/pam_faillock.so /usr/lib64/security/pam_faillock.so /lib64/security/pam_faillock.so /usr/lib/security/pam_faillock.so /lib/security/pam_faillock.so 2>/dev/null | grep -q .: exit status 1)' stage name: <STDIN>.Wire pam_faillock into the Debian/Ubuntu PAM stack.81[0m
+#9 8.845 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.845 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Wire pam_pwquality into the Debian/Ubuntu PAM stack.82'
+#9 8.845 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `command -v pam-auth-update >/dev/null && test -f /usr/share/pam-configs/pwquality && ls /usr/lib/*/security/pam_pwquality.so /lib/*/security/pam_pwquality.so /usr/lib64/security/pam_pwquality.so /lib64/security/pam_pwquality.so /usr/lib/security/pam_pwquality.so /lib/security/pam_pwquality.so 2>/dev/null | grep -q .`
+#9 8.847 [90m2026-12-28T10:32:34Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'Skipping stage (if statement error: failed to run command -v pam-auth-update >/dev/null && test -f /usr/share/pam-configs/pwquality && ls /usr/lib/*/security/pam_pwquality.so /lib/*/security/pam_pwquality.so /usr/lib64/security/pam_pwquality.so /lib64/security/pam_pwquality.so /usr/lib/security/pam_pwquality.so /lib/security/pam_pwquality.so 2>/dev/null | grep -q .: exit status 1)' stage name: <STDIN>.Wire pam_pwquality into the Debian/Ubuntu PAM stack.82[0m
+#9 8.847 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.847 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Wire pam_faillock into the RHEL-family PAM stack with authselect.83'
+#9 8.848 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `command -v authselect >/dev/null && ls /usr/lib/*/security/pam_faillock.so /lib/*/security/pam_faillock.so /usr/lib64/security/pam_faillock.so /lib64/security/pam_faillock.so /usr/lib/security/pam_faillock.so /lib/security/pam_faillock.so 2>/dev/null | grep -q .`
+#9 8.850 [90m2026-12-28T10:32:34Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'Skipping stage (if statement error: failed to run command -v authselect >/dev/null && ls /usr/lib/*/security/pam_faillock.so /lib/*/security/pam_faillock.so /usr/lib64/security/pam_faillock.so /lib64/security/pam_faillock.so /usr/lib/security/pam_faillock.so /lib/security/pam_faillock.so 2>/dev/null | grep -q .: exit status 1)' stage name: <STDIN>.Wire pam_faillock into the RHEL-family PAM stack with authselect.83[0m
+#9 8.850 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.850 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Wire pam_faillock into the RHEL-family PAM stack without authselect.84'
+#9 8.850 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `! command -v authselect >/dev/null && ls /usr/lib/*/security/pam_faillock.so /lib/*/security/pam_faillock.so /usr/lib64/security/pam_faillock.so /lib64/security/pam_faillock.so /usr/lib/security/pam_faillock.so /lib/security/pam_faillock.so 2>/dev/null | grep -q .`
+#9 8.856 [90m2026-12-28T10:32:34Z[0m DBG [1] If statement result 
+#9 8.857 [90m2026-12-28T10:32:34Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'OnlyIfOs regex (Fedora.*|CentOS.*|Rocky.*|AlmaLinux.*|Oracle\sLinux.*|Red\sHat.*) doesn't match os name Hadron Linux' stage name: <STDIN>.Wire pam_faillock into the RHEL-family PAM stack without authselect.84[0m
+#9 8.857 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.857 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Wire pam_pwquality into the SUSE PAM stack with pam-config.85'
+#9 8.858 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `command -v pam-config >/dev/null && pam-config --help 2>&1 | grep -Eq -- '--pwquality( |$)' && ls /usr/lib/*/security/pam_pwquality.so /lib/*/security/pam_pwquality.so /usr/lib64/security/pam_pwquality.so /lib64/security/pam_pwquality.so /usr/lib/security/pam_pwquality.so /lib/security/pam_pwquality.so 2>/dev/null | grep -q .`
+#9 8.859 [90m2026-12-28T10:32:34Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'Skipping stage (if statement error: failed to run command -v pam-config >/dev/null && pam-config --help 2>&1 | grep -Eq -- '--pwquality( |$)' && ls /usr/lib/*/security/pam_pwquality.so /lib/*/security/pam_pwquality.so /usr/lib64/security/pam_pwquality.so /lib64/security/pam_pwquality.so /usr/lib/security/pam_pwquality.so /lib/security/pam_pwquality.so 2>/dev/null | grep -q .: exit status 1)' stage name: <STDIN>.Wire pam_pwquality into the SUSE PAM stack with pam-config.85[0m
+#9 8.859 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.859 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Set CIS password aging and umask defaults in /etc/login.defs.86'
+#9 8.859 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `test -f /etc/login.defs`
+#9 8.860 [90m2026-12-28T10:32:34Z[0m DBG [1] If statement result 
+#9 8.860 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Set CIS password aging and umask defaults in /etc/login.defs.86'. ( commands: 5, files: 0, ... )[0m
+#9 8.860 [90m2026-12-28T10:32:34Z[0m DBG [1] Stage: schema.Stage{
+#9 8.860   Commands: []string{
+#9 8.860     "cur=$(awk '/^[[:space:]]*PASS_MAX_DAYS[[:space:]]/{print $2; exit}' /etc/login.defs); if [ \"$cur\" -le 365 ]; then :; elif [ -n \"$cur\" ]; then sed -i -E 's|^([[:space:]]*)PASS_MAX_DAYS[[:space:]]+.*$|\\1PASS_MAX_DAYS\\t365|' /etc/login.defs; else [ -n \"$(tail -c1 /etc/login.defs)\" ] && printf '\\n' >> /etc/login.defs; printf 'PASS_MAX_DAYS\\t365\\n' >> /etc/login.defs; fi",
+#9 8.860     "cur=$(awk '/^[[:space:]]*PASS_MIN_DAYS[[:space:]]/{print $2; exit}' /etc/login.defs); if [ \"$cur\" -ge 1 ]; then :; elif [ -n \"$cur\" ]; then sed -i -E 's|^([[:space:]]*)PASS_MIN_DAYS[[:space:]]+.*$|\\1PASS_MIN_DAYS\\t1|' /etc/login.defs; else [ -n \"$(tail -c1 /etc/login.defs)\" ] && printf '\\n' >> /etc/login.defs; printf 'PASS_MIN_DAYS\\t1\\n' >> /etc/login.defs; fi",
+#9 8.860     "cur=$(awk '/^[[:space:]]*PASS_WARN_AGE[[:space:]]/{print $2; exit}' /etc/login.defs); if [ \"$cur\" -ge 7 ]; then :; elif [ -n \"$cur\" ]; then sed -i -E 's|^([[:space:]]*)PASS_WARN_AGE[[:space:]]+.*$|\\1PASS_WARN_AGE\\t7|' /etc/login.defs; else [ -n \"$(tail -c1 /etc/login.defs)\" ] && printf '\\n' >> /etc/login.defs; printf 'PASS_WARN_AGE\\t7\\n' >> /etc/login.defs; fi",
+#9 8.860     "cur=$(awk '/^[[:space:]]*UMASK[[:space:]]/{print $2; exit}' /etc/login.defs); if [ \"$cur\" -ge 027 ]; then :; elif [ -n \"$cur\" ]; then sed -i -E 's|^([[:space:]]*)UMASK[[:space:]]+.*$|\\1UMASK\\t027|' /etc/login.defs; else [ -n \"$(tail -c1 /etc/login.defs)\" ] && printf '\\n' >> /etc/login.defs; printf 'UMASK\\t027\\n' >> /etc/login.defs; fi",
+#9 8.860     "cur=$(awk '/^[[:space:]]*ENCRYPT_METHOD[[:space:]]/{print $2; exit}' /etc/login.defs); if [ -n \"$cur\" ]; then :; elif [ -n \"$cur\" ]; then sed -i -E 's|^([[:space:]]*)ENCRYPT_METHOD[[:space:]]+.*$|\\1ENCRYPT_METHOD\\tSHA512|' /etc/login.defs; else [ -n \"$(tail -c1 /etc/login.defs)\" ] && printf '\\n' >> /etc/login.defs; printf 'ENCRYPT_METHOD\\tSHA512\\n' >> /etc/login.defs; fi",
+#9 8.860   },
+#9 8.860   If: "test -f /etc/login.defs",
+#9 8.860   Name: "Set CIS password aging and umask defaults in /etc/login.defs",
+#9 8.860 }
+#9 8.860 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `cur=$(awk '/^[[:space:]]*PASS_MAX_DAYS[[:space:]]/{print $2; exit}' /etc/login.defs); if [ "$cur" -le 365 ]; then :; elif [ -n "$cur" ]; then sed -i -E 's|^([[:space:]]*)PASS_MAX_DAYS[[:space:]]+.*$|\1PASS_MAX_DAYS\t365|' /etc/login.defs; else [ -n "$(tail -c1 /etc/login.defs)" ] && printf '\n' >> /etc/login.defs; printf 'PASS_MAX_DAYS\t365\n' >> /etc/login.defs; fi`
+#9 8.861 [90m2026-12-28T10:32:34Z[0m DBG [1] Empty command output
+#9 8.862 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `cur=$(awk '/^[[:space:]]*PASS_MIN_DAYS[[:space:]]/{print $2; exit}' /etc/login.defs); if [ "$cur" -ge 1 ]; then :; elif [ -n "$cur" ]; then sed -i -E 's|^([[:space:]]*)PASS_MIN_DAYS[[:space:]]+.*$|\1PASS_MIN_DAYS\t1|' /etc/login.defs; else [ -n "$(tail -c1 /etc/login.defs)" ] && printf '\n' >> /etc/login.defs; printf 'PASS_MIN_DAYS\t1\n' >> /etc/login.defs; fi`
+#9 8.863 [90m2026-12-28T10:32:34Z[0m DBG [1] Empty command output
+#9 8.863 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `cur=$(awk '/^[[:space:]]*PASS_WARN_AGE[[:space:]]/{print $2; exit}' /etc/login.defs); if [ "$cur" -ge 7 ]; then :; elif [ -n "$cur" ]; then sed -i -E 's|^([[:space:]]*)PASS_WARN_AGE[[:space:]]+.*$|\1PASS_WARN_AGE\t7|' /etc/login.defs; else [ -n "$(tail -c1 /etc/login.defs)" ] && printf '\n' >> /etc/login.defs; printf 'PASS_WARN_AGE\t7\n' >> /etc/login.defs; fi`
+#9 8.865 [90m2026-12-28T10:32:34Z[0m DBG [1] Empty command output
+#9 8.865 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `cur=$(awk '/^[[:space:]]*UMASK[[:space:]]/{print $2; exit}' /etc/login.defs); if [ "$cur" -ge 027 ]; then :; elif [ -n "$cur" ]; then sed -i -E 's|^([[:space:]]*)UMASK[[:space:]]+.*$|\1UMASK\t027|' /etc/login.defs; else [ -n "$(tail -c1 /etc/login.defs)" ] && printf '\n' >> /etc/login.defs; printf 'UMASK\t027\n' >> /etc/login.defs; fi`
+#9 8.866 [90m2026-12-28T10:32:34Z[0m DBG [1] Empty command output
+#9 8.866 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `cur=$(awk '/^[[:space:]]*ENCRYPT_METHOD[[:space:]]/{print $2; exit}' /etc/login.defs); if [ -n "$cur" ]; then :; elif [ -n "$cur" ]; then sed -i -E 's|^([[:space:]]*)ENCRYPT_METHOD[[:space:]]+.*$|\1ENCRYPT_METHOD\tSHA512|' /etc/login.defs; else [ -n "$(tail -c1 /etc/login.defs)" ] && printf '\n' >> /etc/login.defs; printf 'ENCRYPT_METHOD\tSHA512\n' >> /etc/login.defs; fi`
+#9 8.869 [90m2026-12-28T10:32:34Z[0m DBG [1] Empty command output
+#9 8.869 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 8.869 [90m2026-12-28T10:32:34Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 8.869 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.869 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Tighten permissions on /etc/crontab.87'
+#9 8.869 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `test -e /etc/crontab`
+#9 8.870 [90m2026-12-28T10:32:34Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'Skipping stage (if statement error: failed to run test -e /etc/crontab: exit status 1)' stage name: <STDIN>.Tighten permissions on /etc/crontab.87[0m
+#9 8.870 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.870 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Tighten permissions on /etc/cron.hourly.88'
+#9 8.870 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `test -e /etc/cron.hourly`
+#9 8.871 [90m2026-12-28T10:32:34Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'Skipping stage (if statement error: failed to run test -e /etc/cron.hourly: exit status 1)' stage name: <STDIN>.Tighten permissions on /etc/cron.hourly.88[0m
+#9 8.871 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.871 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Tighten permissions on /etc/cron.daily.89'
+#9 8.871 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `test -e /etc/cron.daily`
+#9 8.872 [90m2026-12-28T10:32:34Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'Skipping stage (if statement error: failed to run test -e /etc/cron.daily: exit status 1)' stage name: <STDIN>.Tighten permissions on /etc/cron.daily.89[0m
+#9 8.872 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.872 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Tighten permissions on /etc/cron.weekly.90'
+#9 8.872 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `test -e /etc/cron.weekly`
+#9 8.873 [90m2026-12-28T10:32:34Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'Skipping stage (if statement error: failed to run test -e /etc/cron.weekly: exit status 1)' stage name: <STDIN>.Tighten permissions on /etc/cron.weekly.90[0m
+#9 8.873 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.873 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Tighten permissions on /etc/cron.monthly.91'
+#9 8.873 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `test -e /etc/cron.monthly`
+#9 8.874 [90m2026-12-28T10:32:34Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'Skipping stage (if statement error: failed to run test -e /etc/cron.monthly: exit status 1)' stage name: <STDIN>.Tighten permissions on /etc/cron.monthly.91[0m
+#9 8.874 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.874 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Tighten permissions on /etc/cron.d.92'
+#9 8.874 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `test -e /etc/cron.d`
+#9 8.875 [90m2026-12-28T10:32:34Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'Skipping stage (if statement error: failed to run test -e /etc/cron.d: exit status 1)' stage name: <STDIN>.Tighten permissions on /etc/cron.d.92[0m
+#9 8.875 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.875 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Tighten permissions on /etc/cron.allow.93'
+#9 8.875 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `test -e /etc/cron.allow`
+#9 8.876 [90m2026-12-28T10:32:34Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'Skipping stage (if statement error: failed to run test -e /etc/cron.allow: exit status 1)' stage name: <STDIN>.Tighten permissions on /etc/cron.allow.93[0m
+#9 8.876 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.876 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Tighten permissions on /etc/cron.deny.94'
+#9 8.876 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `test -e /etc/cron.deny`
+#9 8.878 [90m2026-12-28T10:32:34Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'Skipping stage (if statement error: failed to run test -e /etc/cron.deny: exit status 1)' stage name: <STDIN>.Tighten permissions on /etc/cron.deny.94[0m
+#9 8.878 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.878 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Tighten permissions on /etc/at.allow.95'
+#9 8.878 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `test -e /etc/at.allow`
+#9 8.879 [90m2026-12-28T10:32:34Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'Skipping stage (if statement error: failed to run test -e /etc/at.allow: exit status 1)' stage name: <STDIN>.Tighten permissions on /etc/at.allow.95[0m
+#9 8.879 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.879 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Tighten permissions on /etc/at.deny.96'
+#9 8.879 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `test -e /etc/at.deny`
+#9 8.881 [90m2026-12-28T10:32:34Z[0m [33mWRN[0m [1m[1] (conditional) Skip 'Skipping stage (if statement error: failed to run test -e /etc/at.deny: exit status 1)' stage name: <STDIN>.Tighten permissions on /etc/at.deny.96[0m
+#9 8.881 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.881 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Install the CIS core dump limit.97'
+#9 8.881 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Install the CIS core dump limit.97'. ( commands: 0, files: 1, ... )[0m
+#9 8.881 [90m2026-12-28T10:32:34Z[0m DBG [1] Stage: schema.Stage{
+#9 8.881   Files: []schema.File{
+#9 8.881     schema.File{
+#9 8.881       Path: "/etc/security/limits.d/50-kairos-cis.conf",
+#9 8.881       Permissions: 420,
+#9 8.881       Content: "# Managed by kairos-init. CIS 1.5.1: no core dumps.\n* hard core 0\n",
+#9 8.881     },
+#9 8.881   },
+#9 8.881   Name: "Install the CIS core dump limit",
+#9 8.881 }
+#9 8.881 [90m2026-12-28T10:32:34Z[0m DBG [1] Creating file /etc/security/limits.d/50-kairos-cis.conf
+#9 8.882 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 8.882 [90m2026-12-28T10:32:34Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 8.883 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.883 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Set CIS journald compression and persistent storage.98'
+#9 8.883 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `test -f /etc/systemd/journald.conf`
+#9 8.885 [90m2026-12-28T10:32:34Z[0m DBG [1] If statement result 
+#9 8.885 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Set CIS journald compression and persistent storage.98'. ( commands: 2, files: 0, ... )[0m
+#9 8.885 [90m2026-12-28T10:32:34Z[0m DBG [1] Stage: schema.Stage{
+#9 8.885   Commands: []string{
+#9 8.885     "f=/etc/systemd/journald.conf; sed -i -E '/^[[:space:]]*Compress=/d' \"$f\"; if ! grep -q '^\\[Journal\\]' \"$f\"; then [ -n \"$(tail -c1 \"$f\")\" ] && printf '\\n' >> \"$f\"; printf '[Journal]\\n' >> \"$f\"; fi; sed -i '/^\\[Journal\\]/a Compress=yes' \"$f\"",
+#9 8.885     "f=/etc/systemd/journald.conf; sed -i -E '/^[[:space:]]*Storage=/d' \"$f\"; if ! grep -q '^\\[Journal\\]' \"$f\"; then [ -n \"$(tail -c1 \"$f\")\" ] && printf '\\n' >> \"$f\"; printf '[Journal]\\n' >> \"$f\"; fi; sed -i '/^\\[Journal\\]/a Storage=persistent' \"$f\"",
+#9 8.885   },
+#9 8.885   If: "test -f /etc/systemd/journald.conf",
+#9 8.885   Name: "Set CIS journald compression and persistent storage",
+#9 8.885 }
+#9 8.886 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `f=/etc/systemd/journald.conf; sed -i -E '/^[[:space:]]*Compress=/d' "$f"; if ! grep -q '^\[Journal\]' "$f"; then [ -n "$(tail -c1 "$f")" ] && printf '\n' >> "$f"; printf '[Journal]\n' >> "$f"; fi; sed -i '/^\[Journal\]/a Compress=yes' "$f"`
+#9 8.893 [90m2026-12-28T10:32:34Z[0m DBG [1] Empty command output
+#9 8.893 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `f=/etc/systemd/journald.conf; sed -i -E '/^[[:space:]]*Storage=/d' "$f"; if ! grep -q '^\[Journal\]' "$f"; then [ -n "$(tail -c1 "$f")" ] && printf '\n' >> "$f"; printf '[Journal]\n' >> "$f"; fi; sed -i '/^\[Journal\]/a Storage=persistent' "$f"`
+#9 8.901 [90m2026-12-28T10:32:34Z[0m DBG [1] Empty command output
+#9 8.901 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 8.901 [90m2026-12-28T10:32:34Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 8.901 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.901 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Restrict log file permissions.99'
+#9 8.901 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `test -d /var/log`
+#9 8.905 [90m2026-12-28T10:32:34Z[0m DBG [1] If statement result 
+#9 8.905 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Restrict log file permissions.99'. ( commands: 1, files: 0, ... )[0m
+#9 8.905 [90m2026-12-28T10:32:34Z[0m DBG [1] Stage: schema.Stage{
+#9 8.905   Commands: []string{
+#9 8.905     "find /var/log -type f -exec chmod g-wx,o-rwx {} +",
+#9 8.905   },
+#9 8.905   If: "test -d /var/log",
+#9 8.905   Name: "Restrict log file permissions",
+#9 8.905 }
+#9 8.905 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `find /var/log -type f -exec chmod g-wx,o-rwx {} +`
+#9 8.914 [90m2026-12-28T10:32:34Z[0m DBG [1] Empty command output
+#9 8.914 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 8.914 [90m2026-12-28T10:32:34Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 8.914 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.914 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Remember previous passwords in the Hadron PAM stack.100'
+#9 8.915 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `test -f /etc/pam.d/system-auth`
+#9 8.918 [90m2026-12-28T10:32:34Z[0m DBG [1] If statement result 
+#9 8.921 [90m2026-12-28T10:32:34Z[0m DBG [1] running stage (OnlyIfOs regex (Hadron.*) matches os name 'Hadron Linux
+#9 8.921 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Remember previous passwords in the Hadron PAM stack.100'. ( commands: 2, files: 0, ... )[0m
+#9 8.921 [90m2026-12-28T10:32:34Z[0m DBG [1] Stage: schema.Stage{
+#9 8.921   Commands: []string{
+#9 8.921     "grep -qE '^password[[:space:]].*pam_unix\\.so.*remember=' /etc/pam.d/system-auth || sed -i -E 's/^(password[[:space:]]+[^[:space:]]+[[:space:]]+pam_unix\\.so)[[:space:]]+(.*[^[:space:]])[[:space:]]*$/\\1 \\2 remember=5/' /etc/pam.d/system-auth",
+#9 8.921     "[ -e /etc/security/opasswd ] || install -m 0600 /dev/null /etc/security/opasswd",
+#9 8.921   },
+#9 8.921   If: "test -f /etc/pam.d/system-auth",
+#9 8.921   Name: "Remember previous passwords in the Hadron PAM stack",
+#9 8.921   OnlyIfOs: "Hadron.*",
+#9 8.921 }
+#9 8.922 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `grep -qE '^password[[:space:]].*pam_unix\.so.*remember=' /etc/pam.d/system-auth || sed -i -E 's/^(password[[:space:]]+[^[:space:]]+[[:space:]]+pam_unix\.so)[[:space:]]+(.*[^[:space:]])[[:space:]]*$/\1 \2 remember=5/' /etc/pam.d/system-auth`
+#9 8.930 [90m2026-12-28T10:32:34Z[0m DBG [1] Empty command output
+#9 8.930 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `[ -e /etc/security/opasswd ] || install -m 0600 /dev/null /etc/security/opasswd`
+#9 8.935 [90m2026-12-28T10:32:34Z[0m DBG [1] Empty command output
+#9 8.935 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 8.935 [90m2026-12-28T10:32:34Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 8.935 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.935 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Single-space the pam_pwquality arguments in the Hadron PAM stack.101'
+#9 8.935 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `test -f /etc/pam.d/system-auth`
+#9 8.936 [90m2026-12-28T10:32:34Z[0m DBG [1] If statement result 
+#9 8.938 [90m2026-12-28T10:32:34Z[0m DBG [1] running stage (OnlyIfOs regex (Hadron.*) matches os name 'Hadron Linux
+#9 8.938 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Single-space the pam_pwquality arguments in the Hadron PAM stack.101'. ( commands: 1, files: 0, ... )[0m
+#9 8.938 [90m2026-12-28T10:32:34Z[0m DBG [1] Stage: schema.Stage{
+#9 8.938   Commands: []string{
+#9 8.938     "sed -i -E 's/^(password[[:space:]]+requisite[[:space:]]+pam_pwquality\\.so)[[:space:]]+/\\1 /' /etc/pam.d/system-auth",
+#9 8.938   },
+#9 8.938   If: "test -f /etc/pam.d/system-auth",
+#9 8.938   Name: "Single-space the pam_pwquality arguments in the Hadron PAM stack",
+#9 8.938   OnlyIfOs: "Hadron.*",
+#9 8.938 }
+#9 8.938 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `sed -i -E 's/^(password[[:space:]]+requisite[[:space:]]+pam_pwquality\.so)[[:space:]]+/\1 /' /etc/pam.d/system-auth`
+#9 8.940 [90m2026-12-28T10:32:34Z[0m DBG [1] Empty command output
+#9 8.940 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 8.940 [90m2026-12-28T10:32:34Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 8.940 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.940 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Set the CIS default umask for shells.102'
+#9 8.940 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Set the CIS default umask for shells.102'. ( commands: 1, files: 0, ... )[0m
+#9 8.940 [90m2026-12-28T10:32:34Z[0m DBG [1] Stage: schema.Stage{
+#9 8.940   Commands: []string{
+#9 8.940     "for f in /etc/profile /etc/bash.bashrc /etc/bashrc; do [ -f \"$f\" ] || continue; grep -qE '^[[:space:]]*umask[[:space:]]+[0-7][2367]7[[:space:]]*$' \"$f\" && continue; [ -n \"$(tail -c1 \"$f\")\" ] && printf '\\n' >> \"$f\"; printf 'umask 027\\n' >> \"$f\"; done",
+#9 8.940   },
+#9 8.940   Name: "Set the CIS default umask for shells",
+#9 8.940 }
+#9 8.940 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `for f in /etc/profile /etc/bash.bashrc /etc/bashrc; do [ -f "$f" ] || continue; grep -qE '^[[:space:]]*umask[[:space:]]+[0-7][2367]7[[:space:]]*$' "$f" && continue; [ -n "$(tail -c1 "$f")" ] && printf '\n' >> "$f"; printf 'umask 027\n' >> "$f"; done`
+#9 8.945 [90m2026-12-28T10:32:34Z[0m DBG [1] Empty command output
+#9 8.945 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 8.945 [90m2026-12-28T10:32:34Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 8.945 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.945 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Restrict su to the wheel group.103'
+#9 8.945 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `test -f /etc/pam.d/su`
+#9 8.946 [90m2026-12-28T10:32:34Z[0m DBG [1] If statement result 
+#9 8.946 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Restrict su to the wheel group.103'. ( commands: 1, files: 0, ... )[0m
+#9 8.946 [90m2026-12-28T10:32:34Z[0m DBG [1] Stage: schema.Stage{
+#9 8.946   Commands: []string{
+#9 8.946     "if grep -qE '^auth[[:space:]]+required[[:space:]]+pam_wheel\\.so use_uid$' /etc/pam.d/su; then :; elif grep -qE '^#[[:space:]]*auth[[:space:]]+required[[:space:]]+pam_wheel\\.so[[:space:]]+use_uid' /etc/pam.d/su; then sed -i -E 's/^#[[:space:]]*auth[[:space:]]+required[[:space:]]+pam_wheel\\.so[[:space:]]+use_uid.*$/auth required pam_wheel.so use_uid/' /etc/pam.d/su; else sed -i '/pam_rootok\\.so/a auth required pam_wheel.so use_uid' /etc/pam.d/su; fi",
+#9 8.946   },
+#9 8.946   If: "test -f /etc/pam.d/su",
+#9 8.946   Name: "Restrict su to the wheel group",
+#9 8.946 }
+#9 8.946 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `if grep -qE '^auth[[:space:]]+required[[:space:]]+pam_wheel\.so use_uid$' /etc/pam.d/su; then :; elif grep -qE '^#[[:space:]]*auth[[:space:]]+required[[:space:]]+pam_wheel\.so[[:space:]]+use_uid' /etc/pam.d/su; then sed -i -E 's/^#[[:space:]]*auth[[:space:]]+required[[:space:]]+pam_wheel\.so[[:space:]]+use_uid.*$/auth required pam_wheel.so use_uid/' /etc/pam.d/su; else sed -i '/pam_rootok\.so/a auth required pam_wheel.so use_uid' /etc/pam.d/su; fi`
+#9 8.949 [90m2026-12-28T10:32:34Z[0m DBG [1] Empty command output
+#9 8.949 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 8.949 [90m2026-12-28T10:32:34Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 8.949 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.949 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Give the dbus launch helper its messagebus group.104'
+#9 8.949 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `command -v getent >/dev/null && getent group messagebus >/dev/null`
+#9 8.950 [90m2026-12-28T10:32:34Z[0m DBG [1] If statement result 
+#9 8.950 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Give the dbus launch helper its messagebus group.104'. ( commands: 1, files: 0, ... )[0m
+#9 8.950 [90m2026-12-28T10:32:34Z[0m DBG [1] Stage: schema.Stage{
+#9 8.950   Commands: []string{
+#9 8.950     "for f in /usr/libexec/dbus-daemon-launch-helper /usr/lib/dbus-1.0/dbus-daemon-launch-helper; do [ -e \"$f\" ] || continue; getent group \"$(stat -c %g \"$f\")\" >/dev/null && continue; m=$(stat -c %a \"$f\"); chgrp messagebus \"$f\"; chmod \"$m\" \"$f\"; done",
+#9 8.950   },
+#9 8.950   If: "command -v getent >/dev/null && getent group messagebus >/dev/null",
+#9 8.950   Name: "Give the dbus launch helper its messagebus group",
+#9 8.950 }
+#9 8.950 [90m2026-12-28T10:32:34Z[0m DBG [1] running command `for f in /usr/libexec/dbus-daemon-launch-helper /usr/lib/dbus-1.0/dbus-daemon-launch-helper; do [ -e "$f" ] || continue; getent group "$(stat -c %g "$f")" >/dev/null && continue; m=$(stat -c %a "$f"); chgrp messagebus "$f"; chmod "$m" "$f"; done`
+#9 8.956 [90m2026-12-28T10:32:34Z[0m DBG [1] Empty command output
+#9 8.956 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 8.957 [90m2026-12-28T10:32:34Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 8.957 [90m2026-12-28T10:32:34Z[0m DBG [1] Reading '<STDIN>'
+#9 8.957 [90m2026-12-28T10:32:34Z[0m DBG [1] Executing stage '<STDIN>.Install the CIS boot-time hardening config.105'
+#9 8.957 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Processing stage step '<STDIN>.Install the CIS boot-time hardening config.105'. ( commands: 0, files: 1, ... )[0m
+#9 8.957 [90m2026-12-28T10:32:34Z[0m DBG [1] Stage: schema.Stage{
+#9 8.957   Files: []schema.File{
+#9 8.957     schema.File{
+#9 8.957       Path: "/system/oem/35_cis_boot.yaml",
+#9 8.957       Permissions: 420,
+#9 8.957       Content: "#cloud-config\n# Managed by kairos-init. See CISBootCloudConfigPath in\n# kairos-init/pkg/bundled/cis.go for why this runs at boot.after.\nname: \"CIS boot-time hardening\"\nstages:\n  boot.after:\n    - name: \"Create /usr/local/sbin\"\n      if: '[ ! -e /usr/local/sbin ]'\n      commands:\n        - mkdir -p -m 0755 /usr/local/sbin\n    - name: \"Close home directories to other users\"\n      if: '[ -d /home ]'\n      commands:\n        - find /home -mindepth 1 -maxdepth 1 -type d -exec chmod g-w,o-rwx {} +\n",
+#9 8.957     },
+#9 8.957   },
+#9 8.957   Name: "Install the CIS boot-time hardening config",
+#9 8.957 }
+#9 8.957 [90m2026-12-28T10:32:34Z[0m DBG [1] Creating file /system/oem/35_cis_boot.yaml
+#9 8.957 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Running layout plugin[0m
+#9 8.957 [90m2026-12-28T10:32:34Z[0m DBG [1] Device field empty, skipping layout plugin
+#9 8.957 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Done executing stage 'init'
+#9 8.957 [0m
+#9 8.961 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Running stage: after-init
+#9 8.961 [0m
+#9 8.964 [90m2026-12-28T10:32:34Z[0m [32mINF[0m [1m[1] Done executing stage 'after-init'
+#9 8.964 [0m
+#9 DONE 9.0s
+
+#10 [stage-0 3/4] COPY pick-disk.sh /usr/local/bin/pick-disk.sh
+#10 DONE 0.0s
+
+#11 [stage-0 4/4] RUN chmod +x /usr/local/bin/pick-disk.sh
+#11 DONE 0.2s
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 2.5s done
+#12 exporting manifest sha256:ec5993162c60fb8381c8e2555a3e661c3ef70e8309b8a418c463076d885adf1b done
+#12 exporting config sha256:a0fa5c4f4d67bbbcf09f68bec7320956fd22d7c09686cfb393f4a01ecef84f08 done
+#12 exporting attestation manifest sha256:adb4bef8d517b73f70364c4d0a69ffdff66e177f80709395a2bb6bd6bc7df105 done
+#12 exporting manifest list sha256:e12d1cab51316080f2b08b8e3e7447cc27ae0fab748e8d55a3a79d58fab1913d done
+#12 naming to docker.io/library/qa900-multidisk:test done
+#12 unpacking to docker.io/library/qa900-multidisk:test
+#12 unpacking to docker.io/library/qa900-multidisk:test 0.3s done
+#12 DONE 2.9s
+build exit=0

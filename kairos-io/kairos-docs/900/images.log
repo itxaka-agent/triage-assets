@@ -1,0 +1,19 @@
+$ docker manifest inspect ghcr.io/kairos-io/kairos-core-hadron:latest
+manifest unknown
+exit=0
+$ docker manifest inspect ghcr.io/kairos-io/hadron:latest
+   "mediaType": "application/vnd.oci.image.index.v1+json",
+         "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "architecture": "amd64",
+         "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "architecture": "unknown",
+         "mediaType": "application/vnd.oci.image.manifest.v1+json",
+exit=0
+$ docker manifest inspect quay.io/kairos/kairos-init:v4.5.0
+   "mediaType": "application/vnd.oci.image.index.v1+json",
+         "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "architecture": "amd64",
+         "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "architecture": "arm64",
+         "mediaType": "application/vnd.oci.image.manifest.v1+json",
+exit=0

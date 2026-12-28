@@ -1,0 +1,9 @@
+$ docker run --rm --entrypoint /bin/sh qa900-multidisk:test -c 'grep -E "KAIROS_(FLAVOR|NAME|VERSION)=" /etc/kairos-release; ls -l /usr/local/bin/pick-disk.sh; command -v kairos-agent immucore'
+KAIROS_FLAVOR="hadron"
+KAIROS_NAME="kairos-core-hadron-v0.9.2"
+KAIROS_VERSION="v0.0.0-dev"
+-rwxr-xr-x 1 root root 1364 Dec 28 10:32 /usr/local/bin/pick-disk.sh
+/usr/bin/kairos-agent
+/usr/bin/immucore
+pick-disk: unknown mode 'bogus'. Use 'small', 'large', or no argument
+pick-disk bogus exit=1
