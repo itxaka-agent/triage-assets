@@ -1,0 +1,42 @@
+$ date -Iseconds
+2026-12-28T10:31:22+01:00
+$ docker manifest inspect ghcr.io/kairos-io/provider-kubernetes:v0.4.0 | head -3
+{
+	"schemaVersion": 2,
+	"mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+$ docker run --rm --entrypoint ls ghcr.io/kairos-io/provider-kubernetes:v0.4.0 -l /system/providers/
+total 10224
+-rwxr-xr-x 1 root root 10465440 Sep 21 12:14 agent-provider-kubernetes
+image id sha256:7d6dbf16f727ca3f705bbdbc5cb9ac92c84e769dd862f02ca4db0c2bb2e07509 repo digests [ghcr.io/kairos-io/provider-kubernetes@sha256:7d6dbf16f727ca3f705bbdbc5cb9ac92c84e769dd862f02ca4db0c2bb2e07509]
+$ git -C provider-kubernetes show v0.4.0:Dockerfile | sed -n 395,397p
+# --- Provider binary --------------------------------------------------------
+# kairos-agent discovers binaries named agent-provider-* under /system/providers.
+COPY --from=provider-builder /out/agent-provider-kubernetes /system/providers/agent-provider-kubernetes
+$ git -C kairos show v4.9.3:agent/internal/bus/bus.go | sed -n 40,46p
+	if len(paths) == 0 {
+		wd, _ := os.Getwd()
+		paths = []string{"/system/providers", "/usr/local/system/providers", wd}
+	}
+	b.loadedPaths = paths
+	b.Manager.Autoload("agent-provider", paths...).Register()
+}
+$ git -C kairos show v4.9.3:kairos-init/pkg/validation/validate.go | sed -n 70,81p
+	if config.DefaultConfig.Variant == "standard" {
+		binaries = append(binaries, "agent-provider-kairos", "kairos", "edgevpn")
+	}
+
+	vals, err := godotenv.Read("/etc/kairos-release")
+	if err == nil {
+		provider := vals["KAIROS_SOFTWARE_VERSION"]
+		switch provider {
+		case "k3s":
+			binaries = append(binaries, "k3s")
+		case "k0s":
+			binaries = append(binaries, "k0s")
+$ git -C kairos show v4.7.0:kairos-init/pkg/validation/validate.go | sed -n 66,68p
+	if config.DefaultConfig.Variant == "standard" {
+		binaries = append(binaries, "agent-provider-kairos", "kairos", "edgevpn")
+	}
+$ git -C provider-kubernetes log -1 --format=%ci v0.1.0; git -C kairos log -1 --format=%ci v4.7.0
+2026-06-02 16:03:23 +0200
+2026-11-20 15:06:22 +0000

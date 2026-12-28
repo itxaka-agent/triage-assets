@@ -1,0 +1,23 @@
+$ date -Iseconds
+2026-12-28T10:31:24+01:00
+$ curl -s -o /dev/null -w '%{http_code}' <old hotlinked URL>
+404
+$ file upstream edevpn_bootstrap.png (mudler/edgevpn master) and PR static/images/edgevpn/bootstrap.png
+upstream.png:                              PNG image data, 944 x 412, 8-bit/color RGBA, non-interlaced
+bootstrap.png: PNG image data, 944 x 412, 8-bit/color RGB, non-interlaced
+$ git -C kairos grep -n disable_dht v4.9.3 -- provider/internal/provider/config/config.go
+v4.9.3:provider/internal/provider/config/config.go:59:	DisableDHT   bool `yaml:"disable_dht,omitempty"`
+$ git -C kairos show v4.9.3:provider/internal/provider/p2p.go | sed -n 174,176p
+	if c.P2P.DisableDHT {
+		vpnOpts["EDGEVPNDHT"] = "false"
+	}
+$ ... p2p.go | sed -n 236,240p
+		"API":          enabledValue,
+		"APILISTEN":    normalizeAPIAddress(apiAddress),
+		"DHCP":         enabledValue,
+		"DHCPLEASEDIR": "/usr/local/.kairos/lease",
+	}
+$ ... provider/internal/role/p2p/k3s.go | sed -n 56,58p
+	if pconfig.P2P.UseVPNWithKubernetes() {
+		args = append(args, "--flannel-iface=edgevpn0")
+	}
