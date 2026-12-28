@@ -1,0 +1,20 @@
+$ date -Iseconds
+2026-12-28T16:09:56+01:00
+$ docker buildx imagetools inspect quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.3 --format '{{ json .SBOM }}' | jq '{spdxVersion: .SPDX.spdxVersion, name: .SPDX.name, packages: (.SPDX.packages|length)}'
+exit=0
+Unable to find image 'ghcr.io/jqlang/jq:latest' locally
+latest: Pulling from jqlang/jq
+e09c0a66b700: Pulling fs layer
+45f05cf73251: Pulling fs layer
+e09c0a66b700: Download complete
+45f05cf73251: Download complete
+e09c0a66b700: Pull complete
+e09c0a66b700: Pull complete
+45f05cf73251: Pull complete
+Digest: sha256:b9c68867e5766576263a222e91db3de422d802069c7af70440e667a95344e486
+Status: Downloaded newer image for ghcr.io/jqlang/jq:latest
+{
+  "spdxVersion": "SPDX-2.3",
+  "name": "sbom",
+  "packages": 5202
+}
