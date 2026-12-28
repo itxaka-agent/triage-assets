@@ -1,0 +1,11 @@
+== kairos-init main-default.go
+  (root): old=15 new=14 dropped=[root] added=[]
+  check: old=11 new=11 dropped=[] added=[]
+  root has "root": old=true new=false; check has "root": new=true
+== kairos-init main-v4.7.0.go
+  (root): old=13 new=13 dropped=[] added=[]
+  root has "root": old=false new=false; check has "root": new=undefined
+== kairos-init main-v4.9.3.go
+  (root): old=15 new=14 dropped=[root] added=[]
+  check: old=11 new=11 dropped=[] added=[]
+  root has "root": old=true new=false; check has "root": new=true
