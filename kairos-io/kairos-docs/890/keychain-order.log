@@ -1,0 +1,12 @@
+$ only $XDG_CONFIG_HOME/.docker/config.json exists (what the page lists first)
+picked: anonymous
+$ $HOME/.docker/config.json and $XDG_RUNTIME_DIR/containers/auth.json exist
+picked: home-docker
+$ only $DOCKER_CONFIG/config.json exists
+picked: docker-config-env
+$ $REGISTRY_AUTH_FILE and $XDG_RUNTIME_DIR/containers/auth.json exist
+picked: registry-auth-file
+$ $XDG_RUNTIME_DIR and $XDG_CONFIG_HOME containers/auth.json exist
+picked: xdg-runtime-podman
+$ only $XDG_CONFIG_HOME/containers/auth.json exists
+picked: xdg-config-podman

@@ -1,0 +1,44 @@
+--- ex/1-explicit.yaml
+#cloud-config
+install:
+  source: "oci:registry.example.com/kairos/system:version"
+  registry-auth:
+    username: "REGISTRY_USERNAME"
+    password: "REGISTRY_PASSWORD"
+
+upgrade:
+  system:
+    source: "oci:registry.example.com/kairos/system:next-version"
+  registry-auth:
+    username: "REGISTRY_USERNAME"
+    password: "REGISTRY_PASSWORD"
+$ kairos-agent validate ex/1-explicit.yaml
+exit=0
+--- ex/2-file.yaml
+#cloud-config
+install:
+  registry-auth:
+    file: "/run/secrets/registry-auth.yaml"
+
+upgrade:
+  registry-auth:
+    file: "/run/secrets/registry-auth.yaml"
+$ kairos-agent validate ex/2-file.yaml
+exit=0
+--- ex/3-insecure-auth.yaml
+#cloud-config
+upgrade:
+  allow-insecure-registries: true
+  registry-auth:
+    username: "REGISTRY_USERNAME"
+    password: "REGISTRY_PASSWORD"
+$ kairos-agent validate ex/3-insecure-auth.yaml
+exit=0
+--- ex/4-insecure.yaml
+#cloud-config
+install:
+  allow-insecure-registries: true
+upgrade:
+  allow-insecure-registries: true
+$ kairos-agent validate ex/4-insecure.yaml
+exit=0

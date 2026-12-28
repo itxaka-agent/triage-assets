@@ -1,0 +1,57 @@
+ok  	github.com/kairos-io/kairos/v4/agent/pkg/config	2.773s
+Ran 56 of 405 Specs in 0.434 seconds
+registry auth accepts case variants supported by viper and still hides credentials
+registry auth allows scanning misspelled blocks without leaking secrets in diagnostics
+registry auth does not attach credentials to local or missing sources
+registry auth does not expose credential file contents through filesystem errors
+registry auth does not include credentials in parser errors
+registry authentication during image sizing applies cloud-config before the first manifest request install
+registry authentication during image sizing applies cloud-config before the first manifest request install from file
+registry authentication during image sizing applies cloud-config before the first manifest request recovery upgrade
+registry authentication during image sizing applies cloud-config before the first manifest request recovery upgrade from file
+registry authentication during image sizing applies cloud-config before the first manifest request UKI install
+registry authentication during image sizing applies cloud-config before the first manifest request UKI install from file
+registry authentication during image sizing applies cloud-config before the first manifest request UKI upgrade
+registry authentication during image sizing applies cloud-config before the first manifest request UKI upgrade from file
+registry authentication during image sizing applies cloud-config before the first manifest request upgrade
+registry authentication during image sizing applies cloud-config before the first manifest request upgrade from file
+registry auth fails on missing or unreadable files without changing existing auth
+registry auth hides nested secrets even when the auth block spelling is not recognized
+registry auth keeps secrets out of the actual loaded-config debug log
+registry auth keeps SSH public keys visible while redacting secrets
+registry auth keeps the default extractor on the keychain when auth is absent
+registry auth leaves injected extractors untouched
+registry auth parses supported credential forms
+registry auth preserves auth and insecure settings on the builtin extractor
+registry auth preserves unrelated extension settings outside operation authentication keys
+registry auth reads credential files without copying secrets into config or diagnostics
+registry auth redacts diagnostics without mutating operational values
+registry auth redacts sensitive keys throughout arrays and maps without modifying the source
+registry auth redacts typed config fields and excludes runtime dependencies from diagnostics
+registry auth rejects case-sensitive file fields without exposing credential values
+registry auth rejects explicit null fields alongside otherwise valid credentials
+registry auth rejects invalid credential files without exposing contents duplicate fields
+registry auth rejects invalid credential files without exposing contents empty
+registry auth rejects invalid credential files without exposing contents empty object
+registry auth rejects invalid credential files without exposing contents incomplete credentials
+registry auth rejects invalid credential files without exposing contents invalid YAML
+registry auth rejects invalid credential files without exposing contents mixed credentials
+registry auth rejects invalid credential files without exposing contents multiple documents
+registry auth rejects invalid credential files without exposing contents nested file
+registry auth rejects invalid credential files without exposing contents null
+registry auth rejects invalid credential files without exposing contents null alternative
+registry auth rejects invalid credential files without exposing contents null password
+registry auth rejects invalid credential files without exposing contents numeric password
+registry auth rejects invalid credential files without exposing contents scalar
+registry auth rejects invalid credential files without exposing contents unknown field
+registry auth rejects invalid file references before reading them
+registry auth rejects malformed forms without echoing values
+registry auth rejects misspelled authentication blocks without exposing their contents
+registry auth rejects non-string and empty credential fields
+registry auth scopes registry auth using normalized image references digest
+registry auth scopes registry auth using normalized image references Docker Hub alias
+registry auth scopes registry auth using normalized image references Docker Hub shorthand
+registry auth scopes registry auth using normalized image references registry port
+registry auth scopes the credentials to the registries of every container source
+registry auth treats null and empty objects as no explicit auth
+SUCCESS! -- 56 Passed | 0 Failed | 0 Pending | 349 Skipped
