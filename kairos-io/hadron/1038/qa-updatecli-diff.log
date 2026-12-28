@@ -1,0 +1,40 @@
+$ git rev-parse HEAD
+109689691429977ffaadcf732b5901ecda80efab
+$ date -Iseconds
+2026-12-28T13:38:27+01:00
+$ docker run --rm --entrypoint sh -v ~/projects/kairos-triage-agent/workspace/hadron-slot20261228T123718Z-B-1038:/h:ro -v ~/projects/kairos-triage-agent/workspace/.scratch/hadron-1038-20261228T12371
+WARNING: Deprecated command, please instead use `updatecli pipeline diff`
+✔ [http] response received from "http://mirror.netcologne.de/gnu/gmp/".
+✗ Something went wrong:
+WARNING: GitHub API rate limit reached, on hold for 2m2s until 2026-12-28 12:40:30 UTC. The process will resume automatically.
+WARNING: GitHub API rate limit exceeded. Retrying... (1/3)
+WARNING: GitHub API rate limit reached, on hold for 0 minute(s) until 2026-12-28 12:40:30 UTC. The process will resume automatically.
+WARNING: GitHub API rate limit exceeded. Retrying... (2/3)
+WARNING: GitHub API rate limit reached, on hold for 0 minute(s) until 2026-12-28 12:40:30 UTC. The process will resume automatically.
+WARNING: GitHub API rate limit exceeded. Retrying... (3/3)
+WARNING: GitHub API rate limit reached, on hold for 0 minute(s) until 2026-12-28 12:40:30 UTC. The process will resume automatically.
+✗ Something went wrong:
+source: mpc
+The shell 🐚 command "/bin/sh /tmp/updatecli/bin/5ac3c4904e981f29cca882f65c7689f02d8c5df7ce29d2deb7205a21558c964e.sh" ran successfully with the following output:
+✔ shell command executed successfully
+source: mpfr
+The shell 🐚 command "/bin/sh /tmp/updatecli/bin/86ac6a710b806eaacf64ee35724703106c586a50419d55f9db4599ec38c2c7a6.sh" ran successfully with the following output:
+✔ shell command executed successfully
+✔ The line #78, matched by the keyword "ARG" and the matcher "GMP_VERSION", is correctly set to "ARG GMP_VERSION=6.3.0".
+✔ - 
+target: mpc
+✔ The line #117, matched by the keyword "ARG" and the matcher "MPC_VERSION", is correctly set to "ARG MPC_VERSION=1.4.1".
+✔ - 
+target: mpfr
+✔ The line #118, matched by the keyword "ARG" and the matcher "MPFR_VERSION", is correctly set to "ARG MPFR_VERSION=4.2.2".
+✔ - 
+✔ Compiler Tools Updates:
+		✗ [gcc] 
+		✔ [gmp] 
+		✔ [mpc] 
+		✔ [mpfr] 
+		✗ [perl] 
+		✔ [gmp] GMP_VERSION in Dockerfile
+		✔ [mpc] MPC_VERSION in Dockerfile
+		✔ [mpfr] MPFR_VERSION in Dockerfile
+exit=0
