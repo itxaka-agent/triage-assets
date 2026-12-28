@@ -1,0 +1,29 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 449B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for ghcr.io/kairos-io/kairos-core-hadron:latest
+#2 ...
+
+#3 [auth] kairos-io/kairos-core-hadron:pull token for ghcr.io
+#3 DONE 0.0s
+
+#4 [internal] load metadata for quay.io/kairos/kairos-init:v4.5.0
+#4 DONE 0.3s
+
+#2 [internal] load metadata for ghcr.io/kairos-io/kairos-core-hadron:latest
+#2 ERROR: ghcr.io/kairos-io/kairos-core-hadron:latest: not found
+------
+ > [internal] load metadata for ghcr.io/kairos-io/kairos-core-hadron:latest:
+------
+Dockerfile:3
+--------------------
+   1 |     ARG BASE_IMAGE=ghcr.io/kairos-io/kairos-core-hadron:latest
+   2 |     
+   3 | >>> FROM ${BASE_IMAGE}
+   4 |     ARG VERSION=v0.0.0-dev
+   5 |     
+--------------------
+ERROR: failed to build: failed to solve: ghcr.io/kairos-io/kairos-core-hadron:latest: failed to resolve source metadata for ghcr.io/kairos-io/kairos-core-hadron:latest: ghcr.io/kairos-io/kairos-core-hadron:latest: not found
