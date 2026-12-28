@@ -1,0 +1,24 @@
+### v493 dry-run -l error  2026-12-28T15:50:42+00:00
+exit=0 stdout_lines=2297 stderr_lines=4
+stages:
+  after-init: []
+  after-install: []
+  before-init: []
+  before-install: []
+yaml ok, top keys: ['stages']
+### v470 dry-run -l error  2026-12-28T15:50:43+00:00
+exit=0 stdout_lines=2291 stderr_lines=0
+stages:
+  after-init: []
+  after-install: []
+  before-init: []
+  before-install: []
+yaml ok, top keys: ['stages']
+### v493 --skip-check (real run would follow; dry-run to stay non-destructive)
+exit=0
+### v470 --skip-check must be unknown
+Error: unknown command "1.0.0" for "kairos-init"
+Run 'kairos-init --help' for usage.
+### v493 -l bogus
+Error: invalid argument "bogus" for "-l, --level" flag: bogus is not included in debug,info,warn,error,trace
+Usage:
