@@ -1,0 +1,9 @@
+$ date -Iseconds
+2026-12-28T16:10:22+01:00
+$ gh attestation verify oci://quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.3 --owner kairos-io --signer-workflow kairos-io/kairos/.github/workflows/reusable-factory.yaml --source-ref refs/tags/v4.9.3 --format json --jq '<summary>'
+{"predicateType":"https://slsa.dev/provenance/v1","signer":"https://github.com/kairos-io/kairos/.github/workflows/reusable-factory.yaml@refs/tags/v4.9.3","sourceRef":"refs/tags/v4.9.3"}
+exit=0
+$ gh attestation verify oci://quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.3 --owner kairos-io --signer-workflow kairos-io/kairos/.github/workflows/release.yaml --source-ref refs/tags/v4.9.3 --format json --jq '<summary>'
+
+Error: verifying with issuer "sigstore.dev"
+exit=1
