@@ -1,0 +1,11 @@
+### 2026-12-28T15:55:05+00:00 cosign v3.0.2 (ghcr.io/sigstore/cosign/cosign:v3.0.2)
+$ cosign verify-blob --bundle ISO.sha256.sigstore.json --certificate-identity https://github.com/kairos-io/kairos/.github/workflows/reusable-factory.yaml@refs/tags/v4.9.3 --certificate-oidc-issuer https://token.actions.githubusercontent.com ISO.sha256
+Verified OK
+rc=0
+$ (tampered copy) cosign verify-blob ... ISO.sha256.modified
+Error: failed to verify signature: could not verify message: invalid signature when validating ASN.1 encoded signature
+error during command execution: failed to verify signature: could not verify message: invalid signature when validating ASN.1 encoded signature
+rc=1
+$ cosign verify-blob --bundle checksums.txt.sigstore.json --certificate-identity .../_upload-release.yaml@refs/tags/v4.9.3 ... checksums.txt
+Verified OK
+rc=0
