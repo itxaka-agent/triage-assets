@@ -1,0 +1,25 @@
+$ date -Iseconds
+2026-12-28T16:10:35+01:00
+$ docker buildx imagetools inspect quay.io/kairos/ubuntu:22.04-core-arm64-nvidia-jetson-orin-nx-v4.9.3 --format '{{ json .SBOM }}'
+{}
+exit=0
+Name:      quay.io/kairos/ubuntu:22.04-core-arm64-nvidia-jetson-orin-nx-v4.9.3
+MediaType: application/vnd.oci.image.index.v1+json
+Digest:    sha256:4735fbac26e49014d567db2eb86e5d6456176548b946018d1708de385fc8824a
+           
+Manifests: 
+  Name:        quay.io/kairos/ubuntu:22.04-core-arm64-nvidia-jetson-orin-nx-v4.9.3@sha256:43ed69d39e5c18403ecc56c0c65d93495bd7b0cc9b4922f032d6d1de326c69e4
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    linux/arm64
+               
+  Name:        quay.io/kairos/ubuntu:22.04-core-arm64-nvidia-jetson-orin-nx-v4.9.3@sha256:9e0058bf4684c211d645b7e3b085acb2298534efd7349f552818760c6dbaea8d
+  MediaType:   application/vnd.oci.image.manifest.v1+json
+  Platform:    unknown/unknown
+  Annotations: 
+    vnd.docker.reference.digest: sha256:43ed69d39e5c18403ecc56c0c65d93495bd7b0cc9b4922f032d6d1de326c69e4
+    vnd.docker.reference.type:   attestation-manifest
+$ date -Iseconds
+2026-12-28T16:14:14+01:00
+$ gh attestation verify oci://quay.io/kairos/ubuntu:22.04-core-arm64-nvidia-jetson-orin-nx-v4.9.3 --owner kairos-io --signer-workflow kairos-io/kairos/.github/workflows/reusable-factory.yaml --source-ref refs/tags/v4.9.3 --format json --jq '<summary>'
+{"predicateType":"https://slsa.dev/provenance/v1","signer":"https://github.com/kairos-io/kairos/.github/workflows/reusable-factory.yaml@refs/tags/v4.9.3"}
+exit=0
