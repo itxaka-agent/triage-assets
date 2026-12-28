@@ -1,0 +1,18 @@
+### 2026-12-28T15:54:57+00:00 cosign v3.0.2
+$ cosign verify-blob --bundle ISO.sha256.sigstore.json --certificate-identity .../reusable-factory.yaml@refs/tags/v4.9.3 ... ISO.sha256
+(eval):4: no such file or directory: docker run --rm -v /home/itxaka/projects/kairos-triage-agent/workspace/.scratch/kairos-docs-sig-20261228T1549Z-D1/dl:/w -w /w ghcr.io/sigstore/cosign/cosign:v3.0.2
+rc=127
+$ (tampered) cosign verify-blob ... ISO.sha256.modified
+(eval):7: no such file or directory: docker run --rm -v /home/itxaka/projects/kairos-triage-agent/workspace/.scratch/kairos-docs-sig-20261228T1549Z-D1/dl:/w -w /w ghcr.io/sigstore/cosign/cosign:v3.0.2
+rc=127
+$ sha256sum -c ISO.sha256   (ISO in the same directory, as the page shows)
+artifacts/kairos-hadron-v0.6.3-core-amd64-generic-v4.9.3.iso: FAILED
+sha256sum: can't open 'artifacts/kairos-hadron-v0.6.3-core-amd64-generic-v4.9.3.iso': No such file or directory
+sha256sum: WARNING: 1 of 1 computed checksums did NOT match
+rc=1
+$ cosign verify-blob checksums.txt (_upload-release.yaml)
+(eval):11: no such file or directory: docker run --rm -v /home/itxaka/projects/kairos-triage-agent/workspace/.scratch/kairos-docs-sig-20261228T1549Z-D1/dl:/w -w /w ghcr.io/sigstore/cosign/cosign:v3.0.2
+rc=127
+$ sha256sum -c --ignore-missing checksums.txt
+kairos-init-v4.9.3-linux-amd64.tar.gz: OK
+rc=0
