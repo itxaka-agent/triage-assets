@@ -1,0 +1,15 @@
+go: downloading github.com/pierrec/lz4/v4 v4.1.26
+go: downloading github.com/djherbis/times v1.6.0
+go: downloading github.com/elliotwutingfeng/asciiset v0.0.0-20260129054604-cfde2086bc57
+yip built from module github.com/mudler/yip at tag v1.27.1
+example=main boot=active_mode -> no FailureAction (no reboot)
+example=main boot=passive_mode -> FailureAction=reboot (reboots on failure)
+example=pr-914 boot=active_mode -> FailureAction=reboot (reboots on failure)
+example=pr-914 boot=passive_mode -> no FailureAction (no reboot)
+--- yip log, last run (pr-914, passive_mode):
+time="2026-12-28T13:41:29Z" level=info msg="Running stage: initramfs\n"
+time="2026-12-28T13:41:29Z" level=info msg="Processing stage step '/ex/pr-914.yaml.0'. ( commands: 0, files: 0, ... )"
+time="2026-12-28T13:41:29Z" level=warning msg="(conditional) Skip 'Skipping stage (if statement error: failed to run [ -f \"/run/cos/active_mode\" ]: exit status 1)' stage name: /ex/pr-914.yaml.Configure service to trigger boot-complete.target on active"
+time="2026-12-28T13:41:29Z" level=info msg="Processing stage step '/ex/pr-914.yaml.Configure service to trigger boot-complete.target on passive'. ( commands: 0, files: 1, ... )"
+time="2026-12-28T13:41:29Z" level=info msg="Processing stage step '/ex/pr-914.yaml.Enable service'. ( commands: 0, files: 0, ... )"
+time="2026-12-28T13:41:29Z" level=info msg="Done executing stage 'initramfs'\n"
