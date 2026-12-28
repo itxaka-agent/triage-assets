@@ -1,0 +1,184 @@
+##### before-AFTERINSTALL
+
+BOOT_IMAGE=(loop0)/boot/vmlinuz console=ttyS0 console=tty1 splash net.ifnames=1 rd.cos.oemlabel=COS_OEM rd.cos.oemtimeout=10 panic=5 rd.emergency=reboot rd.shell=0 systemd.crash_reboot=yes quiet root=LABEL=COS_ACTIVE cos-img/filename=/cOS/active.img selinux=0
+
+total 1616
+drwxr-xr-x 4 root root    4096 Dec 28 09:44 .
+drwxr-xr-x 3 root root    4096 Dec 28 09:44 ..
+drwxr-xr-x 2 root root    4096 Dec 28 09:44 active
+-rw-r--r-- 1 root root 1638400 Dec 28 09:44 htop.sysext.raw
+drwxr-xr-x 2 root root    4096 Dec 28 09:44 passive
+
+/bin/htop
+htop 3.5.3-3.5.3
+HIERARCHY  EXTENSIONS SINCE                      
+/usr/bin   htop       Mon 2026-12-28 09:44:37 UTC
+/usr/lib   htop       Mon 2026-12-28 09:44:37 UTC
+/usr/sbin  -          -                          
+/usr/share htop       Mon 2026-12-28 09:44:37 UTC
+/usr/src   -          -                          
+10_extensions_ignore_signatures.yaml  90_custom.yaml  lost+found
+etc-cni.bind
+etc-init.d.bind
+etc-iscsi.bind
+etc-k0s.bind
+etc-kubernetes.bind
+etc-modprobe.d.bind
+etc-pki-ca-trust-source-anchors.bind
+etc-pki-trust-anchors.bind
+etc-pwx.bind
+etc-rancher.bind
+uuid: 6529c52b8a264a24a167749cc038c6d5-kairos-6529
+persistent:
+    mounted: true
+    name: /dev/vda5
+    label: persistent
+    filesystemlabel: COS_PERSISTENT
+    mount_point: /usr/local
+    size_bytes: 17517493760
+    type: ext4
+    read_only: false
+    found: true
+    uuid: 85c39d0f-4867-5227-8334-f5eec606d9eb
+recovery:
+    mounted: false
+    name: /dev/vda3
+    label: recovery
+    
+##### before-AFTERRESET
+
+BOOT_IMAGE=(loop0)/boot/vmlinuz console=ttyS0 console=tty1 splash net.ifnames=1 rd.cos.oemlabel=COS_OEM rd.cos.oemtimeout=10 panic=5 rd.emergency=reboot rd.shell=0 systemd.crash_reboot=yes quiet root=LABEL=COS_ACTIVE cos-img/filename=/cOS/active.img selinux=0
+
+ls: cannot access '/var/lib/kairos/extensions': No such file or directory
+
+-bash: htop: command not found
+HIERARCHY  EXTENSIONS SINCE
+/usr/bin   -          -    
+/usr/lib   -          -    
+/usr/sbin  -          -    
+/usr/share -          -    
+/usr/src   -          -    
+10_extensions_ignore_signatures.yaml  90_custom.yaml  grubenv  lost+found
+uuid: 587c97e4c2124c3d9ca21bbf34aadf3b-kairos-587c
+persistent:
+    mounted: true
+    name: /dev/vda5
+    label: persistent
+    filesystemlabel: COS_PERSISTENT
+    mount_point: /usr/local
+    size_bytes: 17517493760
+    type: ext4
+    read_only: false
+    found: true
+    uuid: 85c39d0f-4867-5227-8334-f5eec606d9eb
+recovery:
+    mounted: false
+    name: /dev/vda3
+    label: recovery
+    filesystemlabel: COS_RECOVERY
+    mount_point: ""
+    size_bytes: 1235222528
+    type: ext4
+    read_only: true
+    found: true
+    uuid: 768fbd69-b2a9-5eab-902c-db8745b4767c
+oem:
+    mounted: true
+    name: /dev/vda2
+    label: oem
+    filesystemlabel: COS_OEM
+    mount_point: /oem
+    size_bytes: 67108864
+
+##### head-AFTERINSTALL
+
+BOOT_IMAGE=(loop0)/boot/vmlinuz console=ttyS0 console=tty1 splash net.ifnames=1 rd.cos.oemlabel=COS_OEM rd.cos.oemtimeout=10 panic=5 rd.emergency=reboot rd.shell=0 systemd.crash_reboot=yes quiet root=LABEL=COS_ACTIVE cos-img/filename=/cOS/active.img selinux=0
+
+total 1616
+drwxr-xr-x 4 root root    4096 Dec 28 09:44 .
+drwxr-xr-x 3 root root    4096 Dec 28 09:44 ..
+drwxr-xr-x 2 root root    4096 Dec 28 09:44 active
+-rw-r--r-- 1 root root 1638400 Dec 28 09:44 htop.sysext.raw
+drwxr-xr-x 2 root root    4096 Dec 28 09:44 passive
+
+/bin/htop
+htop 3.5.3-3.5.3
+HIERARCHY  EXTENSIONS SINCE                      
+/usr/bin   htop       Mon 2026-12-28 09:44:37 UTC
+/usr/lib   htop       Mon 2026-12-28 09:44:37 UTC
+/usr/sbin  -          -                          
+/usr/share htop       Mon 2026-12-28 09:44:37 UTC
+/usr/src   -          -                          
+10_extensions_ignore_signatures.yaml  90_custom.yaml  lost+found
+etc-cni.bind
+etc-init.d.bind
+etc-iscsi.bind
+etc-k0s.bind
+etc-kubernetes.bind
+etc-modprobe.d.bind
+etc-pki-ca-trust-source-anchors.bind
+etc-pki-trust-anchors.bind
+etc-pwx.bind
+etc-rancher.bind
+uuid: d446365db1984426805be7dd3e66f5e0-kairos-d446
+persistent:
+    mounted: true
+    name: /dev/vda5
+    label: persistent
+    filesystemlabel: COS_PERSISTENT
+    mount_point: /usr/local
+    size_bytes: 17517493760
+    type: ext4
+    read_only: false
+    found: true
+    uuid: 85c39d0f-4867-5227-8334-f5eec606d9eb
+recovery:
+    mounted: false
+    name: /dev/vda3
+    label: recovery
+    
+##### head-AFTERRESET
+
+BOOT_IMAGE=(loop0)/boot/vmlinuz console=ttyS0 console=tty1 splash net.ifnames=1 rd.cos.oemlabel=COS_OEM rd.cos.oemtimeout=10 panic=5 rd.emergency=reboot rd.shell=0 systemd.crash_reboot=yes quiet root=LABEL=COS_ACTIVE cos-img/filename=/cOS/active.img selinux=0
+
+total 1616
+drwxr-xr-x 4 root root    4096 Dec 28 09:45 .
+drwxr-xr-x 3 root root    4096 Dec 28 09:45 ..
+drwxr-xr-x 2 root root    4096 Dec 28 09:45 active
+-rw-r--r-- 1 root root 1638400 Dec 28 09:45 htop.sysext.raw
+drwxr-xr-x 2 root root    4096 Dec 28 09:45 passive
+
+/bin/htop
+htop 3.5.3-3.5.3
+HIERARCHY  EXTENSIONS SINCE                      
+/usr/bin   htop       Mon 2026-12-28 09:45:51 UTC
+/usr/lib   htop       Mon 2026-12-28 09:45:51 UTC
+/usr/sbin  -          -                          
+/usr/share htop       Mon 2026-12-28 09:45:51 UTC
+/usr/src   -          -                          
+10_extensions_ignore_signatures.yaml  90_custom.yaml  grubenv  lost+found
+uuid: 40908b950ae74a86bc6e5cb9bfeccebd-kairos-4090
+persistent:
+    mounted: true
+    name: /dev/vda5
+    label: persistent
+    filesystemlabel: COS_PERSISTENT
+    mount_point: /usr/local
+    size_bytes: 17517493760
+    type: ext4
+    read_only: false
+    found: true
+    uuid: 85c39d0f-4867-5227-8334-f5eec606d9eb
+recovery:
+    mounted: false
+    name: /dev/vda3
+    label: recovery
+    filesystemlabel: COS_RECOVERY
+    mount_point: ""
+    size_bytes: 1235222528
+    type: ext4
+    read_only: true
+    found: true
+    uuid: 768fbd69-b2a9-5eab-902c-db8745b4767c
+oem:
+  
