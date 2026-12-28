@@ -1,0 +1,38 @@
+# kairos-docs#911 evidence, docs seat D1, 2026-12-28T12:28:12+00:00
+
+## docs build at the PR head
+sha: 507106a040a36cd1ade894f23d25b4501518bee7
+2026-12-28T12:26:47+00:00
++ docker run --rm -v $PWD:/src -w /src node:22 bash -c "npm ci && npm run build"
+[Local Search] [INFO]: Index docs-default-current written to disk
+[SUCCESS] Generated static files in "build".
+[INFO] Use `npm run serve` command to test your build locally.
+
+## AuroraBoot run (page command, quay.io/kairos/auroraboot:v4.9.3)
+2026-12-28T12:21:57+00:00
++(eval):28> docker run --name d1-airgap-ab -v /home/itxaka/projects/kairos-triage-agent/workspace/.scratch/kairos-io-kairos-docs-airgap-20261228T1219-D1/cloud-config.yaml:/cloud-config.yaml -v /home/itxaka/projects/kairos-triage-agent/workspace/.scratch/kairos-io-kairos-docs-airgap-20261228T1219-D1/build:/tmp/auroraboot -v /var/run/docker.sock:/var/run/docker.sock -v /home/itxaka/projects/kairos-triage-agent/workspace/.scratch/kairos-io-kairos-docs-airgap-20261228T1219-D1/data:/tmp/data --rm quay.io/kairos/auroraboot:v4.9.3 --set 'disable_http_server=true' --set 'disable_netboot=true' --set 'container_image=oci:quay.io/kairos/hadron:v0.6.3-standard-amd64-generic-v4.9.3-k3s-v1.37.3-k3s1' --set 'iso.overlay_iso=/tmp/data' --cloud-config /cloud-config.yaml --set 'state_dir=/tmp/auroraboot'
+2026-12-28T12:21:58Z INF [1] Copying quay.io/kairos/hadron:v0.6.3-standard-amd64-generic-v4.9.3-k3s-v1.37.3-k3s1 source to /tmp/auroraboot-temp-rootfs-f43af4d4a6077ecda897bef41f9d245da6095e34aab10aceafb87d4c678dff74
+2026-12-28T12:22:10Z INF [1] Detected Flavor: hadron
+2026-12-28T12:22:10Z INF [1] Creating file system image /tmp/auroraboot-iso163129923/iso/boot/uefi.img with size 4MiB
+2026-12-28T12:22:10Z INF [1] Creating squashfs...
+2026-12-28T12:22:11Z INF [1] Creating ISO image...
+output: kairos-hadron-v0.6.3-standard-amd64-generic-v4.9.3-k3sv1.37.3+k3s1.iso
+ISO root: EFI boot bundle.tar config.yaml rootfs.squashfs
+
+## installer with the old page config (user without admin group)
+no users found in any stage that are part of the 'admin' group.
+
+## installed node after reboot (config with groups: [admin])
+2026-12-28T12:24:21Z INF Running BundlePostInstall hook
+2026-12-28T12:24:21Z INF Finish BundlePostInstall hook
+--- 2026-12-28T12:26:15+00:00 kairos-8deb  (cmdline root=LABEL=COS_ACTIVE)
+-rw------- 1 root root 184760402 Dec 28 12:24 /var/lib/rancher/k3s/agent/images/k3s-airgap-images-amd64.tar.gz
+k3s version v1.37.3+k3s1 (77c47460)
+level=info msg="Importing images from /var/lib/rancher/k3s/agent/images/k3s-airgap-images-amd64.tar.gz"
+level=info msg="Imported 8 images from /var/lib/rancher/k3s/agent/images/k3s-airgap-images-amd64.tar.gz in 2.078954516s"
+kube-system   coredns-b665f9f77-7mtzm                   1/1   Running
+kube-system   local-path-provisioner-56c6584955-wc4nq   1/1   Running
+kube-system   metrics-server-7ff696777f-mzd8p           1/1   Running
+kube-system   traefik-587fc9b5d6-jscbc                  1/1   Running
+
+## kairos-agent validate (v4.9.3 image) on the page cloud config: rc=0
