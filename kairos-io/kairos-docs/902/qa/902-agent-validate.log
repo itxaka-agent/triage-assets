@@ -1,0 +1,7 @@
+$ image quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.7.0
+kairos v4.7.0
+$ kairos-agent validate users-old.yaml   # stage_modules.md users block at main
+yaml: line 9: found unexpected end of stream
+exit=1
+$ kairos-agent validate users-new.yaml   # stage_modules.md users block at PR #902 head 69dcdfd
+exit=0

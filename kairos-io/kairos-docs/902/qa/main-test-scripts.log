@@ -1,0 +1,9 @@
+✖ a release that ships the components is documented with its own version (4.635871ms)
+✖ a release that ships the components needs no kairos-init Makefile (3.081999ms)
+✖ an earlier release reads the versions from the kairos-init Makefile (8.407949ms)
+ℹ pass 13
+ℹ fail 3
+✖ failing tests:
+✖ a release that ships the components is documented with its own version (4.635871ms)
+✖ a release that ships the components needs no kairos-init Makefile (3.081999ms)
+✖ an earlier release reads the versions from the kairos-init Makefile (8.407949ms)

@@ -1,0 +1,39 @@
+$ git rev-parse HEAD
+69dcdfda8dbcee3c92feea7b35132287c4edbd42
+$ date -Iseconds
+2026-12-28T11:55:22+01:00
+$ docker run --rm --name d2-qa-902-ts --user 1000:1000 -e HOME=/tmp -v /home/itxaka/projects/kairos-triage-agent/workspace/.scratch/kairos-io-kairos-docs-qa-20261228T1053Z-D2/b902:/src -w /src node:26 bash -c node --test --test-reporter=spec scripts/validate-doc-yaml.test.mjs 2>&1 | tail -n 25; npm run -s test:scripts > /tmp/ts.log 2>&1; echo "full test:scripts exit=$?"; grep -E "^. (tests|pass|fail) " /tmp/ts.log; grep -B1 -A0 "^✖" /tmp/ts.log | head -8
+(node:15) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///src/src/components/ShortcodeCodeBlock.render.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /src/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ extractYamlBlocks reports the line of the opening fence (0.877116ms)
+✔ extractYamlBlocks takes yml as well as yaml, in any case (0.086137ms)
+✔ extractYamlBlocks leaves other languages alone (0.058023ms)
+✔ an indented block closes at its own indent, not at a nested fence (0.14924ms)
+✔ an unterminated double quote is invalid (2.401988ms)
+✔ a shell heredoc labelled yaml is invalid (0.151707ms)
+✔ ... used as an elision is invalid, it ends the document (0.152632ms)
+✔ a comment reading # ... is a valid elision (0.092692ms)
+✔ a block holding several documents is valid (0.106366ms)
+✔ shortcodes are expanded before the block is parsed (0.275537ms)
+✔ an unexpanded shortcode still has to leave the block parseable (0.105489ms)
+✔ listDocFiles collects md and mdx, and skips node_modules (0.605893ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 62.348401
+full test:scripts exit=1
+✔ falls back to the template flavorOptions when there is no hadron release (25.21007ms)
+✖ a release that ships the components is documented with its own version (5.132928ms)
+✖ a release that ships the components needs no kairos-init Makefile (3.266944ms)
+✖ an earlier release reads the versions from the kairos-init Makefile (9.080262ms)
+--
+
+✖ failing tests:
+--
+exit=0

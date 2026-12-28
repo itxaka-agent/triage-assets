@@ -1,0 +1,28 @@
+$ git rev-parse HEAD
+69dcdfda8dbcee3c92feea7b35132287c4edbd42
+$ date -Iseconds
+2026-12-28T11:55:12+01:00
+$ docker run --rm --name d2-qa-902-tests --user 1000:1000 -e HOME=/tmp -v /home/itxaka/projects/kairos-triage-agent/workspace/.scratch/kairos-io-kairos-docs-qa-20261228T1053Z-D2/b902:/src -v /home/itxaka/projects/kairos-triage-agent/workspace/.scratch/kairos-io-kairos-docs-qa-20261228T1053Z-D2/main-content:/main:ro -w /src node:26 bash -c echo "## validator on upstream/main content (7bd3530)"; (cd /main && node /src/scripts/validate-doc-yaml.mjs); echo "exit=$?"; echo "## validator on PR head"; npm run -s validate:doc-yaml; echo "exit=$?"; echo "## npm run test:scripts"; npm run -s test:scripts 2>&1 | grep -E "^(not ok|# )"; true
+## validator on upstream/main content (7bd3530)
+8 of 908 YAML blocks do not parse:
+
+  docs/reference/auroraboot.md:579 end of the stream or a document separator is expected (6:1)
+  docs/reference/stage_modules.md:226 unexpected end of the stream within a double quoted scalar (10:1)
+  operator-docs_versioned_docs/version-v0.0.7/osartifact.md:245 can not read an implicit mapping pair; a colon is missed (8:6)
+  operator-docs_versioned_docs/version-v0.0.7/osartifact.md:283 can not read an implicit mapping pair; a colon is missed (8:6)
+  versioned_docs/version-v4.7.0/reference/auroraboot.md:575 end of the stream or a document separator is expected (6:1)
+  versioned_docs/version-v4.7.0/reference/stage_modules.md:226 unexpected end of the stream within a double quoted scalar (10:1)
+  versioned_docs/version-v4.9.3/reference/auroraboot.md:579 end of the stream or a document separator is expected (6:1)
+  versioned_docs/version-v4.9.3/reference/stage_modules.md:226 unexpected end of the stream within a double quoted scalar (10:1)
+
+The line number is the opening fence of the block.
+exit=1
+## validator on PR head
+905 YAML blocks parse.
+(node:28) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///src/src/components/ShortcodeCodeBlock.render.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /src/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+exit=0
+## npm run test:scripts
+exit=0
