@@ -1,0 +1,307 @@
++ curl -L .../releases/download/v4.9.3/provider-kairos-v4.9.3-linux-amd64.tar.gz | tar -xvzf -
+provider-kairos
+===== ./provider-kairos --help
+NAME:
+   kairos provider - kairos CLI to bootstrap, upgrade, connect and manage a kairos network
+
+USAGE:
+   kairos provider [global options] command [command options]
+
+VERSION:
+   v4.9.3
+
+DESCRIPTION:
+   
+   The kairos CLI can be used to manage a kairos box and perform all day-two tasks, like:
+   - register a node
+   - connect to a node in recovery mode
+   - to establish a VPN connection
+   - set, list roles
+   - interact with the network API
+
+   and much more.
+
+   For all the example cases, see: https://kairos.io/docs/
+
+
+AUTHOR:
+   Ettore Di Giacinto
+
+COMMANDS:
+   recovery-ssh-server  Starts SSH recovery service
+   register             Registers and bootstraps a node
+   bridge               Connect to a kairos VPN network
+   get-kubeconfig       Return a deployment kubeconfig
+   role                 Set or list node roles
+   create-config, c     Creates a pristine config file
+   generate-token, g    Creates a new token
+   rotate-token         Rewrites the network token in the node's config and reconfigures edgevpn
+   validate             Validates a cloud config file
+   version              
+   help, h              Shows a list of commands or help for one command
+
+GLOBAL OPTIONS:
+   --help, -h     show help
+   --version, -v  print the version
+
+COPYRIGHT:
+   Ettore Di Giacinto
+===== ./provider-kairos create-config
+#cloud-config
+
+p2p:
+    network_token: <redacted>
+===== ./provider-kairos generate-token
+<redacted>
+===== ./provider-kairos rotate-token --help
+NAME:
+   kairos provider rotate-token - Rewrites the network token in the node's config and reconfigures edgevpn
+
+USAGE:
+   rotate-token [--config-dir DIR ...] [--api URL] [--root-dir DIR] [--restart] NEW_TOKEN
+
+DESCRIPTION:
+   
+       Rewrites p2p.network_token in every config file under the given
+       directories that already has one, regenerates the edgevpn service
+       configuration against the merged config, and optionally restarts
+       the edgevpn service so the change takes effect immediately.
+
+       The token can also be supplied via the TOKEN environment variable.
+
+       By default it looks at /etc/kairos and /oem, which are the writable
+       locations the agent reads from. Pass --config-dir to override.
+       
+
+OPTIONS:
+   --config-dir value [ --config-dir value ]  Directory to scan for config files. May be repeated. (default: "/etc/kairos", "/oem")
+   --token value                              New network token. Overridden by a positional argument. [$TOKEN]
+   --root-dir value                           Root directory the edgevpn service files are written under. (default: "/")
+   --restart                                  Restart the edgevpn service after writing the new config. (default: false)
+   --api value                                Edgevpn API endpoint. Accepts a TCP URL (e.g. http://127.0.0.1:8080) or a unix socket path with the 'unix://' prefix (e.g. unix:///run/edgevpn.sock). Defaults to whatever the local edgevpn daemon was configured to listen on, and to the address the bridge command serves when there is no local daemon, so it normally needs no setting. (default: "http://127.0.0.1:8080") [$EDGEVPN_API]
+   --network-id value                         Kubernetes Network Deployment ID (default: "kairos") [$EDGEVPN_NETWORK_ID]
+   --help, -h                                 show help
+===== ./provider-kairos register --help
+NAME:
+   kairos provider register - Registers and bootstraps a node
+
+USAGE:
+   kairos provider register --reboot --device /dev/sda /image/snapshot.png
+
+DESCRIPTION:
+    
+       Bootstraps a node which is started in pairing mode. It can send over a configuration file used to install the kairos node.
+
+       For example:
+       $ kairos provider register --config config.yaml --device /dev/sda ~/Downloads/screenshot.png
+
+       will decode the QR code from ~/Downloads/screenshot.png and bootstrap the node remotely.
+
+       If the image is omitted, a screenshot will be taken and used to decode the QR code.
+
+       See also https://kairos.io/docs/getting-started/ for documentation.
+       
+
+OPTIONS:
+   --config value     Kairos YAML configuration file
+   --device value     Device used for the installation target
+   --reboot           Reboot node after installation (default: false)
+   --poweroff         Shutdown node after installation (default: false)
+   --log-level value  Set log level
+   --timeout value    Give up if the node has not paired within this duration. 0 waits forever. (default: 15m0s)
+   --help, -h         show help
+===== ./provider-kairos bridge --help
+NAME:
+   kairos provider bridge - Connect to a kairos VPN network
+
+USAGE:
+   kairos provider bridge --token XXX
+
+DESCRIPTION:
+   
+       Starts a bridge with a kairos network or a node.
+
+       # With a network
+
+       By default, "bridge" will create a VPN network connection to the node with the token supplied, thus it requires elevated permissions in order to work.
+
+       For example:
+
+       $ sudo kairos provider bridge --token <TOKEN>
+
+       Will start a VPN, which local ip is fixed to 10.1.0.254 (tweakable with --address).
+
+       The API will also be accessible at http://127.0.0.1:8080
+
+       # With a node
+
+       "kairos provider bridge" can be used also to connect over to a node in recovery mode. When operating in this modality kairos bridge requires no specific permissions, indeed a tunnel
+       will be created locally to connect to the machine remotely.
+
+       For example:
+
+       $ kairos provider bridge --qr-code-image /path/to/image.png
+
+       Will scan the QR code in the image and connect over. Further instructions on how to connect over will be printed out to the screen.
+
+       See also: https://kairos.io/docs/reference/recovery_mode/
+
+       
+
+OPTIONS:
+   --qr-code-snapshot                                                       Bool to take a local snapshot instead of reading from an image file for recovery (default: false) [$QR_CODE_SNAPSHOT]
+   --qr-code-image value                                                    Path to an image containing a valid QR code for recovery mode [$QR_CODE_IMAGE]
+   --api value                                                              Listening API url (default: "127.0.0.1:8080")
+   --dhcp                                                                   Enable DHCP (default: false) [$DHCP]
+   --address value                                                          Specify an address for the bridge (default: "10.1.0.254/24") [$ADDRESS]
+   --lease-dir value                                                        DHCP Lease directory (default: "/tmp/kairos") [$lease-dir]
+   --interface value                                                        Interface name (default: "kairos0") [$IFACE]
+   --config value                                                           Specify a path to a edgevpn config file [$EDGEVPNCONFIG]
+   --listen-maddrs value [ --listen-maddrs value ]                          Override default 0.0.0.0 listen multiaddresses [$EDGEVPNLISTENMADDRS]
+   --dht-announce-maddrs value [ --dht-announce-maddrs value ]              Override listen-maddrs on DHT announce [$EDGEVPNDHTANNOUNCEMADDRS]
+   --timeout value                                                          Specify a default timeout for connection stream (default: "15s") [$EDGEVPNTIMEOUT]
+   --mtu value                                                              Specify a mtu (default: 1200) [$EDGEVPNMTU]
+   --bootstrap-iface                                                        Setup interface on startup (need privileges) (default: true) [$EDGEVPNBOOTSTRAPIFACE]
+   --packet-mtu value                                                       Specify a mtu (default: 1420) [$EDGEVPNPACKETMTU]
+   --channel-buffer-size value                                              Specify a channel buffer size (default: 0) [$EDGEVPNCHANNELBUFFERSIZE]
+   --discovery-interval value                                               DHT discovery interval time (default: 720) [$EDGEVPNDHTINTERVAL]
+   --discovery-pause-when-connected edgevpn api                             Skip DHT discovery rounds while this node has a direct connection to every peer that checked in recently (within three aliveness healthcheck intervals, at least 5 minutes). A round still runs at least once an hour, when a peer loses its connection and when this node's addresses change. Saves data on metered connections. A node that comes online can then not find this node through the DHT until a round runs, but it finds the peers that do not pause. Peers that do not write healthchecks, such as edgevpn api without --enable-healthchecks, are not waited for (default: false) [$EDGEVPNDISCOVERYPAUSE]
+   --dht-refresh-interval value                                             Seconds between refreshes of the DHT routing table. 0 keeps the library default of 10 minutes. Each refresh talks to a few hundred DHT nodes, so a longer interval saves data on metered connections (default: 0) [$EDGEVPNDHTREFRESHINTERVAL]
+   --ledger-announce-interval value                                         Ledger announce interval time (default: 10) [$EDGEVPNLEDGERINTERVAL]
+   --autorelay-discovery-interval value                                     Autorelay discovery interval (default: "5m") [$EDGEVPNAUTORELAYDISCOVERYINTERVAL]
+   --autorelay-static-only                                                  Use only defined static relays (default: false) [$EDGEVPNAUTORELAYSTATICONLY]
+   --ledger-synchronization-interval value                                  Ledger synchronization interval time (default: 10) [$EDGEVPNLEDGERSYNCINTERVAL]
+   --nat-ratelimit-global value                                             Rate limit global requests (default: 10) [$EDGEVPNNATRATELIMITGLOBAL]
+   --nat-ratelimit-peer value                                               Rate limit perr requests (default: 10) [$EDGEVPNNATRATELIMITPEER]
+   --nat-ratelimit-interval value                                           Rate limit interval (default: 60) [$EDGEVPNNATRATELIMITINTERVAL]
+   --nat-ratelimit                                                          Changes the default rate limiting configured in helping other peers determine their reachability status (default: true) [$EDGEVPNNATRATELIMIT]
+   --max-connections value                                                  Max connections (default: 0) [$EDGEVPNMAXCONNS]
+   --ledger-state value                                                     Specify a ledger state directory [$EDGEVPNLEDGERSTATE]
+   --mdns                                                                   Enable mDNS for peer discovery (default: true) [$EDGEVPNMDNS]
+   --autorelay                                                              Automatically act as a relay if the node can accept inbound connections (default: true) [$EDGEVPNAUTORELAY]
+   --concurrency value                                                      Number of concurrent requests to serve (default: number of CPUs)
+   --holepunch                                                              Automatically try holepunching when possible (default: true) [$EDGEVPNHOLEPUNCH]
+   --disable-stale-conns-watcher                                            Do not close direct connections that a peer has replaced with a relayed one, and do not redial such peers directly (default: false) [$EDGEVPNDISABLESTALECONNSWATCHER]
+   --natservice                                                             Tries to determine reachability status of nodes (default: true) [$EDGEVPNNATSERVICE]
+   --natmap                                                                 Tries to open a port in the firewall via upnp (default: true) [$EDGEVPNNATMAP]
+   --dht                                                                    Enable DHT for peer discovery (default: true) [$EDGEVPNDHT]
+   --low-profile                                                            Enable low profile. Lowers connections usage (default: true) [$EDGEVPNLOWPROFILE]
+   --aliveness-healthcheck-interval value                                   Healthcheck interval (default: 120) [$HEALTHCHECKINTERVAL]
+   --aliveness-healthcheck-scrub-interval value                             Healthcheck scrub interval (default: 600) [$HEALTHCHECKSCRUBINTERVAL]
+   --aliveness-healthcheck-max-interval value                               Healthcheck max interval. Threshold after a node is determined offline (default: 900) [$HEALTHCHECKMAXINTERVAL]
+   --log-level value                                                        Specify loglevel (default: "info") [$EDGEVPNLOGLEVEL]
+   --libp2p-log-level value                                                 Specify libp2p loglevel (default: "fatal") [$EDGEVPNLIBP2PLOGLEVEL]
+   --discovery-bootstrap-peers value [ --discovery-bootstrap-peers value ]  List of discovery peers to use [$EDGEVPNBOOTSTRAPPEERS]
+   --connection-high-water value                                            max number of connection allowed (default: 0) [$EDGEVPN_CONNECTION_HIGH_WATER]
+   --connection-low-water value                                             low number of connection allowed (default: 0) [$EDGEVPN_CONNECTION_LOW_WATER]
+   --autorelay-static-peer value [ --autorelay-static-peer value ]          List of autorelay static peers to use [$EDGEVPNAUTORELAYPEERS]
+   --relay-service                                                          Offer the circuit-v2 relay service to cluster peers (i.e. let other peers reserve a slot on this node and route relayed traffic through us). Disabling does NOT prevent this node from USING other relays as a client via AutoRelay — set this to false on resource-constrained nodes or nodes that should not act as relays. (default: true) [$EDGEVPN_RELAY_SERVICE]
+   --relay-service-network-only                                             Restrict incoming relay reservations to peers observed in the local ledger's alive bucket (cluster members). Strangers that found us via the public DHT or another relay discovery path are rejected. Requires the alive service to be running. During a short bootstrap window — before the alive bucket is first observed — every reservation is allowed so the node itself can finish joining the cluster. Default ON: secure by default; pass --relay-service-network-only=false to open the relay to all peers. (default: true) [$EDGEVPN_RELAY_SERVICE_NETWORK_ONLY]
+   --relay-service-acl-refresh value                                        Cadence at which the NetworkOnly relay-service ACL re-snapshots the alive bucket (Go duration). Should be <= the alive-service announce interval so peer churn is reflected within a couple of ticks. (default: "30s") [$EDGEVPN_RELAY_SERVICE_ACL_REFRESH]
+   --relay-service-max-data value                                           Bytes (per direction) a relayed connection may carry before reset. Higher values let cluster peers carry larger relayed transfers (e.g. model files for distributed inference) at the cost of a larger memory footprint per relay client. Set lower for resource-constrained deployments. (default: 1073741824) [$EDGEVPN_RELAY_MAX_DATA]
+   --relay-service-max-duration value                                       Maximum lifetime of a single relayed connection (Go duration). Higher values let cluster peers carry longer-running relayed transfers at the cost of holding circuits open. Set lower for resource-constrained deployments. (default: "30m0s") [$EDGEVPN_RELAY_MAX_DURATION]
+   --relay-service-max-circuits value                                       Maximum number of concurrent relay circuits per peer. Higher values let a single peer hold more simultaneous circuits through this node at the cost of a larger memory footprint; the number of peers that may relay through us is bounded separately by the reservation limits. Set lower for resource-constrained deployments. (default: 64) [$EDGEVPN_RELAY_MAX_CIRCUITS]
+   --relay-service-reservation-ttl value                                    Time-to-live of a relay reservation (Go duration). Higher values reduce reservation churn for stable cluster peers; lower values free relay slots faster. (default: "1h0m0s") [$EDGEVPN_RELAY_RESERVATION_TTL]
+   --relay-service-buffer-size value                                        Per-circuit relayed connection buffer size in bytes. Higher values improve throughput of large relayed transfers at the cost of memory per relay client. Set lower for resource-constrained deployments. (default: 65536) [$EDGEVPN_RELAY_BUFFER_SIZE]
+   --blacklist value [ --blacklist value ]                                  List of peers/cidr to gate [$EDGEVPNBLACKLIST]
+   --token value                                                            Specify an edgevpn token in place of a config file [$EDGEVPNTOKEN]
+   --limit-enable                                                           Enable resource management (default: false) [$LIMITENABLE]
+   --limit-file value                                                       Specify a resource limit config (json) [$LIMITFILE]
+   --limit-scope value                                                      Specify a limit scope (default: "system") [$LIMITSCOPE]
+   --limit-config-streams value                                             Streams resource limit configuration (default: 200) [$LIMITCONFIGSTREAMS]
+   --limit-config-streams-inbound value                                     Inbound streams resource limit configuration (default: 30) [$LIMITCONFIGSTREAMSINBOUND]
+   --limit-config-streams-outbound value                                    Outbound streams resource limit configuration (default: 30) [$LIMITCONFIGSTREAMSOUTBOUND]
+   --limit-config-conn value                                                Connections resource limit configuration (default: 200) [$LIMITCONFIGCONNS]
+   --limit-config-conn-inbound value                                        Inbound connections resource limit configuration (default: 30) [$LIMITCONFIGCONNSINBOUND]
+   --limit-config-conn-outbound value                                       Outbound connections resource limit configuration (default: 30) [$LIMITCONFIGCONNSOUTBOUND]
+   --limit-config-fd value                                                  Max fd resource limit configuration (default: 30) [$LIMITCONFIGFD]
+   --peerguard                                                              Enable peerguard. (Experimental) (default: false) [$PEERGUARD]
+   --ownership value                                                        Ledger ownership enforcement: enforce (sign + reject unauthorized writes, default), observe (sign + log violations) or off (legacy, opt-out). All nodes on a network must run the same mode/wire format, so flip the whole network together. (default: "enforce") [$EDGEVPNOWNERSHIP]
+   --ownership-ttl value                                                    Liveness window in seconds after which an inactive owner's ledger entries may be reclaimed/reaped. 0 derives it from --aliveness-healthcheck-interval (4x, so 8 minutes on defaults), which keeps healthy nodes from expiring when the heartbeat is retuned. (default: 0) [$EDGEVPNOWNERSHIPTTL]
+   --privkey-cache                                                          Enable privkey caching. (Experimental) (default: false) [$EDGEVPNPRIVKEYCACHE]
+   --privkey-cache-dir value                                                Specify a directory used to store the generated privkey (default: "/root/.edgevpn") [$EDGEVPNPRIVKEYCACHEDIR]
+   --static-peertable ip:peerid [ --static-peertable ip:peerid ]            List of static peers to use (in ip:peerid format) [$EDGEVPNSTATICPEERTABLE]
+   --whitelist value [ --whitelist value ]                                  List of peers in the whitelist [$EDGEVPNWHITELIST]
+   --peergate                                                               Enable peergating. (Experimental) (default: false) [$PEERGATE]
+   --peergate-autoclean                                                     Enable peergating autoclean. (Experimental) (default: false) [$PEERGATE_AUTOCLEAN]
+   --peergate-relaxed                                                       Enable peergating relaxation. (Experimental) (default: false) [$PEERGATE_RELAXED]
+   --peergate-auth value                                                    Peergate auth [$PEERGATE_AUTH]
+   --peergate-interval value                                                Peergater interval time (default: 120) [$EDGEVPNPEERGATEINTERVAL]
+   --help, -h                                                               show help
+===== ./provider-kairos get-kubeconfig --help
+NAME:
+   kairos provider get-kubeconfig - Return a deployment kubeconfig
+
+USAGE:
+   Retrieve a kairos network kubeconfig (only for automated deployments)
+
+DESCRIPTION:
+   
+       Retrieve a network kubeconfig and prints out to screen.
+       
+       If a deployment was bootstrapped with a network token, you can use this command to retrieve the master node kubeconfig of a network id.
+       
+       For example:
+       
+       $ kairos provider get-kubeconfig --network-id kairos
+       
+
+OPTIONS:
+   --api value         Edgevpn API endpoint. Accepts a TCP URL (e.g. http://127.0.0.1:8080) or a unix socket path with the 'unix://' prefix (e.g. unix:///run/edgevpn.sock). Defaults to whatever the local edgevpn daemon was configured to listen on, and to the address the bridge command serves when there is no local daemon, so it normally needs no setting. (default: "http://127.0.0.1:8080") [$EDGEVPN_API]
+   --network-id value  Kubernetes Network Deployment ID (default: "kairos") [$EDGEVPN_NETWORK_ID]
+   --help, -h          show help
+===== ./provider-kairos role --help
+NAME:
+   kairos provider role - Set or list node roles
+
+USAGE:
+   kairos provider role [command options]
+
+COMMANDS:
+   set      Set a node role
+   list     
+   help, h  Shows a list of commands or help for one command
+
+OPTIONS:
+   --help, -h  show help
+===== ./provider-kairos role set --help
+NAME:
+   kairos provider role set - Set a node role
+
+USAGE:
+   kairos provider role set <UUID> <role>
+
+DESCRIPTION:
+   
+       Sets a node role propagating the setting to the network.
+
+       A role must be set prior to the node joining a network. You can retrieve a node UUID by running "kairos agent uuid".
+
+       Example:
+
+       $ (node A) kairos agent uuid
+       $ (node B) kairos provider role set <UUID of node A> master
+
+       Valid roles: worker, master, master/ha, master/clusterinit, auto, none.
+       
+
+OPTIONS:
+   --api value         Edgevpn API endpoint. Accepts a TCP URL (e.g. http://127.0.0.1:8080) or a unix socket path with the 'unix://' prefix (e.g. unix:///run/edgevpn.sock). Defaults to whatever the local edgevpn daemon was configured to listen on, and to the address the bridge command serves when there is no local daemon, so it normally needs no setting. (default: "http://127.0.0.1:8080") [$EDGEVPN_API]
+   --network-id value  Kubernetes Network Deployment ID (default: "kairos") [$EDGEVPN_NETWORK_ID]
+   --help, -h          show help
+===== ./provider-kairos validate --help
+NAME:
+   kairos provider validate - Validates a cloud config file
+
+USAGE:
+   kairos provider validate [command options]
+
+DESCRIPTION:
+   
+   The validate command expects a configuration file as its only argument. Local files and URLs are accepted.
+       
+
+OPTIONS:
+   --help, -h  show help
+===== ./provider-kairos version
+version: v4.9.3, compiled with: go1.27.5
