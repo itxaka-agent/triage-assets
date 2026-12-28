@@ -1,0 +1,59 @@
+package main
+
+import (
+	"encoding/base64"
+	"fmt"
+	"os"
+	"path/filepath"
+
+	"github.com/google/go-containerregistry/pkg/authn"
+	"github.com/google/go-containerregistry/pkg/name"
+)
+
+func write(path, user string) {
+	os.MkdirAll(filepath.Dir(path), 0o755)
+	a := base64.StdEncoding.EncodeToString([]byte(user + ":x"))
+	os.WriteFile(path, []byte(`{"auths":{"reg.example":{"auth":"`+a+`"}}}`), 0o600)
+}
+
+func run(label string, env map[string]string, files map[string]string) {
+	root, _ := os.MkdirTemp("/work", "case")
+	for _, k := range []string{"HOME", "DOCKER_CONFIG", "REGISTRY_AUTH_FILE", "XDG_RUNTIME_DIR", "XDG_CONFIG_HOME"} {
+		os.Unsetenv(k)
+	}
+	os.Setenv("HOME", filepath.Join(root, "home"))
+	os.MkdirAll(filepath.Join(root, "home"), 0o755)
+	for k, v := range env {
+		os.Setenv(k, filepath.Join(root, v))
+		if k != "REGISTRY_AUTH_FILE" {
+			os.MkdirAll(filepath.Join(root, v), 0o755)
+		}
+	}
+	for p, u := range files {
+		write(filepath.Join(root, p), u)
+	}
+	reg, _ := name.NewRegistry("reg.example")
+	a, err := authn.DefaultKeychain.Resolve(reg)
+	if err != nil {
+		fmt.Printf("%-62s -> error %v\n", label, err)
+		return
+	}
+	if a == authn.Anonymous {
+		fmt.Printf("%-62s -> anonymous\n", label)
+		return
+	}
+	c, _ := a.Authorization()
+	fmt.Printf("%-62s -> user=%s\n", label, c.Username)
+}
+
+func main() {
+	run("1 HOME docker file only", nil, map[string]string{"home/.docker/config.json": "home-docker"})
+	run("2 DOCKER_CONFIG file + HOME file", map[string]string{"DOCKER_CONFIG": "dc"}, map[string]string{"dc/config.json": "docker-config-dir", "home/.docker/config.json": "home-docker"})
+	run("3 HOME file + empty DOCKER_CONFIG + REGISTRY_AUTH_FILE", map[string]string{"DOCKER_CONFIG": "empty", "REGISTRY_AUTH_FILE": "raf/auth.json"}, map[string]string{"home/.docker/config.json": "home-docker", "raf/auth.json": "registry-auth-file"})
+	run("4 no HOME file + empty DOCKER_CONFIG + REGISTRY_AUTH_FILE", map[string]string{"DOCKER_CONFIG": "empty", "REGISTRY_AUTH_FILE": "raf/auth.json"}, map[string]string{"raf/auth.json": "registry-auth-file"})
+	run("5 REGISTRY_AUTH_FILE + XDG_RUNTIME_DIR podman", map[string]string{"XDG_RUNTIME_DIR": "run", "REGISTRY_AUTH_FILE": "raf/auth.json"}, map[string]string{"raf/auth.json": "registry-auth-file", "run/containers/auth.json": "podman-runtime"})
+	run("6 XDG_RUNTIME_DIR podman + XDG_CONFIG_HOME podman", map[string]string{"XDG_RUNTIME_DIR": "run", "XDG_CONFIG_HOME": "cfg"}, map[string]string{"run/containers/auth.json": "podman-runtime", "cfg/containers/auth.json": "podman-config-home"})
+	run("7 XDG_CONFIG_HOME podman only", map[string]string{"XDG_CONFIG_HOME": "cfg"}, map[string]string{"cfg/containers/auth.json": "podman-config-home"})
+	run("8 ~/.config/containers/auth.json, XDG_CONFIG_HOME unset", nil, map[string]string{"home/.config/containers/auth.json": "podman-home-config"})
+	run("9 nothing", nil, nil)
+}

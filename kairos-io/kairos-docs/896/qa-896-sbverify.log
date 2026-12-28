@@ -1,0 +1,14 @@
+## hadron v0.6.3-core-amd64-generic-v4.9.3 /usr/share/efi/x86_64/shim.efi
+38ad21a38bda930e04279368839fca4039722929b8ac7b81da4a6937b8b74313  /efi/shim.efi
+warning: data remaining[884736 vs 1065415]: gaps between PE/COFF sections?
+warning: data remaining[884736 vs 1065416]: gaps between PE/COFF sections?
+No signature table present
+## control: debian trixie shim-signed /usr/lib/shim/shimx64.efi.signed
+warning: data remaining[908192 vs 1036152]: gaps between PE/COFF sections?
+signature 1
+image signature issuers:
+ - /C=US/ST=Washington/L=Redmond/O=Microsoft Corporation/CN=Microsoft Corporation UEFI CA 2011
+image signature certificates:
+ - subject: /C=US/ST=Washington/L=Redmond/O=Microsoft Corporation/CN=Microsoft Windows UEFI Driver Publisher
+   issuer:  /C=US/ST=Washington/L=Redmond/O=Microsoft Corporation/CN=Microsoft Corporation UEFI CA 2011
+ - subject: /C=US/ST=Washington/L=Redmond/O=Microsoft Corporation/CN=Microsoft Corporation UEFI CA 2011

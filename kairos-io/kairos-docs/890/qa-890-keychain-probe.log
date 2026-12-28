@@ -1,0 +1,22 @@
+$ git rev-parse HEAD
+3d01e71f703d889ff4133a83acaa0233104b21a9
+$ date -Iseconds
+2026-12-28T10:55:32+01:00
+$ docker run --rm --name d2-890-probe -v /home/itxaka/projects/kairos-triage-agent/workspace/.scratch/kairos-io-890-20261228T094926Z-D2/probe:/src -w /src -e GOFLAGS=-mod=mod golang:1.25 sh -c mkdir -p /work && go get github.com/google/go-containerregistry@v0.22.1 >/dev/null 2>&1 && go list -m github.com/google/go-containerregistry github.com/docker/cli && go run .
+github.com/google/go-containerregistry v0.22.1
+github.com/docker/cli v29.7.2+incompatible
+go: downloading github.com/docker/cli v29.7.2+incompatible
+go: downloading github.com/opencontainers/go-digest v1.0.0
+go: downloading github.com/sirupsen/logrus v1.9.4
+go: downloading github.com/docker/docker-credential-helpers v0.9.3
+go: downloading golang.org/x/sys v0.47.0
+1 HOME docker file only                                        -> user=home-docker
+2 DOCKER_CONFIG file + HOME file                               -> user=docker-config-dir
+3 HOME file + empty DOCKER_CONFIG + REGISTRY_AUTH_FILE         -> anonymous
+4 no HOME file + empty DOCKER_CONFIG + REGISTRY_AUTH_FILE      -> user=registry-auth-file
+5 REGISTRY_AUTH_FILE + XDG_RUNTIME_DIR podman                  -> user=registry-auth-file
+6 XDG_RUNTIME_DIR podman + XDG_CONFIG_HOME podman              -> user=podman-runtime
+7 XDG_CONFIG_HOME podman only                                  -> user=podman-config-home
+8 ~/.config/containers/auth.json, XDG_CONFIG_HOME unset        -> user=podman-home-config
+9 nothing                                                      -> anonymous
+exit=0
