@@ -1,0 +1,10 @@
+Signing Unsigned original image
++ go install github.com/foxboron/go-uefi/cmd/goverify@latest
++ grep -v downloading
++ true
++ goverify -cert db.pem efi/EFI/kairos/active.efi
+Valid signature
++ goverify -cert other.pem efi/EFI/kairos/active.efi
+2026/12/28 11:43:38 Error verifying signature: binary has no valid signatures
++ echo exit=1
+exit=1
