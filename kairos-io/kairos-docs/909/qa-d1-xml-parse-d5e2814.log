@@ -1,0 +1,28 @@
+Unable to find image 'python:3.12-slim' locally
+3.12-slim: Pulling from library/python
+7e491ac8ab84: Pulling fs layer
+00bfd61f23e6: Pulling fs layer
+95e67d9a68c4: Pulling fs layer
+a60f705b6f2b: Pulling fs layer
+7e491ac8ab84: Download complete
+00bfd61f23e6: Download complete
+a60f705b6f2b: Download complete
+c5129b17a259: Download complete
+95e67d9a68c4: Download complete
+1e126481ce9f: Download complete
+95e67d9a68c4: Pull complete
+a60f705b6f2b: Pull complete
+7e491ac8ab84: Pull complete
+00bfd61f23e6: Pull complete
+Digest: sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76
+Status: Downloaded newer image for python:3.12-slim
+head: ref: refs/heads/pr-909 2026-12-28T12:39:59+00:00
+docs/development/nvidia.md partitions: ['esp', 'COS_RECOVERY', 'COS_OEM'] files: ['efi.img', 'recovery_partition.img', 'oem.img']
+docs/development/nvidia.md stat: ['bootloader/efi.img', 'bootloader/recovery_partition.img', 'bootloader/oem.img']
+docs/development/nvidia.md prepare_nvidia script mentioned: False | disk.partitions: True
+versioned_docs/version-v4.9.3/development/nvidia.md partitions: ['esp', 'COS_RECOVERY', 'COS_OEM'] files: ['efi.img', 'recovery_partition.img', 'oem.img']
+versioned_docs/version-v4.9.3/development/nvidia.md stat: ['bootloader/efi.img', 'bootloader/recovery_partition.img', 'bootloader/oem.img']
+versioned_docs/version-v4.9.3/development/nvidia.md prepare_nvidia script mentioned: False | disk.partitions: True
+versioned_docs/version-v4.7.0/development/nvidia.md partitions: ['esp', 'COS_RECOVERY', 'COS_OEM'] files: ['efi.img', 'recovery_partition.img', 'oem.img']
+versioned_docs/version-v4.7.0/development/nvidia.md stat: ['bootloader/efi.img', 'bootloader/recovery_partition.img', 'bootloader/oem.img']
+versioned_docs/version-v4.7.0/development/nvidia.md prepare_nvidia script mentioned: False | disk.partitions: True
