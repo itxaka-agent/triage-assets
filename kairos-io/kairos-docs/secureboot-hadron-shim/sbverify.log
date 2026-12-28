@@ -1,0 +1,20 @@
+Unable to find image 'debian:trixie' locally
+trixie: Pulling from library/debian
+b0a8c25fcc4a: Pulling fs layer
+b0a8c25fcc4a: Already exists
+864b5297b46d: Download complete
+Digest: sha256:db311a288aef4e4e0a3c2c1de9a948150774c7a16ac449fc117c899faff8902c
+Status: Downloaded newer image for debian:trixie
+== /w/efidir/shim.efi
+warning: data remaining[884736 vs 1065415]: gaps between PE/COFF sections?
+warning: data remaining[884736 vs 1065416]: gaps between PE/COFF sections?
+No signature table present
+== hadron v0.6.3 (kairos v4.7.0) shim.efi
+No signature table present
+== debian trixie shim-signed shimx64.efi.signed
+signature 1
+image signature issuers:
+ - /C=US/ST=Washington/L=Redmond/O=Microsoft Corporation/CN=Microsoft Corporation UEFI CA 2011
+image signature certificates:
+ - subject: /C=US/ST=Washington/L=Redmond/O=Microsoft Corporation/CN=Microsoft Windows UEFI Driver Publisher
+   issuer:  /C=US/ST=Washington/L=Redmond/O=Microsoft Corporation/CN=Microsoft Corporation UEFI CA 2011
