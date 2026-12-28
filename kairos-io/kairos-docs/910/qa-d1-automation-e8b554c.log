@@ -1,0 +1,21 @@
+head: e8b554ce58ab397a674f2994ecb6f592b80c6e22  2026-12-28T12:40:15+00:00
+--- block as run:
+cp /repo/static/examples/board-configs/flash_l4t_t234_nvme_kairos.tmpl flash_l4t_t234_nvme_kairos.tmpl
+cp flash_l4t_t234_nvme_kairos.tmpl tools/kernel_flash/flash_l4t_t234_nvme_kairos.xml
+
+EFI_IMG_SIZE=`stat -c %s bootloader/efi.img`
+RECOVERY_IMG_SIZE=`stat -c %s bootloader/recovery_partition.img`
+OEM_IMG_SIZE=`stat -c %s bootloader/oem.img`
+
+sed -i -e "s/@ESP_SIZE@/${EFI_IMG_SIZE}/" \
+    -e "s/@RECOVERY_SIZE@/${RECOVERY_IMG_SIZE}/" \
+    -e "s/@OEM_SIZE@/${OEM_IMG_SIZE}/" \
+    tools/kernel_flash/flash_l4t_t234_nvme_kairos.xml
+--- run:
+block exit=0
+--- placeholders left:
+none
+esp 67108864 efi.img
+COS_RECOVERY 7340032000 recovery_partition.img
+COS_OEM 67108864 oem.img
+all partitions: ['master_boot_record', 'primary_gpt', 'reserved', 'esp', 'COS_RECOVERY', 'COS_OEM', 'secondary_gpt']
