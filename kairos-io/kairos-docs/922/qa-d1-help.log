@@ -1,0 +1,62 @@
+### quay.io/kairos/kairos-init:v4.9.3  2026-12-28T15:50:12+00:00
+Kairos init tool for system initialization and configuration
+
+Usage:
+  kairos-init [flags]
+  kairos-init [command]
+
+Available Commands:
+  check       Say whether a system can become a Kairos system
+  completion  Generate the autocompletion script for the specified shell
+  help        Help about any command
+  steps-info  Get information about the steps
+  validate    Validate the system
+  version     Print the version of kairos-init and bundled binaries
+
+Flags:
+      --dry-run[=true|false]            print the resolved yip stages to stdout and exit without running yip stages, copying configs/binaries, or invoking provider hooks (logs may still be written)
+      --fips[=true|false]               use fips kairos binary versions. For FIPS 140-2 compliance images
+  -h, --help[=true|false]               help for kairos-init
+  -l, --level string                    set the log level (debug, info, warn, error, trace) (default "info")
+  -m, --model string                    model to build for (generic, rpi3, rpi4, nvidia-jetson-agx-orin, nvidia-jetson-orin-nx, nvidia-jetson-thor, nvidia-dgx-spark) (default "generic")
+  -p, --provider strings                Provider plugin (repeatable)
+      --provider-$NAME-config string    Config for provider $NAME set by --provider/-p flag
+      --provider-$NAME-version string   Version for provider $NAME set by --provider/-p flag
+      --skip-check[=true|false]         do not check first that the system can become a Kairos system (see 'kairos-init check')
+      --skip-step string,string,...     Skip one or more steps. Valid values are: branding, buildProvider, cisHardening, cleanup, cloudconfigs, grub, init, initramfsConfigs, initrd, install, installKernel, installPackages, kairosBinaries, kairosRelease, kernel, miscellaneous, providerBinaries, services, sshHardening, workarounds. You can pass multiple values separated by commas, for example: --skip-step initrd,workarounds
+  -s, --stage string                    set the stage to run (init, install, all) (default "all")
+  -x, --stage-extensions[=true|false]   enable stage extensions mode
+  -t, --trusted string                  init the system for Trusted Boot, changes bootloader to systemd (default "false")
+  -v, --version string                  set a version number to use for the generated system. Its used to identify this system for upgrades and such. Required.
+
+Use "kairos-init [command] --help" for more information about a command.
+### quay.io/kairos/kairos-init:v4.7.0  2026-12-28T15:50:12+00:00
+Kairos init tool for system initialization and configuration
+
+Usage:
+  kairos-init [flags]
+  kairos-init [command]
+
+Available Commands:
+  completion  Generate the autocompletion script for the specified shell
+  help        Help about any command
+  steps-info  Get information about the steps
+  validate    Validate the system
+  version     Print the version of kairos-init and bundled binaries
+
+Flags:
+      --dry-run[=true|false]            print the resolved yip stages to stdout and exit without running yip stages, copying configs/binaries, or invoking provider hooks (logs may still be written)
+      --fips[=true|false]               use fips kairos binary versions. For FIPS 140-2 compliance images
+  -h, --help[=true|false]               help for kairos-init
+  -l, --level string                    set the log level (debug, info, warn, error, trace) (default "info")
+  -m, --model string                    model to build for (generic, rpi3, rpi4, nvidia-jetson-agx-orin, nvidia-jetson-orin-nx, nvidia-jetson-thor, nvidia-dgx-spark) (default "generic")
+  -p, --provider strings                Provider plugin (repeatable)
+      --provider-$NAME-config string    Config for provider $NAME set by --provider/-p flag
+      --provider-$NAME-version string   Version for provider $NAME set by --provider/-p flag
+      --skip-step string,string,...     Skip one or more steps. Valid values are: branding, buildProvider, cisHardening, cleanup, cloudconfigs, grub, init, initramfsConfigs, initrd, install, installKernel, installPackages, kairosBinaries, kairosRelease, kernel, miscellaneous, providerBinaries, services, sshHardening, workarounds. You can pass multiple values separated by commas, for example: --skip-step initrd,workarounds
+  -s, --stage string                    set the stage to run (init, install, all) (default "all")
+  -x, --stage-extensions[=true|false]   enable stage extensions mode
+  -t, --trusted string                  init the system for Trusted Boot, changes bootloader to systemd (default "false")
+  -v, --version string                  set a version number to use for the generated system. Its used to identify this system for upgrades and such. Required.
+
+Use "kairos-init [command] --help" for more information about a command.
