@@ -1,0 +1,85 @@
+# kairos-docs#911 QA, docs seat D2, 2026-12-28T13:47:27+01:00
+
+## docs build at the PR head
+sha: 507106a040a36cd1ade894f23d25b4501518bee7
+2026-12-28T12:38:13+00:00
++ docker run --rm -v $PWD:/src -w /src node:22 bash -c "git config --global --add safe.directory \"*\"; npm ci && npm run build"
+[Local Search] [WARN]: Page has no <main>, therefore no content was indexed for this page. (url: /community/)
+[Local Search] [INFO]: Index docs-default-current written to disk
+[SUCCESS] Generated static files in "build".
+[INFO] Use `npm run serve` command to test your build locally.
+rc=0
+
+## rendered values (built HTML)
+docs/ (v4.9.3): k3s URL .../download/v1.37.3+k3s1/..., ISO build/kairos-hadron-v0.6.3-standard-amd64-generic-v4.9.3-k3sv1.37.3+k3s1.iso, operator link /operator-docs/osartifact/ (page exists in build)
+v4.7.0: k3s URL .../download/v1.37.2+k3s1/..., ISO build/kairos-hadron-v0.6.3-standard-amd64-generic-v4.7.0-k3sv1.37.2+k3s1.iso
+both k3s airgap URLs: HTTP 200; both hadron image tags exist on quay.io
+
+## page steps 1-6 (bundle)
++(eval):17> date -Iseconds
+2026-12-28T13:38:59+01:00
++(eval):17> docker build -q -t d2-911-images-bundle .
+sha256:001cf9e571c2edae438332bf94c504b19e9dbbe10a0ba8f4a0b1d25e1d473daa
++(eval):17> cd ..
++(eval):17> mkdir data
++(eval):17> docker save d2-911-images-bundle -o data/bundle.tar
++(eval):17> ls '--color=tty' -la data
+total 180516
+drwxr-xr-x 2 itxaka itxaka      4096 dic 28 13:39 .
+drwxr-xr-x 4 itxaka itxaka      4096 dic 28 13:39 ..
+-rw------- 1 itxaka itxaka 184833024 dic 28 13:39 bundle.tar
+
+## page step: AuroraBoot (v4.9.3)
+2026-12-28T12:39:29Z INF [1] Copying /tmp/auroraboot-overlay1091207882 source to /tmp/auroraboot-iso331929556/iso
+2026-12-28T12:39:29Z INF [1] Starting rsync...
+2026-12-28T12:39:29Z INF [1] Finished syncing
+2026-12-28T12:39:29Z INF [1] Finished copying /tmp/auroraboot-overlay1091207882 into /tmp/auroraboot-iso331929556/iso
+2026-12-28T12:39:29Z INF [1] Creating EFI image...
+2026-12-28T12:39:29Z INF [1] Detected Flavor: hadron
+2026-12-28T12:39:29Z INF [1] Creating file system image /tmp/auroraboot-iso331929556/iso/boot/uefi.img with size 4MiB
+2026-12-28T12:39:29Z INF [1] Creating squashfs...
+2026-12-28T12:39:30Z INF [1] Creating ISO image...
++(eval):11> ls '--color=tty' build
+kairos-hadron-v0.6.3-standard-amd64-generic-v4.9.3-k3sv1.37.3+k3s1.iso
+kairos-hadron-v0.6.3-standard-amd64-generic-v4.9.3-k3sv1.37.3+k3s1.iso.sha256
+
+## ISO root + kairos-agent validate
++(eval):1> basename build/kairos-hadron-v0.6.3-standard-amd64-generic-v4.9.3-k3sv1.37.3+k3s1.iso
++(eval):1> docker run --rm --name d2-911-xorr -v /home/itxaka/projects/kairos-triage-agent/workspace/.scratch/kairos-io-kairos-docs-911-20261228T1237-D2/run/build:/b:ro alpine sh -c 'apk add -q xorriso >/dev/null && xorriso -indev /b/kairos-hadron-v0.6.3-standard-amd64-generic-v4.9.3-k3sv1.37.3+k3s1.iso -ls / 2>/dev/null'
+'EFI'
+'boot'
+'bundle.tar'
+'config.yaml'
+'rootfs.squashfs'
++(eval):1> docker run --rm --name d2-911-validate -v /home/itxaka/projects/kairos-triage-agent/workspace/.scratch/kairos-io-kairos-docs-911-20261228T1237-D2/run/cloud-config.yaml:/c.yaml:ro --entrypoint /usr/bin/kairos-agent quay.io/kairos/hadron:v0.6.3-standard-amd64-generic-v4.9.3-k3s-v1.37.3-k3s1 validate /c.yaml
++(eval):1> echo 'validate rc=0'
+validate rc=0
+
+## QEMU: installed node, VM NIC with restrict=on (no outbound network)
+2026-12-28T12:47:08+00:00
+kairos-3e5c
+root=LABEL=COS_ACTIVE
+## outbound check (expect failure, VM network restricted)
+curl: (6) Could not resolve host: github.com
+## bundle hook
+2026-12-28T12:40:25Z INF Running BundlePostInstall hook
+2026-12-28T12:40:25Z INF Finish BundlePostInstall hook
+total 180440
+drwxr-xr-x 2 root root      4096 Dec 28 12:40 .
+drwxr-xr-x 6 root root      4096 Dec 28 12:41 ..
+-rw-r--r-- 1 root root 184760402 Dec 28 12:40 k3s-airgap-images-amd64.tar.gz
+k3s version v1.37.3+k3s1 (77c47460)
+## k3s import
+level=info msg="Importing images from /var/lib/rancher/k3s/agent/images/k3s-airgap-images-amd64.tar.gz"
+level=info msg="Imported 8 images from /var/lib/rancher/k3s/agent/images/k3s-airgap-images-amd64.tar.gz in 1.931639153s"
+## pods
+kube-system   coredns-b665f9f77-g554q                   1/1   Running     0               6m1s
+kube-system   helm-install-gateway-api-crd-wsxgt        0/1   Completed   0               6m1s
+kube-system   helm-install-traefik-crd-9m5l5            0/1   Completed   0               6m1s
+kube-system   helm-install-traefik-kxvnv                0/1   Completed   1 (5m58s ago)   6m1s
+kube-system   local-path-provisioner-56c6584955-fjfgf   1/1   Running     0               6m1s
+kube-system   metrics-server-7ff696777f-hvsj7           1/1   Running     0               6m1s
+kube-system   svclb-traefik-fb013b40-6qxj7              2/2   Running     0               5m58s
+kube-system   traefik-587fc9b5d6-rdw42                  1/1   Running     0               5m58s
+## image pulls attempted from network
+0
