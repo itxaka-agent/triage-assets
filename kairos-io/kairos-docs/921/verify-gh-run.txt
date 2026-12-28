@@ -1,0 +1,16 @@
+$ git rev-parse HEAD
+7bd3530c3622b8bec80fbb246201a9090c28a3cf
+$ date -Iseconds
+2026-12-28T15:55:34+01:00
+$ docker run --rm --name d2-im-gh -e GH_TOKEN -v /home/itxaka/projects/kairos-triage-agent/workspace/.scratch/kairos-io-kairos-docs-page-image_matrix-20261228T1444Z-D2-tool:/tool:ro golang:1.27 /tool/verify.sh
+gh version 2.108.0 (2026-12-16)
+### command from the page (KairosVersion = v4.9.3)
++ gh attestation verify oci://quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.3 --owner kairos-io --signer-workflow kairos-io/kairos/.github/workflows/reusable-factory.yaml --source-ref refs/tags/v4.9.3
+exit=0
+### what was verified
+predicate: https://slsa.dev/provenance/v1  signer: https://github.com/kairos-io/kairos/.github/workflows/reusable-factory.yaml@refs/tags/v4.9.3
+### old identity from the page, release.yaml (expected to fail)
+
+Error: verifying with issuer "sigstore.dev"
+exit=1
+exit=0
