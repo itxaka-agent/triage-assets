@@ -1,0 +1,10 @@
+exit=0
+2297 /tmp/o.yaml
+stages:
+  after-init: []
+  after-install: []
+  before-init: []
+  before-install: []
+  init:
+    - name: Write kairos-release
+      environment:
