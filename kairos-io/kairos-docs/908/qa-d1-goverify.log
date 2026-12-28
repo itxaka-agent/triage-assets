@@ -1,0 +1,61 @@
++ apt-get update -qq
++ apt-get install -y -qq sbsigntool openssl systemd-boot-efi
++ go version
+go version go1.25.14 linux/amd64
++ echo '== old command'
+== old command
++ go get -u github.com/Foxboron/go-uefi/cmd/goverify
+go: go.mod file not found in current directory or any parent directory.
+	'go get' is no longer supported outside a module.
+	To build and install a command, use 'go install' with a version,
+	like 'go install example.com/cmd@latest'
+	For more information, see https://golang.org/doc/go-get-install-deprecation
+	or run 'go help get' or 'go help install'.
++ echo rc=1
++ echo '== new command'
++ go install github.com/foxboron/go-uefi/cmd/goverify@latest
+rc=1
+== new command
+go: downloading github.com/foxboron/go-uefi v0.0.0-20261004203234-c7f1f57bdc6e
+go: downloading golang.org/x/text v0.21.0
+go: downloading golang.org/x/crypto v0.31.0
+go: downloading github.com/pkg/errors v0.9.1
+go: downloading golang.org/x/sys v0.28.0
+go: downloading github.com/spf13/afero v1.9.3
++ echo rc=0
++ goverify
+rc=0
+goverify: -cert <cert> [input
+Missing input and output file
++ echo 'bare rc=1'
++ cd /w
+bare rc=1
+++ ls /usr/lib/systemd/boot/efi/systemd-bootx64.efi
++ EFI=/usr/lib/systemd/boot/efi/systemd-bootx64.efi
++ '[' -z /usr/lib/systemd/boot/efi/systemd-bootx64.efi ']'
+efi=/usr/lib/systemd/boot/efi/systemd-bootx64.efi
++ echo efi=/usr/lib/systemd/boot/efi/systemd-bootx64.efi
++ mkdir -p efi/EFI/kairos
++ cp /usr/lib/systemd/boot/efi/systemd-bootx64.efi efi/EFI/kairos/active.efi.unsigned
++ openssl req -new -x509 -newkey rsa:2048 -nodes -subj /CN=db -keyout db.key -out db.pem -days 1
++ openssl req -new -x509 -newkey rsa:2048 -nodes -subj /CN=other -keyout o.key -out other.pem -days 1
++ sbsign --key db.key --cert db.pem --output efi/EFI/kairos/active.efi efi/EFI/kairos/active.efi.unsigned
+Signing Unsigned original image
+== signed, right cert
++ echo '== signed, right cert'
++ goverify -cert db.pem efi/EFI/kairos/active.efi
+Valid signature
+rc=0
+== signed, other cert
++ echo rc=0
++ echo '== signed, other cert'
++ goverify -cert other.pem efi/EFI/kairos/active.efi
+2026/12/28 11:57:44 Error verifying signature: binary has no valid signatures
++ echo rc=1
++ echo '== unsigned'
++ goverify -cert db.pem efi/EFI/kairos/active.efi.unsigned
+rc=1
+== unsigned
+2026/12/28 11:57:44 Error verifying signature: binary has no signatures
+rc=1
++ echo rc=1
