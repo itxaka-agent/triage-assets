@@ -1,0 +1,5 @@
+version = 3
+[plugins."io.containerd.cri.v1.images".registry]
+  config_path = "/etc/containerd/certs.d"
+[plugins."io.containerd.cri.v1.images"]
+  discard_unpacked_layers = false

@@ -1,0 +1,18 @@
+docs/examples/bandwidth-optimized-upgrades.md 3 NodeOpUpgrade image quay.io/kairos/opensuse:tumbleweed-latest-standard-amd64-generic-v3.5.0-k3s-v1.33.2-k3s1
+docs/examples/bandwidth-optimized-upgrades.md 5 yaml ok, embedded toml ok /etc/k0s/containerd.d/spegel.toml
+docs/examples/bandwidth-optimized-upgrades.md 6 toml ok
+docs/examples/bandwidth-optimized-upgrades.md 8 NodeOpUpgrade image quay.io/kairos/hadron:v0.6.3-standard-amd64-generic-v4.9.3-k0s-v1.36.8-k0s.0
+docs/examples/bandwidth-optimized-upgrades.md 11 NodeOpUpgrade image your-registry/kairos-kubeadm:v1.32.0-latest
+docs/examples/bandwidth-optimized-upgrades.md all blocks parsed
+versioned_docs/version-v4.9.3/examples/bandwidth-optimized-upgrades.md 3 NodeOpUpgrade image quay.io/kairos/opensuse:tumbleweed-latest-standard-amd64-generic-v3.5.0-k3s-v1.33.2-k3s1
+versioned_docs/version-v4.9.3/examples/bandwidth-optimized-upgrades.md 5 yaml ok, embedded toml ok /etc/k0s/containerd.d/spegel.toml
+versioned_docs/version-v4.9.3/examples/bandwidth-optimized-upgrades.md 6 toml ok
+versioned_docs/version-v4.9.3/examples/bandwidth-optimized-upgrades.md 8 NodeOpUpgrade image quay.io/kairos/hadron:v0.6.3-standard-amd64-generic-v4.9.3-k0s-v1.36.8-k0s.0
+versioned_docs/version-v4.9.3/examples/bandwidth-optimized-upgrades.md 11 NodeOpUpgrade image your-registry/kairos-kubeadm:v1.32.0-latest
+versioned_docs/version-v4.9.3/examples/bandwidth-optimized-upgrades.md all blocks parsed
+versioned_docs/version-v4.7.0/examples/bandwidth-optimized-upgrades.md 3 NodeOpUpgrade image quay.io/kairos/opensuse:tumbleweed-latest-standard-amd64-generic-v3.5.0-k3s-v1.33.2-k3s1
+versioned_docs/version-v4.7.0/examples/bandwidth-optimized-upgrades.md 5 yaml ok, embedded toml ok /etc/k0s/containerd.d/spegel.toml
+versioned_docs/version-v4.7.0/examples/bandwidth-optimized-upgrades.md 6 toml ok
+versioned_docs/version-v4.7.0/examples/bandwidth-optimized-upgrades.md 8 NodeOpUpgrade image quay.io/kairos/hadron:v0.6.3-standard-amd64-generic-v4.7.0-k0s-v1.36.6-k0s.0
+versioned_docs/version-v4.7.0/examples/bandwidth-optimized-upgrades.md 11 NodeOpUpgrade image your-registry/kairos-kubeadm:v1.32.0-latest
+versioned_docs/version-v4.7.0/examples/bandwidth-optimized-upgrades.md all blocks parsed

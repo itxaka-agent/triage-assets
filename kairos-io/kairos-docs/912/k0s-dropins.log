@@ -1,0 +1,23 @@
+===== d1-k136-v3 (k0sproject/k0s:v1.36.8-k0s.0, drop-in: v3.toml)
+status: running exit=0
+containerd: Version: 2.3.8
+    discard_unpacked_layers = false
+    [plugins.'io.containerd.cri.v1.images'.registry]
+      config_path = '/etc/containerd/certs.d'
+NAME         STATUS   ROLES           AGE    VERSION
+d1-k136-v3   Ready    control-plane   109s   v1.36.8+k0s
+
+===== d1-k136-v2 (k0sproject/k0s:v1.36.8-k0s.0, drop-in: v2.toml)
+status: exited exit=1
+time="2026-12-28 13:04:20" level=error msg="Rejected: unsupported configuration version: expected 3, got 2\nconfiguration contains a [plugins.\"io.containerd.grpc.v1.cri\"] section which is the containerd v1 CRI plugin format" pre-flight-check="containerd:configSnippets/file:spegel.toml" property=/etc/k0s/containerd.d/spegel.toml
+Error: pre-flight checks failed, check out `k0s sysinfo`
+
+===== d1-k135-v2 (k0sproject/k0s:v1.35.12-k0s.0, drop-in: v2.toml)
+status: running exit=0
+containerd: Version: 1.7.36
+      discard_unpacked_layers = false
+    [plugins."io.containerd.grpc.v1.cri".registry]
+      config_path = "/etc/containerd/certs.d"
+NAME         STATUS   ROLES           AGE    VERSION
+d1-k135-v2   Ready    control-plane   106s   v1.35.12+k0s
+
