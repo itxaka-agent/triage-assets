@@ -1,0 +1,67 @@
+QEMU end-to-end, kairos-docs#923 head c90e365
+ISO: kairos-hadron-v0.6.3-standard-amd64-generic-v4.9.3-k3sv1.37.3+k3s1.iso (AuroraBoot v4.9.3, image built from the page Dockerfile)
+QEMU: KVM, 4 vCPU, 4G, UEFI (OVMF), virtio 40G disk; phase 1 auto-install from a cidata seed with the page cloud-config plus install.auto, phase 2 boot from disk
+Seed user-data:
+#cloud-config
+install:
+  auto: true
+  device: /dev/vda
+  reboot: true
+
+k3s:
+  enabled: true
+
+users:
+- name: kairos
+  passwd: <redacted>
+  groups:
+  - admin
+
+stages:
+  'provider-kairos.bootstrap.after.k3s-ready':
+    - name: "Create /tmp/k3s-ready file"
+      commands:
+      - "touch /tmp/k3s-ready"
+
+--- installer serial tail (phase 1)
+      Press enter to boot the selected OS, `e' to edit the commands before booting or `c' for a command-line. ESC to return previous menu.                 *Kairos (install)                                                                                                                                            Kairos (boot local node from livecd)                                                                                                                        Kairos (debug)                                                                                                                                              Kairos (boot to RAM)                                                                                                                                        Text mode                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              The highlighted entry will be executed automatically in 10s.                                                                                                   The highlighted entry will be executed automatically in 9s.                                                                                                    The highlighted entry will be executed automatically in 8s.                                                                                                    The highlighted entry will be executed automatically in 7s.                                                                                                    The highlighted entry will be executed automatically in 6s.                                                                                                    The highlighted entry will be executed automatically in 5s.                                                                                                    The highlighted entry will be executed automatically in 4s.                                                                                                    The highlighted entry will be executed automatically in 3s.                                                                                                    The highlighted entry will be executed automatically in 2s.                                                                                                    The highlighted entry will be executed automatically in 1s.                                                                                                    The highlighted entry will be executed automatically in 0s.                                                                                                   Booting `Kairos (install)'
+[    0.005369] Booting paravirtualized kernel on KVM
+[    0.127742] smpboot: x86: Booting SMP configuration:
+The system will reboot now!
+[   21.286194] reboot: Restarting system
+
+--- installed system, serial console (phase 2)
+BEGIN_QA
+[root@kairos-dc22 ~]# date -Iseconds
+2026-12-28T15:53:10+00:00
+[root@kairos-dc22 ~]# <IROS_(VERSION|FLAVOR|VARIANT)=' /etc/kairos-release
+KAIROS_FLAVOR="hadron"
+KAIROS_VARIANT="standard"
+KAIROS_VERSION="v4.9.3"
+[root@kairos-dc22 ~]# <eady && break; sleep 5; done; echo waited=$((i*5))s
+waited=5s
+[root@kairos-dc22 ~]# systemctl is-active k3s
+active
+[root@kairos-dc22 ~]# systemctl is-enabled k3s-ready.service
+enabled
+[root@kairos-dc22 ~]# <inStatus -p ExecMainExitTimestamp k3s-ready.service
+ActiveState=inactive
+Waiting for data... (^X or interrupt to abort)Result=success
+ExecMainExitTimestamp=Mon 2026-12-28 15:52:59 UTC
+ExecMainStatus=0
+[root@kairos-dc22 ~]# emctl show -p ActiveEnterTimestamp k3s.service
+-bash: emctl: command not found
+[root@kairos-dc22 ~]# ls -l --time-style=full-iso /tmp/k3s-ready
+-rw-r--r-- 1 root root 0 2026-12-28 15:52:59.499785008 +0000 /tmp/k3s-ready
+[root@kairos-dc22 ~]# <k3s-ready.service --no-pager -o short-iso | tail -6
+2026-12-28T15:52:59+00:00 kairos-dc22 kairos-agent[1622]: Running stage: provider-kairos.bootstrap.after.k3s-ready
+2026-12-28T15:52:59+00:00 kairos-dc22 kairos-agent[1622]: Done executing stage 'provider-kairos.bootstrap.after.k3s-ready'
+2026-12-28T15:52:59+00:00 kairos-dc22 kairos-agent[1622]: Running stage: provider-kairos.bootstrap.after.k3s-ready.after
+2026-12-28T15:52:59+00:00 kairos-dc22 kairos-agent[1622]: Done executing stage 'provider-kairos.bootstrap.after.k3s-ready.after'
+2026-12-28T15:52:59+00:00 kairos-dc22 systemd[1]: k3s-ready.service: Deactivated successfully.
+2026-12-28T15:52:59+00:00 kairos-dc22 systemd[1]: Finished Kairos k3s booted stage runner (k3s).
+[root@kairos-dc22 ~]# k3s kubectl get nodes 2>/dev/null
+NAME          STATUS   ROLES           AGE   VERSION
+kairos-dc22   Ready    control-plane   11s   v1.37.3+k3s1
+[root@kairos-dc22 ~]# echo END_QA
+END_QA
