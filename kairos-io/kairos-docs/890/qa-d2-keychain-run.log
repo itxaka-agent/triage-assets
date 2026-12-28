@@ -1,0 +1,29 @@
+go: downloading github.com/google/go-containerregistry v0.22.1
+go: downloading github.com/docker/cli v29.7.2+incompatible
+go: downloading github.com/opencontainers/go-digest v1.0.0
+go: downloading github.com/sirupsen/logrus v1.9.4
+go: downloading github.com/docker/docker-credential-helpers v0.9.3
+go: downloading golang.org/x/sys v0.47.0
+files: [xdg-config-docker], DOCKER_CONFIG (set)
+  picked: anonymous
+files: [home-docker docker-config-env registry-auth-file xdg-runtime-podman xdg-config-podman], DOCKER_CONFIG (set)
+  picked: docker-config-env
+files: [docker-config-env registry-auth-file xdg-runtime-podman xdg-config-podman], DOCKER_CONFIG (set)
+  picked: docker-config-env
+files: [registry-auth-file xdg-runtime-podman xdg-config-podman], DOCKER_CONFIG (set)
+  picked: registry-auth-file
+files: [xdg-runtime-podman xdg-config-podman], DOCKER_CONFIG (set)
+  picked: xdg-runtime-podman
+files: [xdg-config-podman], DOCKER_CONFIG (set)
+  picked: xdg-config-podman
+files: [home-config-podman unset-xdg-config], DOCKER_CONFIG (set)
+  picked: home-config-podman
+files: [home-docker unset-docker-config], DOCKER_CONFIG (unset)
+  picked: home-docker
+files: [home-docker docker-config-env unset-docker-config], DOCKER_CONFIG (unset)
+  picked: home-docker
+files: [home-docker xdg-runtime-podman], DOCKER_CONFIG (set)
+  picked: anonymous
+
+github.com/docker/cli v29.7.2+incompatible h1:dlkwallR8XqfeVnA2ELEhdwvb4lsSwuB4IgsG8Q9cLY=
+github.com/docker/cli v29.7.2+incompatible/go.mod h1:JLrzqnKDaYBop7H2jaqPtU4hHvMKP+vjCwu2uszcLI8=
