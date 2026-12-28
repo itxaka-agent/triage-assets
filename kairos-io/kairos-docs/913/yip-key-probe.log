@@ -1,0 +1,15 @@
+yip 	github.com/mudler/yip v1.27.1
+go: downloading go1.27.0 (linux/amd64)
+go: downloading github.com/twpayne/go-vfs/v5 v5.0.5
+go: downloading github.com/mudler/yip v1.27.1
+go: downloading github.com/itchyny/gojq v0.12.20
+go: downloading gopkg.in/yaml.v3 v3.0.1
+go: downloading github.com/pkg/errors v0.9.1
+go: downloading github.com/google/shlex v0.0.0-20191202100458-e7afc7fbc510
+go: downloading github.com/hashicorp/go-multierror v1.1.1
+go: downloading github.com/hashicorp/errwrap v1.1.0
+go: downloading github.com/itchyny/timefmt-go v0.1.9
+key=owner_string  files[0].OwnerString="" downloads[0].OwnerString=""
+key=ownerstring   files[0].OwnerString="user:group" downloads[0].OwnerString="root"
+users example as on the page: yaml: line 8: found unexpected end of stream
+users example fixed: err=<nil> homedir="/home/foo"
