@@ -1,0 +1,8 @@
+### 2026-12-28T15:57:03+00:00 v4.7.0
+63cbafcfab85ae3f25dc5083065f24bea959cfad3193f8008910e38dd1251d82  artifacts/kairos-hadron-v0.6.3-core-amd64-generic-v4.7.0.iso
+$ cosign verify-blob ISO.sha256 (reusable-factory.yaml@refs/tags/v4.7.0)
+Verified OK
+rc=0
+$ cosign verify-blob checksums.txt (_upload-release.yaml@refs/tags/v4.7.0)
+Verified OK
+rc=0
