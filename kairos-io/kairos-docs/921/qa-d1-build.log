@@ -1,0 +1,70 @@
+$ git rev-parse HEAD
+40c9a36651f087190d881b005b2ba0d795b28d29
+$ date -Iseconds
+2026-12-28T16:10:52+01:00
+$ docker run --rm -v $PWD:/src -w /src node:26 sh -c 'git config --global --add safe.directory "*" && npm ci && npm run build'
+npm warn deprecated whatwg-encoding@3.1.1: Use @exodus/bytes instead for a more spec-conformant and faster implementation
+
+added 1463 packages in 5s
+npm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   @swc/core@1.15.43 (postinstall: node postinstall.js)
+npm warn install-scripts   core-js@3.47.0 (postinstall: node -e "try{require('./postinstall')}catch(e){}")
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+
+> kairos-docs@0.0.0 build
+> docusaurus build
+
+[INFO] [en] Creating an optimized production build...
+(node:49) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:49) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:49) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:49) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:49) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:49) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[Local Search] [INFO]: Gathering documents
+[Local Search] [INFO]: Parsing documents
+[Local Search] [WARN]: Page has no <main>, therefore no content was indexed for this page. (url: /community/)
+[Local Search] [INFO]: 14 indexes will be created.
+[Local Search] [INFO]: Building index default (274 documents)
+[Local Search] [INFO]: Building index blog_posts_list (63 documents)
+[Local Search] [INFO]: Building index docs-cluster-api-docs-current (64 documents)
+[Local Search] [INFO]: Building index docs-cluster-api-fleet-docs-current (42 documents)
+[Local Search] [INFO]: Building index docs-default-v4.7.0 (929 documents)
+[Local Search] [INFO]: Building index docs-default-v4.9.3 (963 documents)
+[Local Search] [INFO]: Building index docs-default-current (971 documents)
+[Local Search] [INFO]: Building index docs-hadron-docs-current (58 documents)
+[Local Search] [INFO]: Building index docs-operator-docs-current (134 documents)
+[Local Search] [INFO]: Building index docs-operator-docs-v0.0.7 (54 documents)
+[Local Search] [INFO]: Building index docs-operator-docs-v0.2.2 (123 documents)
+[Local Search] [INFO]: Building index docs-operator-docs-v0.3.0 (131 documents)
+[Local Search] [INFO]: Building index docs-provider-kubernetes-docs-current (105 documents)
+[Local Search] [INFO]: Building index docs-quickstart-current (49 documents)
+[Local Search] [INFO]: Index default written to disk
+[Local Search] [INFO]: Index blog_posts_list written to disk
+[Local Search] [INFO]: Index docs-cluster-api-docs-current written to disk
+[Local Search] [INFO]: Index docs-cluster-api-fleet-docs-current written to disk
+[Local Search] [INFO]: Index docs-default-v4.7.0 written to disk
+[Local Search] [INFO]: Index docs-default-v4.9.3 written to disk
+[Local Search] [INFO]: Index docs-default-current written to disk
+[Local Search] [INFO]: Index docs-hadron-docs-current written to disk
+[Local Search] [INFO]: Index docs-operator-docs-current written to disk
+[Local Search] [INFO]: Index docs-operator-docs-v0.0.7 written to disk
+[Local Search] [INFO]: Index docs-operator-docs-v0.2.2 written to disk
+[Local Search] [INFO]: Index docs-operator-docs-v0.3.0 written to disk
+[Local Search] [INFO]: Index docs-provider-kubernetes-docs-current written to disk
+[Local Search] [INFO]: Index docs-quickstart-current written to disk
+[SUCCESS] Generated static files in "build".
+[INFO] Use `npm run serve` command to test your build locally.
+exit=0
