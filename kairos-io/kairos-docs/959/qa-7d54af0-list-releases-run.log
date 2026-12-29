@@ -1,0 +1,25 @@
+kairos 83ed4434da8ecf1bf33ef93485961b28d80d8059 v4.9.3
+2026-12-29T15:55:08+00:00
+CurrentImage: quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.0 err=<nil>
+
+ListNewerReleases(pre=false) err=<nil>
+quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.3
+quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.1
+
+ListNewerReleases(pre=true) err=<nil>
+quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.3
+quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.2-rc2
+quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.1
+
+ListAllReleases(pre=false) err=<nil> count=11 first5:
+quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.3
+quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.1
+quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.8.0
+quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.7.4
+quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.7.3
+
+--output json:
+["quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.3","quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.1"]
+--output yaml:
+- quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.3
+- quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.1
