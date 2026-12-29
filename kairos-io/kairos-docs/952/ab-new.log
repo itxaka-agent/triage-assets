@@ -1,0 +1,10 @@
+2026-12-29T15:06:42+01:00
++(eval):1> timeout 900 docker run --name d1-ab-new -v ~/projects/kairos-triage-agent/workspace/.scratch/d1-20261229T140125Z/new/build:/tmp/auroraboot -v ~/projects/kairos-triage-agent/workspace/.scratch/d1-20261229T140125Z/new/cloud-config.yaml:/cloud-config.yaml --rm quay.io/kairos/auroraboot:v4.9.3 --set 'artifact_version=v4.9.3-k3sv1.37.3+k3s1' --set 'release_version=v4.9.3' --set 'flavor=hadron' --set 'flavor_release=v0.6.3' --set 'repository=kairos-io/kairos' --set 'disable_http_server=true' --set 'disable_netboot=true' --cloud-config /cloud-config.yaml --set 'state_dir=/tmp/auroraboot'
+2026-12-29T14:06:42Z INF Copying cloud config bytes=127
+2026-12-29T14:06:42Z INF Downloading https://github.com/kairos-io/kairos/releases/download/v4.9.3/kairos-hadron-v0.6.3-standard-amd64-generic-v4.9.3-k3sv1.37.3+k3s1.iso...
+2026-12-29T14:06:55Z INF Artifact downloaded successfully artifact=https://github.com/kairos-io/kairos/releases/download/v4.9.3/kairos-hadron-v0.6.3-standard-amd64-generic-v4.9.3-k3sv1.37.3+k3s1.iso destination=/tmp/auroraboot/kairos.iso
+2026-12-29T14:06:55Z INF Found existing ISO file isoFile=/tmp/auroraboot/kairos.iso
+2026-12-29T14:06:55Z INF Adding cloud config file to '/tmp/auroraboot/kairos.iso'
+2026-12-29T14:06:55Z INF Wrote '/tmp/auroraboot/kairos.iso' with injected data
++(eval):2> echo 'exit=0'
+exit=0
