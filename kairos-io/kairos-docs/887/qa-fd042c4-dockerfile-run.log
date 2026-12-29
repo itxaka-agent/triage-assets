@@ -1,0 +1,38 @@
+### docs v4.9.3  2026-12-29T10:21:55+00:00
+FROM quay.io/kairos/hadron:v0.6.3-standard-amd64-generic-v4.9.3-k3s-v1.37.3-k3s1
+
+COPY --from=ghcr.io/jqlang/jq:1.8.1 /jq /usr/bin/jq
+--- docker build
+sha256:d2f4d6c15d72d1132398083b34cef8f9cccbd780f844d3ca515dd7bea05565a7
+--- base image, package managers and jq:
+apt: missing
+apt-get: missing
+dnf: missing
+yum: missing
+zypper: missing
+apk: missing
+pacman: missing
+jq: missing
+--- built image:
+/usr/bin/jq
+jq-1.8.1
+1
+### docs v4.7.0  2026-12-29T10:21:57+00:00
+FROM quay.io/kairos/hadron:v0.6.3-standard-amd64-generic-v4.7.0-k3s-v1.37.2-k3s1
+
+COPY --from=ghcr.io/jqlang/jq:1.8.1 /jq /usr/bin/jq
+--- docker build
+sha256:bb79d67c79199efad8c44f683b1139709371f78f02806ba18244f48196b22f5a
+--- base image, package managers and jq:
+apt: missing
+apt-get: missing
+dnf: missing
+yum: missing
+zypper: missing
+apk: missing
+pacman: missing
+jq: missing
+--- built image:
+/usr/bin/jq
+jq-1.8.1
+1
