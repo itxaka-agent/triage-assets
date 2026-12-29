@@ -1,0 +1,11 @@
+2026-12-29T13:52:31+00:00
+320b29c3619020e9cdbab5d79e488cf2cc0a44dc
+
+> kairos-docs@0.0.0 build
+> docusaurus build
+
+[INFO] [en] Creating an optimized production build...
+[Local Search] [WARN]: Page has no <main>, therefore no content was indexed for this page. (url: /community/)
+[SUCCESS] Generated static files in "build".
+[INFO] Use `npm run serve` command to test your build locally.
+exit=0
