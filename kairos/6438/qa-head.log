@@ -1,0 +1,19 @@
+$ provider-kairos register MY-PAIRING-TOKEN-abc123
+Sending registration payload, please wait
+warning: open MY-PAIRING-TOKEN-abc123: no such file or directory
+creating a new node: illegal base64 data at input byte 2
+exit=0
+
+$ provider-kairos register /img.png
+Sending registration payload, please wait
+warning: image: unknown format
+creating a new node: illegal base64 data at input byte 4
+exit=0
+
+$ provider-kairos register /adir
+cannot register with a directory, please pass a file
+exit=0
+
+--- as non-root
+$ provider-kairos register /unr.png (mode 000, uid u)
+cannot register with a file that is not readable
