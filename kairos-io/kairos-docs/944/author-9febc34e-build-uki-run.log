@@ -1,0 +1,67 @@
+$ cat Dockerfile
+FROM ghcr.io/kairos-io/hadron-trusted:v0.6.3
+RUN --mount=type=bind,from=quay.io/kairos/kairos-init:v4.9.3,src=/kairos-init,dst=/kairos-init \
+    /kairos-init -t true --version 1.0.0 && /kairos-init validate -t true
+
+$ docker build -t d1-kairos-uki:1258 .
+#8 0.871 2026-12-29T13:08:10Z INF System validation passed
+#8 DONE 0.9s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 1.8s done
+#9 exporting manifest sha256:5de834a5ff91cba97792238a6c0f59351a2ebadec7041dca97ddaa9a3d34550d done
+#9 exporting config sha256:a5857a875cc3881c89585f5dc2237cee6585507f27a74bd179594691ef4ff907 done
+#9 exporting attestation manifest sha256:ed742055cb663d357fb1c6c5e44dbeb0407a649de890605ccd931d45dccdb7d5 0.0s done
+#9 exporting manifest list sha256:100e37041acc99cda3ce8ca81dcb24ceabb38fde753f3fd32ec6b6f7729dc4cd done
+#9 naming to docker.io/library/d1-kairos-uki:1258 done
+#9 unpacking to docker.io/library/d1-kairos-uki:1258
+#9 unpacking to docker.io/library/d1-kairos-uki:1258 0.3s done
+#9 DONE 2.2s
+docker build -t d1-kairos-uki:1258 .  0,28s user 0,12s system 3% cpu 10,453 total
+
+$ auroraboot genkey --expiration-in-days 365 -o /work/keys "Acme Corp"
+2026-12-29T13:08:16Z INF [1] db generated at /work/keys/db.key and /work/keys/db.pem
+2026-12-29T13:08:16Z INF [1] Converting db.pem to DER
+2026-12-29T13:08:16Z INF [1] db generated at /work/keys/db.der
+2026-12-29T13:08:16Z INF [1] Generating policy encryption key
+
+$ auroraboot build-uki -t iso -d /result/ --public-keys /keys --tpm-pcr-private-key /keys/tpm2-pcr-private.pem --sb-key /keys/db.key --sb-cert /keys/db.pem --boot-branding "My Awesome OS" --include-version-in-config oci:d1-kairos-uki:1258
+2026-12-29T13:08:22Z INF [1] Extracting image to a temporary directory
+2026-12-29T13:08:22Z INF [1] Copying d1-kairos-uki:1258 source to /tmp/auroraboot-build-uki-838802157
+2026-12-29T13:08:29Z INF [1] Finished copying d1-kairos-uki:1258 into /tmp/auroraboot-build-uki-838802157
+2026-12-29T13:08:29Z INF [1] Creating additional directories in the rootfs
+2026-12-29T13:08:29Z INF [1] Copying kernel
+2026-12-29T13:08:29Z INF [1] Creating an initramfs file
+2026-12-29T13:08:33Z INF [1] Running ukify for cmdline: My Awesome OS: console=ttyS0 console=tty1 splash net.ifnames=1 rd.immucore.oemlabel=COS_OEM rd.immucore.oemtimeout=2 rd.immucore.uki selinux=0 panic=5 rd.shell=0 systemd.crash_reboot=yes
+2026-12-29T13:08:33Z INF [1] Generating: norole.efi
+2026/12/29 13:08:33 INFO Signing systemd-boot path=/amd/systemd-boot/systemd-bootx64.efi
+2026/12/29 13:08:33 INFO Signed systemd-boot path=/tmp/auroraboot-build-uki-838802157/BOOTX64.EFI
+2026/12/29 13:08:33 INFO Generating UKI sections
+2026/12/29 13:08:33 INFO Generating PCR measurements
+2026/12/29 13:08:33 INFO Generating signed policy per profile
+2026/12/29 13:08:34 INFO Generated UKI sections
+2026/12/29 13:08:34 INFO Assembling UKI
+2026/12/29 13:08:34 INFO Assembled UKI
+2026/12/29 13:08:34 INFO Signing UKI
+2026/12/29 13:08:34 INFO Signed UKI at /tmp/auroraboot-build-uki-838802157/norole.efi
+2026-12-29T13:08:34Z INF [1] Creating kairos and loader conf files
+2026-12-29T13:08:34Z INF [1] Creating base config file with profile 0
+2026-12-29T13:08:34Z INF [1] Calculating the size of the img file
+2026-12-29T13:08:34Z INF [1] Creating the img file with size: 162Mb
+2026-12-29T13:08:34Z INF [1] Created image: /tmp/auroraboot-iso-dir-2864010577/efiboot.img
+2026-12-29T13:08:34Z INF [1] Creating directories in the img file
+2026-12-29T13:08:34Z INF [1] Copying files in the img file
+2026-12-29T13:08:34Z INF [1] Creating the iso files with xorriso
+2026-12-29T13:08:34Z INF [1] Done building iso at: /result/
+docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v  -v    -t iso  0,01s user 0,01s system 0% cpu 13,267 total
+
+$ ls /result
+kairos-hadron-v0.6.3-core-amd64-generic-v1.0.0-uki.iso
+
+$ mtype ::/loader/entries/norole.conf (from efiboot.img in the ISO)
+title My Awesome OS
+sort-key norole-0
+uki /EFI/kairos/norole.efi
+profile 0
+version v1.0.0
