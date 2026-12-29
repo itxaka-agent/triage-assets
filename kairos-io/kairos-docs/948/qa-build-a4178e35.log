@@ -1,0 +1,35 @@
+tree: a4178e35e41dee09b14b1afa96139fba3b88265e (upstream/main + PR heads 5f2ef1cb 9af28a94 320b29c3 2a88760e)
+2026-12-29T14:03:26+00:00
+v24.24.0
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+To eliminate this warning, add "type": "module" to /home/itxaka/projects/kairos-triage-agent/workspace/.scratch/kairos-io-docs-qa-20261229T140133Z-D2/build/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+985 YAML blocks parse.
+[Local Search] [INFO]: Building index docs-hadron-docs-current (59 documents)
+[Local Search] [INFO]: Building index docs-operator-docs-current (134 documents)
+[Local Search] [INFO]: Building index docs-operator-docs-v0.0.7 (54 documents)
+[Local Search] [INFO]: Building index docs-operator-docs-v0.2.2 (123 documents)
+[Local Search] [INFO]: Building index docs-operator-docs-v0.3.0 (131 documents)
+[Local Search] [INFO]: Building index docs-operator-docs-v0.5.0 (134 documents)
+[Local Search] [INFO]: Building index docs-provider-kubernetes-docs-current (105 documents)
+[Local Search] [INFO]: Building index docs-quickstart-current (49 documents)
+[Local Search] [INFO]: Index docs-cluster-api-docs-current written to disk
+[Local Search] [INFO]: Index default written to disk
+[Local Search] [INFO]: Index blog_posts_list written to disk
+[Local Search] [INFO]: Index docs-hadron-docs-current written to disk
+[Local Search] [INFO]: Index docs-cluster-api-fleet-docs-current written to disk
+[Local Search] [INFO]: Index docs-operator-docs-v0.0.7 written to disk
+[Local Search] [INFO]: Index docs-operator-docs-current written to disk
+[Local Search] [INFO]: Index docs-operator-docs-v0.2.2 written to disk
+[Local Search] [INFO]: Index docs-operator-docs-v0.3.0 written to disk
+[Local Search] [INFO]: Index docs-default-v4.7.0 written to disk
+[Local Search] [INFO]: Index docs-operator-docs-v0.5.0 written to disk
+[Local Search] [INFO]: Index docs-default-current written to disk
+[Local Search] [INFO]: Index docs-default-v4.9.3 written to disk
+[Local Search] [INFO]: Index docs-provider-kubernetes-docs-current written to disk
+[Local Search] [INFO]: Index docs-quickstart-current written to disk
+[SUCCESS] Generated static files in "build".
+[INFO] Use `npm run serve` command to test your build locally.
+exit=0
