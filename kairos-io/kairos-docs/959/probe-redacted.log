@@ -1,0 +1,35 @@
+##### /s/kr-4.9.3
+Current image:
+quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.3
+
+== default (0)
+== pre (0)
+== all (10)
+quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.1
+quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.8.0
+quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.7.4
+quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.7.3
+quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.7.2
+quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.7.0
+quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.6.0
+quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.5.2
+##### /s/kr-4.9.0
+Current image:
+quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.0
+
+== default (2)
+quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.3
+quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.1
+== pre (3)
+quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.3
+quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.2-rc2
+quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.1
+== all (11)
+quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.3
+quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.1
+quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.8.0
+quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.7.4
+quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.7.3
+quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.7.2
+quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.7.0
+quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.6.0
