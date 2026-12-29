@@ -1,0 +1,9 @@
+$ git -C kairos rev-parse v4.7.0 v4.9.3
+0d52fc3607f89a69bcb4ccc466c7638868bf992b
+83ed4434da8ecf1bf33ef93485961b28d80d8059
+$ git -C kairos ls-tree -r --name-only v4.7.0 | grep -E 'steps_cis_hardening.go|26_selinux.yaml'
+kairos-init/pkg/bundled/cloudconfigs/26_selinux.yaml
+kairos-init/pkg/stages/steps_cis_hardening.go
+$ git -C kairos ls-tree -r --name-only v4.9.3 | grep -E 'steps_cis_hardening.go|26_selinux.yaml'
+kairos-init/pkg/bundled/cloudconfigs/26_selinux.yaml
+kairos-init/pkg/stages/steps_cis_hardening.go
