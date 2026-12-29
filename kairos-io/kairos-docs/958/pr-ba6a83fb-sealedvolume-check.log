@@ -1,0 +1,3 @@
+SealedVolume test2 valid ['TPMHash', 'partitions', 'quarantined']
+SealedVolume test2 valid ['TPMHash', 'partitions', 'quarantined']
+control rejected: Additional properties are not allowed ('TPMhash' was unexpected)
