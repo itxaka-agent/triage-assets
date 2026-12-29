@@ -1,0 +1,42 @@
+$ date -Iseconds
+2026-12-29T16:22:24+01:00
+PR #957 head c38399b1, image quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.3
+Unable to find image 'quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.3' locally
+v0.6.3-core-amd64-generic-v4.9.3: Pulling from kairos/hadron
+Digest: sha256:28d6d31481f089812b0f06fec740caed2953a138e8972d7fb8e8136c04cbcc0f
+Status: Downloaded newer image for quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.3
++ mkdir -p /host/oem
++ command -v sh grub2-editenv
+/usr/bin/sh
+/usr/bin/grub2-editenv
++ grub2-editenv /host/oem/grubenv create
+++ cat /x/cmd.sh
++ sh -c $'set -e\n\n# Create new configuration\ncat > /host/oem/90_custom.yaml << \'EOF\'\n#cloud-config\nhostname: testcluster-{{ trunc 4 .MachineID }}\nk3s:\n  enabled: true\nusers:\n- name: kairos\n  passwd: <redacted>
+rc=0
++ echo rc=0
++ grub2-editenv /host/oem/grubenv list
+next_entry=statereset
++ cat /host/oem/90_custom.yaml
+#cloud-config
+hostname: testcluster-{{ trunc 4 .MachineID }}
+k3s:
+  enabled: true
+users:
+- name: kairos
+  passwd: <redacted>
+  groups:
+  - admin
+  ssh_authorized_keys:
+  - github:mudler
++ kairos-agent version
+kairos v4.9.3
++ kairos-agent validate /host/oem/90_custom.yaml
++ echo validate_rc=0
+validate_rc=0
+PR #957 head c38399b1, image quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.7.0
+/usr/bin/sh
+/usr/bin/grub2-editenv
+rc=0
+next_entry=statereset
+kairos v4.7.0
+validate_rc=0
