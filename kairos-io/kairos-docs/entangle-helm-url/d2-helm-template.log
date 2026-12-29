@@ -1,0 +1,27 @@
+== helm template kairos/kairos-crds
+      7 kind: CustomResourceDefinition
+== helm template kairos/entangle
+      1 kind: Certificate
+      3 kind: ClusterRole
+      2 kind: ClusterRoleBinding
+      1 kind: ConfigMap
+      1 kind: Deployment
+      1 kind: Issuer
+      1 kind: MutatingWebhookConfiguration
+      1 kind: Role
+      1 kind: RoleBinding
+      2 kind: Service
+      1 kind: ServiceAccount
+== helm template kairos/entangle-proxy
+      1 kind: Certificate
+      3 kind: ClusterRole
+      2 kind: ClusterRoleBinding
+      1 kind: ConfigMap
+      1 kind: Deployment
+      1 kind: Issuer
+      1 kind: Role
+      1 kind: RoleBinding
+      1 kind: Service
+      1 kind: ServiceAccount
+              image: 'quay.io/kairos/entangle:latest'
+              image: gcr.io/kubebuilder/kube-rbac-proxy:v0.11.0

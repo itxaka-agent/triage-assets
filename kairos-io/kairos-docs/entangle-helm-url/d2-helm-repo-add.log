@@ -1,0 +1,6 @@
+Error: looks like "https://kairos-io.github.io/helm-charts" is not a valid chart repository or cannot be reached: failed to fetch https://kairos-io.github.io/helm-charts/index.yaml : 404 Not Found
+"kairos" has been added to your repositories
+kairos/c3os-crds                  	0.0.4        	           	A Helm chart for deploying the c3os CRDs        
+kairos/entangle                   	0.2.4        	v0.2.0     	A Helm chart for entangle                       
+kairos/entangle-proxy             	0.0.4        	v0.1.2     	A Helm chart for entangle                       
+kairos/kairos-crds                	0.0.16       	           	A Helm chart for deploying the Kairos CRDs      

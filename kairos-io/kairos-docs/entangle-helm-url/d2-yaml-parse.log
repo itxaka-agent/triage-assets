@@ -1,0 +1,7 @@
+block 0: ok, kinds=['Secret', 'ServiceAccount', 'ClusterRole', 'List', 'Deployment']
+block 1: ok, kinds=['Secret', 'Manifests']
+block 2: ok, kinds=['Secret', 'Entanglement']
+block 3: ok, kinds=['Secret', 'Entanglement']
+block 4: ok, kinds=['Secret', 'Pod']
+block 5: ok, kinds=['Secret', 'Deployment']
+block 6: ok, kinds=['Secret', 'Entanglement']
