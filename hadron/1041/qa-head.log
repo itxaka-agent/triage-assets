@@ -1,0 +1,14 @@
+== npm ls parse5
+3
+parse5@8.1.1
+== audit parse5
+0
+== build
+[webpackbar] ℹ Compiling Client
+[webpackbar] ℹ Compiling Server
+[webpackbar] ✔ Server: Compiled successfully in 2.92s
+[webpackbar] ✔ Client: Compiled successfully in 4.72s
+[SUCCESS] Generated static files in "build".
+[INFO] Use `npm run serve` command to test your build locally.
+exit=0
+3b93891db697d0ae20e9ecf64e4340693bbf92e9b027d913b7fb22b1e0419210  -
