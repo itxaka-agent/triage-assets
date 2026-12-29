@@ -1,0 +1,12 @@
+/usr/bin/mkisofs
+### as documented: ./build_image.sh my-custom-cloud-config.yaml
++ CLOUD_INIT=my-custom-cloud-config.yaml
++ QEMU=echo
++ ISO=iso.iso
++ mkdir -p build
+/w/build /w
++ pushd build
++ touch meta-data
++ cp -rfv my-custom-cloud-config.yaml user-data
+cp: cannot stat 'my-custom-cloud-config.yaml': No such file or directory
+exit=1

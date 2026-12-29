@@ -1,0 +1,18 @@
+### quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.3
++ kairos-agent version
++ head -1
+kairos v4.9.3
++ kairos-agent validate /w/cloud-config.yaml
++ echo VALID
++ grep -n providers /system/oem/00_datasource.yaml
+VALID
+23:        providers: ["cdrom", "gcp", "openstack", "aws", "azure", "hetzner", "packet", "vultr", "digitalocean", "metaldata", "vmware", "config-drive", "maas"]
+### quay.io/kairos/hadron:v0.6.3-standard-amd64-generic-v4.7.0-k0s-v1.37.2-k0s.1
++ kairos-agent version
++ head -1
+kairos v4.7.0
++ kairos-agent validate /w/cloud-config.yaml
++ echo VALID
++ grep -n providers /system/oem/00_datasource.yaml
+VALID
+23:        providers: ["cdrom", "gcp", "openstack", "aws", "azure", "hetzner", "packet", "vultr", "digitalocean", "metaldata", "vmware", "config-drive", "maas"]

@@ -1,0 +1,28 @@
+### fixed script: ./build_image.sh my-custom-cloud-config.yaml
+++ realpath my-custom-cloud-config.yaml
++ CLOUD_INIT=/w/my-custom-cloud-config.yaml
++ QEMU=echo
+++ realpath iso.iso
++ ISO=/w/iso.iso
++ mkdir -p build
++ pushd build
++ touch meta-data
+/w/build /w
++ cp -rfv /w/my-custom-cloud-config.yaml user-data
+'/w/my-custom-cloud-config.yaml' -> 'user-data'
++ mkisofs -output ci.iso -volid cidata -joliet -rock user-data meta-data
+Total translation table size: 0
+Total rockridge attributes bytes: 331
+Total directory bytes: 0
+Path table size(bytes): 10
+Max brk space used 0
+182 extents written (0 MB)
++ truncate -s +20971520000 disk.raw
++ echo -m 8192 -smp cores=2 -nographic -cpu host -serial mon:stdio -rtc base=utc,clock=rt -chardev socket,path=qga.sock,server,nowait,id=qga0 -device virtio-serial -device virtserialport,chardev=qga0,name=org.qemu.guest_agent.0 -drive if=virtio,media=disk,file=disk.raw -drive format=raw,media=cdrom,readonly=on,file=/w/iso.iso -drive format=raw,media=cdrom,readonly=on,file=ci.iso -boot d -enable-kvm
+-m 8192 -smp cores=2 -nographic -cpu host -serial mon:stdio -rtc base=utc,clock=rt -chardev socket,path=qga.sock,server,nowait,id=qga0 -device virtio-serial -device virtserialport,chardev=qga0,name=org.qemu.guest_agent.0 -drive if=virtio,media=disk,file=disk.raw -drive format=raw,media=cdrom,readonly=on,file=/w/iso.iso -drive format=raw,media=cdrom,readonly=on,file=ci.iso -boot d -enable-kvm
+exit=0
+Volume id: cidata
+----------   0    0    0               0 Dec 29 2026 [     31 00]  meta-data 
+----------   0    0    0             797 Dec 29 2026 [     31 00]  user-data 
+0 -rw-r--r-- 1 root root 20971520000 Dec 29 12:16 build/disk.raw
+user-data-matches
