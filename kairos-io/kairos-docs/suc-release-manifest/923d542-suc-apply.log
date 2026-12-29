@@ -1,0 +1,23 @@
+2026-12-29T17:01:25+01:00
++ kubectl apply -f https://github.com/rancher/system-upgrade-controller/releases/download/v0.21.1/system-upgrade-controller.yaml
+namespace/system-upgrade created
+serviceaccount/system-upgrade created
+role.rbac.authorization.k8s.io/system-upgrade-controller created
+clusterrole.rbac.authorization.k8s.io/system-upgrade-controller created
+clusterrole.rbac.authorization.k8s.io/system-upgrade-controller-drainer created
+rolebinding.rbac.authorization.k8s.io/system-upgrade created
+clusterrolebinding.rbac.authorization.k8s.io/system-upgrade created
+clusterrolebinding.rbac.authorization.k8s.io/system-upgrade-drainer created
+configmap/default-controller-env created
+deployment.apps/system-upgrade-controller created
++ kubectl -n system-upgrade get deploy,sa,cm
+NAME                                        READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/system-upgrade-controller   0/1     0            0           1s
+
+NAME                            SECRETS   AGE
+serviceaccount/system-upgrade   0         1s
+
+NAME                               DATA   AGE
+configmap/default-controller-env   11     1s
++ deployment image
+rancher/system-upgrade-controller:v0.21.1
