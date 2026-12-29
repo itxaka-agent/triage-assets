@@ -1,0 +1,9 @@
++ head -c 12000000 /dev/urandom
++ truncate -s 16M /w/usb.img
++ dd if=/w/kairos.iso of=/w/usb.img bs=4MB conv=notrunc
+3+0 records in
+3+0 records out
+12000000 bytes (12 MB, 11 MiB) copied, 0.00340711 s, 3.5 GB/s
++ cmp -n 12000000 /w/kairos.iso /w/usb.img
++ echo 'first 12000000 bytes identical'
+first 12000000 bytes identical
