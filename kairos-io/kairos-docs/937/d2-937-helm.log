@@ -1,0 +1,35 @@
++ helm version --short
+v3.17.3+ge4da497
++ helm repo add old https://kairos-io.github.io/helm-charts
+Error: looks like "https://kairos-io.github.io/helm-charts" is not a valid chart repository or cannot be reached: failed to fetch https://kairos-io.github.io/helm-charts/index.yaml : 404 Not Found
++ helm repo add kairos https://kairos-community.github.io/helm-charts
+"kairos" has been added to your repositories
++ helm repo update
+Hang tight while we grab the latest from your chart repositories...
+...Successfully got an update from the "kairos" chart repository
+Update Complete. ⎈Happy Helming!⎈
++ helm search repo kairos/
+NAME                              	CHART VERSION	APP VERSION	DESCRIPTION                                     
+kairos/c3os-crds                  	0.0.4        	           	A Helm chart for deploying the c3os CRDs        
+kairos/cluster-api-provider-kairos	0.0.3        	v0.0.2     	A Helm chart for the Kairos CAPI provider       
+kairos/entangle                   	0.2.4        	v0.2.0     	A Helm chart for entangle                       
+kairos/entangle-proxy             	0.0.4        	v0.1.2     	A Helm chart for entangle                       
+kairos/kairos-challenger          	0.12.1       	v0.12.1    	A Helm chart for deploying the Kairos challenger
+kairos/kairos-crds                	0.0.16       	           	A Helm chart for deploying the Kairos CRDs      
+kairos/osbuilder                  	0.7.2        	v0.402.0   	A Helm chart for osbuilder                      
++ helm template t kairos/kairos-crds
++ grep -c ^kind: /tmp/kairos-crds.yaml
++ echo 'kairos-crds rendered 7 objects'
+kairos-crds rendered 7 objects
++ helm template t kairos/entangle
++ grep -c ^kind: /tmp/entangle.yaml
+entangle rendered 15 objects
++ echo 'entangle rendered 15 objects'
++ helm template t kairos/entangle-proxy
++ grep -c ^kind: /tmp/entangle-proxy.yaml
++ echo 'entangle-proxy rendered 13 objects'
+entangle-proxy rendered 13 objects
++ helm template t kairos/entangle --set 'image.serviceTag=v0.18.0' --set 'image.tag=latest'
++ grep -E image:
+              image: gcr.io/kubebuilder/kube-rbac-proxy:v0.11.0
+              image: 'quay.io/kairos/entangle:latest'
