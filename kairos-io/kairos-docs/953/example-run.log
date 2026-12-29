@@ -1,0 +1,41 @@
+$ date -Iseconds
+2026-12-29T15:20:41+01:00
+image: quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.3
+$ cat 10_recovery.yaml
+name: "Recovery only"
+stages:
+  boot:
+    - name: "Say hello from recovery"
+      if: '[ -f "/run/cos/recovery_mode" ]'
+      commands:
+        - echo "Booted into recovery"
+
+=== /run/cos/recovery_mode present
+$ docker run --rm -v $PWD/10_recovery.yaml:/cfg/10_recovery.yaml:ro quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.3 sh -c 'touch /run/cos/recovery_mode; kairos-agent run-stage --debug --override-cloud-init-paths /cfg boot'
+          "if": "[ -d /run/faillock ]",
+          "if": "[ ! -e /usr/local/sbin ]",
+          "if": "[ -d /home ]",
+2026-12-29T14:20:41Z DBG [9] Generating op for stage 'Recovery only.Say hello from recovery'
+2026-12-29T14:20:41Z DBG [9] Executing stage 'Recovery only.Say hello from recovery'
+2026-12-29T14:20:41Z INF [9] Processing stage step 'Recovery only.Say hello from recovery'. ( commands: 1, files: 0, ... )
+    "echo \"Booted into recovery\"",
+2026-12-29T14:20:41Z DBG [9] running command `echo "Booted into recovery"`
+2026-12-29T14:20:41Z DBG [9] Command output: Booted into recovery
+2026-12-29T14:20:41Z DBG [9] Device field empty, skipping layout plugin
+2026-12-29T14:20:41Z DBG [9] skipped /proc/cmdline tokens that cannot be converted to YAML: 1 error occurred:
+	* skipping key "8250.nr_uarts": key segment "8250" starts with a digit
+
+=== /run/cos/active_mode present
+$ docker run --rm -v $PWD/10_recovery.yaml:/cfg/10_recovery.yaml:ro quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.3 sh -c 'touch /run/cos/active_mode; kairos-agent run-stage --debug --override-cloud-init-paths /cfg boot'
+          "if": "[ -d /run/faillock ]",
+          "if": "[ ! -e /usr/local/sbin ]",
+          "if": "[ -d /home ]",
+2026-12-29T14:20:41Z DBG [9] Generating op for stage 'Recovery only.Say hello from recovery'
+2026-12-29T14:20:41Z DBG [9] Executing stage 'Recovery only.Say hello from recovery'
+2026-12-29T14:20:41Z WRN [9] (conditional) Skip 'Skipping stage (if statement error: failed to run [ -f "/run/cos/recovery_mode" ]: exit status 1)' stage name: Recovery only.Say hello from recovery
+2026-12-29T14:20:41Z DBG [9] skipped /proc/cmdline tokens that cannot be converted to YAML: 1 error occurred:
+	* skipping key "8250.nr_uarts": key segment "8250" starts with a digit
+2026-12-29T14:20:41Z DBG [9] skipped /proc/cmdline tokens that cannot be converted to YAML: 1 error occurred:
+	* skipping key "8250.nr_uarts": key segment "8250" starts with a digit
+2026-12-29T14:20:41Z DBG [9] skipped /proc/cmdline tokens that cannot be converted to YAML: 1 error occurred:
+	* skipping key "8250.nr_uarts": key segment "8250" starts with a digit
