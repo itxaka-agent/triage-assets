@@ -1,0 +1,155 @@
+mar 29 dic 2026 10:54:33 UTC
++ set -e
++ BASE_IMAGE=ubuntu:24.04
++ KAIROS_INIT_IMAGE=quay.io/kairos/kairos-init:v4.9.3
++ AURORABOOT_IMAGE=quay.io/kairos/auroraboot:v4.9.3
++ OUTDIR=$WORKDIR/build
++ echo 'Cleaning up old artifacts'
+Cleaning up old artifacts
++ cleanup
++ docker run --rm --entrypoint /bin/bash -v $WORKDIR/build:/result quay.io/kairos/auroraboot:v4.9.3 -c 'rm -rf /result/*'
++ rm -rf $WORKDIR/build
++ echo 'Generating Config'
+Generating Config
++ generateConfig
++ mkdir -p $WORKDIR/build/config
++ cat
++ echo 'Generating UEFI keys'
+Generating UEFI keys
++ generateEfiKeys
++ mkdir -p $WORKDIR/build/keys
++ docker run --rm -v $WORKDIR/build/keys:/result quay.io/kairos/auroraboot:v4.9.3 genkey -e 7 --output /result KairosKeys
+2026-12-29T10:54:33Z INF [1] Generating PK
+2026-12-29T10:54:33Z INF [1] PK generated at /result/PK.key and /result/PK.pem
+2026-12-29T10:54:33Z INF [1] Converting PK.pem to DER
+2026-12-29T10:54:33Z INF [1] PK generated at /result/PK.der
+2026-12-29T10:54:33Z INF [1] Generating KEK
+2026-12-29T10:54:33Z INF [1] KEK generated at /result/KEK.key and /result/KEK.pem
+2026-12-29T10:54:33Z INF [1] Converting KEK.pem to DER
+2026-12-29T10:54:33Z INF [1] KEK generated at /result/KEK.der
+2026-12-29T10:54:33Z INF [1] Generating db
+2026-12-29T10:54:33Z INF [1] db generated at /result/db.key and /result/db.pem
+2026-12-29T10:54:33Z INF [1] Converting db.pem to DER
+2026-12-29T10:54:33Z INF [1] db generated at /result/db.der
+2026-12-29T10:54:33Z INF [1] Generating policy encryption key
++ echo 'Building base image'
+Building base image
++ buildBaseImage
++ docker build -t kairos-localai -
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 396B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for quay.io/kairos/kairos-init:v4.9.3
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/ubuntu:24.04
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 FROM quay.io/kairos/kairos-init:v4.9.3@sha256:0fee48fe520f6ed5db04717765f72410830e331a3c0d83f79db8240dd75e0e21
+#5 resolve quay.io/kairos/kairos-init:v4.9.3@sha256:0fee48fe520f6ed5db04717765f72410830e331a3c0d83f79db8240dd75e0e21 0.0s done
+#5 DONE 0.0s
+
+#6 [stage-0 1/5] FROM docker.io/library/ubuntu:24.04@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
+#6 resolve docker.io/library/ubuntu:24.04@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09 0.0s done
+#6 DONE 0.0s
+
+#7 [stage-0 4/5] RUN chmod +x localai
+#7 CACHED
+
+#8 [stage-0 2/5] RUN --mount=type=bind,from=quay.io/kairos/kairos-init:v4.9.3,src=/kairos-init,dst=/kairos-init       /kairos-init -t true --version 1.0.0 && /kairos-init validate -t true
+#8 CACHED
+
+#9 [stage-0 3/5] RUN curl -L -o localai https://github.com/mudler/LocalAI/releases/download/v2.22.1/local-ai-Linux-x86_64
+#9 CACHED
+
+#10 [stage-0 5/5] RUN mv localai /usr/bin/localai
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:daffb4d4b06680c4a58e22e0387eb6baff333203b37756d68262565301b12a41 done
+#11 exporting config sha256:55c428e3ab521964c567f5f09dd8b680a27c38c87869bd8d2bc6cefe677dad0e done
+#11 exporting attestation manifest sha256:4b804c7e6c2b361191898580d6340e839091b8c9bd52073fe41fc8506f884d13 done
+#11 exporting manifest list sha256:8be9f2cc7b5f2e79d0e494c66dcc7d9dfdcce8dce6e9a8cb68b01eebadf790f0 done
+#11 naming to docker.io/library/kairos-localai:latest done
+#11 unpacking to docker.io/library/kairos-localai:latest
+#11 unpacking to docker.io/library/kairos-localai:latest 16.8s done
+#11 DONE 16.8s
++ echo 'Building ISO'
+Building ISO
++ buildISO
++ docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v $WORKDIR/build:/result -v $WORKDIR/build/keys/:/keys -v $WORKDIR/build/config/:/config quay.io/kairos/auroraboot:v4.9.3 build-uki --output-dir /result --public-keys /keys --tpm-pcr-private-key /keys/tpm2-pcr-private.pem --sb-key /keys/db.key --sb-cert /keys/db.pem --output-type iso --boot-branding KairosAI --overlay-iso /config --extend-cmdline 'rd.immucore.debug rd.debug rd.shell' oci:kairos-localai
+2026-12-29T10:54:51Z INF [1] Extracting image to a temporary directory
+2026-12-29T10:54:51Z INF [1] Copying kairos-localai:latest source to /tmp/auroraboot-build-uki-172200202
+2026-12-29T10:55:48Z INF [1] Finished copying kairos-localai:latest into /tmp/auroraboot-build-uki-172200202
+2026-12-29T10:55:48Z INF [1] Creating additional directories in the rootfs
+2026-12-29T10:55:48Z INF [1] Copying kernel
+2026-12-29T10:55:48Z INF [1] Creating an initramfs file
+2026-12-29T10:56:38Z INF [1] Running ukify for cmdline: KairosAI: console=ttyS0 console=tty1 splash net.ifnames=1 rd.immucore.oemlabel=COS_OEM rd.immucore.oemtimeout=2 rd.immucore.uki selinux=0 panic=5 rd.shell=0 systemd.crash_reboot=yes rd.immucore.debug rd.debug rd.shell
+2026-12-29T10:56:38Z INF [1] Generating: norole.efi
+2026/12/29 10:56:38 INFO Signing systemd-boot path=/amd/systemd-boot/systemd-bootx64.efi
+2026/12/29 10:56:38 INFO Signed systemd-boot path=/tmp/auroraboot-build-uki-172200202/BOOTX64.EFI
+2026/12/29 10:56:38 INFO Generating UKI sections
+2026/12/29 10:56:38 INFO Generating PCR measurements
+2026/12/29 10:56:38 INFO Generating signed policy per profile
+2026/12/29 10:56:43 INFO Generated UKI sections
+2026/12/29 10:56:43 INFO Assembling UKI
+2026/12/29 10:56:44 INFO Assembled UKI
+2026/12/29 10:56:44 INFO Signing UKI
+2026/12/29 10:56:47 INFO Signed UKI at /tmp/auroraboot-build-uki-172200202/norole.efi
+2026-12-29T10:56:47Z INF [1] Creating kairos and loader conf files
+2026-12-29T10:56:47Z INF [1] Creating base config file with profile 0
+2026-12-29T10:56:47Z INF [1] Calculating the size of the img file
+2026-12-29T10:56:47Z INF [1] Creating the img file with size: 1218Mb
+2026-12-29T10:56:48Z INF [1] Created image: /tmp/auroraboot-iso-dir-2789392601/efiboot.img
+2026-12-29T10:56:48Z INF [1] Creating directories in the img file
+2026-12-29T10:56:48Z INF [1] Copying files in the img file
+2026-12-29T10:56:48Z INF [1] Overlay dir is set, copying files from /config
+2026-12-29T10:56:48Z INF [1] Adding files from /config to iso
+2026-12-29T10:56:48Z INF [1] Copying /tmp/auroraboot-overlay1170861295 source to /tmp/auroraboot-iso-dir-2789392601
+2026-12-29T10:56:48Z INF [1] Starting rsync...
+2026-12-29T10:56:48Z INF [1] Finished syncing
+2026-12-29T10:56:48Z INF [1] Finished copying /tmp/auroraboot-overlay1170861295 into /tmp/auroraboot-iso-dir-2789392601
+2026-12-29T10:56:48Z INF [1] Creating the iso files with xorriso
+2026-12-29T10:56:49Z INF [1] Done building iso at: /result
++ echo 'Fixing permissions'
+Fixing permissions
++ fixPermissions
+++ id -u
+++ id -g
++ docker run --privileged -e USERID=1000 -e GROUPID=1000 --entrypoint /usr/bin/sh -v $WORKDIR/build:/workdir --rm quay.io/kairos/auroraboot:v4.9.3 -c 'chown -R $USERID:$GROUPID /workdir'
++ echo 'Moving iso to current dir'
+Moving iso to current dir
++ moveISOFile
++ mv build/kairos-ubuntu-24.04-core-amd64-generic-v1.0.0-uki.iso ./kairos.iso
+exit=0
+-rw-r--r-- 1 user user 1277544448 dic 29 11:56 kairos.iso
+
+build/keys:
+total 92
+drwxr-xr-x 2 user user 4096 dic 29 11:54 .
+drwxr-xr-x 4 user user 4096 dic 29 11:56 ..
+-rw-r--r-- 1 user user 9800 dic 29 11:54 db.auth
+-rw-r--r-- 1 user user  789 dic 29 11:54 db.der
+-rw-r--r-- 1 user user 8469 dic 29 11:54 db.esl
+-rw------- 1 user user 1704 dic 29 11:54 db.key
+-rw-r--r-- 1 user user 1123 dic 29 11:54 db.pem
+-rw-r--r-- 1 user user 5229 dic 29 11:54 KEK.auth
+-rw-r--r-- 1 user user  791 dic 29 11:54 KEK.der
+-rw-r--r-- 1 user user 3901 dic 29 11:54 KEK.esl
+-rw------- 1 user user 1704 dic 29 11:54 KEK.key
+-rw-r--r-- 1 user user 1127 dic 29 11:54 KEK.pem
+-rw-r--r-- 1 user user 2161 dic 29 11:54 PK.auth
+-rw-r--r-- 1 user user  789 dic 29 11:54 PK.der
+-rw-r--r-- 1 user user  833 dic 29 11:54 PK.esl
+-rw------- 1 user user 1708 dic 29 11:54 PK.key
+-rw-r--r-- 1 user user 1123 dic 29 11:54 PK.pem
+-rw------- 1 user user 1708 dic 29 11:54 tpm2-pcr-private.pem
+mar 29 dic 2026 10:56:51 UTC
