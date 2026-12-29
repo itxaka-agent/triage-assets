@@ -1,0 +1,107 @@
+# QA of kairos-io/kairos-docs#944 at 9febc34e, 2026-12-29T13:18:53+00:00
+# kairos source: git archive v4.9.3, golang:1.27.5 container; probe tests call auroraboot createConfFiles then agent copyArtifactSetRole + AddSystemdConfSortKey
+
+$ go test ./pkg/uki -run TestDocs944Builder   # auroraboot at kairos v4.9.3
+=== RUN   TestDocs944Builder
+--- builder default: entries/norole.conf
+title Kairos
+sort-key norole-0
+uki /EFI/kairos/norole.efi
+profile 0
+--- builder branding: entries/norole.conf
+title My Awesome OS
+sort-key norole-0
+uki /EFI/kairos/norole.efi
+profile 0
+--- builder version-cmdline: entries/norole.conf
+title Awesome OS
+sort-key norole-0
+uki /EFI/kairos/norole.efi
+profile 0
+version v4.9.3
+cmdline awesome=true
+--- PASS: TestDocs944Builder (0.00s)
+PASS
+ok  	github.com/kairos-io/kairos/auroraboot/pkg/uki	0.007s
+$ go test ./agent/pkg/uki -run TestDocs944Installer   # agent at kairos v4.9.3, on the builder output above
+=== RUN   TestDocs944Installer
+--- installed default: /efi/loader/entries/active.conf
+sort-key 0001
+uki /EFI/kairos/active.efi
+profile 0
+title Kairos
+--- installed branding: /efi/loader/entries/active.conf
+profile 0
+title My Awesome OS
+sort-key 0001
+uki /EFI/kairos/active.efi
+--- installed version-cmdline: /efi/loader/entries/active.conf
+profile 0
+version v4.9.3
+cmdline awesome=true
+title Awesome OS
+sort-key 0001
+uki /EFI/kairos/active.efi
+--- PASS: TestDocs944Installer (0.01s)
+PASS
+ok  	github.com/kairos-io/kairos/v4/agent/pkg/uki	0.015s
+
+# probe test files
+package uki
+
+import (
+	"fmt"
+	"os"
+	"path/filepath"
+	"testing"
+)
+
+// Writes the entries the way build-uki does and prints them.
+func TestDocs944Builder(t *testing.T) {
+	out := os.Getenv("DOCS944_OUT")
+	for _, c := range []struct {
+		dir, title, cmdline string
+		v, c bool
+	}{
+		{"default", "Kairos", "base", false, false},
+		{"branding", "My Awesome OS", "base", false, false},
+		{"version-cmdline", "Awesome OS", "base awesome=true", true, true},
+	} {
+		d := filepath.Join(out, c.dir)
+		os.MkdirAll(d, 0o755)
+		if err := createConfFiles("base", d, c.cmdline, c.title, "norole", "v4.9.3", "0", c.v, c.c); err != nil {
+			t.Fatal(err)
+		}
+		b, _ := os.ReadFile(filepath.Join(d, "entries", "norole.conf"))
+		fmt.Printf("--- builder %s: entries/norole.conf\n%s", c.dir, b)
+	}
+}
+package uki
+
+import (
+	"bytes"
+	"fmt"
+	"os"
+	"path/filepath"
+	"testing"
+
+	sdkLogger "github.com/kairos-io/kairos/v4/sdk/types/logger"
+	"github.com/twpayne/go-vfs/v5"
+)
+
+// Runs the installer's role swap and sort-key pass on the builder output.
+func TestDocs944Installer(t *testing.T) {
+	out := os.Getenv("DOCS944_OUT")
+	logger := sdkLogger.NewBufferLogger(&bytes.Buffer{})
+	for _, c := range []string{"default", "branding", "version-cmdline"} {
+		d := filepath.Join(out, c, "entries")
+		if err := copyArtifactSetRole(vfs.OSFS, d, UnassignedArtifactRole, "active", logger); err != nil {
+			t.Fatal(err)
+		}
+		if err := AddSystemdConfSortKey(vfs.OSFS, d, logger); err != nil {
+			t.Fatal(err)
+		}
+		b, _ := os.ReadFile(filepath.Join(d, "active.conf"))
+		fmt.Printf("--- installed %s: /efi/loader/entries/active.conf\n%s", c, b)
+	}
+}
