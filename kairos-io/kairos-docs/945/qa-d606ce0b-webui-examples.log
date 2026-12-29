@@ -1,0 +1,95 @@
+QA kairos-io/kairos-docs#945 at d606ce0b448e8932cf23faab3d74c243d0b0a91a
+kairos-installer and yip built from kairos v4.9.3 (83ed4434da8ecf1bf33ef93485961b28d80d8059) and yip v1.27.2, CGO_ENABLED=0 in golang:1.27
+date: 2026-12-29T13:34:56+00:00
+--- settings.yaml (the page's Settings block, verbatim)
+webui:
+  # Do not start the WebUI at all. The terminal installer still runs.
+  disable: false
+  # Where to listen. The default is ":8080", every interface.
+  listen_address: ":8080"
+  # Ask every request for this token. Empty, the default, leaves it open.
+  token: ""
+mcp:
+  # Do not serve the MCP endpoint described below.
+  disable: false
+--- token-cloudconfig.yaml (the page's token example, verbatim; token value redacted here)
+#cloud-config
+
+stages:
+  boot:
+    - name: "Require a token for the WebUI"
+      files:
+        - path: /etc/kairos/agent.yaml
+          permissions: 0600
+          content: |
+            webui:
+              token: "<redacted>"
+--- run.sh
+#!/bin/bash
+# Runs inside the container. /work has the binary and the examples.
+set -u
+K=/work/bin/kairos-installer
+start() { mkdir -p /etc/kairos; if [ -n "$1" ]; then cp "$1" /etc/kairos/agent.yaml; else rm -f /etc/kairos/agent.yaml; fi
+  $K --no-tui >/tmp/inst.log 2>&1 & PID=$!; sleep 2; }
+stop() { kill $PID 2>/dev/null; wait $PID 2>/dev/null; }
+code() { curl -s -o /dev/null -w '%{http_code}' "$@"; }
+mcp() { code -X POST -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"qa","version":"0"}}}' "$@"; }
+echo "### 1. no agent.yaml (defaults)"; start ""
+echo "GET :8080/ -> $(code http://127.0.0.1:8080/)"; echo "POST :8080/mcp initialize -> $(mcp http://127.0.0.1:8080/mcp)"; stop
+echo "### 2. the page's Settings block as /etc/kairos/agent.yaml"; start /work/ex/settings.yaml
+echo "GET :8080/ -> $(code http://127.0.0.1:8080/)"; echo "POST :8080/mcp -> $(mcp http://127.0.0.1:8080/mcp)"; stop
+echo "### 3. token: apply the page cloud-config with yip boot stage"; /work/bin/yip -s boot /work/ex/token-cloudconfig.yaml >/tmp/yip.log 2>&1; echo "yip exit $?; wrote: $(ls -l /etc/kairos/agent.yaml | cut -d" " -f1,9)"; cp /etc/kairos/agent.yaml /etc/kairos/agent.yaml.fromyip; start /etc/kairos/agent.yaml.fromyip
+T=$(sed -n 's/^ *token: "\(.*\)"/\1/p' /etc/kairos/agent.yaml.fromyip)
+echo "GET / no token -> $(code http://127.0.0.1:8080/)"
+echo "GET / Authorization: Bearer <redacted> -> $(code -H "Authorization: Bearer $T" http://127.0.0.1:8080/)"
+echo "GET /?token=<redacted> -> $(code -c /tmp/jar "http://127.0.0.1:8080/?token=$(printf %s "$T" | sed "s/ /%20/g")")"
+echo "GET / with cookie from that response -> $(code -b /tmp/jar http://127.0.0.1:8080/)"
+echo "POST /mcp no token -> $(mcp http://127.0.0.1:8080/mcp)"
+echo "POST /mcp Bearer <redacted> -> $(mcp -H "Authorization: Bearer $T" http://127.0.0.1:8080/mcp)"
+echo 'install: {}' > /tmp/config.yaml
+echo "page curl example without token -> $(code -F cloud-config="$(cat /tmp/config.yaml)" -F installation-device=/dev/sda http://127.0.0.1:8080/install)"
+echo "page curl example (TOKEN=<redacted>), body:"; TOKEN=$T; cd /tmp
+curl -s -w '\nHTTP %{http_code}\n' -H "Authorization: Bearer $TOKEN" \
+  -F cloud-config="$(cat config.yaml)" \
+  -F installation-device=/dev/sda \
+  http://127.0.0.1:8080/install | sed "s/$T/<redacted>/g" | sed -e "s/<[^>]*>//g" | grep -v "^ *$" | tail -6
+stop
+echo "### 4. webui.listen_address: \":9090\""; printf 'webui:\n  listen_address: ":9090"\n' > /tmp/a.yaml; start /tmp/a.yaml
+echo "GET :9090/ -> $(code http://127.0.0.1:9090/)  GET :8080/ -> $(code http://127.0.0.1:8080/)"; stop
+echo "### 5. webui.disable: true"; printf 'webui:\n  disable: true\n' > /tmp/a.yaml; start /tmp/a.yaml
+if kill -0 $PID 2>/dev/null; then echo "process still running"; else wait $PID; echo "process exited, status $?"; fi; echo "GET :8080/ -> $(code http://127.0.0.1:8080/)"; grep -i disabled /tmp/inst.log | sed 's/.*"message":/message:/' | head -2; stop
+echo "### 6. mcp.disable: true"; printf 'mcp:\n  disable: true\n' > /tmp/a.yaml; start /tmp/a.yaml
+echo "GET :8080/ -> $(code http://127.0.0.1:8080/)"; echo "POST :8080/mcp -> $(mcp http://127.0.0.1:8080/mcp)"; stop
++ docker run --rm -v $PWD:/work golang:1.27 /work/ex/run.sh
+### 1. no agent.yaml (defaults)
+GET :8080/ -> 200
+POST :8080/mcp initialize -> 200
+### 2. the page's Settings block as /etc/kairos/agent.yaml
+GET :8080/ -> 200
+POST :8080/mcp -> 200
+### 3. token: apply the page cloud-config with yip boot stage
+yip exit 0; wrote: -rw------- /etc/kairos/agent.yaml
+GET / no token -> 401
+GET / Authorization: Bearer <redacted> -> 200
+GET /?token=<redacted> -> 200
+GET / with cookie from that response -> 200
+POST /mcp no token -> 401
+POST /mcp Bearer <redacted> -> 200
+page curl example without token -> 401
+page curl example (TOKEN=<redacted>), body:
+        kairos-agent not found (set KAIROS_AGENT_BIN or add it to PATH)
+      Go Back
+      GitHub
+      Documentation
+    Copyright &copy; Kairos authors 2022-2026
+HTTP 200
+### 4. webui.listen_address: ":9090"
+GET :9090/ -> 200  GET :8080/ -> 000
+### 5. webui.disable: true
+process exited, status 0
+GET :8080/ -> 000
+{"time":"2026-12-29T13:35:04.954966532Z","level":"INFO","msg":"WebUI installer disabled by branding"}
+### 6. mcp.disable: true
+GET :8080/ -> 200
+POST :8080/mcp -> 405
+exit: 0
