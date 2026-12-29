@@ -1,0 +1,276 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 228B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for quay.io/kairos/kairos-init:v4.9.3
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/ubuntu:24.04
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [stage-0 1/2] FROM docker.io/library/ubuntu:24.04@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
+#5 resolve docker.io/library/ubuntu:24.04@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09 0.0s done
+#5 CACHED
+
+#6 FROM quay.io/kairos/kairos-init:v4.9.3@sha256:0fee48fe520f6ed5db04717765f72410830e331a3c0d83f79db8240dd75e0e21
+#6 resolve quay.io/kairos/kairos-init:v4.9.3@sha256:0fee48fe520f6ed5db04717765f72410830e331a3c0d83f79db8240dd75e0e21 0.0s done
+#6 CACHED
+
+#7 [stage-0 2/2] RUN --mount=type=bind,from=quay.io/kairos/kairos-init:v4.9.3,src=/kairos-init,dst=/kairos-init     /kairos-init -t true --version 1.0.0 && /kairos-init validate -t true
+#7 0.157 2026-12-29T10:55:17Z INF [6] Starting kairos-init version v4.9.3
+#7 0.158 Checking that the system can become a Kairos system
+#7 0.158   warn  mksquashfs is missing (squashfs recovery image)
+#7 0.158 
+#7 0.158 Result: this system can become a Kairos system (1 warn).
+#7 0.158 The package repositories were not checked. Only a build with kairos-init proves that the packages exist.
+#7 0.159 2026-12-29T10:55:17Z INF [6] Running stage install
+#7 0.160 2026-12-29T10:55:17Z INF [6] Running stage: before-install
+#7 0.160 
+#7 0.161 2026-12-29T10:55:17Z INF [6] Done executing stage 'before-install'
+#7 0.161 
+#7 0.162 2026-12-29T10:55:17Z INF [6] Running stage: install
+#7 0.162 
+#7 0.163 2026-12-29T10:55:17Z WRN [6] (conditional) Skip 'OnlyIfOs regex (AlmaLinux.*|Rocky.*|CentOS.*) doesn't match os name Ubuntu 24.04.5 LTS' stage name: <STDIN>.Install epel repository
+#7 0.163 2026-12-29T10:55:17Z WRN [6] (conditional) Skip 'OnlyIfOs regex (Oracle\sLinux.*) doesn't match os name Ubuntu 24.04.5 LTS' stage name: <STDIN>.Install EPEL repository for Oracle Linux
+#7 0.163 2026-12-29T10:55:17Z WRN [6] (conditional) Skip 'OnlyIfOs regex (SUSE Linux Enterprise Micro for Rancher.*) doesn't match os name Ubuntu 24.04.5 LTS' stage name: <STDIN>.Install oss repository
+#7 0.163 2026-12-29T10:55:17Z WRN [6] (conditional) Skip 'OnlyIfOs regex (Red\sHat.*) doesn't match os name Ubuntu 24.04.5 LTS' stage name: <STDIN>.Install epel repository for Red Hat
+#7 0.163 2026-12-29T10:55:17Z WRN [6] (conditional) Skip 'OnlyIfOs regex (SUSE Linux Enterprise Micro for Rancher.*) doesn't match os name Ubuntu 24.04.5 LTS' stage name: <STDIN>.Cleanup SLE Micro Rancher bundled kernels
+#7 0.163 2026-12-29T10:55:17Z WRN [6] (conditional) Skip 'OnlyIfOs regex (Alpine.*) doesn't match os name Ubuntu 24.04.5 LTS' stage name: <STDIN>.Disable grub2 probe trigger
+#7 0.163 2026-12-29T10:55:17Z WRN [6] (conditional) Skip 'OnlyIfOs regex (Alpine.*) doesn't match os name Ubuntu 24.04.5 LTS' stage name: <STDIN>.Disable mkinitfs trigger
+#7 0.163 2026-12-29T10:55:17Z INF [6] Processing stage step '<STDIN>.Install base packages'. ( commands: 0, files: 0, ... )
+#7 0.163 2026-12-29T10:55:17Z INF [6] Running layout plugin
+#7 10.16 2026-12-29T10:55:27Z INF [6] Still running stage '<STDIN>.Install base packages'
+#7 20.16 2026-12-29T10:55:37Z INF [6] Still running stage '<STDIN>.Install base packages'
+#7 30.16 2026-12-29T10:55:47Z INF [6] Still running stage '<STDIN>.Install base packages'
+#7 40.16 2026-12-29T10:55:57Z INF [6] Still running stage '<STDIN>.Install base packages'
+#7 50.16 2026-12-29T10:56:07Z INF [6] Still running stage '<STDIN>.Install base packages'
+#7 53.38 2026-12-29T10:56:10Z WRN [6] (conditional) Skip 'Skipping stage (if statement error: failed to run test -f /etc/mkinitfs/mkinitfs.conf.apk-new: exit status 1)' stage name: <STDIN>.Restore mkinitfs default config
+#7 53.38 2026-12-29T10:56:10Z WRN [6] (conditional) Skip 'Skipping stage (if statement error: failed to run [ "generic" = "nvidia-jetson-orin-nx" ]: exit status 1)' stage name: <STDIN>.Fetch Linux for Tegra (L4T)
+#7 53.38 2026-12-29T10:56:10Z WRN [6] (conditional) Skip 'Skipping stage (if statement error: failed to run [ "generic" = "nvidia-jetson-agx-orin" ] || [ "generic" = "nvidia-jetson-orin-nx" ] || [ "generic" = "nvidia-jetson-thor" ]: exit status 1)' stage name: <STDIN>.Setup Nvidia L4T repositories for Nvidia Boards
+#7 53.38 2026-12-29T10:56:10Z WRN [6] (conditional) Skip 'Skipping stage (if statement error: failed to run [ "generic" = "nvidia-jetson-thor" ]: exit status 1)' stage name: <STDIN>.Setup Nvidia L4T repositories for Thor
+#7 53.38 2026-12-29T10:56:10Z WRN [6] (conditional) Skip 'Skipping stage (if statement error: failed to run [ "generic" = "nvidia-jetson-agx-orin" ] || [ "generic" = "nvidia-jetson-orin-nx" ]: exit status 1)' stage name: <STDIN>.Setup NVIDIA L4T repositories for Orin NX and AGX Orin
+#7 53.38 2026-12-29T10:56:10Z WRN [6] (conditional) Skip 'Skipping stage (if statement error: failed to run [ "generic" = "nvidia-dgx-spark" ]: exit status 1)' stage name: <STDIN>.Setup NVIDIA DGX Spark repositories
+#7 53.38 2026-12-29T10:56:10Z WRN [6] (conditional) Skip 'Skipping stage (if statement error: failed to run [ "generic" = "nvidia-dgx-spark" ]: exit status 1)' stage name: <STDIN>.Install NVIDIA DGX Spark packages
+#7 53.38 2026-12-29T10:56:10Z WRN [6] (conditional) Skip 'Skipping stage (if statement error: failed to run [ "generic" = "nvidia-jetson-agx-orin" ] || [ "generic" = "nvidia-jetson-orin-nx" ]: exit status 1)' stage name: <STDIN>.Setup OpenCV symlink for NVIDIA devices
+#7 53.38 2026-12-29T10:56:10Z WRN [6] (conditional) Skip 'Skipping stage (if statement error: failed to run [ "generic" = "nvidia-jetson-agx-orin" ] || [ "generic" = "nvidia-jetson-orin-nx" ]: exit status 1)' stage name: <STDIN>.Configure CUDA paths for NVIDIA devices
+#7 53.38 2026-12-29T10:56:10Z WRN [6] (conditional) Skip 'Skipping stage (if statement error: failed to run [ "generic" = "nvidia-jetson-agx-orin" ] || [ "generic" = "nvidia-jetson-orin-nx" ]: exit status 1)' stage name: <STDIN>.Configure NVIDIA L4T USB device mode for NVIDIA devices
+#7 53.38 2026-12-29T10:56:10Z WRN [6] (conditional) Skip 'Skipping stage (if statement error: failed to run [ "generic" = "nvidia-jetson-thor" ]: exit status 1)' stage name: <STDIN>.Install Jetson QSPI firmware update script
+#7 53.38 2026-12-29T10:56:10Z WRN [6] (conditional) Skip 'OnlyIfOs regex (Oracle\sLinux.*) doesn't match os name Ubuntu 24.04.5 LTS' stage name: <STDIN>.Enable UEK Repository for Oracle Linux 10 on ARM64
+#7 53.38 2026-12-29T10:56:10Z INF [6] Processing stage step '<STDIN>.Install kernel packages'. ( commands: 0, files: 0, ... )
+#7 53.38 2026-12-29T10:56:10Z INF [6] Running layout plugin
+#7 63.38 2026-12-29T10:56:20Z INF [6] Still running stage '<STDIN>.Install kernel packages'
+#7 73.38 2026-12-29T10:56:30Z INF [6] Still running stage '<STDIN>.Install kernel packages'
+#7 81.92 2026-12-29T10:56:38Z INF [6] Processing stage step '<STDIN>.Create branding files'. ( commands: 0, files: 5, ... )
+#7 81.92 2026-12-29T10:56:38Z INF [6] Running layout plugin
+#7 81.92 2026-12-29T10:56:38Z INF [6] Processing stage step '<STDIN>.Create kairos welcome message'. ( commands: 0, files: 2, ... )
+#7 81.92 2026-12-29T10:56:38Z INF [6] Running layout plugin
+#7 81.92 2026-12-29T10:56:38Z INF [6] Processing stage step '<STDIN>.Install logrotate config'. ( commands: 0, files: 1, ... )
+#7 81.92 2026-12-29T10:56:38Z INF [6] Running layout plugin
+#7 81.92 2026-12-29T10:56:38Z INF [6] Done executing stage 'install'
+#7 81.92 
+#7 81.92 2026-12-29T10:56:38Z INF [6] Running stage: after-install
+#7 81.92 
+#7 81.92 2026-12-29T10:56:38Z INF [6] Done executing stage 'after-install'
+#7 81.92 
+#7 81.95 2026-12-29T10:56:38Z INF No providers configured, skipping provider install event
+#7 81.95 2026-12-29T10:56:38Z INF [6] Running stage init
+#7 81.95 2026-12-29T10:56:38Z INF Triggering provider info event
+#7 81.95 2026-12-29T10:56:38Z INF No plugins found, skipping provider install event
+#7 81.95 2026-12-29T10:56:38Z INF Skipping installing initramfs files stage for trusted boot
+#7 81.96 2026-12-29T10:56:38Z INF [6] Running stage: before-init
+#7 81.96 
+#7 81.96 2026-12-29T10:56:38Z INF [6] Done executing stage 'before-init'
+#7 81.96 
+#7 81.97 2026-12-29T10:56:38Z INF [6] Running stage: init
+#7 81.97 
+#7 81.97 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Write kairos-release.0'. ( commands: 0, files: 0, ... )
+#7 81.97 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 81.98 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'Skipping stage (if statement error: failed to run test ! -d /boot: exit status 1)' stage name: <STDIN>.Create dir if not exists.1
+#7 81.98 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Clean current kernel link.2'. ( commands: 1, files: 0, ... )
+#7 81.98 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 81.98 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'Skipping stage (if statement error: failed to run test -L /boot/Image: exit status 1)' stage name: <STDIN>.Clean current kernel link if its a symlink.3
+#7 81.98 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Clean old kernel link.4'. ( commands: 1, files: 0, ... )
+#7 81.98 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 81.98 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'Skipping stage (if statement error: failed to run test -f /boot/vmlinux-7.0.0-56-generic: exit status 1)' stage name: <STDIN>.Clean debug kernel.5
+#7 81.98 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'Skipping stage (if statement error: failed to run test -f /boot/vmlinux-7.0.0-56-generic: exit status 1)' stage name: <STDIN>.Clean debug kernel.6
+#7 81.98 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'Skipping stage (if statement error: failed to run test -e /boot/Image && test ! -L /boot/Image: exit status 1)' stage name: <STDIN>.Link kernel for Nvidia AGX Orin.7
+#7 81.98 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'Skipping stage (if statement error: failed to run test ! -f /boot/vmlinuz-7.0.0-56-generic && test -f /usr/lib/modules/7.0.0-56-generic/vmlinuz: exit status 1)' stage name: <STDIN>.Copy kernel for Trusted Boot.8
+#7 81.98 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Link kernel.9'. ( commands: 1, files: 0, ... )
+#7 81.98 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 81.99 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'Skipping stage (if statement error: failed to run test -f /boot/vmlinux-7.0.0-56-generic: exit status 1)' stage name: <STDIN>.Link kernel.10
+#7 81.99 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'Skipping stage (if statement error: failed to run test -L /boot/.vmlinuz.hmac: exit status 1)' stage name: <STDIN>.Remove any existing hmac symlinks.11
+#7 81.99 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'Skipping stage (if statement error: failed to run test -f /boot/.vmlinuz-7.0.0-56-generic.hmac: exit status 1)' stage name: <STDIN>.Link .hmac if any.12
+#7 81.99 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'Skipping stage (if statement error: failed to run test -f /boot/Image-7.0.0-56-generic: exit status 1)' stage name: <STDIN>.Link kernel.13
+#7 81.99 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'Skipping stage (if statement error: failed to run test -f /boot/vmlinuz-lts: exit status 1)' stage name: <STDIN>.Link kernel for Alpine.14
+#7 81.99 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'Skipping stage (if statement error: failed to run test -f /boot/vmlinuz-rpi: exit status 1)' stage name: <STDIN>.Link kernel for Alpine RPI.15
+#7 81.99 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Remove all initrds.16'. ( commands: 2, files: 0, ... )
+#7 82.00 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.00 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Configure default systemd services.17'. ( commands: 0, files: 0, ... )
+#7 82.00 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.00 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'OnlyIfOs regex (CentOS.*|Red\sHat.*|Rocky.*|AlmaLinux.*|Oracle\sLinux.*) doesn't match os name Ubuntu 24.04.5 LTS' stage name: <STDIN>.Enable fail2ban service for RHEL family.18
+#7 82.00 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Enable fail2ban service.19'. ( commands: 0, files: 0, ... )
+#7 82.01 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.01 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Install the boot splash service.20'. ( commands: 0, files: 1, ... )
+#7 82.02 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.02 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Enable timesyncd service.21'. ( commands: 0, files: 0, ... )
+#7 82.02 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.02 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'OnlyIfOs regex (Fedora.*|CentOS.*|Red\sHat.*|Rocky.*|AlmaLinux.*|Oracle\sLinux.*) doesn't match os name Ubuntu 24.04.5 LTS' stage name: <STDIN>.Enable chronyd service for RHEL family and Fedora.22
+#7 82.02 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Enable services for Debian family.23'. ( commands: 0, files: 0, ... )
+#7 82.03 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.03 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'OnlyIfOs regex (^(?:SLES.*|SUSE Linux Enterprise Server.*|[Oo]penSUSE Leap.*)$) doesn't match os name Ubuntu 24.04.5 LTS' stage name: <STDIN>.Disable Wicked for SUSE family (excluding SLE Micro Rancher/Tumbleweed).24
+#7 82.03 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'OnlyIfOs regex (^(?:SLES.*|[Oo]penSUSE.*|SUSE Linux Enterprise Server.*)$) doesn't match os name Ubuntu 24.04.5 LTS' stage name: <STDIN>.Enable services for SUSE family (excluding SLE Micro Rancher).25
+#7 82.03 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'OnlyIfOs regex (SUSE Linux Enterprise Micro for Rancher.*) doesn't match os name Ubuntu 24.04.5 LTS' stage name: <STDIN>.Disable services for SLE Micro Rancher.26
+#7 82.03 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'OnlyIfOs regex (SUSE Linux Enterprise Micro for Rancher.*) doesn't match os name Ubuntu 24.04.5 LTS' stage name: <STDIN>.Enable services for SLE Micro Rancher.27
+#7 82.03 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'OnlyIfOs regex (Fedora.*|CentOS.*|Rocky.*|AlmaLinux.*|Oracle\sLinux.*) doesn't match os name Ubuntu 24.04.5 LTS' stage name: <STDIN>.Enable services for RHEL family.28
+#7 82.03 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'OnlyIfOs regex (Red\sHat.*) doesn't match os name Ubuntu 24.04.5 LTS' stage name: <STDIN>.Enable services for RHEL.29
+#7 82.03 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'OnlyIfOs regex (Fedora.*|CentOS.*|Rocky.*|AlmaLinux.*|Oracle\sLinux.*|Red\sHat.*) doesn't match os name Ubuntu 24.04.5 LTS' stage name: <STDIN>.Enable networkd for RHEL family if binary is available.30
+#7 82.03 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'Skipping stage (if statement error: failed to run test -f /usr/sbin/NetworkManager: exit status 1)' stage name: <STDIN>.Enable NetworkManager for RHEL if binary is available.31
+#7 82.03 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'OnlyIfOs regex (Alpine.*) doesn't match os name Ubuntu 24.04.5 LTS' stage name: <STDIN>.Enable services for Alpine family.32
+#7 82.03 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'OnlyIfOs regex (Hadron.*) doesn't match os name Ubuntu 24.04.5 LTS' stage name: <STDIN>.Enable services for Hadron.33
+#7 82.04 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Install sshd hardening drop-in.34'. ( commands: 0, files: 1, ... )
+#7 82.04 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.04 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'Skipping stage (if statement error: failed to run test -d /etc/ssh && ! [ "$(printf '8.5\n%s\n' "$(sshd -h 2>&1 | grep -oE 'OpenSSH_[0-9]+\.[0-9]+' | head -1 | cut -d_ -f2)" | sort -V | head -1)" = "8.5" ]: exit status 1)' stage name: <STDIN>.Warn: sshd hardening drop-in skipped (OpenSSH < 8.5).35
+#7 82.04 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Filter weak Diffie-Hellman moduli.36'. ( commands: 1, files: 0, ... )
+#7 82.04 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.04 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Link grub-editenv to grub2-editenv.37'. ( commands: 1, files: 0, ... )
+#7 82.05 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.05 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Fixup sudo perms.38'. ( commands: 2, files: 0, ... )
+#7 82.05 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.05 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Create snap dir in rootfs.39'. ( commands: 0, files: 0, ... )
+#7 82.05 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.05 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'Skipping stage (if statement error: failed to run test -f /usr/sbin/nvidia-smi && ! test -e /usr/bin/nvidia-smi: exit status 1)' stage name: <STDIN>.Link nvidia-smi into the expected place.40
+#7 82.65 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'Skipping stage (if statement error: failed to run apt-cache show linux-modules-extra-7.0.0-56-generic >/dev/null 2>&1: exit status 100)' stage name: <STDIN>.Download linux-modules-extra for nvdimm modules.41
+#7 82.65 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Remove dbus machine-id.42'. ( commands: 1, files: 0, ... )
+#7 82.65 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.65 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.truncate machine-id.43'. ( commands: 1, files: 0, ... )
+#7 82.65 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.65 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.truncate hostname.44'. ( commands: 1, files: 0, ... )
+#7 82.66 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.66 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Remove host ssh keys.45'. ( commands: 1, files: 0, ... )
+#7 82.66 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.66 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Cleanup.46'. ( commands: 2, files: 0, ... )
+#7 82.67 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.67 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'OnlyIfOs regex (Fedora.*|CentOS.*|Red\sHat.*|Rocky.*|AlmaLinux.*|Oracle\sLinux.*) doesn't match os name Ubuntu 24.04.5 LTS' stage name: <STDIN>.Cleanup.47
+#7 82.67 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'OnlyIfOs regex (Alpine.*) doesn't match os name Ubuntu 24.04.5 LTS' stage name: <STDIN>.Cleanup.48
+#7 82.67 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'OnlyIfOs regex (SLES.*|[Oo]penSUSE.*|SUSE.*) doesn't match os name Ubuntu 24.04.5 LTS' stage name: <STDIN>.Cleanup.49
+#7 82.67 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Blocklist uncommon filesystem modules.50'. ( commands: 0, files: 1, ... )
+#7 82.68 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.68 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Install the remote login warning banner.51'. ( commands: 0, files: 1, ... )
+#7 82.68 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.68 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Install CIS kernel and network sysctl hardening.52'. ( commands: 0, files: 1, ... )
+#7 82.68 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.68 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Install CIS baseline audit rules.53'. ( commands: 0, files: 1, ... )
+#7 82.68 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.68 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Enable auditd service.54'. ( commands: 0, files: 0, ... )
+#7 82.69 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.69 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'OnlyIfOs regex (Alpine.*) doesn't match os name Ubuntu 24.04.5 LTS' stage name: <STDIN>.Point Alpine openrc auditd at the CIS rules drop-in.55
+#7 82.69 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'Skipping stage (if statement error: failed to run test ! -e /etc/gshadow && command -v grpconv >/dev/null: exit status 1)' stage name: <STDIN>.Create /etc/gshadow.56
+#7 82.69 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Create missing account database backups.57'. ( commands: 1, files: 0, ... )
+#7 82.69 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.69 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Tighten permissions on /etc/passwd.58'. ( commands: 1, files: 0, ... )
+#7 82.69 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.70 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Tighten permissions on /etc/group.59'. ( commands: 1, files: 0, ... )
+#7 82.70 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.70 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Tighten permissions on /etc/shadow.60'. ( commands: 1, files: 0, ... )
+#7 82.70 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.70 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Tighten permissions on /etc/gshadow.61'. ( commands: 1, files: 0, ... )
+#7 82.70 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.70 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Tighten permissions on /etc/passwd-.62'. ( commands: 1, files: 0, ... )
+#7 82.70 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.70 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Tighten permissions on /etc/group-.63'. ( commands: 1, files: 0, ... )
+#7 82.70 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.70 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Tighten permissions on /etc/shadow-.64'. ( commands: 1, files: 0, ... )
+#7 82.70 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.70 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Tighten permissions on /etc/gshadow-.65'. ( commands: 1, files: 0, ... )
+#7 82.70 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.70 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Install CIS pwquality password policy.66'. ( commands: 0, files: 1, ... )
+#7 82.71 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.71 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Install CIS faillock lockout policy.67'. ( commands: 0, files: 1, ... )
+#7 82.71 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.71 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Install the faillock tally reset for first-boot provisioning.68'. ( commands: 0, files: 1, ... )
+#7 82.71 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.71 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Wire pam_faillock into the Debian/Ubuntu PAM stack.69'. ( commands: 1, files: 2, ... )
+#7 82.79 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.79 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Wire pam_pwquality into the Debian/Ubuntu PAM stack.70'. ( commands: 1, files: 0, ... )
+#7 82.88 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.88 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'Skipping stage (if statement error: failed to run command -v authselect >/dev/null && ls /usr/lib/*/security/pam_faillock.so /lib/*/security/pam_faillock.so /usr/lib64/security/pam_faillock.so /lib64/security/pam_faillock.so /usr/lib/security/pam_faillock.so /lib/security/pam_faillock.so 2>/dev/null | grep -q .: exit status 127)' stage name: <STDIN>.Wire pam_faillock into the RHEL-family PAM stack with authselect.71
+#7 82.89 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'OnlyIfOs regex (Fedora.*|CentOS.*|Rocky.*|AlmaLinux.*|Oracle\sLinux.*|Red\sHat.*) doesn't match os name Ubuntu 24.04.5 LTS' stage name: <STDIN>.Wire pam_faillock into the RHEL-family PAM stack without authselect.72
+#7 82.89 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'Skipping stage (if statement error: failed to run command -v pam-config >/dev/null && pam-config --help 2>&1 | grep -Eq -- '--pwquality( |$)' && ls /usr/lib/*/security/pam_pwquality.so /lib/*/security/pam_pwquality.so /usr/lib64/security/pam_pwquality.so /lib64/security/pam_pwquality.so /usr/lib/security/pam_pwquality.so /lib/security/pam_pwquality.so 2>/dev/null | grep -q .: exit status 127)' stage name: <STDIN>.Wire pam_pwquality into the SUSE PAM stack with pam-config.73
+#7 82.89 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Set CIS password aging and umask defaults in /etc/login.defs.74'. ( commands: 5, files: 0, ... )
+#7 82.90 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.90 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'Skipping stage (if statement error: failed to run test -e /etc/crontab: exit status 1)' stage name: <STDIN>.Tighten permissions on /etc/crontab.75
+#7 82.90 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'Skipping stage (if statement error: failed to run test -e /etc/cron.hourly: exit status 1)' stage name: <STDIN>.Tighten permissions on /etc/cron.hourly.76
+#7 82.90 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Tighten permissions on /etc/cron.daily.77'. ( commands: 2, files: 0, ... )
+#7 82.90 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.90 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'Skipping stage (if statement error: failed to run test -e /etc/cron.weekly: exit status 1)' stage name: <STDIN>.Tighten permissions on /etc/cron.weekly.78
+#7 82.90 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'Skipping stage (if statement error: failed to run test -e /etc/cron.monthly: exit status 1)' stage name: <STDIN>.Tighten permissions on /etc/cron.monthly.79
+#7 82.90 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Tighten permissions on /etc/cron.d.80'. ( commands: 2, files: 0, ... )
+#7 82.91 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.91 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'Skipping stage (if statement error: failed to run test -e /etc/cron.allow: exit status 1)' stage name: <STDIN>.Tighten permissions on /etc/cron.allow.81
+#7 82.91 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'Skipping stage (if statement error: failed to run test -e /etc/cron.deny: exit status 1)' stage name: <STDIN>.Tighten permissions on /etc/cron.deny.82
+#7 82.91 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'Skipping stage (if statement error: failed to run test -e /etc/at.allow: exit status 1)' stage name: <STDIN>.Tighten permissions on /etc/at.allow.83
+#7 82.91 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'Skipping stage (if statement error: failed to run test -e /etc/at.deny: exit status 1)' stage name: <STDIN>.Tighten permissions on /etc/at.deny.84
+#7 82.91 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Install the CIS core dump limit.85'. ( commands: 0, files: 1, ... )
+#7 82.91 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.91 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Set CIS journald compression and persistent storage.86'. ( commands: 2, files: 0, ... )
+#7 82.91 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.91 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Restrict log file permissions.87'. ( commands: 1, files: 0, ... )
+#7 82.93 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.93 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'Skipping stage (if statement error: failed to run test -f /etc/pam.d/system-auth: exit status 1)' stage name: <STDIN>.Remember previous passwords in the Hadron PAM stack.88
+#7 82.93 2026-12-29T10:56:39Z WRN [6] (conditional) Skip 'Skipping stage (if statement error: failed to run test -f /etc/pam.d/system-auth: exit status 1)' stage name: <STDIN>.Single-space the pam_pwquality arguments in the Hadron PAM stack.89
+#7 82.93 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Set the CIS default umask for shells.90'. ( commands: 1, files: 0, ... )
+#7 82.96 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.96 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Restrict su to the wheel group.91'. ( commands: 1, files: 0, ... )
+#7 82.96 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.96 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Give the dbus launch helper its messagebus group.92'. ( commands: 1, files: 0, ... )
+#7 82.96 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.96 2026-12-29T10:56:39Z INF [6] Processing stage step '<STDIN>.Install the CIS boot-time hardening config.93'. ( commands: 0, files: 1, ... )
+#7 82.96 2026-12-29T10:56:39Z INF [6] Running layout plugin
+#7 82.96 2026-12-29T10:56:39Z INF [6] Done executing stage 'init'
+#7 82.96 
+#7 82.96 2026-12-29T10:56:39Z INF [6] Running stage: after-init
+#7 82.96 
+#7 82.97 2026-12-29T10:56:39Z INF [6] Done executing stage 'after-init'
+#7 82.97 
+#7 82.97 2026-12-29T10:56:40Z INF [10539] Starting kairos-init version v4.9.3
+#7 82.97 2026-12-29T10:56:40Z INF [BINARIES] Found binary binary=immucore path=/usr/bin/immucore
+#7 82.97 2026-12-29T10:56:40Z INF [BINARIES] Binary is executable binary=immucore
+#7 82.97 2026-12-29T10:56:40Z INF [BINARIES] Found binary binary=kairos-agent path=/usr/bin/kairos-agent
+#7 82.97 2026-12-29T10:56:40Z INF [BINARIES] Binary is executable binary=kairos-agent
+#7 82.97 2026-12-29T10:56:40Z INF [BINARIES] Found binary binary=sudo path=/usr/bin/sudo
+#7 82.97 2026-12-29T10:56:40Z INF [BINARIES] Binary is executable binary=sudo
+#7 82.97 2026-12-29T10:56:40Z INF [BINARIES] Found binary binary=less path=/usr/bin/less
+#7 82.97 2026-12-29T10:56:40Z INF [BINARIES] Binary is executable binary=less
+#7 82.97 2026-12-29T10:56:40Z INF [BINARIES] Found binary binary=mount.nfs path=/usr/sbin/mount.nfs
+#7 82.97 2026-12-29T10:56:40Z INF [BINARIES] Binary is executable binary=mount.nfs
+#7 82.97 2026-12-29T10:56:40Z INF [BINARIES] Found binary binary=kcrypt-discovery-challenger path=/system/discovery/kcrypt-discovery-challenger
+#7 82.97 2026-12-29T10:56:40Z INF [BINARIES] Binary is executable binary=kcrypt-discovery-challenger
+#7 82.97 2026-12-29T10:56:40Z INF Found file file=/boot/vmlinuz
+#7 82.97 2026-12-29T10:56:40Z INF File is a symlink and resolves as expected file=/boot/vmlinuz
+#7 82.97 2026-12-29T10:56:40Z INF No SSH host keys found bundled in the system
+#7 82.97 2026-12-29T10:56:40Z INF Checking getty service validations
+#7 82.97 2026-12-29T10:56:40Z INF Service exists and is not masked service=getty.target
+#7 82.97 2026-12-29T10:56:40Z INF [KERNEL] Found kernel kernel=7.0.0-56-generic
+#7 82.97 2026-12-29T10:56:40Z INF System validation passed
+#7 DONE 83.0s
+
+#8 exporting to image
+#8 exporting layers
+#8 exporting layers 33.3s done
+#8 exporting manifest sha256:d2cc9baa3919ce098107ab64aeb1a782ba4a10eb8874c9c25c111f01785bb8c9 done
+#8 exporting config sha256:dc1e9a21734f8ac54a78ac1a09a46f098e4f819bc5754ea777daa5187773e9c4 done
+#8 exporting attestation manifest sha256:7cc9b561c4a178bcaf89386a9d50025a225766243bb7c1bafd4293a8db319a3e 0.0s done
+#8 exporting manifest list sha256:7d69770b3c75f7bcc2924a6a2ed61ea977d74e9af8d1b3fb81f805cb5e4a0818 done
+#8 naming to docker.io/library/d2-qa930-base493:latest done
+#8 unpacking to docker.io/library/d2-qa930-base493:latest
+#8 unpacking to docker.io/library/d2-qa930-base493:latest 3.3s done
+#8 DONE 36.6s
+exit=0
+KAIROS_INIT_VERSION="v4.9.3"
+KAIROS_TRUSTED_BOOT="true"
