@@ -1,0 +1,15 @@
+2026-12-29T15:06:31+01:00
++(eval):1> timeout 120 docker run --name d1-ab-old -v ~/projects/kairos-triage-agent/workspace/.scratch/d1-20261229T140125Z/old/build:/tmp/auroraboot -v ~/projects/kairos-triage-agent/workspace/.scratch/d1-20261229T140125Z/old/cloud-config.yaml:/cloud-config.yaml --rm quay.io/kairos/auroraboot:v4.9.3 --set 'artifact_version=v4.9.3-v1.37.3-k3s1' --set 'release_version=v4.9.3' --set 'flavor=hadron' --set 'flavor_release=v0.6.3' --set 'repository=kairos-io/provider-kairos' --set 'disable_http_server=true' --set 'disable_netboot=true' --cloud-config /cloud-config.yaml --set 'state_dir=/tmp/auroraboot'
+2026-12-29T14:06:31Z INF Copying cloud config bytes=127
+2026-12-29T14:06:31Z INF Downloading https://github.com/kairos-io/provider-kairos/releases/download/v4.9.3/kairos-hadron-v0.6.3-standard-amd64-generic-v4.9.3-v1.37.3-k3s1.iso...
+2026-12-29T14:06:32Z WRN download failed, retrying error="server returned 404 Not Found" artifact=https://github.com/kairos-io/provider-kairos/releases/download/v4.9.3/kairos-hadron-v0.6.3-standard-amd64-generic-v4.9.3-v1.37.3-k3s1.iso attempt=1
+2026-12-29T14:06:34Z INF Downloading https://github.com/kairos-io/provider-kairos/releases/download/v4.9.3/kairos-hadron-v0.6.3-standard-amd64-generic-v4.9.3-v1.37.3-k3s1.iso...
+2026-12-29T14:06:34Z WRN download failed, retrying error="server returned 404 Not Found" artifact=https://github.com/kairos-io/provider-kairos/releases/download/v4.9.3/kairos-hadron-v0.6.3-standard-amd64-generic-v4.9.3-v1.37.3-k3s1.iso attempt=2
+2026-12-29T14:06:38Z INF Downloading https://github.com/kairos-io/provider-kairos/releases/download/v4.9.3/kairos-hadron-v0.6.3-standard-amd64-generic-v4.9.3-v1.37.3-k3s1.iso...
+2 errors occurred:
+	* server returned 404 Not Found
+	* 'inject-cloud-config' deps download-iso failed
+
+
++(eval):2> echo 'exit=1'
+exit=1
