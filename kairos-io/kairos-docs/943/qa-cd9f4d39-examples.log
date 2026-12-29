@@ -1,0 +1,25 @@
+$ cat cc.yaml
+#cloud-config
+upgrade:
+  excluded-paths:
+    - /var/lib/foo
+    - etc/*.conf
+$ docker run quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.3 kairos-agent validate cc.yaml
+kairos v4.9.3
+validate exit: 0
+
+$ cat bad.yaml
+#cloud-config
+upgrade:
+  excluded-paths: 5
+$ kairos-agent validate bad.yaml
+jsonschema: '/upgrade/excluded-paths' does not validate with https://kairos.io/cloud-config.json#/properties/upgrade/anyOf/0/$ref/properties/excluded-paths/type: expected array or null, but got number
+validate exit: 1
+
+$ go run . # image.Excluded from kairos v4.9.3 sdk/utils/image/exclude.go, patterns [/var/lib/foo etc/*.conf]
+var/lib/foo            excluded=true
+/var/lib/foo/bar/baz   excluded=true
+var/lib/foobar         excluded=false
+etc/a.conf             excluded=true
+/etc/ssh/sshd.conf     excluded=false
+etc/hosts              excluded=false
