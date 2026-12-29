@@ -1,0 +1,16 @@
+$ date -Iseconds: 2026-12-29T15:35:54+01:00
+$ pwd: ./ab-r (PR 952 head 9f65655d, release tab, command as rendered on deploy-preview-952, without -ti)
++ docker run -v ./ab-r/cloud-config.yaml:/cloud-config.yaml -v ./ab-r/build:/tmp/auroraboot -v /var/run/docker.sock:/var/run/docker.sock --rm --name qa952r-d2 quay.io/kairos/auroraboot:v4.9.3 --set artifact_version=v4.9.3-k3sv1.37.3+k3s1 --set release_version=v4.9.3 --set flavor=hadron --set flavor_release=v0.6.3 --set repository=kairos-io/kairos --set disable_http_server=true --set disable_netboot=true --cloud-config /cloud-config.yaml --set state_dir=/tmp/auroraboot
+2026-12-29T14:35:54Z INF Copying cloud config bytes=451
+2026-12-29T14:35:54Z INF Downloading https://github.com/kairos-io/kairos/releases/download/v4.9.3/kairos-hadron-v0.6.3-standard-amd64-generic-v4.9.3-k3sv1.37.3+k3s1.iso...
+transferred 436928512 / 436928512 bytes (100.00%)    
+2026-12-29T14:36:01Z INF Artifact downloaded successfully artifact=https://github.com/kairos-io/kairos/releases/download/v4.9.3/kairos-hadron-v0.6.3-standard-amd64-generic-v4.9.3-k3sv1.37.3+k3s1.iso destination=/tmp/auroraboot/kairos.iso
+2026-12-29T14:36:01Z INF Found existing ISO file isoFile=/tmp/auroraboot/kairos.iso
+2026-12-29T14:36:01Z INF Adding cloud config file to '/tmp/auroraboot/kairos.iso'
+2026-12-29T14:36:01Z INF Wrote '/tmp/auroraboot/kairos.iso' with injected data
++ echo exit=0
+exit=0
++ set +x
+$ sudo ls -lh build  (via container)
+total 417M   
+-rw-r--r--    1 root     root      417.3M Dec 29 14:36 kairos.iso

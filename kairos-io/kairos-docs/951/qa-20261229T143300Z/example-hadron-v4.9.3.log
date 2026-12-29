@@ -1,0 +1,20 @@
+$ podman run --rm --name qa951-d2 --cap-add SYS_ADMIN (rootless userns) quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.3 sh /s/loop951.sh
+## image files seen through the runtime mounts (what dir:/ copies)
+/etc/resolv.conf: -rw-r--r--
+/etc/hosts: -rw-r--r--
+/etc/hostname: -rw-r--r--
+search lan
+nameserver 169.254.1.1
+## page script, from b1730e7a
+## bind mount view
+/etc/resolv.conf: -rw-r--r-- 1 root root 0 Dec 29 14:34 /t
+/etc/hosts: -rw-r--r-- 1 root root 88 Oct 22 07:34 /
+/etc/hostname: -rw-r--r-- 1 root root 0 Dec 14 12:10 /t
+command: kairos-agent upgrade --source dir:/tmp/tmp.XOJhLc9UNj --exclude-path /etc/resolv.conf --exclude-path /etc/hostname
+## kairos-agent flag
+kairos v4.9.3
+To specify a version, pass it as argument using the --source flag. Passing just the Kairos version as the first argument is no longer supported. If you speficy a positional argument, it will be treated
+as a value for the --source flag. Flags go before it: anything after the positional argument is refused.
+      --exclude-path strings                     Path in the new image to leave out of the upgrade, from the image root, e.g. /var/lib/foo or etc/*.conf. A leading / is optional, an excluded directory drops its contents, and * and ? are globs that do not cross /. Can be specified multiple times.
+      --source type:address                      Source for upgrade. Composed of type:address. Accepts `file:`,`dir:` `oci:`,`ocifile:`, `ssh:` or `p2p://` (experimental, see `kairos-agent p2p --help`) for the type of source.
+exit=0

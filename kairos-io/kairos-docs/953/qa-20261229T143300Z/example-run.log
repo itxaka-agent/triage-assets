@@ -1,0 +1,10 @@
+$ podman run --rm -v 953cfg:/cfg:ro quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.3 sh run953.sh  (2026-12-29T15:37:50+01:00, page example from a3c8c5c6)
+      --cloud-init-paths strings            Extra paths to add to the run stage
+== with /run/cos/recovery_mode
+2026-12-29T14:37:50Z INF [22] Processing stage step 'Recovery only.Say hello from recovery'. ( commands: 1, files: 0, ... )
+== with only /run/cos/active_mode
+2026-12-29T14:37:50Z WRN [75] (conditional) Skip 'Skipping stage (if statement error: failed to run [ -f "/run/cos/recovery_mode" ]: exit status 1)' stage name: Recovery only.Say hello from recovery
+== --debug, with /run/cos/recovery_mode
+    "echo \"Booted into recovery\"",
+2026-12-29T14:37:56Z DBG [9] running command `echo "Booted into recovery"`
+2026-12-29T14:37:56Z DBG [9] Command output: Booted into recovery

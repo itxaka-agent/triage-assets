@@ -1,0 +1,29 @@
+$ date -Iseconds: 2026-12-29T15:35:54+01:00
+$ pwd: ./ab-c (PR 952 head 9f65655d, container tab, command as rendered on deploy-preview-952, without -ti)
++ docker run -v ./ab-c/cloud-config.yaml:/cloud-config.yaml -v ./ab-c/build:/tmp/auroraboot --rm --name qa952c-d2 quay.io/kairos/auroraboot:v4.9.3 --set container_image=quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.3 --set disable_http_server=true --set disable_netboot=true --cloud-config /cloud-config.yaml --set state_dir=/tmp/auroraboot
+2026-12-29T14:35:54Z INF [1] Copying quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.3 source to /tmp/auroraboot-temp-rootfs-f43af4d4a6077ecda897bef41f9d245da6095e34aab10aceafb87d4c678dff74
+2026-12-29T14:35:54Z INF Copying cloud config bytes=451
+2026-12-29T14:35:58Z INF [1] Finished copying quay.io/kairos/hadron:v0.6.3-core-amd64-generic-v4.9.3 into /tmp/auroraboot-temp-rootfs-f43af4d4a6077ecda897bef41f9d245da6095e34aab10aceafb87d4c678dff74
+2026-12-29T14:35:58Z INF Generating iso 'kairos-hadron-v0.6.3-core-amd64-generic-v4.9.3' from '/tmp/auroraboot-temp-rootfs-f43af4d4a6077ecda897bef41f9d245da6095e34aab10aceafb87d4c678dff74' to '/tmp/auroraboot'
+2026-12-29T14:35:58Z INF [1] Preparing squashfs root...
+2026-12-29T14:35:58Z INF [1] Copying /tmp/auroraboot-temp-rootfs-f43af4d4a6077ecda897bef41f9d245da6095e34aab10aceafb87d4c678dff74 source to /tmp/auroraboot-iso987674178/rootfs
+2026-12-29T14:35:58Z INF [1] Starting rsync...
+2026-12-29T14:35:58Z INF [1] Finished syncing
+2026-12-29T14:35:58Z INF [1] Finished copying /tmp/auroraboot-temp-rootfs-f43af4d4a6077ecda897bef41f9d245da6095e34aab10aceafb87d4c678dff74 into /tmp/auroraboot-iso987674178/rootfs
+2026-12-29T14:35:58Z INF [1] Preparing ISO image root tree...
+2026-12-29T14:35:58Z INF [1] Copying /tmp/geniso2209656414 source to /tmp/auroraboot-iso987674178/iso
+2026-12-29T14:35:58Z INF [1] Starting rsync...
+2026-12-29T14:35:58Z INF [1] Finished syncing
+2026-12-29T14:35:58Z INF [1] Finished copying /tmp/geniso2209656414 into /tmp/auroraboot-iso987674178/iso
+2026-12-29T14:35:58Z INF [1] Creating EFI image...
+2026-12-29T14:35:58Z INF [1] Detected Flavor: hadron
+2026-12-29T14:35:58Z INF [1] Creating file system image /tmp/auroraboot-iso987674178/iso/boot/uefi.img with size 4MiB
+2026-12-29T14:35:58Z INF [1] Creating squashfs...
+2026-12-29T14:35:59Z INF [1] Creating ISO image...
++ echo exit=0
+exit=0
++ set +x
+$ sudo ls -lh build  (via container)
+total 306M   
+-rw-r--r--    1 root     root      305.9M Dec 29 14:36 kairos-hadron-v0.6.3-core-amd64-generic-v4.9.3.iso
+-rw-r--r--    1 root     root         116 Dec 29 14:36 kairos-hadron-v0.6.3-core-amd64-generic-v4.9.3.iso.sha256
