@@ -1,0 +1,78 @@
+### v4.9.3
+provider-kairos
+$ ./provider-kairos bridge --help
+NAME:
+   kairos provider bridge - Connect to a kairos VPN network
+
+USAGE:
+   kairos provider bridge --token XXX
+
+DESCRIPTION:
+   
+       Starts a bridge with a kairos network or a node.
+
+       # With a network
+
+       By default, "bridge" will create a VPN network connection to the node with the token supplied, thus it requires elevated permissions in order to work.
+
+       For example:
+
+       $ sudo kairos provider bridge --token <TOKEN>
+
+       Will start a VPN, which local ip is fixed to 10.1.0.254 (tweakable with --address).
+
+       The API will also be accessible at http://127.0.0.1:8080
+
+       # With a node
+
+       "kairos provider bridge" can be used also to connect over to a node in recovery mode. When operating in this modality kairos bridge requires no specific permissions, indeed a tunnel
+       will be created locally to connect to the machine remotely.
+
+       For example:
+
+       $ kairos provider bridge --qr-code-image /path/to/image.png
+### v4.7.0
+provider-kairos
+$ ./provider-kairos bridge --help
+NAME:
+   kairos provider bridge - Connect to a kairos VPN network
+
+USAGE:
+   kairos provider bridge --token XXX
+
+DESCRIPTION:
+   
+       Starts a bridge with a kairos network or a node.
+
+       # With a network
+
+       By default, "bridge" will create a VPN network connection to the node with the token supplied, thus it requires elevated permissions in order to work.
+
+       For example:
+
+       $ sudo kairos provider bridge --token <TOKEN>
+
+       Will start a VPN, which local ip is fixed to 10.1.0.254 (tweakable with --address).
+
+       The API will also be accessible at http://127.0.0.1:8080
+
+       # With a node
+
+       "kairos provider bridge" can be used also to connect over to a node in recovery mode. When operating in this modality kairos bridge requires no specific permissions, indeed a tunnel
+       will be created locally to connect to the machine remotely.
+
+       For example:
+
+       $ kairos provider bridge --qr-code-image /path/to/image.png
+### v4.9.3: ./provider-kairos bridge --help | grep -A1 -- --qr-code-image
+       $ kairos provider bridge --qr-code-image /path/to/image.png
+
+--
+   --qr-code-image value                                                    Path to an image containing a valid QR code for recovery mode [$QR_CODE_IMAGE]
+   --api value                                                              Listening API url (default: "127.0.0.1:8080")
+### v4.7.0: ./provider-kairos bridge --help | grep -A1 -- --qr-code-image
+       $ kairos provider bridge --qr-code-image /path/to/image.png
+
+--
+   --qr-code-image value                                                    Path to an image containing a valid QR code for recovery mode [$QR_CODE_IMAGE]
+   --api value                                                              Listening API url (default: "127.0.0.1:8080")
