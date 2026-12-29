@@ -1,0 +1,18 @@
+kairos v4.9.3 (83ed4434da8ecf1bf33ef93485961b28d80d8059)
+$ grep upload-image-to-azure.sh
+116:#    --gallery-name kairos.io \
+126:# az sig image-definition create --resource-group "$AZURE_RESOURCE_GROUP" --gallery-name kairos.io \
+127:#   --gallery-image-definition kairos --publisher kairos.io --offer kairos --sku kairos \
+131:# az sig share enable-community --resource-group "$AZURE_RESOURCE_GROUP" --gallery-name kairos.io
+134:az sig image-version create --resource-group "$AZURE_RESOURCE_GROUP" --gallery-name kairos.io \
+135:  --gallery-image-definition "kairos" --gallery-image-version "${VERSION#v}" \
+$ grep upload-cloud-images.yaml
+120:          containerImage=$(.github/public-cloud/resolve-hadron-container-image.sh "$LATEST_TAG")
+193:          GCP_PROJECT: palette-kairos
+283:          containerImage=$(.github/public-cloud/resolve-hadron-container-image.sh "$LATEST_TAG")
+427:          containerImage=$(.github/public-cloud/resolve-hadron-container-image.sh "$LATEST_TAG")
+481:          GCP_PROJECT: palette-kairos
+482:          AZURE_RESOURCE_GROUP: "kairos-cloud-images"
+$ grep upload-image-to-gcp.sh
+100:    --member='allAuthenticatedUsers' \
+101:    --role='roles/compute.imageUser'
