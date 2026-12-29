@@ -1,0 +1,138 @@
+mar 29 dic 2026 10:57:30 UTC
++ set -e
++ BASE_IMAGE=ubuntu:24.04
++ KAIROS_INIT_IMAGE=quay.io/kairos/kairos-init:v4.7.0
++ AURORABOOT_IMAGE=quay.io/kairos/auroraboot:v4.7.0
++ OUTDIR=$WORKDIR/build
++ echo 'Cleaning up old artifacts'
+Cleaning up old artifacts
++ cleanup
++ docker run --rm --entrypoint /bin/bash -v $WORKDIR/build:/result quay.io/kairos/auroraboot:v4.7.0 -c 'rm -rf /result/*'
++ rm -rf $WORKDIR/build
++ echo 'Generating Config'
+Generating Config
++ generateConfig
++ mkdir -p $WORKDIR/build/config
++ cat
++ echo 'Generating UEFI keys'
+Generating UEFI keys
++ generateEfiKeys
++ mkdir -p $WORKDIR/build/keys
++ docker run --rm -v $WORKDIR/build/keys:/result quay.io/kairos/auroraboot:v4.7.0 genkey -e 7 --output /result KairosKeys
+2026-12-29T10:57:30Z INF [1] Generating PK
+2026-12-29T10:57:30Z INF [1] PK generated at /result/PK.key and /result/PK.pem
+2026-12-29T10:57:30Z INF [1] Converting PK.pem to DER
+2026-12-29T10:57:30Z INF [1] PK generated at /result/PK.der
+2026-12-29T10:57:30Z INF [1] Generating KEK
+2026-12-29T10:57:30Z INF [1] KEK generated at /result/KEK.key and /result/KEK.pem
+2026-12-29T10:57:30Z INF [1] Converting KEK.pem to DER
+2026-12-29T10:57:30Z INF [1] KEK generated at /result/KEK.der
+2026-12-29T10:57:30Z INF [1] Generating db
+2026-12-29T10:57:30Z INF [1] db generated at /result/db.key and /result/db.pem
+2026-12-29T10:57:30Z INF [1] Converting db.pem to DER
+2026-12-29T10:57:30Z INF [1] db generated at /result/db.der
+2026-12-29T10:57:30Z INF [1] Generating policy encryption key
++ echo 'Building base image'
+Building base image
++ buildBaseImage
++ docker build -t kairos-localai -
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 396B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for quay.io/kairos/kairos-init:v4.7.0
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/ubuntu:24.04
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [stage-0 1/5] FROM docker.io/library/ubuntu:24.04@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
+#5 resolve docker.io/library/ubuntu:24.04@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09 0.0s done
+#5 DONE 0.0s
+
+#6 FROM quay.io/kairos/kairos-init:v4.7.0@sha256:ddce7e8b176be66d40c21ab58200c62c84d42907cec2f5bbf53a774ddd702421
+#6 resolve quay.io/kairos/kairos-init:v4.7.0@sha256:ddce7e8b176be66d40c21ab58200c62c84d42907cec2f5bbf53a774ddd702421 0.0s done
+#6 DONE 0.0s
+
+#7 [stage-0 2/5] RUN --mount=type=bind,from=quay.io/kairos/kairos-init:v4.7.0,src=/kairos-init,dst=/kairos-init       /kairos-init -t true --version 1.0.0 && /kairos-init validate -t true
+#7 CACHED
+
+#8 [stage-0 3/5] RUN curl -L -o localai https://github.com/mudler/LocalAI/releases/download/v2.22.1/local-ai-Linux-x86_64
+#8 CACHED
+
+#9 [stage-0 4/5] RUN chmod +x localai
+#9 CACHED
+
+#10 [stage-0 5/5] RUN mv localai /usr/bin/localai
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:be5b9302e09e4dc4c85870ef6fdf83825b0087c6f2dc69ee0cb6a9de037caf0a done
+#11 exporting config sha256:674b21b741fe74f8cdb57284030721152d56e89fbbf0398ba04f39be22f57fab done
+#11 exporting attestation manifest sha256:c871f459a14fa278e24106350cc51df2b857b38dcb96b8ce0fa538ada4d7f71a 0.0s done
+#11 exporting manifest list sha256:8b7c0771dc27772f333caa92c84927b44a7babd52388f7e999c2ee9a906e1c04
+#11 exporting manifest list sha256:8b7c0771dc27772f333caa92c84927b44a7babd52388f7e999c2ee9a906e1c04 done
+#11 naming to docker.io/library/kairos-localai:latest done
+#11 unpacking to docker.io/library/kairos-localai:latest
+#11 unpacking to docker.io/library/kairos-localai:latest 16.7s done
+#11 DONE 16.8s
++ echo 'Building ISO'
+Building ISO
++ buildISO
++ docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v $WORKDIR/build:/result -v $WORKDIR/build/keys/:/keys -v $WORKDIR/build/config/:/config quay.io/kairos/auroraboot:v4.7.0 build-uki --output-dir /result --public-keys /keys --tpm-pcr-private-key /keys/tpm2-pcr-private.pem --sb-key /keys/db.key --sb-cert /keys/db.pem --output-type iso --boot-branding KairosAI --overlay-iso /config --extend-cmdline 'rd.immucore.debug rd.debug rd.shell' oci:kairos-localai
+2026-12-29T10:57:49Z INF [1] Extracting image to a temporary directory
+2026-12-29T10:57:49Z INF [1] Copying kairos-localai:latest source to /tmp/auroraboot-build-uki-2602842253
+2026-12-29T10:59:15Z INF [1] Finished copying kairos-localai:latest into /tmp/auroraboot-build-uki-2602842253
+2026-12-29T10:59:15Z INF [1] Creating additional directories in the rootfs
+2026-12-29T10:59:15Z INF [1] Copying kernel
+2026-12-29T10:59:15Z INF [1] Creating an initramfs file
+2026-12-29T10:59:55Z INF [1] Running ukify for cmdline: KairosAI: console=ttyS0 console=tty1 splash net.ifnames=1 rd.immucore.oemlabel=COS_OEM rd.immucore.oemtimeout=2 rd.immucore.uki selinux=0 panic=5 rd.shell=0 systemd.crash_reboot=yes rd.immucore.debug rd.debug rd.shell
+2026-12-29T10:59:55Z INF [1] Generating: norole.efi
+2026/12/29 10:59:55 INFO Signing systemd-boot path=/amd/systemd-boot/systemd-bootx64.efi
+2026/12/29 10:59:55 INFO Signed systemd-boot path=/tmp/auroraboot-build-uki-2602842253/BOOTX64.EFI
+2026/12/29 10:59:55 INFO Generating UKI sections
+2026/12/29 10:59:55 INFO Generating PCR measurements
+2026/12/29 10:59:55 INFO Generating signed policy per profile
+2026/12/29 11:00:00 INFO Generated UKI sections
+2026/12/29 11:00:00 INFO Assembling UKI
+2026/12/29 11:00:01 INFO Assembled UKI
+2026/12/29 11:00:01 INFO Signing UKI
+2026/12/29 11:00:03 INFO Signed UKI at /tmp/auroraboot-build-uki-2602842253/norole.efi
+2026-12-29T11:00:03Z INF [1] Creating kairos and loader conf files
+2026-12-29T11:00:03Z INF [1] Creating base config file with profile 0
+2026-12-29T11:00:03Z INF [1] Calculating the size of the img file
+2026-12-29T11:00:03Z INF [1] Creating the img file with size: 1217Mb
+2026-12-29T11:00:03Z INF [1] Created image: /tmp/auroraboot-iso-dir-668233874/efiboot.img
+2026-12-29T11:00:03Z INF [1] Creating directories in the img file
+2026-12-29T11:00:03Z INF [1] Copying files in the img file
+2026-12-29T11:00:04Z INF [1] Overlay dir is set, copying files from /config
+2026-12-29T11:00:04Z INF [1] Adding files from /config to iso
+2026-12-29T11:00:04Z INF [1] Copying /tmp/auroraboot-overlay1697621868 source to /tmp/auroraboot-iso-dir-668233874
+2026-12-29T11:00:04Z INF [1] Starting rsync...
+2026-12-29T11:00:04Z INF [1] Finished syncing
+2026-12-29T11:00:04Z INF [1] Finished copying /tmp/auroraboot-overlay1697621868 into /tmp/auroraboot-iso-dir-668233874
+2026-12-29T11:00:04Z INF [1] Creating the iso files with xorriso
+2026-12-29T11:00:05Z INF [1] Done building iso at: /result
++ echo 'Fixing permissions'
+Fixing permissions
++ fixPermissions
+++ id -u
+++ id -g
++ docker run --privileged -e USERID=1000 -e GROUPID=1000 --entrypoint /usr/bin/sh -v $WORKDIR/build:/workdir --rm quay.io/kairos/auroraboot:v4.7.0 -c 'chown -R $USERID:$GROUPID /workdir'
++ echo 'Moving iso to current dir'
+Moving iso to current dir
++ moveISOFile
++ mv build/kairos-ubuntu-24.04-core-amd64-generic-v1.0.0-uki.iso ./kairos.iso
+exit=0
+-rw-r--r-- 1 user user 1276495872 dic 29 12:00 kairos.iso
+KAIROS_INIT_VERSION="v4.7.0"
+KAIROS_TRUSTED_BOOT="true"
+-rwxr-xr-x 1 root root 1344393476 Dec 29 10:45 /usr/bin/localai
+mar 29 dic 2026 11:00:07 UTC
