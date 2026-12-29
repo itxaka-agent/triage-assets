@@ -1,0 +1,31 @@
+$ helm version
+v3.16.4+g7877b45
+$ helm repo add kairos https://kairos-io.github.io/helm-charts   # old URL
+Error: looks like "https://kairos-io.github.io/helm-charts" is not a valid chart repository or cannot be reached: failed to fetch https://kairos-io.github.io/helm-charts/index.yaml : 404 Not Found
+old URL fails (exit 1)
+$ helm repo add kairos https://kairos-community.github.io/helm-charts
+"kairos" has been added to your repositories
+Hang tight while we grab the latest from your chart repositories...
+...Successfully got an update from the "kairos" chart repository
+Update Complete. ⎈Happy Helming!⎈
+NAME              	CHART VERSION	APP VERSION	DESCRIPTION                               
+kairos/kairos-crds	0.0.16       	           	A Helm chart for deploying the Kairos CRDs
+NAME                    	CHART VERSION	APP VERSION	DESCRIPTION                                     
+kairos/kairos-challenger	0.12.1       	v0.12.1    	A Helm chart for deploying the Kairos challenger
+$ helm template kairos-crd kairos/kairos-crds | grep sealedvolumes
+    name: sealedvolumes.keyserver.kairos.io
+$ helm template kairos-challenger kairos/kairos-challenger --set service.challenger.type="NodePort"
+  name: 'kairos-challenger-escrow-service'
+  type: NodePort # END loadbalancer
+                image: gcr.io/kubebuilder/kube-rbac-proxy:v0.13.0
+                image: 'quay.io/kairos/kcrypt-challenger:v0.12.1'
+$ helm template kairos-challenger kairos/kairos-challenger --set image.tag="v4.9.3" --set service.challenger.type="NodePort" --set service.challenger.nodePort=30000
+  name: 'kairos-challenger-escrow-service'
+    nodePort: 30000
+                image: gcr.io/kubebuilder/kube-rbac-proxy:v0.13.0
+                image: 'quay.io/kairos/kcrypt-challenger:v4.9.3'
+$ helm template kairos-challenger kairos/kairos-challenger --set image.tag="v4.7.0" --set service.challenger.type="NodePort" --set service.challenger.nodePort=30000
+  name: 'kairos-challenger-escrow-service'
+    nodePort: 30000
+                image: gcr.io/kubebuilder/kube-rbac-proxy:v0.13.0
+                image: 'quay.io/kairos/kcrypt-challenger:v4.7.0'
