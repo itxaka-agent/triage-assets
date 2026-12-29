@@ -1,0 +1,26 @@
+package main
+
+import (
+	"fmt"
+	"os"
+
+	"github.com/kairos-io/kairos/v4/sdk/versioneer"
+)
+
+// Same calls as agent/internal/agent/upgrade.go ListNewerReleases/ListAllReleases at v4.9.3.
+func main() {
+	a, err := versioneer.NewArtifactFromOSRelease(os.Args[1])
+	if err != nil { panic(err) }
+	cur, _ := a.ContainerName("quay.io/kairos")
+	fmt.Printf("Current image:\n%s\n\n", cur)
+	tl, err := a.TagList("quay.io/kairos")
+	if err != nil { panic(err) }
+	for _, mode := range []string{"default", "pre", "all"} {
+		var l versioneer.TagList
+		if mode == "all" { l = tl.OtherAnyVersion().RSorted() } else { l = tl.NewerAllVersions().RSorted() }
+		if mode != "pre" { l = l.NoPrereleases() }
+		imgs, _ := l.FullImages()
+		fmt.Printf("== %s (%d)\n", mode, len(imgs))
+		for i, s := range imgs { if i < 8 { fmt.Println(s) } }
+	}
+}
