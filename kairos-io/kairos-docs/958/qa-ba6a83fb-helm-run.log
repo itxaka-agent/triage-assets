@@ -1,0 +1,115 @@
+$ date -Iseconds
+2026-12-29T16:22:50+01:00
+PR #958 head ba6a83fb
++ helm repo add old https://kairos-io.github.io/helm-charts
+Error: looks like "https://kairos-io.github.io/helm-charts" is not a valid chart repository or cannot be reached: failed to fetch https://kairos-io.github.io/helm-charts/index.yaml : 404 Not Found
++ echo 'old_rc=1'
++ helm repo add kairos https://kairos-community.github.io/helm-charts
+old_rc=1
+"kairos" has been added to your repositories
+new_rc=0
++ echo 'new_rc=0'
++ helm repo update
+Hang tight while we grab the latest from your chart repositories...
+...Successfully got an update from the "kairos" chart repository
+Update Complete. ⎈Happy Helming!⎈
++ helm search repo kairos/
+NAME                              	CHART VERSION	APP VERSION	DESCRIPTION                                     
+kairos/c3os-crds                  	0.0.4        	           	A Helm chart for deploying the c3os CRDs        
+kairos/cluster-api-provider-kairos	0.0.3        	v0.0.2     	A Helm chart for the Kairos CAPI provider       
+kairos/entangle                   	0.2.4        	v0.2.0     	A Helm chart for entangle                       
+kairos/entangle-proxy             	0.0.4        	v0.1.2     	A Helm chart for entangle                       
+kairos/kairos-challenger          	0.12.1       	v0.12.1    	A Helm chart for deploying the Kairos challenger
+kairos/kairos-crds                	0.0.16       	           	A Helm chart for deploying the Kairos CRDs      
+kairos/osbuilder                  	0.7.2        	v0.402.0   	A Helm chart for osbuilder                      
++ helm template kairos-crd kairos/kairos-crds
++ grep -E '^kind:|  name: sealedvolumes'
+kind: CustomResourceDefinition
+kind: CustomResourceDefinition
+kind: CustomResourceDefinition
+kind: CustomResourceDefinition
+kind: CustomResourceDefinition
+kind: CustomResourceDefinition
+    name: sealedvolumes.keyserver.kairos.io
+kind: CustomResourceDefinition
++ helm template kairos-challenger kairos/kairos-challenger --set 'image.tag=v4.9.3' --set 'service.challenger.type=NodePort' --set 'service.challenger.nodePort=30000'
++ grep -E '^kind:|image:|nodePort:|^  name: kairos-challenger-escrow|--[a-z-]+'
+---
+kind: ServiceAccount
+---
+kind: ConfigMap
+---
+kind: ClusterRole
+---
+kind: ClusterRole
+---
+kind: ClusterRole
+---
+kind: ClusterRoleBinding
+---
+kind: ClusterRoleBinding
+---
+kind: Role
+---
+kind: RoleBinding
+---
+kind: Service
+---
+kind: Service
+    nodePort: 30000
+---
+kind: Deployment
+                  - --secure-listen-address=0.0.0.0:8443
+                  - --upstream=http://127.0.0.1:8080/
+                  - --logtostderr=true
+                  - --v=0
+                image: gcr.io/kubebuilder/kube-rbac-proxy:v0.13.0
+                  - --health-probe-bind-address=:8081
+                  - --metrics-bind-address=127.0.0.1:8080
+                  - --challenger-bind-address=:8082
+                  - --leader-elect
+                  - --namespace=default
+                image: 'quay.io/kairos/kcrypt-challenger:v4.9.3'
++ helm template kairos-challenger kairos/kairos-challenger --set 'image.tag=v4.7.0' --set 'service.challenger.type=NodePort' --set 'service.challenger.nodePort=30000'
++ grep -E '^kind:|image:|nodePort:|^  name: kairos-challenger-escrow|--[a-z-]+'
+---
+kind: ServiceAccount
+---
+kind: ConfigMap
+---
+kind: ClusterRole
+---
+kind: ClusterRole
+---
+kind: ClusterRole
+---
+kind: ClusterRoleBinding
+---
+kind: ClusterRoleBinding
+---
+kind: Role
+---
+kind: RoleBinding
+---
+kind: Service
+---
+kind: Service
+    nodePort: 30000
+---
+kind: Deployment
+                  - --secure-listen-address=0.0.0.0:8443
+                  - --upstream=http://127.0.0.1:8080/
+                  - --logtostderr=true
+                  - --v=0
+                image: gcr.io/kubebuilder/kube-rbac-proxy:v0.13.0
+                  - --health-probe-bind-address=:8081
+                  - --metrics-bind-address=127.0.0.1:8080
+                  - --challenger-bind-address=:8082
+                  - --leader-elect
+                  - --namespace=default
+                image: 'quay.io/kairos/kcrypt-challenger:v4.7.0'
++ helm template kairos-challenger kairos/kairos-challenger --set 'service.challenger.type=NodePort'
++ grep -E 'image:|type: NodePort'
+  type: NodePort # END loadbalancer
+                image: gcr.io/kubebuilder/kube-rbac-proxy:v0.13.0
+                image: 'quay.io/kairos/kcrypt-challenger:v0.12.1'
