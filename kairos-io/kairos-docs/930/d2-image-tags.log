@@ -1,0 +1,7 @@
+quay.io/kairos/kairos-init:v4.9.3: present
+quay.io/kairos/kairos-init:v4.7.0: present
+quay.io/kairos/auroraboot:v4.9.3: present
+quay.io/kairos/auroraboot:v4.7.0: present
+quay.io/kairos/ubuntu:24.04-core-amd64-generic-v4.9.3-uki: no such manifest: quay.io/kairos/ubuntu:24.04-core-amd64-generic-v4.9.3-uki
+quay.io/kairos/ubuntu:24.04-core-amd64-generic-v4.7.0-uki: no such manifest: quay.io/kairos/ubuntu:24.04-core-amd64-generic-v4.7.0-uki
+quay.io/kairos/ubuntu:24.04-core-amd64-generic-v4.9.3: no such manifest: quay.io/kairos/ubuntu:24.04-core-amd64-generic-v4.9.3
