@@ -1,0 +1,8 @@
+sha: 7d54af0f88ebbf18890be4ea7533eee16fc2f43b
+date: 2026-12-29T16:28:35+01:00
+$ docker run --rm node:24 sh -c "npm ci && npm run build"
+...
+[Local Search] [INFO]: Index docs-operator-docs-v0.5.0 written to disk
+[Local Search] [INFO]: Index docs-provider-kubernetes-docs-current written to disk
+[SUCCESS] Generated static files in "build".
+[INFO] Use `npm run serve` command to test your build locally.
