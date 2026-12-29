@@ -1,0 +1,4 @@
+$ git -C kairos grep -n recovery_boot v4.7.0 -- sdk/state/state.go
+v4.7.0:sdk/state/state.go:29:	Recovery  Boot = "recovery_boot"
+$ git -C kairos grep -n recovery_boot v4.9.3 -- sdk/state/state.go
+v4.9.3:sdk/state/state.go:29:	Recovery  Boot = "recovery_boot"
