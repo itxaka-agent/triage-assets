@@ -1,0 +1,62 @@
+$ git rev-parse HEAD
+4275ee63ac436817e512c546914bd65ee5ad045d
+$ date -Iseconds
+2026-12-29T11:41:56+01:00
+$ docker run --rm --name kcfg-norm-tests -v /home/itxaka/projects/kairos-triage-agent/workspace/hadron-kcfg-norm:/src:ro -w /src debian:stable-slim sh -c apt-get update -qq >/dev/null && apt-get install -y -qq make >/dev/null 2>&1 && make test-kernel-config-normalize test-image-inputs test-make-helpers && echo ALL-GREEN
+ok: a gcc version, comment and blank line change normalizes to the same text
+ok: an option switched on from 'is not set' stays visible
+ok: a removed option stays visible
+ok: the kernel version in the header stays visible
+ok: the header line is kept
+ok: an 'is not set' line is kept
+ok: the gcc version text is dropped
+ok: --update leaves the committed file alone when only the toolchain text changed
+ok: --update takes the new file when an option changed
+ok: --update takes the new file on a kernel bump
+ok: cloud-arm64.config keeps all 3778 settings
+ok: cloud-arm64.config keeps its kernel header
+ok: cloud-riscv64.config keeps all 2977 settings
+ok: cloud-riscv64.config keeps its kernel header
+ok: cloud.config keeps all 3692 settings
+ok: cloud.config keeps its kernel header
+ok: default-arm64.config keeps all 12972 settings
+ok: default-arm64.config keeps its kernel header
+ok: default-riscv64.config keeps all 5770 settings
+ok: default-riscv64.config keeps its kernel header
+ok: default.config keeps all 10314 settings
+ok: default.config keeps its kernel header
+ok: .github/scripts/image-inputs.sh agrees with the Dockerfile and .github/workflows/PR_multiarch.yml
+ok: make help exits 0
+ok: help prints the ARCH line
+ok: help prints the lines after ARCH
+ok: help states the grub default
+ok: help does not claim a systemd default
+ok: run-qemu with no ISO exits non-zero
+ok: run-qemu says there is no ISO
+ok: run-qemu does not create disk.img with no ISO
+ok: run-qemu names the missing ISO_FILE
+ok: run-qemu (amd64) boots the newest ISO
+ok: run-qemu (amd64) does not boot an older ISO
+ok: run-qemu (arm64) boots the newest ISO
+ok: run-qemu (arm64) does not boot an older ISO
+ok: run-qemu (riscv64) boots the newest ISO
+ok: run-qemu (riscv64) does not boot an older ISO
+ok: run-qemu (amd64) launches qemu-system-x86_64
+ok: run-qemu (arm64) launches qemu-system-aarch64
+ok: run-qemu (arm64) does not launch qemu-system-x86_64
+ok: run-qemu (aarch64) launches qemu-system-aarch64
+ok: run-qemu (aarch64) does not launch qemu-system-x86_64
+ok: run-qemu (riscv64) launches qemu-system-riscv64
+ok: run-qemu (riscv64) does not launch qemu-system-x86_64
+ok: run-qemu honours ISO_FILE
+ok: bump-deps is gone
+ok: build-hadron refuses FIPS on riscv64
+ok: build-kairos refuses FIPS on riscv64
+ok: build refuses FIPS on riscv64
+ok: build-hadron ARCH=riscv64 FIPS=no-fips is not refused
+ok: build-hadron ARCH=riscv64 is not refused
+ok: build-hadron ARCH=amd64 FIPS=fips is not refused
+ok: build-hadron ARCH=arm64 FIPS=fips is not refused
+all make helper checks passed
+ALL-GREEN
+exit=0
